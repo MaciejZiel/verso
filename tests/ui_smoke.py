@@ -442,6 +442,22 @@ def steps(win):
     yield from wait_loaded(own)
     check("reopen queued during a failed load runs right after it", started
           and own.encoding.get_charset() == "ISO-8859-2" and own.buffer.get_property("text") not in ("", "zażółć"))
+    # a reload of the same file that fails partway: the partial text must not be saved over the file
+    Path(f"{S}/e2e/own.txt").write_text("cały plik\n")
+    yield 1500  # the file monitor reloads the unmodified document first
+    yield from wait_loaded(own)
+    own.buffer.set_text("część")
+    own.buffer.set_modified(True)
+    own._loading = True
+    own._on_loaded(FailedLoader(), None, (own.file, 0))
+    saved = []
+    own.save(callback=saved.append)
+    check("failed reload keeps the partial text read-only and unsaved", not own.modified and not own.view.get_editable()
+          and saved == [False] and own.banner.get_revealed() and Path(f"{S}/e2e/own.txt").read_text() == "cały plik\n")
+    own.reload()
+    yield from wait_loaded(own)
+    check("reloading after a failed reload makes it editable", own.view.get_editable() and own.buffer.get_property("text") == "cały plik"
+          and not own.banner.get_revealed())
     win.tab_view.close_page(win.tab_view.get_page(own))
     # wklejenie, na które schowek odpowiada po rozpoczęciu przeładowania: nic nie trafia do wczytywanego bufora
     paste_path = Path(f"{S}/e2e/wklej.md")

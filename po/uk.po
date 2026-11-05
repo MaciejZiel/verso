@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:40+0100\n"
+"POT-Creation-Date: 2026-11-05 20:42+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Ukrainian\n"
@@ -365,7 +365,7 @@ msgstr "Попередня вкладка"
 msgid "Editing"
 msgstr "Редагування"
 
-#: verso/app.py:261 verso/document.py:239
+#: verso/app.py:261 verso/document.py:240
 msgid "Find"
 msgstr "Знайти"
 
@@ -413,61 +413,61 @@ msgstr "Вставити посилання"
 msgid "Format Table"
 msgstr "Форматувати таблицю"
 
-#: verso/document.py:167
+#: verso/document.py:168 verso/document.py:413
 msgid "The file has changed on disk."
 msgstr "Файл змінено на диску."
 
-#: verso/document.py:167
+#: verso/document.py:168
 msgid "_Reload"
 msgstr "_Перезавантажити"
 
-#: verso/document.py:248
+#: verso/document.py:249
 msgid "Previous Match (Shift+Enter)"
 msgstr "Попередній збіг (Shift+Enter)"
 
-#: verso/document.py:250
+#: verso/document.py:251
 msgid "Next Match (Enter)"
 msgstr "Наступний збіг (Enter)"
 
-#: verso/document.py:256
+#: verso/document.py:257
 msgid "Replace (Ctrl+H)"
 msgstr "Замінити (Ctrl+H)"
 
-#: verso/document.py:257 verso/document.py:258
+#: verso/document.py:258 verso/document.py:259
 msgid "Match Case"
 msgstr "Враховувати регістр"
 
-#: verso/document.py:260
+#: verso/document.py:261
 msgid "Close Search (Esc)"
 msgstr "Закрити пошук (Esc)"
 
-#: verso/document.py:267
+#: verso/document.py:268
 msgid "Replace with"
 msgstr "Замінити на"
 
-#: verso/document.py:269
+#: verso/document.py:270
 msgid "Replace"
 msgstr "Замінити"
 
-#: verso/document.py:271
+#: verso/document.py:272
 msgid "Replace All"
 msgstr "Замінити все"
 
-#: verso/document.py:290
+#: verso/document.py:291
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Новий документ {number}"
 
-#: verso/document.py:290 verso/window.py:350
+#: verso/document.py:291 verso/window.py:350
 msgid "New Document"
 msgstr "Новий документ"
 
-#: verso/document.py:296
+#: verso/document.py:297
 msgid "Draft"
 msgstr "Чернетка"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:361
+#: verso/document.py:367
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -477,16 +477,21 @@ msgstr ""
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document.py:373
+#: verso/document.py:381
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Не вдалося відкрити файл: {error}"
 
-#: verso/document.py:449
+#: verso/document.py:409
+#, python-brace-format
+msgid "Only part of the file could be read, so it cannot be edited: {error}"
+msgstr ""
+
+#: verso/document.py:471
 msgid "Discard Changes and Reopen?"
 msgstr "Відкинути зміни й відкрити повторно?"
 
-#: verso/document.py:450
+#: verso/document.py:472
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -495,61 +500,64 @@ msgstr ""
 "Повторне відкриття «{title}» з іншим кодуванням замінить незбережені зміни "
 "вмістом файла з диска."
 
-#: verso/document.py:452 verso/window.py:463
+#: verso/document.py:474 verso/window.py:463
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: verso/document.py:453
+#: verso/document.py:475
 msgid "_Discard and Reopen"
 msgstr "_Відкинути й відкрити повторно"
 
-#. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:485
+#: verso/document.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Файл ще завантажується. Спробуйте зберегти знову, коли він завантажиться."
 
-#: verso/document.py:506
+#: verso/document.py:510
+msgid "Only part of the file could be read. Reload it before saving."
+msgstr ""
+
+#: verso/document.py:531
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Не вдалося зберегти файл: {error}"
 
-#: verso/document.py:864
+#: verso/document.py:889
 msgid "Save the document first to paste images."
 msgstr "Щоб вставляти зображення, спочатку збережіть документ."
 
-#: verso/document.py:875
+#: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
 "Файл ще завантажується. Спробуйте зберегти знову, коли він завантажиться."
 
-#: verso/document.py:902 verso/document.py:919 verso/document.py:934
+#: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Не вдалося вставити зображення: {error}"
 
-#: verso/document.py:1001
+#: verso/document.py:1028
 msgid "There is no table to format."
 msgstr "Немає таблиці для форматування."
 
-#: verso/document.py:1032
+#: verso/document.py:1059
 msgid "Formatting is available only for JSON files."
 msgstr "Форматування доступне лише для файлів JSON."
 
-#: verso/document.py:1301
+#: verso/document.py:1328
 msgid "Page %N of %Q"
 msgstr "Сторінка %N з %Q"
 
-#: verso/document.py:1554
+#: verso/document.py:1581
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} з {total}"
 
-#: verso/document.py:1554
+#: verso/document.py:1581
 msgid "No matches"
 msgstr "Немає збігів"
 
-#: verso/document.py:1569
+#: verso/document.py:1596
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
@@ -557,7 +565,7 @@ msgstr[0] "Замінено {count} збіг"
 msgstr[1] "Замінено {count} збіги"
 msgstr[2] "Замінено {count} збігів"
 
-#: verso/document.py:1607
+#: verso/document.py:1634
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Не вдалося зберегти резервну копію незбережених змін: {error}"
@@ -903,7 +911,7 @@ msgstr "Розташування поля"
 msgid "Behavior"
 msgstr "Поведінка"
 
-#: verso/preferences.py:106 verso/statusbar.py:99
+#: verso/preferences.py:106 verso/statusbar.py:101
 msgid "Indentation"
 msgstr "Відступи"
 
@@ -943,7 +951,7 @@ msgstr "Повторно відкривати документи з минуло
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136 verso/statusbar.py:210
+#: verso/preferences.py:136 verso/statusbar.py:217
 msgid "Document"
 msgstr "Документ"
 
@@ -1007,55 +1015,55 @@ msgstr "Windows (CRLF)"
 msgid "Classic Mac OS (CR)"
 msgstr "Класична Mac OS (CR)"
 
-#: verso/statusbar.py:67
+#: verso/statusbar.py:69
 msgid "< 1 min"
 msgstr "< 1 хв"
 
-#: verso/statusbar.py:67
+#: verso/statusbar.py:69
 #, python-brace-format
 msgid "{minutes} min"
 msgstr "{minutes} хв"
 
-#: verso/statusbar.py:86 verso/statusbar.py:197
+#: verso/statusbar.py:88 verso/statusbar.py:203
 msgid "Document Statistics"
 msgstr "Статистика документа"
 
-#: verso/statusbar.py:94
+#: verso/statusbar.py:96
 msgid "Go to Line (Ctrl+L)"
 msgstr "Перейти до рядка (Ctrl+L)"
 
-#: verso/statusbar.py:96
+#: verso/statusbar.py:98
 msgid "Syntax Highlighting"
 msgstr "Підсвічування синтаксису"
 
-#: verso/statusbar.py:101
+#: verso/statusbar.py:103
 msgid "Encoding"
 msgstr "Кодування"
 
-#: verso/statusbar.py:103
+#: verso/statusbar.py:105
 msgid "Line Endings"
 msgstr "Кінці рядків"
 
-#: verso/statusbar.py:123 verso/statusbar.py:301 verso/statusbar.py:303
+#: verso/statusbar.py:125 verso/statusbar.py:308 verso/statusbar.py:310
 msgid "Plain Text"
 msgstr "Звичайний текст"
 
-#: verso/statusbar.py:126
+#: verso/statusbar.py:128
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "Пробіли: {width}"
 
-#: verso/statusbar.py:128
+#: verso/statusbar.py:130
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "Ширина табуляції: {width}"
 
-#: verso/statusbar.py:145
+#: verso/statusbar.py:147
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Рд {line}, Ст {column}"
 
-#: verso/statusbar.py:178
+#: verso/statusbar.py:184
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
@@ -1063,7 +1071,7 @@ msgstr[0] "Вибрано {count} слово"
 msgstr[1] "Вибрано {count} слова"
 msgstr[2] "Вибрано {count} слів"
 
-#: verso/statusbar.py:179
+#: verso/statusbar.py:185
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
@@ -1071,7 +1079,7 @@ msgstr[0] "{count} символ"
 msgstr[1] "{count} символи"
 msgstr[2] "{count} символів"
 
-#: verso/statusbar.py:183
+#: verso/statusbar.py:189
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
@@ -1079,67 +1087,67 @@ msgstr[0] "{count} слово"
 msgstr[1] "{count} слова"
 msgstr[2] "{count} слів"
 
-#: verso/statusbar.py:210
+#: verso/statusbar.py:217
 msgid "Selection"
 msgstr "Виділення"
 
-#: verso/statusbar.py:228
+#: verso/statusbar.py:235
 msgid "Words"
 msgstr "Слова"
 
-#: verso/statusbar.py:228
+#: verso/statusbar.py:235
 msgid "Characters"
 msgstr "Символи"
 
-#: verso/statusbar.py:228
+#: verso/statusbar.py:235
 msgid "Characters without spaces"
 msgstr "Символи без пробілів"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:236
 msgid "Lines"
 msgstr "Рядки"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:236
 msgid "Paragraphs"
 msgstr "Абзаци"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:236
 msgid "Sentences"
 msgstr "Речення"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:236
 msgid "Reading time"
 msgstr "Час читання"
 
-#: verso/statusbar.py:249
+#: verso/statusbar.py:256
 msgid "Line or line:column"
 msgstr "Рядок або рядок:стовпчик"
 
-#: verso/statusbar.py:253
+#: verso/statusbar.py:260
 msgid "Go"
 msgstr "Перейти"
 
-#: verso/statusbar.py:294
+#: verso/statusbar.py:301
 msgid "Search Languages"
 msgstr "Шукати мови"
 
-#: verso/statusbar.py:334
+#: verso/statusbar.py:341
 msgid "Spaces"
 msgstr "Пробіли"
 
-#: verso/statusbar.py:335
+#: verso/statusbar.py:342
 msgid "Tabs"
 msgstr "Табуляції"
 
-#: verso/statusbar.py:338
+#: verso/statusbar.py:345
 msgid "Width"
 msgstr "Ширина"
 
-#: verso/statusbar.py:379
+#: verso/statusbar.py:386
 msgid "Save With Encoding"
 msgstr "Зберегти з кодуванням"
 
-#: verso/statusbar.py:379
+#: verso/statusbar.py:386
 msgid "Reopen With Encoding"
 msgstr "Відкрити повторно з кодуванням"
 
