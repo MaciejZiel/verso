@@ -67,6 +67,12 @@ def buffer_lines(buffer):
     return _LINE_BREAK.split(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), True))
 
 
+def front_matter_open(lines):
+    """Whether these first lines of a document start a front matter ("---") that they do not close
+    (as mdedit.literal_lines: a "---" or "..." line from the third line on)."""
+    return bool(lines) and lines[0].rstrip() == "---" and not any(line.rstrip() in ("---", "...") for line in lines[2:])
+
+
 def _rgba(spec):
     color = Gdk.RGBA()
     color.parse(spec)
@@ -101,6 +107,7 @@ class Document(Gtk.Box):
         self._loading = False
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
+        self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
         self._closed = False  # set by shutdown(); late async callbacks must leave the tab alone
         self._change_serial = 0  # grows with every buffer change; detects typing during a save
         self.source_file = GtkSource.File()
@@ -322,6 +329,7 @@ class Document(Gtk.Box):
     def _start_load(self, file, encoding, previous):
         self.file = file
         self._loading = True
+        self._loads += 1
         # Like gedit: no typing into a buffer the loader is still filling.
         self.view.set_editable(False)
         self.emit("state-changed")
@@ -341,36 +349,36 @@ class Document(Gtk.Box):
             if self._closed:
                 return
             if error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
-                self._loading = False
-                self._load_cancellable = None
-                self.view.set_editable(True)
-                pending, self._next_load = self._next_load, None
+                pending = self._finish_loading()
                 if pending is not None:
                     # The buffer holds part of a file: the next load must still know what to fall back to.
                     self._start_load(*pending, previous)
+                else:
+                    self.emit("state-changed")
                 return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
                 # Loaded, but some bytes did not fit the encoding and were replaced.
                 self._toast(_("Some characters could not be read correctly. Try reopening the file with another encoding."))
             else:
-                self._loading = False
-                self._load_cancellable = None
-                self.view.set_editable(True)
+                pending = self._finish_loading()
                 if previous is None or not previous.equal(file):
                     # An empty buffer must not stay attached to a real file: saving would wipe it.
                     self.file = previous
                     self.source_file.set_location(previous)
+                if pending is None:
                     self.emit("state-changed")
-                self._toast(_("Could not open the file: {error}").format(error=error.message))
+                if pending is None or not pending[0].equal(file):
+                    # A reload of the same file asked for meanwhile reports its own errors (this one may
+                    # only come from the interruption).
+                    self._toast(_("Could not open the file: {error}").format(error=error.message))
+                if pending is not None:
+                    self._start_load(*pending, previous)
                 return
         if self._closed:
             return  # the tab was closed while its file was loading
         self._etag = self._query_etag(file)
         self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
-        self._loading = False
-        self._load_cancellable = None
-        self.view.set_editable(True)
-        pending, self._next_load = self._next_load, None
+        pending = self._finish_loading()
         if pending is not None:
             # Asked for after the loader had already finished reading: run it now.
             GLib.idle_add(lambda: self.load(*pending) and False)
@@ -383,6 +391,14 @@ class Document(Gtk.Box):
         self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
+
+    def _finish_loading(self):
+        """Ends the running load (in every outcome) and hands back the load queued meanwhile, if any."""
+        self._loading = False
+        self._load_cancellable = None
+        self.view.set_editable(True)
+        pending, self._next_load = self._next_load, None
+        return pending
 
     @staticmethod
     def _query_etag(file):
@@ -745,7 +761,10 @@ class Document(Gtk.Box):
         if action is None:
             return False
         before = buffer.get_text(buffer.get_start_iter(), start, True).split("\n")[:-1]
-        following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
+        following = []
+        if front_matter_open(before):
+            # Only an unclosed front matter needs the rest: its closing line decides whether it is one.
+            following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
         if mdedit.in_literal_block(before, following):
             return False
         buffer.begin_user_action()
@@ -838,20 +857,31 @@ class Document(Gtk.Box):
         has_image = any(m.startswith("image/") for m in mimes) or any(t.is_a(Gdk.Texture) for t in gtypes)
         if self.buffer.get_has_selection() and has_text:
             view.stop_emission_by_name("paste-clipboard")
-            clipboard.read_text_async(None, self._paste_text)
+            clipboard.read_text_async(None, self._paste_text, self._loads)
         elif has_image and not has_text:
             view.stop_emission_by_name("paste-clipboard")
             if self.file is None or self.file.get_parent() is None:
                 self._toast(_("Save the document first to paste images."))
                 return
-            clipboard.read_texture_async(None, self._paste_image)
+            clipboard.read_texture_async(None, self._paste_image, self._loads)
 
-    def _paste_text(self, clipboard, result):
+    def _can_paste(self, loads):
+        """The clipboard is read asynchronously: by the time it answers, a reload (e.g. the file changed
+        on disk) may be filling the buffer or have replaced the text, or the tab may be closed.
+        loads: self._loads when the paste was asked for. Checked in the callbacks."""
+        if self._closed:
+            return False
+        if self._loading:
+            self._toast(_("The file is still loading. Try pasting again when it has loaded."))
+            return False
+        return loads == self._loads  # the selection the paste was meant for is gone with the old text
+
+    def _paste_text(self, clipboard, result, loads):
         try:
             text = clipboard.read_text_finish(result)
         except GLib.Error:
             return
-        if not text:
+        if not text or not self._can_paste(loads):
             return
         buffer = self.buffer
         buffer.begin_user_action()
@@ -865,13 +895,13 @@ class Document(Gtk.Box):
         buffer.end_user_action()
         self.view.scroll_mark_onscreen(buffer.get_insert())
 
-    def _paste_image(self, clipboard, result):
+    def _paste_image(self, clipboard, result, loads):
         try:
             texture = clipboard.read_texture_finish(result)
         except GLib.Error as error:
             self._toast(_("Could not paste the image: {error}").format(error=error.message))
             return
-        if texture is None or self.file is None or self.file.get_parent() is None:
+        if texture is None or not self._can_paste(loads) or self.file is None or self.file.get_parent() is None:
             return
         folder = self.file.get_parent().get_child("images")
         # A name that needs no escaping in the link: letters, digits and dashes.

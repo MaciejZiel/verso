@@ -397,8 +397,9 @@ class Window(Adw.ApplicationWindow):
         # Like GNOME Text Editor: with session restore, closing the last window (or quitting) keeps
         # unsaved documents as drafts and brings them back next time, so there is nothing to ask.
         if pending and settings.get().get_boolean("restore-session") and (self._quitting or self._is_last_window()):
-            for doc in pending:
-                doc.flush_draft()
+            if not self._quitting:  # Ctrl+Q has already written the drafts of every window
+                for doc in pending:
+                    doc.flush_draft()
             pending = []
         if not pending:
             self._finish_close()

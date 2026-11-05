@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:15+0100\n"
+"POT-Creation-Date: 2026-11-05 20:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -358,7 +358,7 @@ msgstr "Önceki Sekme"
 msgid "Editing"
 msgstr "Düzenleme"
 
-#: verso/app.py:261 verso/document.py:232
+#: verso/app.py:261 verso/document.py:239
 msgid "Find"
 msgstr "Bul"
 
@@ -406,61 +406,61 @@ msgstr "Bağlantı Ekle"
 msgid "Format Table"
 msgstr "Tabloyu Biçimlendir"
 
-#: verso/document.py:160
+#: verso/document.py:167
 msgid "The file has changed on disk."
 msgstr "Dosya diskte değişti."
 
-#: verso/document.py:160
+#: verso/document.py:167
 msgid "_Reload"
 msgstr "_Yeniden Yükle"
 
-#: verso/document.py:241
+#: verso/document.py:248
 msgid "Previous Match (Shift+Enter)"
 msgstr "Önceki Eşleşme (Shift+Enter)"
 
-#: verso/document.py:243
+#: verso/document.py:250
 msgid "Next Match (Enter)"
 msgstr "Sonraki Eşleşme (Enter)"
 
-#: verso/document.py:249
+#: verso/document.py:256
 msgid "Replace (Ctrl+H)"
 msgstr "Değiştir (Ctrl+H)"
 
-#: verso/document.py:250 verso/document.py:251
+#: verso/document.py:257 verso/document.py:258
 msgid "Match Case"
 msgstr "Büyük/Küçük Harf Eşleştir"
 
-#: verso/document.py:253
+#: verso/document.py:260
 msgid "Close Search (Esc)"
 msgstr "Aramayı Kapat (Esc)"
 
-#: verso/document.py:260
+#: verso/document.py:267
 msgid "Replace with"
 msgstr "Şununla değiştir"
 
-#: verso/document.py:262
+#: verso/document.py:269
 msgid "Replace"
 msgstr "Değiştir"
 
-#: verso/document.py:264
+#: verso/document.py:271
 msgid "Replace All"
 msgstr "Tümünü Değiştir"
 
-#: verso/document.py:283
+#: verso/document.py:290
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Yeni Belge {number}"
 
-#: verso/document.py:283 verso/window.py:350
+#: verso/document.py:290 verso/window.py:350
 msgid "New Document"
 msgstr "Yeni Belge"
 
-#: verso/document.py:289
+#: verso/document.py:296
 msgid "Draft"
 msgstr "Taslak"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:354
+#: verso/document.py:361
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -468,16 +468,18 @@ msgstr ""
 "Bazı karakterler doğru okunamadı. Dosyayı başka bir kodlamayla yeniden "
 "açmayı deneyin."
 
-#: verso/document.py:364
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:373
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Dosya açılamadı: {error}"
 
-#: verso/document.py:433
+#: verso/document.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "Değişikliklerden Vazgeçip Yeniden Açılsın mı?"
 
-#: verso/document.py:434
+#: verso/document.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -486,63 +488,68 @@ msgstr ""
 "“{title}” başka bir kodlamayla yeniden açılırsa kaydedilmemiş "
 "değişiklikleriniz diskteki dosyayla değiştirilir."
 
-#: verso/document.py:436 verso/window.py:462
+#: verso/document.py:452 verso/window.py:463
 msgid "_Cancel"
 msgstr "_İptal"
 
-#: verso/document.py:437
+#: verso/document.py:453
 msgid "_Discard and Reopen"
 msgstr "_Vazgeç ve Yeniden Aç"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:469
+#: verso/document.py:485
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Dosya hâlâ yükleniyor. Yükleme tamamlandığında yeniden kaydetmeyi deneyin."
 
-#: verso/document.py:490
+#: verso/document.py:506
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"
 
-#: verso/document.py:845
+#: verso/document.py:864
 msgid "Save the document first to paste images."
 msgstr "Görüntü yapıştırmak için önce belgeyi kaydedin."
 
-#: verso/document.py:872 verso/document.py:889 verso/document.py:904
+#: verso/document.py:875
+msgid "The file is still loading. Try pasting again when it has loaded."
+msgstr ""
+"Dosya hâlâ yükleniyor. Yükleme tamamlandığında yeniden kaydetmeyi deneyin."
+
+#: verso/document.py:902 verso/document.py:919 verso/document.py:934
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Görüntü yapıştırılamadı: {error}"
 
-#: verso/document.py:971
+#: verso/document.py:1001
 msgid "There is no table to format."
 msgstr "Biçimlendirilecek tablo yok."
 
-#: verso/document.py:1002
+#: verso/document.py:1032
 msgid "Formatting is available only for JSON files."
 msgstr "Biçimlendirme yalnızca JSON dosyaları için kullanılabilir."
 
-#: verso/document.py:1271
+#: verso/document.py:1301
 msgid "Page %N of %Q"
 msgstr "Sayfa %N / %Q"
 
-#: verso/document.py:1524
+#: verso/document.py:1554
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} / {total}"
 
-#: verso/document.py:1524
+#: verso/document.py:1554
 msgid "No matches"
 msgstr "Eşleşme yok"
 
-#: verso/document.py:1539
+#: verso/document.py:1569
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "{count} eşleşme değiştirildi"
 msgstr[1] "{count} eşleşme değiştirildi"
 
-#: verso/document.py:1577
+#: verso/document.py:1607
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Kaydedilmemiş değişikliklerin yedeği tutulamadı: {error}"
@@ -796,22 +803,22 @@ msgstr "HTML Olarak Dışa Aktar"
 msgid "Could not export the HTML file"
 msgstr "HTML dosyası dışa aktarılamadı"
 
-#: verso/window.py:459
+#: verso/window.py:460
 msgid "Save Changes?"
 msgstr "Değişiklikler Kaydedilsin mi?"
 
-#: verso/window.py:460
+#: verso/window.py:461
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr ""
 "“{title}” belgesindeki kaydedilmemiş değişiklikler, kaydetmezseniz "
 "kaybolacak."
 
-#: verso/window.py:463
+#: verso/window.py:464
 msgid "_Discard"
 msgstr "_Vazgeç"
 
-#: verso/window.py:464
+#: verso/window.py:465
 msgid "_Save"
 msgstr "_Kaydet"
 
@@ -891,7 +898,7 @@ msgstr "Kenar Boşluğu Konumu"
 msgid "Behavior"
 msgstr "Davranış"
 
-#: verso/preferences.py:106 verso/statusbar.py:96
+#: verso/preferences.py:106 verso/statusbar.py:99
 msgid "Indentation"
 msgstr "Girinti"
 
@@ -931,7 +938,7 @@ msgstr "Önceki seferdeki belgeleri yeniden aç"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136 verso/statusbar.py:205
+#: verso/preferences.py:136 verso/statusbar.py:210
 msgid "Document"
 msgstr "Belge"
 
@@ -1004,127 +1011,127 @@ msgstr "< 1 dk"
 msgid "{minutes} min"
 msgstr "{minutes} dk"
 
-#: verso/statusbar.py:86 verso/statusbar.py:190
+#: verso/statusbar.py:86 verso/statusbar.py:197
 msgid "Document Statistics"
 msgstr "Belge İstatistikleri"
 
-#: verso/statusbar.py:91
+#: verso/statusbar.py:94
 msgid "Go to Line (Ctrl+L)"
 msgstr "Satıra Git (Ctrl+L)"
 
-#: verso/statusbar.py:93
+#: verso/statusbar.py:96
 msgid "Syntax Highlighting"
 msgstr "Sözdizimi Vurgulama"
 
-#: verso/statusbar.py:98
+#: verso/statusbar.py:101
 msgid "Encoding"
 msgstr "Kodlama"
 
-#: verso/statusbar.py:100
+#: verso/statusbar.py:103
 msgid "Line Endings"
 msgstr "Satır Sonları"
 
-#: verso/statusbar.py:120 verso/statusbar.py:296 verso/statusbar.py:298
+#: verso/statusbar.py:123 verso/statusbar.py:301 verso/statusbar.py:303
 msgid "Plain Text"
 msgstr "Düz Metin"
 
-#: verso/statusbar.py:123
+#: verso/statusbar.py:126
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "Boşluklar: {width}"
 
-#: verso/statusbar.py:125
+#: verso/statusbar.py:128
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "Sekme Genişliği: {width}"
 
-#: verso/statusbar.py:138
+#: verso/statusbar.py:145
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Sat {line}, Süt {column}"
 
-#: verso/statusbar.py:171
+#: verso/statusbar.py:178
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "{count} sözcük seçildi"
 msgstr[1] "{count} sözcük seçildi"
 
-#: verso/statusbar.py:172
+#: verso/statusbar.py:179
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} karakter"
 msgstr[1] "{count} karakter"
 
-#: verso/statusbar.py:176
+#: verso/statusbar.py:183
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} sözcük"
 msgstr[1] "{count} sözcük"
 
-#: verso/statusbar.py:205
+#: verso/statusbar.py:210
 msgid "Selection"
 msgstr "Seçim"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Words"
 msgstr "Sözcükler"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Characters"
 msgstr "Karakterler"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Characters without spaces"
 msgstr "Boşluksuz karakterler"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Lines"
 msgstr "Satırlar"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Paragraphs"
 msgstr "Paragraflar"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Sentences"
 msgstr "Cümleler"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Reading time"
 msgstr "Okuma süresi"
 
-#: verso/statusbar.py:244
+#: verso/statusbar.py:249
 msgid "Line or line:column"
 msgstr "Satır ya da satır:sütun"
 
-#: verso/statusbar.py:248
+#: verso/statusbar.py:253
 msgid "Go"
 msgstr "Git"
 
-#: verso/statusbar.py:289
+#: verso/statusbar.py:294
 msgid "Search Languages"
 msgstr "Dil Ara"
 
-#: verso/statusbar.py:329
+#: verso/statusbar.py:334
 msgid "Spaces"
 msgstr "Boşluklar"
 
-#: verso/statusbar.py:330
+#: verso/statusbar.py:335
 msgid "Tabs"
 msgstr "Sekmeler"
 
-#: verso/statusbar.py:333
+#: verso/statusbar.py:338
 msgid "Width"
 msgstr "Genişlik"
 
-#: verso/statusbar.py:374
+#: verso/statusbar.py:379
 msgid "Save With Encoding"
 msgstr "Kodlamayla Kaydet"
 
-#: verso/statusbar.py:374
+#: verso/statusbar.py:379
 msgid "Reopen With Encoding"
 msgstr "Kodlamayla Yeniden Aç"
 
