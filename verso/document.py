@@ -341,10 +341,7 @@ class Document(Gtk.Box):
             if self._closed:
                 return
             if error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
-                self._loading = False
-                self._load_cancellable = None
-                self.view.set_editable(True)
-                pending, self._next_load = self._next_load, None
+                pending = self._finish_loading()
                 if pending is not None:
                     # The buffer holds part of a file: the next load must still know what to fall back to.
                     self._start_load(*pending, previous)
@@ -353,24 +350,24 @@ class Document(Gtk.Box):
                 # Loaded, but some bytes did not fit the encoding and were replaced.
                 self._toast(_("Some characters could not be read correctly. Try reopening the file with another encoding."))
             else:
-                self._loading = False
-                self._load_cancellable = None
-                self.view.set_editable(True)
+                pending = self._finish_loading()
                 if previous is None or not previous.equal(file):
                     # An empty buffer must not stay attached to a real file: saving would wipe it.
                     self.file = previous
                     self.source_file.set_location(previous)
-                    self.emit("state-changed")
+                if pending is not None:
+                    # Cancelled for a load asked for meanwhile (the error may come from the interruption):
+                    # that load reports its own errors.
+                    self._start_load(*pending, previous)
+                    return
+                self.emit("state-changed")
                 self._toast(_("Could not open the file: {error}").format(error=error.message))
                 return
         if self._closed:
             return  # the tab was closed while its file was loading
         self._etag = self._query_etag(file)
         self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
-        self._loading = False
-        self._load_cancellable = None
-        self.view.set_editable(True)
-        pending, self._next_load = self._next_load, None
+        pending = self._finish_loading()
         if pending is not None:
             # Asked for after the loader had already finished reading: run it now.
             GLib.idle_add(lambda: self.load(*pending) and False)
@@ -383,6 +380,14 @@ class Document(Gtk.Box):
         self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
+
+    def _finish_loading(self):
+        """Ends the running load (in every outcome) and hands back the load queued meanwhile, if any."""
+        self._loading = False
+        self._load_cancellable = None
+        self.view.set_editable(True)
+        pending, self._next_load = self._next_load, None
+        return pending
 
     @staticmethod
     def _query_etag(file):
