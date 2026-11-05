@@ -378,3 +378,35 @@ def test_tree_keeps_big_yaml_integers_as_text():
 def test_heading_ids_avoid_page_ids():
     _html, toc, _ = render_markdown("# Root\n## TOC\n## Content\n## Layout\n## JSON bar\n## Toc\n")
     assert [anchor for _, anchor, _, _ in toc] == ["root-1", "toc-1", "content-1", "layout-1", "json-bar-1", "toc-2"]
+
+
+@pytest.mark.parametrize(("kind", "text"), [
+    ("json", "[" * 5000 + "]" * 5000),
+    ("jsonl", "[" * 5000 + "]" * 5000),
+    ("yaml", "[" * 5000 + "]" * 5000),
+    ("toml", "a = " + "[" * 5000 + "]" * 5000),
+    ("xml", "<a>" * 5000 + "</a>" * 5000),
+])
+def test_deeply_nested_data_gives_an_error(kind, text):
+    assert "nested too deeply" in preview_payload(kind, text)["error"]
+
+
+def test_ini_section_named_like_a_key():
+    assert "Line 2" in preview_payload("ini", "foo = 1\n[foo]\nbar = 2")["error"]
+
+
+def test_yaml_impossible_date():
+    assert preview_payload("yaml", "a: 2023-02-30")["error"].startswith("Invalid YAML. ")
+
+
+def test_preview_payload_never_raises(monkeypatch):
+    from verso import render
+
+    def broken(*_args):
+        raise KeyError("boom")
+
+    monkeypatch.setattr(render, "render_markdown", broken)
+    monkeypatch.setattr(render, "table_payload", broken)
+    payload = preview_payload("markdown", "# x")
+    assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] == []
+    assert "KeyError" in preview_payload("csv", "a,b")["error"]
