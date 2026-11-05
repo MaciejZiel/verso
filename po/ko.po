@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:50+0100\n"
+"POT-Creation-Date: 2026-11-05 19:59+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -845,7 +845,7 @@ msgstr "여백 위치"
 msgid "Behavior"
 msgstr "동작"
 
-#: verso/preferences.py:106 verso/statusbar.py:57
+#: verso/preferences.py:106 verso/statusbar.py:96
 msgid "Indentation"
 msgstr "들여쓰기"
 
@@ -885,7 +885,7 @@ msgstr "지난번 문서를 다시 엽니다"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136
+#: verso/preferences.py:136 verso/statusbar.py:205
 msgid "Document"
 msgstr "문서"
 
@@ -937,100 +937,147 @@ msgstr "동기화된 스크롤"
 msgid "The preview follows the editor and the other way round"
 msgstr "미리 보기가 편집기를 따라가고, 편집기도 미리 보기를 따라갑니다"
 
-#: verso/statusbar.py:22
+#: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
 msgstr "유닉스 및 macOS (LF)"
 
-#: verso/statusbar.py:23
+#: verso/statusbar.py:26
 msgid "Windows (CRLF)"
 msgstr "윈도우 (CRLF)"
 
-#: verso/statusbar.py:24
+#: verso/statusbar.py:27
 msgid "Classic Mac OS (CR)"
 msgstr "클래식 Mac OS (CR)"
 
-#: verso/statusbar.py:52
+#: verso/statusbar.py:67
+msgid "< 1 min"
+msgstr ""
+
+#: verso/statusbar.py:67
+#, python-brace-format
+msgid "{minutes} min"
+msgstr ""
+
+#: verso/statusbar.py:86 verso/statusbar.py:190
+msgid "Document Statistics"
+msgstr ""
+
+#: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
 msgstr "줄로 이동 (Ctrl+L)"
 
-#: verso/statusbar.py:54
+#: verso/statusbar.py:93
 msgid "Syntax Highlighting"
 msgstr "구문 강조"
 
-#: verso/statusbar.py:59
+#: verso/statusbar.py:98
 msgid "Encoding"
 msgstr "인코딩"
 
-#: verso/statusbar.py:61
+#: verso/statusbar.py:100
 msgid "Line Endings"
 msgstr "줄 끝"
 
-#: verso/statusbar.py:81 verso/statusbar.py:196 verso/statusbar.py:198
+#: verso/statusbar.py:120 verso/statusbar.py:296 verso/statusbar.py:298
 msgid "Plain Text"
 msgstr "일반 텍스트"
 
-#: verso/statusbar.py:84
+#: verso/statusbar.py:123
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "공백: {width}"
 
-#: verso/statusbar.py:86
+#: verso/statusbar.py:125
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "탭 너비: {width}"
 
-#: verso/statusbar.py:99
+#: verso/statusbar.py:138
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "줄 {line}, 열 {column}"
 
-#: verso/statusbar.py:128
+#: verso/statusbar.py:171
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "단어 {count}개 선택됨"
 
-#: verso/statusbar.py:129
+#: verso/statusbar.py:172
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "문자 {count}개"
 
-#: verso/statusbar.py:132
+#: verso/statusbar.py:176
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "단어 {count}개"
 
-#: verso/statusbar.py:144
+#: verso/statusbar.py:205
+msgid "Selection"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Words"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters without spaces"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Lines"
+msgstr "줄 바꿈"
+
+#: verso/statusbar.py:224
+msgid "Paragraphs"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Sentences"
+msgstr "기본 설정"
+
+#: verso/statusbar.py:224
+msgid "Reading time"
+msgstr ""
+
+#: verso/statusbar.py:244
 msgid "Line or line:column"
 msgstr "줄 또는 줄:열"
 
-#: verso/statusbar.py:148
+#: verso/statusbar.py:248
 msgid "Go"
 msgstr "이동"
 
-#: verso/statusbar.py:189
+#: verso/statusbar.py:289
 msgid "Search Languages"
 msgstr "언어 검색"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:329
 msgid "Spaces"
 msgstr "공백"
 
-#: verso/statusbar.py:230
+#: verso/statusbar.py:330
 msgid "Tabs"
 msgstr "탭"
 
-#: verso/statusbar.py:233
+#: verso/statusbar.py:333
 msgid "Width"
 msgstr "너비"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Save With Encoding"
 msgstr "인코딩을 지정하여 저장"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Reopen With Encoding"
 msgstr "인코딩을 지정하여 다시 열기"
 
