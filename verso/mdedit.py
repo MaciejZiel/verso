@@ -72,9 +72,29 @@ def toggle_wrap(text, marker):
     run = min(len(text) - len(text.lstrip(char)), len(text) - len(text.rstrip(char)))
     if len(text) > 2 * len(marker) and run >= len(marker):
         wrapped = run % 2 == 1 if len(marker) == 1 and char in "*_" else True
-        if wrapped:
+        if wrapped and not _closes_inside(text[len(marker):-len(marker)], marker):
             return text[len(marker):-len(marker)]
     return f"{marker}{text}{marker}"
+
+
+def _closes_inside(inner, marker):
+    """Whether a marker inside the text ends the first span early: in "*foo* and *bar*" the outer
+    stars belong to two spans, and removing them would leave "foo* and *bar". Other markers stay:
+    bold inside italic (*a **b** c*), italic inside bold, snake_case inside _italic_."""
+    char = marker[0]
+    for match in re.finditer(re.escape(char) + "+", inner):
+        start, end, length = match.start(), match.end(), match.end() - match.start()
+        if char == "_" and 0 < start and end < len(inner) and inner[start - 1].isalnum() and inner[end].isalnum():
+            continue  # intraword underscores are no emphasis
+        if char == "`":
+            if length == len(marker):
+                return True
+        elif len(marker) == 1:
+            if length % 2 == 1:
+                return True
+        elif length >= 2:
+            return True
+    return False
 
 
 def is_url(text):

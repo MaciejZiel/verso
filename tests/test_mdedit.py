@@ -97,3 +97,13 @@ def test_table_cells_and_cursor():
     formatted = format_table(["|a|bb|", "|-|-:|", line])[2]
     assert cell_at(line, 5) == (1, 0) and formatted[column_of(formatted, 1, 0)] == "1"
     assert cell_at("| a   |  bb |", 10) == (1, 1) and column_of("| a   |  bb |", 1, 1) == 10
+
+
+def test_toggle_wrap_unwraps_only_a_single_span():
+    assert toggle_wrap("*foo* and *bar*", "*") == "**foo* and *bar**"
+    assert toggle_wrap("**foo** and **bar**", "**") == "****foo** and **bar****"
+    assert toggle_wrap("`a` and `b`", "`") == "``a` and `b``"
+    assert toggle_wrap("_foo_ and _bar_", "_") == "__foo_ and _bar__"
+    assert toggle_wrap("*a **b** c*", "*") == "a **b** c"
+    assert toggle_wrap("**a *b* c**", "**") == "a *b* c"
+    assert toggle_wrap("_snake_case_", "_") == "snake_case"
