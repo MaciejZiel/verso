@@ -305,3 +305,8 @@ def test_markdown_blocks_take_direction_from_their_text():
     # nested blocks inherit: a dir of their own would hide their text from the outer dir="auto"
     assert "<li dir" not in html and '<li data-line="6" dir' not in html and "<td dir" not in html
     assert '<blockquote data-line="6" dir="auto">\n<p data-line="6">' in html
+
+
+def test_markdown_fence_with_blank_info_string():
+    html, _, _ = render_markdown("``` \nx\n```\n")
+    assert "<code>x\n</code>" in html
