@@ -1,5 +1,5 @@
-"""Status bar under the editor: word count, cursor position (go to line), language, indentation,
-encoding and line endings. Every item is a button that changes the setting for this document."""
+"""Status bar under the editor: word count (document statistics), cursor position (go to line), language,
+indentation, encoding and line endings. Every item is a button with a popover or menu for this document."""
 
 import re
 from gettext import gettext as _
@@ -7,11 +7,14 @@ from gettext import ngettext
 
 from gi.repository import Gio, GLib, Gtk, GtkSource
 
-from . import render
+from . import md, mdedit, render
 
 COUNT_DELAY_MS = 300
 COUNT_LIMIT = 2_000_000  # characters; above this the word count would slow typing down
+READING_WPM = 230  # average silent reading speed, words per minute
 _WORD = re.compile(r"\w+(?:[-'’]\w+)*")
+_PARAGRAPH_BREAK = re.compile(r"\n[ \t]*\n")
+_SENTENCE_END = re.compile(r"[.!?…]+[\"'”’)\]]*(?=\s|$)")
 
 # Encodings offered in the menus; the full list would be overwhelming for most people.
 COMMON_ENCODINGS = (
@@ -27,6 +30,41 @@ NEWLINES = (
 
 def count_words(text):
     return len(_WORD.findall(text))
+
+
+def markdown_prose(text):
+    """Markdown without the front matter and fenced code blocks, which are not read as prose."""
+    lines = md._split_front_matter(text)[1].split("\n")
+    # The leading empty line keeps a "---" rule at the top from being taken for unclosed front matter.
+    literal = mdedit.literal_lines(["", *lines])[1:]
+    return "\n".join("" if code else line for line, code in zip(lines, literal))
+
+
+def document_stats(text, markdown=False):
+    """Words, characters, lines, paragraphs, sentences and reading time (minutes) of this text.
+    For Markdown, words, paragraphs and sentences skip the front matter and fenced code."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    prose = markdown_prose(text) if markdown else text
+    paragraphs = [p for p in _PARAGRAPH_BREAK.split(prose) if p.strip()]
+    sentences = 0
+    for paragraph in paragraphs:
+        # Each run of . ! ? ends a sentence; words after the last one (a heading, a list item) count as one more.
+        ends = list(_SENTENCE_END.finditer(paragraph))
+        sentences += len(ends) + bool(_WORD.search(paragraph, ends[-1].end() if ends else 0))
+    words = count_words(prose)
+    return {
+        "words": words,
+        "characters": len(text),
+        "characters_no_spaces": len("".join(text.split())),
+        "lines": text.count("\n") + 1 if text else 0,
+        "paragraphs": len(paragraphs),
+        "sentences": sentences,
+        "reading_minutes": round(words / READING_WPM),
+    }
+
+
+def format_reading_time(minutes):
+    return _("< 1 min") if minutes < 1 else _("{minutes} min").format(minutes=minutes)
 
 
 def _flat_button(tooltip):
@@ -45,7 +83,8 @@ class StatusBar(Gtk.Box):
         self.doc = document
         self._count_timer = 0
 
-        self.words = Gtk.Label(css_classes=["caption", "dim-label", "numeric"], margin_start=10, xalign=0)
+        self.words = _flat_button(_("Document Statistics"))
+        self.words.set_popover(self._stats_popover())
         self.append(self.words)
         self.append(Gtk.Box(hexpand=True))
 
@@ -115,11 +154,15 @@ class StatusBar(Gtk.Box):
         else:
             self._count_timer = GLib.timeout_add(COUNT_DELAY_MS, self._update_count)
 
+    def _countable(self):
+        return self.doc.buffer.get_char_count() <= COUNT_LIMIT and self.doc.kind not in render.DATA_KINDS
+
     def _update_count(self):
         self._count_timer = 0
         buffer = self.doc.buffer
-        if buffer.get_char_count() > COUNT_LIMIT or self.doc.kind in render.DATA_KINDS:
-            self.words.set_text("")
+        if not self._countable():
+            self.words.popdown()
+            self.words.set_visible(False)
             return GLib.SOURCE_REMOVE
         bounds = buffer.get_selection_bounds()
         if bounds:
@@ -128,15 +171,72 @@ class StatusBar(Gtk.Box):
             text = ngettext("{count} word selected", "{count} words selected", selected).format(count=selected)
             text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
         else:
-            total = count_words(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False))
+            text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
+            total = count_words(markdown_prose(text) if self.doc.kind == "markdown" else text)
             text = ngettext("{count} word", "{count} words", total).format(count=total)
-        self.words.set_text(text)
+        _set_label(self.words, text)
+        self.words.set_visible(True)
         return GLib.SOURCE_REMOVE
 
     def shutdown(self):
         if self._count_timer:
             GLib.source_remove(self._count_timer)
             self._count_timer = 0
+
+    # ---------- document statistics ----------
+
+    def _stats_popover(self):
+        self.stats_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["boxed-list"])
+        self.stats_list.update_property([Gtk.AccessibleProperty.LABEL], [_("Document Statistics")])
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=6, margin_bottom=6, margin_start=6, margin_end=6)
+        self.stats_header = Gtk.Box(spacing=12, margin_start=12, margin_end=12)
+        box.append(self.stats_header)
+        box.append(self.stats_list)
+        popover = Gtk.Popover(child=box)
+        # Computed only when shown: the full statistics are too slow to redo on every change.
+        popover.connect("show", lambda *_: self._fill_stats())
+        return popover
+
+    def _fill_stats(self):
+        buffer = self.doc.buffer
+        whole = document_stats(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False), self.doc.kind == "markdown")
+        bounds = buffer.get_selection_bounds()
+        columns = [whole, document_stats(buffer.get_text(*bounds, False))] if bounds else [whole]
+        names = [_("Document"), _("Selection")][:len(columns)]
+        value_sizes = [Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL) for _c in columns]
+        name_size = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
+
+        def cells(box, first, values, css):
+            label = Gtk.Label(label=first, xalign=0, hexpand=True, css_classes=css)
+            name_size.add_widget(label)
+            box.append(label)
+            for value, size in zip(values, value_sizes):
+                label = Gtk.Label(label=value, xalign=1, css_classes=[*css, "numeric"])
+                size.add_widget(label)
+                box.append(label)
+
+        while child := self.stats_header.get_first_child():
+            self.stats_header.remove(child)
+        cells(self.stats_header, "", names, ["caption-heading", "dim-label"])
+        self.stats_list.remove_all()
+        rows = (
+            (_("Words"), "words"), (_("Characters"), "characters"), (_("Characters without spaces"), "characters_no_spaces"),
+            (_("Lines"), "lines"), (_("Paragraphs"), "paragraphs"), (_("Sentences"), "sentences"), (_("Reading time"), "reading_minutes"),
+        )
+        for title, key in rows:
+            if key == "reading_minutes":
+                values = [format_reading_time(stats[key]) for stats in columns]
+            else:
+                values = [str(stats[key]) for stats in columns]
+            box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=12, margin_end=12)
+            cells(box, title, values, [])
+            # Rows are focusable, so the arrow keys and a screen reader go through the numbers.
+            row = Gtk.ListBoxRow(child=box, activatable=False)
+            row.update_property(
+                [Gtk.AccessibleProperty.LABEL],
+                [", ".join([title, *(f"{name} {value}" for name, value in zip(names, values))])],
+            )
+            self.stats_list.append(row)
 
     # ---------- go to line ----------
 
