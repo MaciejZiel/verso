@@ -89,6 +89,9 @@ class Document(Gtk.Box):
         self._async_features = False  # last Markdown preview had math or diagrams
         self._preview_timer = 0
         self._loading = False
+        self._load_cancellable = None
+        self._next_load = None  # (file, encoding) asked for while another load was running
+        self._closed = False  # set by shutdown(); late async callbacks must leave the tab alone
         self._change_serial = 0  # grows with every buffer change; detects typing during a save
         self.source_file = GtkSource.File()
         self._save_encoding = None  # set when the user picks another encoding for saving
@@ -282,7 +285,13 @@ class Document(Gtk.Box):
 
     @property
     def modified(self):
-        return self.buffer.get_modified()
+        # While GtkSource.FileLoader fills the buffer it is marked modified but holds only part of the
+        # file: there is nothing of the user's to save, keep as a draft or ask about.
+        return self.buffer.get_modified() and not self._loading
+
+    @property
+    def loading(self):
+        return self._loading
 
     @property
     def is_blank(self):
@@ -290,15 +299,26 @@ class Document(Gtk.Box):
 
     def load(self, file, encoding=None):
         """Reads the file through GtkSource.FileLoader: detects encoding, line endings and compression."""
+        if self._closed:
+            return
+        if self._loading:
+            # Two loaders must not fill one buffer: stop the running one, start this when it has stopped.
+            self._next_load = (file, encoding)
+            if self._load_cancellable is not None:
+                self._load_cancellable.cancel()
+            return
         previous = self.file
         self.file = file
         self._loading = True
+        # Like gedit: no typing into a buffer the loader is still filling.
+        self.view.set_editable(False)
         self.emit("state-changed")
         self.source_file.set_location(file)
         loader = GtkSource.FileLoader.new(self.buffer, self.source_file)
         loader.set_candidate_encodings([encoding] if encoding else candidate_encodings())
         offset = self.buffer.get_property("cursor-position")
-        loader.load_async(GLib.PRIORITY_DEFAULT, None, None, None, self._on_loaded, (previous, offset))
+        self._load_cancellable = Gio.Cancellable()
+        loader.load_async(GLib.PRIORITY_DEFAULT, self._load_cancellable, None, None, self._on_loaded, (previous, offset))
 
     def _on_loaded(self, loader, result, data):
         previous, offset = data
@@ -306,11 +326,23 @@ class Document(Gtk.Box):
         try:
             loader.load_finish(result)
         except GLib.Error as error:
+            if self._closed:
+                return
+            if error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
+                self._loading = False
+                self._load_cancellable = None
+                self.view.set_editable(True)
+                pending, self._next_load = self._next_load, None
+                if pending is not None:
+                    self.load(*pending)
+                return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
                 # Loaded, but some bytes did not fit the encoding and were replaced.
                 self._toast(_("Some characters could not be read correctly. Try reopening the file with another encoding."))
             else:
                 self._loading = False
+                self._load_cancellable = None
+                self.view.set_editable(True)
                 if previous is None or not previous.equal(file):
                     # An empty buffer must not stay attached to a real file: saving would wipe it.
                     self.file = previous
@@ -318,9 +350,17 @@ class Document(Gtk.Box):
                     self.emit("state-changed")
                 self._toast(_("Could not open the file: {error}").format(error=error.message))
                 return
+        if self._closed:
+            return  # the tab was closed while its file was loading
         self._etag = self._query_etag(file)
         self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
         self._loading = False
+        self._load_cancellable = None
+        self.view.set_editable(True)
+        pending, self._next_load = self._next_load, None
+        if pending is not None:
+            # Asked for after the loader had already finished reading: run it now.
+            GLib.idle_add(lambda: self.load(*pending) and False)
         self.banner.set_revealed(False)
         first_load = self.kind is None and self._monitor is None
         self._set_kind_from_file()
@@ -407,6 +447,12 @@ class Document(Gtk.Box):
         target = file or self.file
         if target is None:
             return
+        if self._loading:
+            # The buffer holds only part of the file: writing it would cut the file short.
+            self._toast(_("The file is still loading. Try saving again when it has loaded."))
+            if callback:
+                callback(False)
+            return
         if self.file is not None and target.equal(self.file):
             saver = GtkSource.FileSaver.new(self.buffer, self.source_file)
         else:
@@ -456,6 +502,9 @@ class Document(Gtk.Box):
     def _watch_file(self):
         if self._monitor is not None:
             self._monitor.cancel()
+            self._monitor = None
+        if self._closed or self.file is None:
+            return  # a monitor would keep a closed tab alive and reload it on every change
         try:
             self._monitor = self.file.monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, None)
         except GLib.Error:
@@ -600,6 +649,8 @@ class Document(Gtk.Box):
     PAIRS = {"(": ")", "[": "]", "{": "}", '"': '"', "'": "'", "`": "`"}
 
     def _on_editor_key(self, _controller, keyval, _code, state):
+        if self._loading:
+            return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
             return True
         if not settings.get().get_boolean("auto-pair"):
@@ -734,7 +785,7 @@ class Document(Gtk.Box):
     def _writing_markdown(self):
         """The formatting shortcuts act only while the Markdown text itself has the focus
         (not in Preview mode, not in the find bar)."""
-        return self.kind == "markdown" and self.mode != "preview" and self.view.is_focus()
+        return self.kind == "markdown" and self.mode != "preview" and self.view.is_focus() and not self._loading
 
     def insert_link(self):
         """[selection]() with the cursor in the parentheses, or []() with it in the brackets."""
@@ -755,7 +806,7 @@ class Document(Gtk.Box):
 
     def _on_paste(self, view):
         """In Markdown: a URL pasted over selected text makes a link; an image is saved next to the file."""
-        if self.kind != "markdown":
+        if self.kind != "markdown" or self._loading:
             return
         clipboard = view.get_clipboard()
         formats = clipboard.get_formats()
@@ -884,6 +935,8 @@ class Document(Gtk.Box):
     def format_document(self):
         """Ctrl+Shift+I: formats JSON, or in Markdown the table at the cursor (all tables when the
         cursor is in none)."""
+        if self._loading:
+            return
         if self.kind == "markdown":
             self.format_tables()
         else:
@@ -1451,6 +1504,8 @@ class Document(Gtk.Box):
         self.search_label.set_text(_("{position} of {total}").format(position=max(position, 0), total=total) if total else _("No matches"))
 
     def replace_one(self):
+        if self._loading:
+            return
         bounds = self.buffer.get_selection_bounds()
         replacement = self.replace_entry.get_text()
         if bounds and self.search_context.get_occurrence_position(*bounds) > 0:
@@ -1459,7 +1514,7 @@ class Document(Gtk.Box):
         self._select_match(forward=True)
 
     def replace_all(self):
-        if self.search_entry.get_text():
+        if self.search_entry.get_text() and not self._loading:
             count = self.search_context.replace_all(self.replace_entry.get_text(), -1)
             self._toast(ngettext("Replaced {count} match", "Replaced {count} matches", count).format(count=count))
 
@@ -1487,6 +1542,8 @@ class Document(Gtk.Box):
         if self._autosave_timer:
             GLib.source_remove(self._autosave_timer)
             self._autosave_timer = 0
+        if self._loading:
+            return  # a part of the file is no draft; the file itself is reopened from the session
         if not self.modified:
             self.discard_draft()
             return
@@ -1550,7 +1607,12 @@ class Document(Gtk.Box):
         }
 
     def shutdown(self):
-        """Sprzątanie po zamknięciu karty: monitor pliku, timery i proces WebKit."""
+        """Sprzątanie po zamknięciu karty: wczytywanie, monitor pliku, timery i proces WebKit."""
+        self._closed = True
+        self._next_load = None
+        if self._load_cancellable is not None:
+            self._load_cancellable.cancel()
+            self._load_cancellable = None
         if self._autosave_timer:
             GLib.source_remove(self._autosave_timer)
             self._autosave_timer = 0
