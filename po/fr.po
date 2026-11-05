@@ -505,6 +505,8 @@ msgstr "A_bandonner et rouvrir"
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
+"Le fichier est encore en cours de chargement. Réessayez d’enregistrer une "
+"fois le chargement terminé."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -562,11 +564,11 @@ msgstr "Ligne {line}, colonne {column} : {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Les données sont trop profondément imbriquées."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN et Infinity ne sont pas du JSON valide"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -588,6 +590,7 @@ msgstr "Affichage des {shown} premières lignes sur {total}"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"Ligne {line} : la section [{name}] porte le nom d’une clé définie plus haut."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -595,6 +598,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"La clé {key} apparaît deux fois dans un même objet ; le formatage ne "
+"conserverait que la dernière valeur."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -669,9 +674,9 @@ msgstr ""
 "fichiers .jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Impossible d’enregistrer le fichier : {error}"
+msgstr "Impossible de créer l’aperçu : {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1004,16 +1009,16 @@ msgstr "Mac OS classique (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 min"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} min"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Statistiques du document"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1073,37 +1078,35 @@ msgstr[1] "{count} mots"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Sélection"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Mots"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Caractères"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Caractères sans espaces"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Retour à la ligne automatique"
+msgstr "Lignes"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Paragraphes"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Préférences"
+msgstr "Phrases"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Temps de lecture"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

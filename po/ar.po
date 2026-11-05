@@ -487,7 +487,7 @@ msgstr "_تجاهل وأعد الفتح"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "لا يزال الملف قيد التحميل. جرّب الحفظ مجددًا بعد اكتمال تحميله."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -547,11 +547,11 @@ msgstr "السطر {line}، العمود {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "البيانات متداخلة بعمق كبير جدًا."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "لا تُعد NaN وInfinity قيمًا صالحة في JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -572,7 +572,7 @@ msgstr "تُعرض أول {shown} من {total} صف"
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "السطر {line}: القسم [{name}] يحمل اسم مفتاح ورد أعلاه."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -580,6 +580,7 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"يظهر المفتاح {key} مرتين في كائن واحد؛ وسيُبقي التنسيق على القيمة الأخيرة فقط."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -650,9 +651,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "لا يُسمح بالتعليقات والفواصل الختامية إلا في ملفات ‎.jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "تعذّر حفظ الملف: {error}"
+msgstr "تعذّر إنشاء المعاينة: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -983,16 +984,16 @@ msgstr "ماك أو إس الكلاسيكي (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "أقل من دقيقة"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} د"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "إحصاءات المستند"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1064,37 +1065,35 @@ msgstr[5] "{count} كلمة"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "التحديد"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "الكلمات"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "المحارف"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "المحارف دون المسافات"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "لف الأسطر"
+msgstr "الأسطر"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "الفقرات"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "التفضيلات"
+msgstr "الجمل"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "وقت القراءة"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

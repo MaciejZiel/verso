@@ -504,6 +504,8 @@ msgstr "_Descartar y volver a abrir"
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
+"El archivo aún se está cargando. Intente guardar de nuevo cuando haya "
+"terminado de cargarse."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -560,11 +562,11 @@ msgstr "Línea {line}, columna {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Los datos están anidados a demasiada profundidad."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN e Infinity no son JSON válido"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -586,6 +588,8 @@ msgstr "Mostrando las primeras {shown} de {total} filas"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"Línea {line}: la sección [{name}] tiene el nombre de una clave definida más "
+"arriba."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -593,6 +597,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"La clave {key} aparece dos veces en un mismo objeto; al formatear solo se "
+"conservaría el último valor."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -666,9 +672,9 @@ msgstr ""
 "Los comentarios y las comas finales solo se permiten en archivos .jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "No se pudo guardar el archivo: {error}"
+msgstr "No se pudo crear la vista previa: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1000,16 +1006,16 @@ msgstr "Mac OS clásico (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 min"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} min"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Estadísticas del documento"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1069,37 +1075,35 @@ msgstr[1] "{count} palabras"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Selección"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Palabras"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Caracteres"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Caracteres sin espacios"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Ajustar líneas"
+msgstr "Líneas"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Párrafos"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Preferencias"
+msgstr "Oraciones"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Tiempo de lectura"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

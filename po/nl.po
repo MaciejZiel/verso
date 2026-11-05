@@ -501,6 +501,8 @@ msgstr "_Verwerpen en opnieuw openen"
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
+"Het bestand wordt nog geladen. Probeer opnieuw op te slaan wanneer het "
+"geladen is."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -556,11 +558,11 @@ msgstr "Regel {line}, kolom {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "De gegevens zijn te diep genest."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN en Infinity zijn geen geldige JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -582,6 +584,7 @@ msgstr "De eerste {shown} van {total} rijen worden getoond"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"Regel {line}: de sectie [{name}] heeft de naam van een sleutel erboven."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -589,6 +592,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"De sleutel {key} komt twee keer voor in één object; bij het opmaken zou "
+"alleen de laatste waarde overblijven."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -662,9 +667,9 @@ msgstr ""
 "bestanden."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Kon het bestand niet opslaan: {error}"
+msgstr "Kon het voorbeeld niet maken: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -996,16 +1001,16 @@ msgstr "Klassiek Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 min"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} min"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Documentstatistieken"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1065,37 +1070,35 @@ msgstr[1] "{count} woorden"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Selectie"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Woorden"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Tekens"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Tekens zonder spaties"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Regels afbreken"
+msgstr "Regels"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Alinea’s"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Voorkeuren"
+msgstr "Zinnen"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Leestijd"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

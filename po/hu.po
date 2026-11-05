@@ -503,6 +503,8 @@ msgstr "_Elvetés és újranyitás"
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
+"A fájl betöltése még folyamatban van. Próbálja meg újra menteni, ha a "
+"betöltés befejeződött."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -560,11 +562,11 @@ msgstr "{line}. sor, {column}. oszlop: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Az adatok túl mélyen vannak egymásba ágyazva."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "A NaN és az Infinity nem érvényes JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -586,6 +588,8 @@ msgstr "Az első {shown} sor megjelenítése a(z) {total} sorból"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"{line}. sor: a(z) [{name}] szakasz neve megegyezik egy fentebbi kulcs "
+"nevével."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -593,6 +597,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"A(z) {key} kulcs kétszer szerepel egy objektumban; a formázás csak az utolsó "
+"értéket tartaná meg."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -664,9 +670,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Megjegyzések és záró vesszők csak .jsonc fájlokban engedélyezettek."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Nem sikerült menteni a fájlt: {error}"
+msgstr "Nem sikerült létrehozni az előnézetet: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -997,16 +1003,16 @@ msgstr "Klasszikus Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 perc"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} perc"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Dokumentumstatisztika"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1066,37 +1072,35 @@ msgstr[1] "{count} szó"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Kijelölés"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Szavak"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Karakterek"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Karakterek szóközök nélkül"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Sortörés"
+msgstr "Sorok"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Bekezdések"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Beállítások"
+msgstr "Mondatok"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Olvasási idő"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

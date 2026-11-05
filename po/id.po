@@ -502,7 +502,7 @@ msgstr "_Buang dan Buka Ulang"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "Berkas masih dimuat. Coba simpan lagi setelah berkas selesai dimuat."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -557,11 +557,11 @@ msgstr "Baris {line}, kolom {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Data bersarang terlalu dalam."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN dan Infinity bukan JSON yang valid"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -583,6 +583,8 @@ msgstr "Menampilkan {shown} baris pertama dari {total}"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"Baris {line}: bagian [{name}] memiliki nama yang sama dengan kunci di "
+"atasnya."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -590,6 +592,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"Kunci {key} muncul dua kali dalam satu objek; pemformatan hanya akan "
+"mempertahankan nilai terakhir."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -662,9 +666,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Komentar dan koma di akhir hanya diizinkan dalam berkas .jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Tidak dapat menyimpan berkas: {error}"
+msgstr "Tidak dapat membuat pratinjau: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -997,16 +1001,16 @@ msgstr "Mac OS Klasik (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 mnt"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} mnt"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Statistik Dokumen"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1063,37 +1067,35 @@ msgstr[0] "{count} kata"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Pilihan"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Kata"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Karakter"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Karakter tanpa spasi"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Lipat Baris"
+msgstr "Baris"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Paragraf"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Preferensi"
+msgstr "Kalimat"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Waktu baca"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

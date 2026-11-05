@@ -498,6 +498,7 @@ msgstr "_Vazgeç ve Yeniden Aç"
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
+"Dosya hâlâ yükleniyor. Yükleme tamamlandığında yeniden kaydetmeyi deneyin."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -553,11 +554,11 @@ msgstr "Satır {line}, sütun {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Veriler çok derin iç içe geçmiş."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN ve Infinity geçerli JSON değildir"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -579,6 +580,7 @@ msgstr "{total} satırın ilk {shown} tanesi gösteriliyor"
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
+"Satır {line}: [{name}] bölümü, yukarıdaki bir anahtarla aynı adı taşıyor."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -586,6 +588,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"{key} anahtarı bir nesnede iki kez geçiyor; biçimlendirildiğinde yalnızca "
+"son değer kalır."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -658,9 +662,9 @@ msgstr ""
 "Yorumlara ve sondaki virgüllere yalnızca .jsonc dosyalarında izin verilir."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Dosya kaydedilemedi: {error}"
+msgstr "Ön izleme oluşturulamadı: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -993,16 +997,16 @@ msgstr "Klasik Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 dk"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} dk"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Belge İstatistikleri"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1062,37 +1066,35 @@ msgstr[1] "{count} sözcük"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Seçim"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Sözcükler"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Karakterler"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Boşluksuz karakterler"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Satırları Kaydır"
+msgstr "Satırlar"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Paragraflar"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Tercihler"
+msgstr "Cümleler"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Okuma süresi"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"
