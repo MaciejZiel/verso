@@ -45,7 +45,7 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 - [x] Startup and memory: the preview's WebView (and web process) is made only when a tab shows it, spell checking loads after the preview; first frame 1.25 s → 0.65 s, five tabs 1 GB → 0.2 GB of WebKit memory
 
 - [ ] Translations: pl (reference), de, fr, es, pt_BR, it, ru, uk, zh_CN, zh_TW, ja, ko, tr, nl, cs, sv, hu, fi, ar, hi, id
-- [ ] RTL layout check (ar)
+- [x] RTL layout check (ar): the GTK UI mirrors; Markdown blocks, CSV cells and tables take their direction from their text
 - [x] MetaInfo: description, light and dark screenshots (`tools/screenshots.sh`), releases, OARS rating, URLs; validated with `appstreamcli`
 - [x] Accessibility pass: keyboard-only use, labels for icon buttons, screen reader names (UI test checks every icon button)
 - [x] English README with screenshots; Weblate later

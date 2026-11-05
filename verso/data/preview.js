@@ -521,6 +521,7 @@
     });
     payload.header.forEach((name, column) => {
       const th = el("th", numeric[column] ? "num" : "", name || String(column + 1));
+      if (!numeric[column]) th.dir = "auto";
       th.addEventListener("click", () => {
         if (tableState.sortColumn === column) tableState.descending = !tableState.descending;
         else {
@@ -554,6 +555,7 @@
         for (let i = 0; i < width; i++) {
           const cell = row[i] || "";
           const td = el("td", numeric[i] ? "num" : "");
+          if (!numeric[i]) td.dir = "auto";  // Arabic or Hebrew cells read right to left
           td.append(withMarks(cell, query));
           tr.append(td);
         }

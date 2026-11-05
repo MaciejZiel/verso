@@ -111,7 +111,7 @@ def test_count_words():
 def test_markdown_lines_math_mermaid_front_matter():
     text = "---\ntitle: T\n---\n# H\n\nCena 5$ i 6$, wzór $a_1 * b_2$.\n\n$$\nx^2\n$$\n\n```mermaid\ngraph TD; A-->B\n```\n"
     html, toc, features = render_markdown(text)
-    assert '<h1 data-line="3" id="h">' in html
+    assert '<h1 data-line="3" dir="auto" id="h">' in html
     assert '<table class="front-matter"' in html
     assert '<span class="math math-inline">a_1 * b_2</span>' in html
     assert "5$ i 6$" in html  # currency is not math
@@ -296,3 +296,12 @@ def test_markdown_renders_without_linkify(monkeypatch):
     assert "https://example.org" in html and '<a href="https://example.org">' not in html
     assert '<a href="https://b.org">a</a>' in html
     assert toc and toc[0][2] == "T"
+
+
+def test_markdown_blocks_take_direction_from_their_text():
+    html = render_markdown("# Title\n\nمرحبا بالعالم\n\n- one\n\n> quote\n\n| a |\n|---|\n| b |\n\n```\ncode\n```\n")[0]
+    for tag in ("h1", "p", "ul", "blockquote", "table"):
+        assert 'dir="auto"' in html.split(f"<{tag} ", 1)[1].split(">", 1)[0], tag
+    # nested blocks inherit: a dir of their own would hide their text from the outer dir="auto"
+    assert "<li dir" not in html and '<li data-line="6" dir' not in html and "<td dir" not in html
+    assert '<blockquote data-line="6" dir="auto">\n<p data-line="6">' in html

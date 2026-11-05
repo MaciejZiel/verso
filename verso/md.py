@@ -154,6 +154,11 @@ def _decorate(state):
             in_footnote += 1 if token.type == "footnote_open" else -1
         if token.block and token.nesting == 1 and token.map:
             token.attrSet("data-line", str(token.map[0]))
+        if token.nesting == 1 and token.level == 0 and token.tag in _AUTO_DIR_TAGS:
+            # Each top-level block takes its direction from its own text, as on GitHub: Arabic or Hebrew
+            # paragraphs, lists, quotes and tables read right to left next to English ones. Only the
+            # outer block: dir="auto" ignores the text of children that have their own dir attribute.
+            token.attrSet("dir", "auto")
         if token.type == "heading_open" and i + 1 < len(tokens) and not in_footnote:
             title = "".join(child.content for child in (tokens[i + 1].children or []) if child.type in ("text", "code_inline"))
             anchor = _slug(title, used)
@@ -171,6 +176,9 @@ def _decorate(state):
                 inline.children.insert(0, box)
                 token.attrSet("class", "task-list-item")
     state.env["toc"] = toc
+
+
+_AUTO_DIR_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "blockquote", "table", "dl"}
 
 
 def _build():
