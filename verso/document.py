@@ -317,7 +317,9 @@ class Document(Gtk.Box):
             if self._load_cancellable is not None:
                 self._load_cancellable.cancel()
             return
-        previous = self.file
+        self._start_load(file, encoding, self.file)
+
+    def _start_load(self, file, encoding, previous):
         self.file = file
         self._loading = True
         # Like gedit: no typing into a buffer the loader is still filling.
@@ -344,7 +346,8 @@ class Document(Gtk.Box):
                 self.view.set_editable(True)
                 pending, self._next_load = self._next_load, None
                 if pending is not None:
-                    self.load(*pending)
+                    # The buffer holds part of a file: the next load must still know what to fall back to.
+                    self._start_load(*pending, previous)
                 return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
                 # Loaded, but some bytes did not fit the encoding and were replaced.
@@ -400,12 +403,16 @@ class Document(Gtk.Box):
 
     def set_save_encoding(self, encoding):
         """Encoding for the next save (the document counts as changed until then)."""
+        if self._loading:
+            return  # the loader resets the modified flag: the choice would apply unseen
         if encoding.get_charset() != self.encoding.get_charset():
             self._save_encoding = encoding
             self.buffer.set_modified(True)
             self.emit("state-changed")
 
     def set_newline_type(self, newline):
+        if self._loading:
+            return
         if newline != self.newline_type:
             self._save_newline = newline
             self.buffer.set_modified(True)
