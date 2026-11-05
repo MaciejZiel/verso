@@ -482,7 +482,7 @@ msgstr "Tiedoston avaaminen epäonnistui: {error}"
 #: verso/document.py:409
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
-msgstr ""
+msgstr "Tiedostosta voitiin lukea vain osa, joten sitä ei voi muokata: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -513,6 +513,7 @@ msgstr ""
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
+"Tiedostosta voitiin lukea vain osa. Lataa se uudelleen ennen tallentamista."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -526,7 +527,7 @@ msgstr "Tallenna asiakirja ensin, jotta voit liittää kuvia."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
-"Tiedostoa ladataan vielä. Yritä tallentaa uudelleen, kun se on latautunut."
+"Tiedostoa ladataan vielä. Yritä liittää uudelleen, kun se on latautunut."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format

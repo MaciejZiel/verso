@@ -484,6 +484,8 @@ msgstr "Tidak dapat membuka berkas: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"Hanya sebagian berkas yang dapat dibaca, sehingga berkas tidak dapat "
+"disunting: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -513,6 +515,7 @@ msgstr "Berkas masih dimuat. Coba simpan lagi setelah berkas selesai dimuat."
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
+"Hanya sebagian berkas yang dapat dibaca. Muat ulang berkas sebelum menyimpan."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -525,7 +528,7 @@ msgstr "Simpan dokumen terlebih dahulu untuk menempelkan gambar."
 
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
-msgstr ""
+msgstr "Berkas masih dimuat. Coba tempel lagi setelah berkas selesai dimuat."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format

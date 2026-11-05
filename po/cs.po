@@ -479,6 +479,7 @@ msgstr "Soubor nelze otevřít: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"Podařilo se přečíst jen část souboru, proto jej nelze upravovat: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -507,7 +508,7 @@ msgstr "Soubor se stále načítá. Zkuste jej uložit znovu, až se načte."
 
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
-msgstr ""
+msgstr "Podařilo se přečíst jen část souboru. Před uložením jej načtěte znovu."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -520,7 +521,7 @@ msgstr "Chcete-li vkládat obrázky, nejprve dokument uložte."
 
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
-msgstr ""
+msgstr "Soubor se stále načítá. Zkuste vložit znovu, až se načte."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format
