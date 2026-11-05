@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:59+0100\n"
+"POT-Creation-Date: 2026-11-05 20:10+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Italian\n"
@@ -505,27 +505,22 @@ msgstr "_Scarta e riapri"
 msgid "Could not save the file: {error}"
 msgstr "Impossibile salvare il file: {error}"
 
-#: verso/document.py:773
+#: verso/document.py:774
 msgid "Save the document first to paste images."
 msgstr "Salva prima il documento per incollare immagini."
 
-#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#: verso/document.py:801 verso/document.py:818 verso/document.py:833
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Impossibile incollare l'immagine: {error}"
 
-#: verso/document.py:897
+#: verso/document.py:898
 msgid "There is no table to format."
 msgstr "Non c'è nessuna tabella da formattare."
 
-#: verso/document.py:928
+#: verso/document.py:929
 msgid "Formatting is available only for JSON files."
 msgstr "La formattazione è disponibile solo per i file JSON."
-
-#: verso/document.py:934
-#, python-brace-format
-msgid "Invalid JSON. {error}"
-msgstr "JSON non valido. {error}"
 
 #: verso/document.py:1198
 msgid "Page %N of %Q"
@@ -554,91 +549,121 @@ msgstr ""
 "Impossibile mantenere una copia di sicurezza delle modifiche non salvate: "
 "{error}"
 
-#: verso/render.py:73 verso/render.py:313
+#: verso/render.py:73 verso/render.py:419
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Riga {line}, colonna {column}: {message}"
 
-#: verso/render.py:149 verso/render.py:386
+#: verso/render.py:77
+msgid "The data is nested too deeply."
+msgstr ""
+
+#: verso/render.py:134
+msgid "NaN and Infinity are not valid JSON"
+msgstr ""
+
+#: verso/render.py:214 verso/render.py:256
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Riga {line}: {text}"
+
+#: verso/render.py:218 verso/render.py:514
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "{format} non valido. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:152 verso/render.py:241
+#: verso/render.py:221 verso/render.py:342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Visualizzazione delle prime {shown} righe su {total}"
 
-#: verso/render.py:185
+#: verso/render.py:251
 #, python-brace-format
-msgid "Line {line}: {text}"
-msgstr "Riga {line}: {text}"
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
 
-#: verso/render.py:229
+#: verso/render.py:286
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+
+#: verso/render.py:289
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "JSON non valido. {error}"
+
+#: verso/render.py:330
 msgid "Contents"
 msgstr "Sommario"
 
-#: verso/render.py:230
+#: verso/render.py:331
 msgid "Search keys and values…"
 msgstr "Cerca in chiavi e valori…"
 
-#: verso/render.py:231
+#: verso/render.py:332
 msgid "Expand All"
 msgstr "Espandi tutto"
 
-#: verso/render.py:232
+#: verso/render.py:333
 msgid "Collapse All"
 msgstr "Comprimi tutto"
 
-#: verso/render.py:233
+#: verso/render.py:334
 msgid "Raw"
 msgstr "Grezzo"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:235
+#: verso/render.py:336
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Corrispondenze: {count}"
 
-#: verso/render.py:236
+#: verso/render.py:337
 msgid "No preview for this file type."
 msgstr "Nessuna anteprima per questo tipo di file."
 
-#: verso/render.py:237
+#: verso/render.py:338
 msgid "Filter rows…"
 msgstr "Filtra righe…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:239
+#: verso/render.py:340
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Righe: {count}"
 
-#: verso/render.py:242
+#: verso/render.py:343
 msgid "The file has no rows."
 msgstr "Il file non contiene righe."
 
-#: verso/render.py:262
+#: verso/render.py:363
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "Il documento è troppo grande o contiene troppi alias ripetuti per "
 "l'anteprima."
 
-#: verso/render.py:287
+#: verso/render.py:389
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Riga {line}, colonna {column}:"
 
-#: verso/render.py:345
+#: verso/render.py:454
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Impossibile leggere la tabella: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:365
+#: verso/render.py:474
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "I commenti e le virgole finali sono consentiti solo nei file .jsonc."
+
+#: verso/render.py:487
+#, fuzzy, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Impossibile salvare il file: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"

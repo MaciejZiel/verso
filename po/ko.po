@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:59+0100\n"
+"POT-Creation-Date: 2026-11-05 20:10+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -492,27 +492,22 @@ msgstr "버리고 다시 열기(_D)"
 msgid "Could not save the file: {error}"
 msgstr "파일을 저장할 수 없습니다: {error}"
 
-#: verso/document.py:773
+#: verso/document.py:774
 msgid "Save the document first to paste images."
 msgstr "그림을 붙여 넣으려면 먼저 문서를 저장하십시오."
 
-#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#: verso/document.py:801 verso/document.py:818 verso/document.py:833
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "그림을 붙여 넣을 수 없습니다: {error}"
 
-#: verso/document.py:897
+#: verso/document.py:898
 msgid "There is no table to format."
 msgstr "서식을 지정할 표가 없습니다."
 
-#: verso/document.py:928
+#: verso/document.py:929
 msgid "Formatting is available only for JSON files."
 msgstr "서식 지정은 JSON 파일에서만 사용할 수 있습니다."
-
-#: verso/document.py:934
-#, python-brace-format
-msgid "Invalid JSON. {error}"
-msgstr "잘못된 JSON입니다. {error}"
 
 #: verso/document.py:1198
 msgid "Page %N of %Q"
@@ -538,89 +533,119 @@ msgstr[0] "일치 항목 {count}개를 바꿨습니다"
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "저장하지 않은 변경 사항의 백업을 보관할 수 없습니다: {error}"
 
-#: verso/render.py:73 verso/render.py:313
+#: verso/render.py:73 verso/render.py:419
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "{line}번째 줄, {column}번째 열: {message}"
 
-#: verso/render.py:149 verso/render.py:386
+#: verso/render.py:77
+msgid "The data is nested too deeply."
+msgstr ""
+
+#: verso/render.py:134
+msgid "NaN and Infinity are not valid JSON"
+msgstr ""
+
+#: verso/render.py:214 verso/render.py:256
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "{line}번째 줄: {text}"
+
+#: verso/render.py:218 verso/render.py:514
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "잘못된 {format}입니다. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:152 verso/render.py:241
+#: verso/render.py:221 verso/render.py:342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "{total}개 행 중 처음 {shown}개 표시"
 
-#: verso/render.py:185
+#: verso/render.py:251
 #, python-brace-format
-msgid "Line {line}: {text}"
-msgstr "{line}번째 줄: {text}"
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
 
-#: verso/render.py:229
+#: verso/render.py:286
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+
+#: verso/render.py:289
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "잘못된 JSON입니다. {error}"
+
+#: verso/render.py:330
 msgid "Contents"
 msgstr "목차"
 
-#: verso/render.py:230
+#: verso/render.py:331
 msgid "Search keys and values…"
 msgstr "키와 값 검색…"
 
-#: verso/render.py:231
+#: verso/render.py:332
 msgid "Expand All"
 msgstr "모두 펼치기"
 
-#: verso/render.py:232
+#: verso/render.py:333
 msgid "Collapse All"
 msgstr "모두 접기"
 
-#: verso/render.py:233
+#: verso/render.py:334
 msgid "Raw"
 msgstr "원본"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:235
+#: verso/render.py:336
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "일치 항목: {count}"
 
-#: verso/render.py:236
+#: verso/render.py:337
 msgid "No preview for this file type."
 msgstr "이 파일 형식에 대한 미리 보기가 없습니다."
 
-#: verso/render.py:237
+#: verso/render.py:338
 msgid "Filter rows…"
 msgstr "행 필터…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:239
+#: verso/render.py:340
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "행: {count}"
 
-#: verso/render.py:242
+#: verso/render.py:343
 msgid "The file has no rows."
 msgstr "파일에 행이 없습니다."
 
-#: verso/render.py:262
+#: verso/render.py:363
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr "문서가 너무 크거나 반복되는 별칭이 너무 많아 미리 볼 수 없습니다."
 
-#: verso/render.py:287
+#: verso/render.py:389
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "{line}번째 줄, {column}번째 열: "
 
-#: verso/render.py:345
+#: verso/render.py:454
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "표를 읽을 수 없습니다: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:365
+#: verso/render.py:474
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "주석과 끝 쉼표는 .jsonc 파일에서만 허용됩니다."
+
+#: verso/render.py:487
+#, fuzzy, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "파일을 저장할 수 없습니다: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"

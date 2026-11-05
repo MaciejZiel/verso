@@ -40,12 +40,14 @@ def literal_lines(lines):
     """For each line, whether it is inside a fenced code block or the front matter (one pass)."""
     flags = []
     fence = None
-    front = bool(lines) and lines[0].rstrip() == "---"
+    # As md._FRONT_MATTER: "---" on the first line and a closing "---" or "..." line further down;
+    # without the closing line, the first line is a thematic break.
+    front_end = -1
+    if lines and lines[0].rstrip() == "---":
+        front_end = next((i for i in range(2, len(lines)) if lines[i].rstrip() in ("---", "...")), -1)
     for index, line in enumerate(lines):
-        if front:
+        if index <= front_end:
             flags.append(True)
-            if index > 0 and line.rstrip() in ("---", "..."):
-                front = False
             continue
         match = _FENCE.match(line)
         flags.append(fence is not None or match is not None)
@@ -59,10 +61,11 @@ def literal_lines(lines):
     return flags
 
 
-def in_literal_block(lines):
+def in_literal_block(lines, following=()):
     """True when the line after these lines is inside a fenced code block or the front matter,
-    where list markers are just text."""
-    return bool(lines) and literal_lines(lines + [""])[-1]
+    where list markers are just text. following: the lines after that one, where the front
+    matter's closing line may be."""
+    return bool(lines) and literal_lines([*lines, "", *following])[len(lines)]
 
 
 def toggle_wrap(text, marker):
@@ -72,9 +75,27 @@ def toggle_wrap(text, marker):
     run = min(len(text) - len(text.lstrip(char)), len(text) - len(text.rstrip(char)))
     if len(text) > 2 * len(marker) and run >= len(marker):
         wrapped = run % 2 == 1 if len(marker) == 1 and char in "*_" else True
-        if wrapped:
+        if wrapped and not _closes_inside(text[len(marker):-len(marker)], marker):
             return text[len(marker):-len(marker)]
     return f"{marker}{text}{marker}"
+
+
+def _closes_inside(inner, marker):
+    """Whether a marker inside the text ends the first span early: in "*foo* and *bar*" the outer
+    stars belong to two spans, and removing them would leave "foo* and *bar". Other markers stay:
+    bold inside italic (*a **b** c*), italic inside bold, snake_case inside _italic_."""
+    char = marker[0]
+    for match in re.finditer(re.escape(char) + "+", inner):
+        start, end, length = match.start(), match.end(), match.end() - match.start()
+        before = inner[start - 1] if start else " "
+        after = inner[end] if end < len(inner) else " "
+        if char == "_" and before.isalnum() and after.isalnum():
+            continue  # intraword underscores are no emphasis
+        if char != "`" and before.isspace() and after.isspace():
+            continue  # "a * b": a literal star, not emphasis
+        if length == len(marker) or (marker in ("*", "_") and length % 2 == 1):
+            return True  # for italic, *** closes italic and bold; for bold, *** inside is a nested pair
+    return False
 
 
 def is_url(text):

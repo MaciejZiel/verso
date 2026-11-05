@@ -674,7 +674,8 @@ class Document(Gtk.Box):
         if action is None:
             return False
         before = buffer.get_text(buffer.get_start_iter(), start, True).split("\n")[:-1]
-        if mdedit.in_literal_block(before):
+        following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
+        if mdedit.in_literal_block(before, following):
             return False
         buffer.begin_user_action()
         if action == "end":
@@ -928,10 +929,9 @@ class Document(Gtk.Box):
             self._toast(_("Formatting is available only for JSON files."))
             return
         text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
-        formatted = render.format_json(text)
+        formatted, error = render.format_json(text)
         if formatted is None:
-            _data, error = render.parse_json(text)
-            self._toast(_("Invalid JSON. {error}").format(error=error))
+            self._toast(error)
             return
         if formatted == text:
             return
