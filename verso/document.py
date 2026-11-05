@@ -851,12 +851,22 @@ class Document(Gtk.Box):
                 return
             clipboard.read_texture_async(None, self._paste_image)
 
+    def _can_paste(self):
+        """The clipboard is read asynchronously: by the time it answers, a reload (e.g. the file changed
+        on disk) may be filling the buffer, or the tab may be closed. Checked in the callbacks."""
+        if self._closed:
+            return False
+        if self._loading:
+            self._toast(_("The file is still loading. Try pasting again when it has loaded."))
+            return False
+        return True
+
     def _paste_text(self, clipboard, result):
         try:
             text = clipboard.read_text_finish(result)
         except GLib.Error:
             return
-        if not text:
+        if not text or not self._can_paste():
             return
         buffer = self.buffer
         buffer.begin_user_action()
@@ -876,7 +886,7 @@ class Document(Gtk.Box):
         except GLib.Error as error:
             self._toast(_("Could not paste the image: {error}").format(error=error.message))
             return
-        if texture is None or self.file is None or self.file.get_parent() is None:
+        if texture is None or not self._can_paste() or self.file is None or self.file.get_parent() is None:
             return
         folder = self.file.get_parent().get_child("images")
         # A name that needs no escaping in the link: letters, digits and dashes.
