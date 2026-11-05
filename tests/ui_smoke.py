@@ -250,7 +250,7 @@ def steps(win):
     check("xml tree", "Wiadomości" in out.get("xml", ""))
     check("html preview without scripts", out.get("html") == "Nagłówek")
     check("svg preview", out.get("svg") == "img")
-    check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and csv_doc.statusbar.words.get_text() == "")
+    check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and not csv_doc.statusbar.words.get_visible())
     for doc in opened.values():
         win.tab_view.close_page(win.tab_view.get_page(doc))
     yield 400
@@ -309,10 +309,10 @@ def steps(win):
     sb = md.statusbar
     md.buffer.set_text("jeden dwa trzy\ncztery\npięć sześć")
     yield 500
-    check("word count", sb.words.get_text() == "6 words")
+    check("word count", sb.words.get_child().get_text() == "6 words")
     md.buffer.select_range(md.buffer.get_start_iter(), md.buffer.get_iter_at_offset(9))
     yield 500
-    check("selection word count", sb.words.get_text().startswith("2 words selected"))
+    check("selection word count", sb.words.get_child().get_text().startswith("2 words selected"))
     win.lookup_action("goto-line").activate(None)
     yield 300
     sb.goto_entry.set_text("3:6")
