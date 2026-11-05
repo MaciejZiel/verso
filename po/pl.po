@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:53+0100\n"
+"POT-Creation-Date: 2026-11-05 20:04+0100\n"
 "PO-Revision-Date: 2026-10-31 22:09+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -504,27 +504,22 @@ msgstr "_Odrzuć i otwórz ponownie"
 msgid "Could not save the file: {error}"
 msgstr "Nie udało się zapisać pliku: {error}"
 
-#: verso/document.py:773
+#: verso/document.py:774
 msgid "Save the document first to paste images."
 msgstr "Aby wkleić obraz, najpierw zapisz dokument."
 
-#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#: verso/document.py:801 verso/document.py:818 verso/document.py:833
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Nie udało się wkleić obrazu: {error}"
 
-#: verso/document.py:897
+#: verso/document.py:898
 msgid "There is no table to format."
 msgstr "Nie ma tabeli do sformatowania."
 
-#: verso/document.py:928
+#: verso/document.py:929
 msgid "Formatting is available only for JSON files."
 msgstr "Formatowanie działa tylko dla plików JSON."
-
-#: verso/document.py:934
-#, python-brace-format
-msgid "Invalid JSON. {error}"
-msgstr "Niepoprawny JSON. {error}"
 
 #: verso/document.py:1198
 msgid "Page %N of %Q"
@@ -552,91 +547,121 @@ msgstr[2] "Zamieniono {count} wystąpień"
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Nie udało się zachować kopii niezapisanych zmian: {error}"
 
-#: verso/render.py:73 verso/render.py:313
+#: verso/render.py:73 verso/render.py:420
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Linia {line}, kolumna {column}: {message}"
 
-#: verso/render.py:149 verso/render.py:386
+#: verso/render.py:153 verso/render.py:214 verso/render.py:292
+#: verso/render.py:393 verso/render.py:409 verso/render.py:436
+#: verso/render.py:485
+msgid "The data is nested too deeply."
+msgstr "Dane są zagnieżdżone zbyt głęboko."
+
+#: verso/render.py:213 verso/render.py:255
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Linia {line}: {text}"
+
+#: verso/render.py:217 verso/render.py:515
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "Niepoprawny {format}. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:152 verso/render.py:241
+#: verso/render.py:220 verso/render.py:341
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Wyświetlono pierwsze {shown} z {total} wierszy"
 
-#: verso/render.py:185
+#: verso/render.py:250
 #, python-brace-format
-msgid "Line {line}: {text}"
-msgstr "Linia {line}: {text}"
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr "Linia {line}: sekcja [{name}] ma nazwę klucza zapisanego wyżej."
 
-#: verso/render.py:229
+#: verso/render.py:285
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+"Klucz {key} występuje dwa razy w jednym obiekcie; formatowanie zostawiłoby "
+"tylko ostatnią wartość."
+
+#: verso/render.py:288
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "Niepoprawny JSON. {error}"
+
+#: verso/render.py:329
 msgid "Contents"
 msgstr "Spis treści"
 
-#: verso/render.py:230
+#: verso/render.py:330
 msgid "Search keys and values…"
 msgstr "Szukaj w kluczach i wartościach…"
 
-#: verso/render.py:231
+#: verso/render.py:331
 msgid "Expand All"
 msgstr "Rozwiń wszystko"
 
-#: verso/render.py:232
+#: verso/render.py:332
 msgid "Collapse All"
 msgstr "Zwiń wszystko"
 
-#: verso/render.py:233
+#: verso/render.py:333
 msgid "Raw"
 msgstr "Surowy"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:235
+#: verso/render.py:335
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Wyniki: {count}"
 
-#: verso/render.py:236
+#: verso/render.py:336
 msgid "No preview for this file type."
 msgstr "Brak podglądu dla tego typu pliku."
 
-#: verso/render.py:237
+#: verso/render.py:337
 msgid "Filter rows…"
 msgstr "Filtruj wiersze…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:239
+#: verso/render.py:339
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Wiersze: {count}"
 
-#: verso/render.py:242
+#: verso/render.py:342
 msgid "The file has no rows."
 msgstr "Plik nie zawiera wierszy."
 
-#: verso/render.py:262
+#: verso/render.py:362
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "Dokument jest za duży albo ma zbyt wiele powtórzonych aliasów, by go "
 "wyświetlić."
 
-#: verso/render.py:287
+#: verso/render.py:388
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Linia {line}, kolumna {column}: "
 
-#: verso/render.py:345
+#: verso/render.py:455
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Nie udało się odczytać tabeli: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:365
+#: verso/render.py:475
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Komentarze i przecinki na końcu są dozwolone tylko w plikach .jsonc."
+
+#: verso/render.py:488
+#, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Nie udało się utworzyć podglądu: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"

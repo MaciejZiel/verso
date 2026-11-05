@@ -484,7 +484,8 @@ def preview_payload(kind, text, name=""):
     except RecursionError:
         message = _("The data is nested too deeply.")
     except Exception as error:  # noqa: BLE001 — the safety net for a parser bug we have not met yet
-        message = _("Could not make the preview: {error}").format(error=f"{type(error).__name__}: {error}")
+        detail = f"{type(error).__name__}: {error}"
+        message = _("Could not make the preview: {error}").format(error=detail)
     if kind == "markdown":
         content = f'<div class="error">{html_lib.escape(message)}</div>'
         return {"kind": "markdown", "html": content, "toc": [], "features": {}}
