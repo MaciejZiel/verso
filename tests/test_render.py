@@ -373,3 +373,8 @@ def test_json_preview_shows_numbers_as_written():
 def test_tree_keeps_big_yaml_integers_as_text():
     tree = preview_payload("yaml", "big: 12345678901234567890123\nsmall: 7\n")["tree"]
     assert tree == {"o": [["big", {"n": "12345678901234567890123"}], ["small", {"v": 7}]]}
+
+
+def test_heading_ids_avoid_page_ids():
+    _html, toc, _ = render_markdown("# Root\n## TOC\n## Content\n## Layout\n## JSON bar\n## Toc\n")
+    assert [anchor for _, anchor, _, _ in toc] == ["root-1", "toc-1", "content-1", "layout-1", "json-bar-1", "toc-2"]
