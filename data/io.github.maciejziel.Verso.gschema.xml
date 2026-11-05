@@ -122,5 +122,10 @@
       <default>'preview'</default>
       <summary>Default view for JSON and other data files</summary>
     </key>
+    <key name="default-mode-web" type="s">
+      <choices><choice value="edit"/><choice value="split"/><choice value="preview"/></choices>
+      <default>'edit'</default>
+      <summary>Default view for HTML and SVG files</summary>
+    </key>
   </schema>
 </schemalist>

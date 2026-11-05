@@ -594,8 +594,7 @@ class Document(Gtk.Box):
     def _default_mode(self):
         if not self.kind:
             return "edit"
-        key = "default-mode-markdown" if self.kind == "markdown" else "default-mode-data"
-        return settings.get().get_string(key)
+        return settings.get().get_string(settings.default_mode_key(self.kind))
 
     # Automatic closing of brackets and quotes, and typing "over" a closing character.
     PAIRS = {"(": ")", "[": "]", "{": "}", '"': '"', "'": "'", "`": "`"}
