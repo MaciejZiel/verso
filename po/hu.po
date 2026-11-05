@@ -484,6 +484,8 @@ msgstr "Nem sikerült megnyitni a fájlt: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"A fájlnak csak egy részét sikerült beolvasni, ezért nem szerkeszthető: "
+"{error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -515,6 +517,7 @@ msgstr ""
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
+"A fájlnak csak egy részét sikerült beolvasni. Mentés előtt töltse be újra."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -528,7 +531,7 @@ msgstr "Képek beillesztéséhez először mentse a dokumentumot."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
-"A fájl betöltése még folyamatban van. Próbálja meg újra menteni, ha a "
+"A fájl betöltése még folyamatban van. Próbálja meg újra beilleszteni, ha a "
 "betöltés befejeződött."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961

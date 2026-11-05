@@ -484,7 +484,7 @@ msgstr "Kunde inte öppna filen: {error}"
 #: verso/document.py:409
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
-msgstr ""
+msgstr "Endast en del av filen kunde läsas, så den kan inte redigeras: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -513,7 +513,7 @@ msgstr "Filen läses fortfarande in. Försök spara igen när den har lästs in.
 
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
-msgstr ""
+msgstr "Endast en del av filen kunde läsas. Läs om den innan du sparar."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -527,6 +527,7 @@ msgstr "Spara dokumentet först för att klistra in bilder."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
+"Filen läses fortfarande in. Försök klistra in igen när den har lästs in."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format

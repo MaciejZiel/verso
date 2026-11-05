@@ -482,6 +482,8 @@ msgstr "Kon het bestand niet openen: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"Slechts een deel van het bestand kon worden gelezen, dus het kan niet worden "
+"bewerkt: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -513,6 +515,8 @@ msgstr ""
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
+"Slechts een deel van het bestand kon worden gelezen. Herlaad het voordat u "
+"opslaat."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -526,7 +530,7 @@ msgstr "Sla het document eerst op om afbeeldingen te plakken."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
-"Het bestand wordt nog geladen. Probeer opnieuw op te slaan wanneer het "
+"Het bestand wordt nog geladen. Probeer opnieuw te plakken wanneer het "
 "geladen is."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961

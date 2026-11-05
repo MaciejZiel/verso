@@ -485,6 +485,8 @@ msgstr "No se pudo abrir el archivo: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"Solo se pudo leer una parte del archivo, por lo que no se puede editar: "
+"{error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -515,7 +517,7 @@ msgstr ""
 
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
-msgstr ""
+msgstr "Solo se pudo leer una parte del archivo. Recárguelo antes de guardar."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -529,7 +531,7 @@ msgstr "Guarde primero el documento para pegar imágenes."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
-"El archivo aún se está cargando. Intente guardar de nuevo cuando haya "
+"El archivo aún se está cargando. Intente pegar de nuevo cuando haya "
 "terminado de cargarse."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
