@@ -1,0 +1,1041 @@
+# Hindi translations for verso package.
+# Copyright (C) 2026 THE verso'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the verso package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: verso\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 19:50+0100\n"
+"PO-Revision-Date: 2026-11-05 19:50+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:3
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:6
+msgid "Verso"
+msgstr "Verso"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:4
+msgid "Text Editor"
+msgstr "पाठ संपादक"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:5
+msgid "Edit and preview Markdown, JSON and other text files"
+msgstr "Markdown, JSON और अन्य पाठ फ़ाइलें संपादित करें और उनका पूर्वावलोकन करें"
+
+#. Translators: search terms for finding this application; keep the semicolons.
+#: data/io.github.maciejziel.Verso.desktop.in.in:7
+msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
+msgstr "पाठ;संपादक;text;editor;markdown;json;पूर्वावलोकन;csv;yaml;नोट्स;"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:239
+#: verso/window.py:87
+msgid "New Window"
+msgstr "नई विंडो"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:7
+msgid "Edit text with live previews"
+msgstr "सजीव पूर्वावलोकन के साथ पाठ संपादित करें"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:12
+msgid ""
+"Verso is a text editor for GNOME that shows what your files look like while "
+"you write them."
+msgstr ""
+"Verso GNOME के लिए एक पाठ संपादक है जो लिखते समय दिखाता है कि आपकी फ़ाइलें कैसी दिखती "
+"हैं।"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:13
+msgid "Features:"
+msgstr "विशेषताएँ:"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:15
+msgid ""
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
+"highlighted code"
+msgstr ""
+"तालिकाओं, कार्य सूचियों, फ़ुटनोट, गणित, आरेखों और हाइलाइट किए गए कोड के साथ सजीव "
+"Markdown पूर्वावलोकन"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:16
+msgid "Edit, preview or both side by side, with synchronized scrolling"
+msgstr "संपादन, पूर्वावलोकन या दोनों साथ-साथ, समकालिक स्क्रॉलिंग के साथ"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:17
+msgid "Outline of the headings to move around long documents"
+msgstr "लंबे दस्तावेज़ों में घूमने के लिए शीर्षकों की रूपरेखा"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:18
+msgid ""
+"Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
+"and links, pasted images saved next to the document, aligned tables"
+msgstr ""
+"लेखन सहायक: Enter दबाने पर सूचियाँ जारी रहती हैं, बोल्ड, इटैलिक, कोड और लिंक के लिए "
+"शॉर्टकट, चिपकाई गई छवियाँ दस्तावेज़ के पास सहेजी जाती हैं, संरेखित तालिकाएँ"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:19
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree"
+msgstr ""
+"JSON, टिप्पणियों सहित JSON, JSON Lines, YAML, TOML, XML, INI और .env फ़ाइलें "
+"संक्षिप्त करने योग्य, खोजने योग्य ट्री के रूप में"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:20
+msgid "CSV and TSV as a table you can sort and filter"
+msgstr "CSV और TSV ऐसी तालिका के रूप में जिसे आप क्रमबद्ध और फ़िल्टर कर सकते हैं"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
+msgstr "कई भाषाओं के लिए सिंटैक्स हाइलाइटिंग और सभी GtkSourceView शैली योजनाएँ"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "Focus mode that hides everything but the text"
+msgstr "फ़ोकस मोड जो पाठ के अलावा सब कुछ छिपा देता है"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+msgid "Indentation from the project's .editorconfig"
+msgstr "परियोजना की .editorconfig से इंडेंटेशन"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr "सहेजे न गए बदलाव ऐप बंद करने और कंप्यूटर पुनः आरंभ करने के बाद भी बने रहते हैं"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+msgid ""
+"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+msgstr "टैब, ढूँढें और बदलें, वर्तनी जाँच, मुद्रण और PDF या HTML में निर्यात"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+msgid "Markdown with a live preview side by side"
+msgstr "साथ-साथ सजीव पूर्वावलोकन के साथ Markdown"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+msgid "Preview with the outline of headings, in dark mode"
+msgstr "शीर्षकों की रूपरेखा के साथ पूर्वावलोकन, गहरे मोड में"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+msgid "JSON as a collapsible, searchable tree"
+msgstr "JSON संक्षिप्त करने योग्य, खोजने योग्य ट्री के रूप में"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+msgid "CSV as a table you can sort and filter"
+msgstr "CSV ऐसी तालिका के रूप में जिसे आप क्रमबद्ध और फ़िल्टर कर सकते हैं"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+msgid "Focus mode: only the text, full screen"
+msgstr "फ़ोकस मोड: केवल पाठ, पूर्ण स्क्रीन पर"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+msgid "First release."
+msgstr "पहला संस्करण।"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:7
+msgid "Window width"
+msgstr "विंडो की चौड़ाई"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:11
+msgid "Window height"
+msgstr "विंडो की ऊँचाई"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:15
+msgid "Window maximized"
+msgstr "विंडो अधिकतम"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:19
+msgid "Restore session"
+msgstr "सत्र पुनर्स्थापित करें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:20
+msgid ""
+"Reopen the documents from the last session when Verso starts without files."
+msgstr "जब Verso बिना फ़ाइलों के शुरू हो, तब पिछले सत्र के दस्तावेज़ फिर से खोलें।"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:25
+msgid "Zoom level"
+msgstr "ज़ूम स्तर"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:29
+msgid "Wrap lines"
+msgstr "पंक्तियाँ लपेटें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:33
+msgid "Check spelling"
+msgstr "वर्तनी जाँचें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:37
+msgid "Style scheme"
+msgstr "शैली योजना"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:38
+msgid ""
+"Syntax highlighting scheme; its light or dark variant follows the system "
+"style."
+msgstr "सिंटैक्स हाइलाइटिंग योजना; इसका हल्का या गहरा रूप सिस्टम शैली का अनुसरण करता है।"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:42
+msgid "Use the system monospace font"
+msgstr "सिस्टम का मोनोस्पेस फ़ॉन्ट इस्तेमाल करें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:46
+msgid "Editor font"
+msgstr "संपादक फ़ॉन्ट"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:50
+msgid "Show line numbers"
+msgstr "पंक्ति संख्याएँ दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:54
+msgid "Highlight the current line"
+msgstr "वर्तमान पंक्ति हाइलाइट करें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:58
+msgid "Show the overview map"
+msgstr "सिंहावलोकन मानचित्र दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:62
+msgid "Show the status bar"
+msgstr "स्थिति पट्टी दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:66
+msgid "Show the outline"
+msgstr "रूपरेखा दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:67
+msgid "Show a sidebar with the headings of Markdown documents."
+msgstr "Markdown दस्तावेज़ों के शीर्षकों वाली साइडबार दिखाएँ।"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:71
+msgid "Show spaces and tabs"
+msgstr "रिक्त स्थान और टैब दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:75
+msgid "Show the right margin"
+msgstr "दायाँ हाशिया दिखाएँ"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:80
+msgid "Right margin position"
+msgstr "दाएँ हाशिये की स्थिति"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:85
+msgid "Tab width"
+msgstr "टैब की चौड़ाई"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:89
+msgid "Insert spaces instead of tabs"
+msgstr "टैब के बजाय रिक्त स्थान डालें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:93
+msgid "Automatic indentation"
+msgstr "स्वचालित इंडेंटेशन"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:97
+msgid "Close brackets and quotes automatically"
+msgstr "कोष्ठक और उद्धरण चिह्न स्वचालित रूप से बंद करें"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:103
+msgid "Preview style"
+msgstr "पूर्वावलोकन शैली"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:108
+msgid "Width of the preview text"
+msgstr "पूर्वावलोकन पाठ की चौड़ाई"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:112
+msgid "Synchronized scrolling"
+msgstr "समकालिक स्क्रॉलिंग"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:113
+msgid "Scroll the editor and the preview together in the side by side view."
+msgstr "साथ-साथ दृश्य में संपादक और पूर्वावलोकन को एक साथ स्क्रॉल करें।"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:118
+msgid "Default view for Markdown files"
+msgstr "Markdown फ़ाइलों के लिए डिफ़ॉल्ट दृश्य"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:123
+msgid "Default view for JSON and other data files"
+msgstr "JSON और अन्य डेटा फ़ाइलों के लिए डिफ़ॉल्ट दृश्य"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "HTML और SVG फ़ाइलों के लिए डिफ़ॉल्ट दृश्य"
+
+#: verso/app.py:56
+msgid "Open a new window"
+msgstr "नई विंडो खोलें"
+
+#: verso/app.py:221
+#, python-brace-format
+msgid "Zoom: {percent}%"
+msgstr "ज़ूम: {percent}%"
+
+#: verso/app.py:231
+msgid "Text editor with live previews for Markdown, JSON and more"
+msgstr "Markdown, JSON और अन्य के लिए सजीव पूर्वावलोकन वाला पाठ संपादक"
+
+#: verso/app.py:239
+msgid "Files"
+msgstr "फ़ाइलें"
+
+#: verso/app.py:239 verso/window.py:79
+msgid "Open"
+msgstr "खोलें"
+
+#: verso/app.py:239
+msgid "New Tab"
+msgstr "नया टैब"
+
+#: verso/app.py:240 verso/window.py:88
+msgid "Save"
+msgstr "सहेजें"
+
+#: verso/app.py:240 verso/window.py:348
+msgid "Save As"
+msgstr "इस रूप में सहेजें"
+
+#: verso/app.py:240
+msgid "Print"
+msgstr "छापें"
+
+#: verso/app.py:241
+msgid "Close Tab"
+msgstr "टैब बंद करें"
+
+#: verso/app.py:242
+msgid "View"
+msgstr "दृश्य"
+
+#: verso/app.py:242
+msgid "Switch Between Edit and Preview"
+msgstr "संपादन और पूर्वावलोकन के बीच स्विच करें"
+
+#: verso/app.py:242 verso/window.py:104
+msgid "Show Outline"
+msgstr "रूपरेखा दिखाएँ"
+
+#: verso/app.py:242 verso/window.py:101
+msgid "Focus Mode"
+msgstr "फ़ोकस मोड"
+
+#: verso/app.py:243
+msgid "Zoom In"
+msgstr "ज़ूम इन"
+
+#: verso/app.py:244
+msgid "Zoom Out"
+msgstr "ज़ूम आउट"
+
+#: verso/app.py:244
+msgid "Reset Zoom"
+msgstr "ज़ूम रीसेट करें"
+
+#: verso/app.py:245
+msgid "Next Tab"
+msgstr "अगला टैब"
+
+#: verso/app.py:245
+msgid "Previous Tab"
+msgstr "पिछला टैब"
+
+#: verso/app.py:246 verso/preferences.py:112
+msgid "Editing"
+msgstr "संपादन"
+
+#: verso/app.py:246 verso/document.py:219
+msgid "Find"
+msgstr "ढूँढें"
+
+#: verso/app.py:246
+msgid "Find and Replace"
+msgstr "ढूँढें और बदलें"
+
+#: verso/app.py:246
+msgid "Go to Line"
+msgstr "पंक्ति पर जाएँ"
+
+#: verso/app.py:247
+msgid "Format JSON"
+msgstr "JSON फ़ॉर्मैट करें"
+
+#: verso/app.py:247
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#: verso/app.py:247
+msgid "Redo"
+msgstr "फिर से करें"
+
+#: verso/app.py:248 verso/preferences.py:146
+msgid "Markdown"
+msgstr "Markdown"
+
+#: verso/app.py:248
+msgid "Bold"
+msgstr "बोल्ड"
+
+#: verso/app.py:248
+msgid "Italic"
+msgstr "इटैलिक"
+
+#: verso/app.py:248
+msgid "Code"
+msgstr "कोड"
+
+#: verso/app.py:249
+msgid "Insert Link"
+msgstr "लिंक डालें"
+
+#: verso/app.py:249
+msgid "Format Table"
+msgstr "तालिका फ़ॉर्मैट करें"
+
+#: verso/document.py:147
+msgid "The file has changed on disk."
+msgstr "डिस्क पर फ़ाइल बदल गई है।"
+
+#: verso/document.py:147
+msgid "_Reload"
+msgstr "फिर से लोड करें (_R)"
+
+#: verso/document.py:228
+msgid "Previous Match (Shift+Enter)"
+msgstr "पिछला मिलान (Shift+Enter)"
+
+#: verso/document.py:230
+msgid "Next Match (Enter)"
+msgstr "अगला मिलान (Enter)"
+
+#: verso/document.py:236
+msgid "Replace (Ctrl+H)"
+msgstr "बदलें (Ctrl+H)"
+
+#: verso/document.py:237 verso/document.py:238
+msgid "Match Case"
+msgstr "अक्षर का आकार मिलाएँ"
+
+#: verso/document.py:240
+msgid "Close Search (Esc)"
+msgstr "खोज बंद करें (Esc)"
+
+#: verso/document.py:247
+msgid "Replace with"
+msgstr "इससे बदलें"
+
+#: verso/document.py:249
+msgid "Replace"
+msgstr "बदलें"
+
+#: verso/document.py:251
+msgid "Replace All"
+msgstr "सभी बदलें"
+
+#: verso/document.py:270
+#, python-brace-format
+msgid "New Document {number}"
+msgstr "नया दस्तावेज़ {number}"
+
+#: verso/document.py:270 verso/window.py:349
+msgid "New Document"
+msgstr "नया दस्तावेज़"
+
+#: verso/document.py:276
+msgid "Draft"
+msgstr "मसौदा"
+
+#. Loaded, but some bytes did not fit the encoding and were replaced.
+#: verso/document.py:311
+msgid ""
+"Some characters could not be read correctly. Try reopening the file with "
+"another encoding."
+msgstr ""
+"कुछ वर्ण सही ढंग से नहीं पढ़े जा सके। फ़ाइल को किसी अन्य एन्कोडिंग के साथ फिर से खोलकर देखें।"
+
+#: verso/document.py:319
+#, python-brace-format
+msgid "Could not open the file: {error}"
+msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
+
+#: verso/document.py:376
+msgid "Discard Changes and Reopen?"
+msgstr "बदलाव त्यागकर फिर से खोलें?"
+
+#: verso/document.py:377
+#, python-brace-format
+msgid ""
+"Reopening “{title}” with another encoding replaces your unsaved changes with "
+"the file on disk."
+msgstr ""
+"“{title}” को किसी अन्य एन्कोडिंग के साथ फिर से खोलने पर आपके सहेजे न गए बदलाव डिस्क पर "
+"मौजूद फ़ाइल से बदल जाएँगे।"
+
+#: verso/document.py:379 verso/window.py:454
+msgid "_Cancel"
+msgstr "रद्द करें (_C)"
+
+#: verso/document.py:380
+msgid "_Discard and Reopen"
+msgstr "त्यागें और फिर से खोलें (_D)"
+
+#: verso/document.py:427
+#, python-brace-format
+msgid "Could not save the file: {error}"
+msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
+
+#: verso/document.py:773
+msgid "Save the document first to paste images."
+msgstr "छवियाँ चिपकाने के लिए पहले दस्तावेज़ सहेजें।"
+
+#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#, python-brace-format
+msgid "Could not paste the image: {error}"
+msgstr "छवि चिपकाई नहीं जा सकी: {error}"
+
+#: verso/document.py:897
+msgid "There is no table to format."
+msgstr "फ़ॉर्मैट करने के लिए कोई तालिका नहीं है।"
+
+#: verso/document.py:928
+msgid "Formatting is available only for JSON files."
+msgstr "फ़ॉर्मैटिंग केवल JSON फ़ाइलों के लिए उपलब्ध है।"
+
+#: verso/document.py:934
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "अमान्य JSON। {error}"
+
+#: verso/document.py:1198
+msgid "Page %N of %Q"
+msgstr "पृष्ठ %N / %Q"
+
+#: verso/document.py:1451
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{total} में से {position}"
+
+#: verso/document.py:1451
+msgid "No matches"
+msgstr "कोई मिलान नहीं"
+
+#: verso/document.py:1464
+#, python-brace-format
+msgid "Replaced {count} match"
+msgid_plural "Replaced {count} matches"
+msgstr[0] "{count} मिलान बदला गया"
+msgstr[1] "{count} मिलान बदले गए"
+
+#: verso/document.py:1500
+#, python-brace-format
+msgid "Could not keep a backup of unsaved changes: {error}"
+msgstr "सहेजे न गए बदलावों का बैकअप नहीं रखा जा सका: {error}"
+
+#: verso/render.py:73 verso/render.py:313
+#, python-brace-format
+msgid "Line {line}, column {column}: {message}"
+msgstr "पंक्ति {line}, स्तंभ {column}: {message}"
+
+#: verso/render.py:149 verso/render.py:386
+#, python-brace-format
+msgid "Invalid {format}. {error}"
+msgstr "अमान्य {format}। {error}"
+
+#. Translators: the table preview shows only the start of very long files.
+#: verso/render.py:152 verso/render.py:241
+#, python-brace-format
+msgid "Showing the first {shown} of {total} rows"
+msgstr "{total} में से पहली {shown} पंक्तियाँ दिखाई जा रही हैं"
+
+#: verso/render.py:185
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "पंक्ति {line}: {text}"
+
+#: verso/render.py:229
+msgid "Contents"
+msgstr "विषय-सूची"
+
+#: verso/render.py:230
+msgid "Search keys and values…"
+msgstr "कुंजियाँ और मान खोजें…"
+
+#: verso/render.py:231
+msgid "Expand All"
+msgstr "सभी विस्तारित करें"
+
+#: verso/render.py:232
+msgid "Collapse All"
+msgstr "सभी संक्षिप्त करें"
+
+#: verso/render.py:233
+msgid "Raw"
+msgstr "कच्चा"
+
+#. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
+#: verso/render.py:235
+#, python-brace-format
+msgid "Matches: {count}"
+msgstr "मिलान: {count}"
+
+#: verso/render.py:236
+msgid "No preview for this file type."
+msgstr "इस फ़ाइल प्रकार के लिए कोई पूर्वावलोकन नहीं।"
+
+#: verso/render.py:237
+msgid "Filter rows…"
+msgstr "पंक्तियाँ फ़िल्टर करें…"
+
+#. Translators: e.g. "Rows: 120"
+#: verso/render.py:239
+#, python-brace-format
+msgid "Rows: {count}"
+msgstr "पंक्तियाँ: {count}"
+
+#: verso/render.py:242
+msgid "The file has no rows."
+msgstr "फ़ाइल में कोई पंक्ति नहीं है।"
+
+#: verso/render.py:262
+msgid "The document is too large or has too many repeated aliases to preview."
+msgstr "दस्तावेज़ पूर्वावलोकन के लिए बहुत बड़ा है या उसमें बहुत अधिक दोहराए गए उपनाम हैं।"
+
+#: verso/render.py:287
+#, python-brace-format
+msgid "Line {line}, column {column}: "
+msgstr "पंक्ति {line}, स्तंभ {column}: "
+
+#: verso/render.py:345
+#, python-brace-format
+msgid "Could not read the table: {error}"
+msgstr "तालिका नहीं पढ़ी जा सकी: {error}"
+
+#. Valid JSONC: say why it is still an error here.
+#: verso/render.py:365
+msgid "Comments and trailing commas are allowed only in .jsonc files."
+msgstr "टिप्पणियों और अंत के अल्पविरामों की अनुमति केवल .jsonc फ़ाइलों में है।"
+
+#: verso/window.py:35
+msgid "New Tab (Ctrl+T)"
+msgstr "नया टैब (Ctrl+T)"
+
+#: verso/window.py:56
+msgid "Search Recent Documents"
+msgstr "हाल के दस्तावेज़ खोजें"
+
+#: verso/window.py:60
+msgid "No Recent Documents"
+msgstr "कोई हाल का दस्तावेज़ नहीं"
+
+#: verso/window.py:66
+msgid "Browse Files…"
+msgstr "फ़ाइलें ब्राउज़ करें…"
+
+#: verso/window.py:76
+msgid "Open a File (Ctrl+O)"
+msgstr "फ़ाइल खोलें (Ctrl+O)"
+
+#: verso/window.py:89
+msgid "Save As…"
+msgstr "इस रूप में सहेजें…"
+
+#: verso/window.py:90
+msgid "Print…"
+msgstr "छापें…"
+
+#: verso/window.py:91
+msgid "Export as PDF…"
+msgstr "PDF के रूप में निर्यात करें…"
+
+#: verso/window.py:92
+msgid "Export as HTML…"
+msgstr "HTML के रूप में निर्यात करें…"
+
+#: verso/window.py:95
+msgid "Find…"
+msgstr "ढूँढें…"
+
+#: verso/window.py:96
+msgid "Find and Replace…"
+msgstr "ढूँढें और बदलें…"
+
+#: verso/window.py:97
+msgid "Go to Line…"
+msgstr "पंक्ति पर जाएँ…"
+
+#: verso/window.py:98
+msgid "Format"
+msgstr "फ़ॉर्मैट करें"
+
+#: verso/window.py:102 verso/preferences.py:115
+msgid "Check Spelling"
+msgstr "वर्तनी जाँचें"
+
+#: verso/window.py:103 verso/preferences.py:114
+msgid "Wrap Lines"
+msgstr "पंक्तियाँ लपेटें"
+
+#: verso/window.py:107 verso/preferences.py:26
+msgid "Preferences"
+msgstr "वरीयताएँ"
+
+#: verso/window.py:108
+msgid "Keyboard Shortcuts"
+msgstr "कुंजीपटल शॉर्टकट"
+
+#: verso/window.py:109
+msgid "About Verso"
+msgstr "Verso के बारे में"
+
+#: verso/window.py:111
+msgid "Main Menu"
+msgstr "मुख्य मेन्यू"
+
+#: verso/window.py:116 verso/preferences.py:48
+msgid "Edit"
+msgstr "संपादन"
+
+#: verso/window.py:116
+msgid "Edit and Preview Side by Side"
+msgstr "संपादन और पूर्वावलोकन साथ-साथ"
+
+#: verso/window.py:116 verso/preferences.py:48 verso/preferences.py:133
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+#: verso/window.py:117
+#, python-brace-format
+msgid "{mode} (Ctrl+E to switch)"
+msgstr "{mode} (स्विच करने के लिए Ctrl+E)"
+
+#: verso/window.py:203
+msgid "Focus mode. Press F11 to leave it."
+msgstr "फ़ोकस मोड। बाहर निकलने के लिए F11 दबाएँ।"
+
+#: verso/window.py:269
+msgid "Open File"
+msgstr "फ़ाइल खोलें"
+
+#: verso/window.py:271
+msgid "Text Files"
+msgstr "पाठ फ़ाइलें"
+
+#: verso/window.py:276
+msgid "All Files"
+msgstr "सभी फ़ाइलें"
+
+#: verso/window.py:298
+msgid "Export as PDF"
+msgstr "PDF के रूप में निर्यात करें"
+
+#: verso/window.py:312 verso/window.py:333
+#, python-brace-format
+msgid "Saved as {name}"
+msgstr "{name} के रूप में सहेजा गया"
+
+#: verso/window.py:312
+msgid "Could not export the PDF"
+msgstr "PDF निर्यात नहीं किया जा सका"
+
+#: verso/window.py:321
+msgid "Export as HTML"
+msgstr "HTML के रूप में निर्यात करें"
+
+#: verso/window.py:333
+msgid "Could not export the HTML file"
+msgstr "HTML फ़ाइल निर्यात नहीं की जा सकी"
+
+#: verso/window.py:451
+msgid "Save Changes?"
+msgstr "बदलाव सहेजें?"
+
+#: verso/window.py:452
+#, python-brace-format
+msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
+msgstr "यदि आप “{title}” के सहेजे न गए बदलाव नहीं सहेजते, तो वे खो जाएँगे।"
+
+#: verso/window.py:455
+msgid "_Discard"
+msgstr "त्यागें (_D)"
+
+#: verso/window.py:456
+msgid "_Save"
+msgstr "सहेजें (_S)"
+
+#: verso/preferences.py:48 verso/preferences.py:150
+msgid "Side by Side"
+msgstr "साथ-साथ"
+
+#: verso/preferences.py:54 verso/preferences.py:134
+msgid "Appearance"
+msgstr "रूप-रंग"
+
+#: verso/preferences.py:56 verso/preferences.py:135
+msgid "Style"
+msgstr "शैली"
+
+#: verso/preferences.py:74
+msgid "Font"
+msgstr "फ़ॉन्ट"
+
+#: verso/preferences.py:75
+msgid "Use System Font"
+msgstr "सिस्टम फ़ॉन्ट इस्तेमाल करें"
+
+#: verso/preferences.py:77 verso/preferences.py:78
+msgid "Editor Font"
+msgstr "संपादक फ़ॉन्ट"
+
+#: verso/preferences.py:89
+msgid "Display"
+msgstr "प्रदर्शन"
+
+#: verso/preferences.py:90
+msgid "Line Numbers"
+msgstr "पंक्ति संख्याएँ"
+
+#: verso/preferences.py:91
+msgid "Highlight Current Line"
+msgstr "वर्तमान पंक्ति हाइलाइट करें"
+
+#: verso/preferences.py:92
+msgid "Overview Map"
+msgstr "सिंहावलोकन मानचित्र"
+
+#: verso/preferences.py:92
+msgid "A miniature of the document next to the scrollbar"
+msgstr "स्क्रॉलबार के पास दस्तावेज़ का लघु रूप"
+
+#: verso/preferences.py:93
+msgid "Show Spaces and Tabs"
+msgstr "रिक्त स्थान और टैब दिखाएँ"
+
+#: verso/preferences.py:94
+msgid "Status Bar"
+msgstr "स्थिति पट्टी"
+
+#: verso/preferences.py:94
+msgid "Word count, cursor position, language, indentation and encoding"
+msgstr "शब्द संख्या, कर्सर की स्थिति, भाषा, इंडेंटेशन और एन्कोडिंग"
+
+#: verso/preferences.py:95 verso/outline.py:20 verso/outline.py:27
+msgid "Outline"
+msgstr "रूपरेखा"
+
+#: verso/preferences.py:95
+msgid "Sidebar with the headings of Markdown documents (F9)"
+msgstr "Markdown दस्तावेज़ों के शीर्षकों वाली साइडबार (F9)"
+
+#: verso/preferences.py:96
+msgid "Right Margin"
+msgstr "दायाँ हाशिया"
+
+#: verso/preferences.py:98
+msgid "Margin Position"
+msgstr "हाशिये की स्थिति"
+
+#: verso/preferences.py:104
+msgid "Behavior"
+msgstr "व्यवहार"
+
+#: verso/preferences.py:106 verso/statusbar.py:57
+msgid "Indentation"
+msgstr "इंडेंटेशन"
+
+#: verso/preferences.py:107
+msgid "Tab Width"
+msgstr "टैब की चौड़ाई"
+
+#: verso/preferences.py:108
+msgid "Insert Spaces Instead of Tabs"
+msgstr "टैब के बजाय रिक्त स्थान डालें"
+
+#: verso/preferences.py:109
+msgid "Automatic Indentation"
+msgstr "स्वचालित इंडेंटेशन"
+
+#: verso/preferences.py:113
+msgid "Close Brackets and Quotes"
+msgstr "कोष्ठक और उद्धरण चिह्न बंद करें"
+
+#: verso/preferences.py:113
+msgid "Typing ( [ { \" ' inserts the closing character"
+msgstr "( [ { \" ' टाइप करने पर समापन वर्ण डाला जाता है"
+
+#: verso/preferences.py:118
+msgid "Session"
+msgstr "सत्र"
+
+#: verso/preferences.py:119
+msgid "Restore Session"
+msgstr "सत्र पुनर्स्थापित करें"
+
+#: verso/preferences.py:119
+msgid "Reopen the documents from last time"
+msgstr "पिछली बार के दस्तावेज़ फिर से खोलें"
+
+#: verso/preferences.py:136
+msgid "GitHub"
+msgstr "GitHub"
+
+#: verso/preferences.py:136
+msgid "Document"
+msgstr "दस्तावेज़"
+
+#: verso/preferences.py:136
+msgid "Reader"
+msgstr "रीडर"
+
+#: verso/preferences.py:138
+msgid "Text Width"
+msgstr "पाठ की चौड़ाई"
+
+#: verso/preferences.py:139
+msgid "Narrow"
+msgstr "संकरा"
+
+#: verso/preferences.py:139
+msgid "Normal"
+msgstr "सामान्य"
+
+#: verso/preferences.py:139
+msgid "Wide"
+msgstr "चौड़ा"
+
+#: verso/preferences.py:139
+msgid "Full Width"
+msgstr "पूरी चौड़ाई"
+
+#: verso/preferences.py:143
+msgid "Default View"
+msgstr "डिफ़ॉल्ट दृश्य"
+
+#: verso/preferences.py:144
+msgid "How files open; Ctrl+E switches at any time"
+msgstr "फ़ाइलें कैसे खुलती हैं; Ctrl+E कभी भी स्विच करता है"
+
+#: verso/preferences.py:147
+msgid "JSON and Data Files"
+msgstr "JSON और डेटा फ़ाइलें"
+
+#: verso/preferences.py:148
+msgid "HTML and SVG"
+msgstr "HTML और SVG"
+
+#: verso/preferences.py:151
+msgid "Synchronized Scrolling"
+msgstr "समकालिक स्क्रॉलिंग"
+
+#: verso/preferences.py:151
+msgid "The preview follows the editor and the other way round"
+msgstr "पूर्वावलोकन संपादक का अनुसरण करता है और संपादक पूर्वावलोकन का"
+
+#: verso/statusbar.py:22
+msgid "Unix and macOS (LF)"
+msgstr "Unix और macOS (LF)"
+
+#: verso/statusbar.py:23
+msgid "Windows (CRLF)"
+msgstr "Windows (CRLF)"
+
+#: verso/statusbar.py:24
+msgid "Classic Mac OS (CR)"
+msgstr "क्लासिक Mac OS (CR)"
+
+#: verso/statusbar.py:52
+msgid "Go to Line (Ctrl+L)"
+msgstr "पंक्ति पर जाएँ (Ctrl+L)"
+
+#: verso/statusbar.py:54
+msgid "Syntax Highlighting"
+msgstr "सिंटैक्स हाइलाइटिंग"
+
+#: verso/statusbar.py:59
+msgid "Encoding"
+msgstr "एन्कोडिंग"
+
+#: verso/statusbar.py:61
+msgid "Line Endings"
+msgstr "पंक्ति अंत"
+
+#: verso/statusbar.py:81 verso/statusbar.py:196 verso/statusbar.py:198
+msgid "Plain Text"
+msgstr "सादा पाठ"
+
+#: verso/statusbar.py:84
+#, python-brace-format
+msgid "Spaces: {width}"
+msgstr "रिक्त स्थान: {width}"
+
+#: verso/statusbar.py:86
+#, python-brace-format
+msgid "Tab Width: {width}"
+msgstr "टैब की चौड़ाई: {width}"
+
+#: verso/statusbar.py:99
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "पं {line}, स्तं {column}"
+
+#: verso/statusbar.py:128
+#, python-brace-format
+msgid "{count} word selected"
+msgid_plural "{count} words selected"
+msgstr[0] "{count} शब्द चयनित"
+msgstr[1] "{count} शब्द चयनित"
+
+#: verso/statusbar.py:129
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} वर्ण"
+msgstr[1] "{count} वर्ण"
+
+#: verso/statusbar.py:132
+#, python-brace-format
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} शब्द"
+msgstr[1] "{count} शब्द"
+
+#: verso/statusbar.py:144
+msgid "Line or line:column"
+msgstr "पंक्ति या पंक्ति:स्तंभ"
+
+#: verso/statusbar.py:148
+msgid "Go"
+msgstr "जाएँ"
+
+#: verso/statusbar.py:189
+msgid "Search Languages"
+msgstr "भाषाएँ खोजें"
+
+#: verso/statusbar.py:229
+msgid "Spaces"
+msgstr "रिक्त स्थान"
+
+#: verso/statusbar.py:230
+msgid "Tabs"
+msgstr "टैब"
+
+#: verso/statusbar.py:233
+msgid "Width"
+msgstr "चौड़ाई"
+
+#: verso/statusbar.py:274
+msgid "Save With Encoding"
+msgstr "एन्कोडिंग के साथ सहेजें"
+
+#: verso/statusbar.py:274
+msgid "Reopen With Encoding"
+msgstr "एन्कोडिंग के साथ फिर से खोलें"
+
+#: verso/outline.py:34
+msgid "No headings"
+msgstr "कोई शीर्षक नहीं"
