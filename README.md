@@ -17,6 +17,7 @@ A text editor for GNOME that shows what your files look like while you write the
 - Unsaved changes are kept as drafts: they survive closing Verso, a crash or a restart
 - Encodings, line endings and indentation per document, indentation from the project's `.editorconfig`; files changed on disk are noticed
 - Tabs, find and replace, go to line, spell checking, overview map, dark mode, session restore
+- **Document statistics** in the status bar: words, characters, lines, paragraphs, sentences and reading time, for the whole document and the selection
 - Works offline: KaTeX and Mermaid ship with the app, the preview never loads anything from the network
 
 | | |
