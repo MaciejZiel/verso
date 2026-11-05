@@ -45,7 +45,7 @@ def test_format_json_keeps_polish():
 
 
 def test_preview_payload():
-    assert preview_payload("json", '{"a": 1}') == {"kind": "tree", "format": "json", "tree": {"o": [["a", {"v": 1}]]}}
+    assert preview_payload("json", '{"a": 1}') == {"kind": "tree", "format": "json", "tree": {"o": [["a", {"n": "1"}]]}}
     assert "error" in preview_payload("json", "[")
     assert preview_payload(None, "x") == {"kind": "none"}
     assert preview_payload("markdown", "# A")["toc"][0][2] == "A"
@@ -259,7 +259,7 @@ def test_json_lines():
     from verso import render
 
     payload = preview_payload("jsonl", '{"a": 1}\n\n[2]\n')
-    assert payload["tree"] == {"a": [{"o": [["a", {"v": 1}]]}, {"a": [{"v": 2}]}]}
+    assert payload["tree"] == {"a": [{"o": [["a", {"n": "1"}]]}, {"a": [{"n": "2"}]}]}
     assert "Line 2," in preview_payload("jsonl", '1\n{x}\n')["error"]
     assert preview_payload("jsonl", '{"a": "x\u2028y"}\r\n')["tree"]  # only \n separates records
     long = "\n".join("{}" for _ in range(render.JSONL_LIMIT + 3))
@@ -362,3 +362,14 @@ def test_json_constant_error_points_at_it():
     assert error.startswith("Line 3, column 8")
     _data, error = parse_json('{\n  // NaN\n  "b": NaN\n}', allow_comments=True)
     assert error.startswith("Line 3, column 8")
+
+
+def test_json_preview_shows_numbers_as_written():
+    tree = preview_payload("json", '[12345678901234567890123, 1.0, 1e400, true, null, "1"]', "a.json")["tree"]
+    assert tree == {"a": [{"n": "12345678901234567890123"}, {"n": "1.0"}, {"n": "1e400"}, {"v": True}, {"v": None}, {"v": "1"}]}
+    assert preview_payload("json", '[1.50, // c\n]', "a.jsonc")["tree"] == {"a": [{"n": "1.50"}]}
+
+
+def test_tree_keeps_big_yaml_integers_as_text():
+    tree = preview_payload("yaml", "big: 12345678901234567890123\nsmall: 7\n")["tree"]
+    assert tree == {"o": [["big", {"n": "12345678901234567890123"}], ["small", {"v": 7}]]}
