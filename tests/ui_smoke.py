@@ -386,6 +386,12 @@ def steps(win):
     yield 20
     check("large file is still loading", big.loading and big.buffer.get_char_count() < len(original))
     check("loading view is read-only", not big.view.get_editable())
+    bar = big.statusbar
+    check("encoding and line endings unavailable while loading", not bar.save_encoding_action.get_enabled()
+          and not bar.newline_action.get_enabled())
+    bar._on_newline(bar.newline_action, GLib.Variant.new_string("CRLF"))
+    check("line ending menu shows only what the document took", bar.newline_action.get_state().get_string() == "LF"
+          and big.newline_type == GtkSource.NewlineType.LF)
     check("partly loaded buffer does not count as modified", big.buffer.get_modified() and not big.modified
           and not win.window_title.get_title().startswith("• "))
     win.lookup_action("save").activate(None)
@@ -398,6 +404,8 @@ def steps(win):
     check("saving during load does not truncate the file", big_path.read_bytes() == original)
     check("large file loads completely", not big.loading and not big.modified and big.view.get_editable()
           and big.buffer.get_char_count() == len(original) - 1)  # the final newline is implicit in GtkSourceView
+    check("encoding and line endings available after loading", big.statusbar.save_encoding_action.get_enabled()
+          and big.statusbar.newline_action.get_enabled())
     win.tab_view.close_page(win.tab_view.get_page(big))
     yield 200
     # Ctrl+W w trakcie wczytywania: bez pytania, wczytywanie przerwane, zamknięta karta nie obserwuje pliku
@@ -420,7 +428,37 @@ def steps(win):
     own._saving = False
     check("file change during own save does not reload", not own.loading)
     yield from wait_loaded(own)
+    # Reopen With Encoding queued during a load that then fails with an I/O error (not CANCELLED): it runs at once
+    Path(f"{S}/e2e/own.txt").write_text("zażółć\n")
+    class FailedLoader:
+        def get_location(self):
+            return own.file
+        def load_finish(self, _result):
+            raise GLib.Error.new_literal(Gio.io_error_quark(), "read failed", Gio.IOErrorEnum.FAILED)
+    own._loading = True
+    own._next_load = (own.file, GtkSource.Encoding.get_from_charset("ISO-8859-2"))
+    own._on_loaded(FailedLoader(), None, (own.file, 0))
+    started = own.loading and own._next_load is None
+    yield from wait_loaded(own)
+    check("reopen queued during a failed load runs right after it", started
+          and own.encoding.get_charset() == "ISO-8859-2" and own.buffer.get_property("text") not in ("", "zażółć"))
     win.tab_view.close_page(win.tab_view.get_page(own))
+    # wklejenie, na które schowek odpowiada po rozpoczęciu przeładowania: nic nie trafia do wczytywanego bufora
+    paste_path = Path(f"{S}/e2e/wklej.md")
+    paste_path.write_text("".join(f"Wiersz {i:06d} lorem ipsum dolor sit amet\n" for i in range(40_000)))
+    pasting = win.open_file(Gio.File.new_for_path(str(paste_path)))
+    yield from wait_loaded(pasting)
+    yield 200
+    pasting.buffer.select_range(*pasting.buffer.get_bounds())
+    pasting.view.get_clipboard().set("https://gnome.org")
+    pasting.view.emit("paste-clipboard")
+    pasting.reload()
+    reloading = pasting.loading
+    yield from wait_loaded(pasting)
+    yield 300
+    check("paste answered during a reload leaves the buffer alone", reloading and not pasting.modified
+          and pasting.buffer.get_property("text") + "\n" == paste_path.read_text())
+    win.tab_view.close_page(win.tab_view.get_page(pasting))
     win.tab_view.set_selected_page(win.tab_view.get_page(md))
     yield 200
     check("no errors in callbacks while loading and closing", len(callback_errors) == errors_before)
@@ -655,8 +693,16 @@ def steps(win):
     second = app._new_window()
     second.current.buffer.set_text("szkic z drugiego okna")
     yield 300
+    draft_writes = []
+    write_draft = _session.write_draft_async
+    def counting_write(draft_id, *args, **kwargs):
+        draft_writes.append(draft_id)
+        return write_draft(draft_id, *args, **kwargs)
+    _session.write_draft_async = counting_write
     app.activate_action("quit", None)
     yield 800
+    _session.write_draft_async = write_draft
+    check("ctrl+q writes each draft once", draft_writes and len(draft_writes) == len(set(draft_writes)))
     check("ctrl+q with several windows does not ask", not new_win.get_visible() and not second.get_visible()
           and new_win.get_visible_dialog() is None and second.get_visible_dialog() is None)
     entries = _json.loads((_session.data_dir() / "session.json").read_text())["documents"]
