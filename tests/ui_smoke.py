@@ -25,6 +25,21 @@ app.set_application_id("io.github.maciejziel.VersoTest")  # nie koliduje z dzia�
 def check(name, cond):
     results.append((name, bool(cond)))
 
+# Exceptions raised in GTK callbacks only reach sys.excepthook; keep them so checks can see them.
+callback_errors = []
+_default_hook = sys.excepthook
+def _record_hook(kind, value, tb):
+    callback_errors.append(f"{kind.__name__}: {value}")
+    _default_hook(kind, value, tb)
+sys.excepthook = _record_hook
+
+def wait_loaded(doc, limit=400):
+    """Yields until doc has finished loading, at most limit × 50 ms."""
+    for _ in range(limit):
+        if not doc.loading:
+            return
+        yield 50
+
 def shot(win, path):
     paintable = Gtk.WidgetPaintable.new(win)
     snap = Gtk.Snapshot()
@@ -250,7 +265,7 @@ def steps(win):
     check("xml tree", "Wiadomości" in out.get("xml", ""))
     check("html preview without scripts", out.get("html") == "Nagłówek")
     check("svg preview", out.get("svg") == "img")
-    check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and csv_doc.statusbar.words.get_text() == "")
+    check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and not csv_doc.statusbar.words.get_visible())
     for doc in opened.values():
         win.tab_view.close_page(win.tab_view.get_page(doc))
     yield 400
@@ -309,10 +324,10 @@ def steps(win):
     sb = md.statusbar
     md.buffer.set_text("jeden dwa trzy\ncztery\npięć sześć")
     yield 500
-    check("word count", sb.words.get_text() == "6 words")
+    check("word count", sb.words.get_child().get_text() == "6 words")
     md.buffer.select_range(md.buffer.get_start_iter(), md.buffer.get_iter_at_offset(9))
     yield 500
-    check("selection word count", sb.words.get_text().startswith("2 words selected"))
+    check("selection word count", sb.words.get_child().get_text().startswith("2 words selected"))
     win.lookup_action("goto-line").activate(None)
     yield 300
     sb.goto_entry.set_text("3:6")
@@ -351,6 +366,65 @@ def steps(win):
     check("save as UTF-8 + LF", Path(cp).read_bytes() == "Zażółć gęślą jaźń\ndruga linia\ntrzecia\n".encode("utf-8"))
     win.tab_view.close_page(win.tab_view.get_page(win_doc))
     yield 300
+    # duży plik: w trakcie wczytywania bufor ma tylko część pliku, a GtkSourceView oznacza go jako zmieniony
+    errors_before = len(callback_errors)
+    big_path = Path(f"{S}/e2e/duzy.txt")
+    big_path.write_text("".join(f"Wiersz {i:07d}: lorem ipsum dolor sit amet, consectetur adipiscing elit\n" for i in range(110_000)))
+    original = big_path.read_bytes()  # about 8 MB
+    big = win.open_file(Gio.File.new_for_path(str(big_path)))
+    yield 20
+    check("large file is still loading", big.loading and big.buffer.get_char_count() < len(original))
+    check("loading view is read-only", not big.view.get_editable())
+    check("partly loaded buffer does not count as modified", big.buffer.get_modified() and not big.modified
+          and not win.window_title.get_title().startswith("• "))
+    win.lookup_action("save").activate(None)
+    entry = big.session_entry()
+    big.flush_draft()
+    check("session keeps only the file of a loading document", entry is not None and entry["draft"] is None
+          and entry["uri"] == big.file.get_uri() and big.draft_id is None)
+    yield from wait_loaded(big)
+    yield 300
+    check("saving during load does not truncate the file", big_path.read_bytes() == original)
+    check("large file loads completely", not big.loading and not big.modified and big.view.get_editable()
+          and big.buffer.get_char_count() == len(original) - 1)  # the final newline is implicit in GtkSourceView
+    win.tab_view.close_page(win.tab_view.get_page(big))
+    yield 200
+    # Ctrl+W w trakcie wczytywania: bez pytania, wczytywanie przerwane, zamknięta karta nie obserwuje pliku
+    closing = win.open_file(Gio.File.new_for_path(str(big_path)))
+    yield 20
+    was_loading = closing.loading
+    win.lookup_action("close-tab").activate(None)
+    yield 300
+    check("closing a loading tab does not ask", was_loading and win.get_visible_dialog() is None and closing not in win.documents)
+    yield 4000  # longer than the whole load takes
+    check("closed loading tab stops loading and watches nothing", closing._monitor is None and closing.webview is None
+          and big_path.read_bytes() == original)
+    # własny zapis zgłoszony przez monitor przed końcem zapisu: bez ponownego wczytania (i utraty historii cofania)
+    Path(f"{S}/e2e/own.txt").write_text("pierwsza wersja\n")
+    own = win.open_file(Gio.File.new_for_path(f"{S}/e2e/own.txt"))
+    yield 400
+    Path(f"{S}/e2e/own.txt").write_text("druga wersja\n")
+    own._saving = True
+    own._on_file_changed(None, own.file, None, Gio.FileMonitorEvent.CHANGES_DONE_HINT)
+    own._saving = False
+    check("file change during own save does not reload", not own.loading)
+    yield from wait_loaded(own)
+    win.tab_view.close_page(win.tab_view.get_page(own))
+    win.tab_view.set_selected_page(win.tab_view.get_page(md))
+    yield 200
+    check("no errors in callbacks while loading and closing", len(callback_errors) == errors_before)
+    if len(callback_errors) != errors_before:
+        print("callback errors:", callback_errors[errors_before:])
+    # Format Table: zbłąkany \r nad tabelą nie przesuwa numerów wierszy
+    tbl = win.new_document()
+    tbl.kind = "markdown"
+    tbl.buffer.set_text("Tekst\rdalej\n\n|a|b|\n|-|-|\n|1|2|\n")
+    tbl.buffer.place_cursor(tbl.buffer.get_start_iter())
+    tbl.format_tables()
+    check("format table after a lone CR", tbl.buffer.get_property("text") == "Tekst\rdalej\n\n| a   | b   |\n| --- | --- |\n| 1   | 2   |\n")
+    tbl.buffer.set_modified(False)
+    win.tab_view.close_page(win.tab_view.get_page(tbl))
+    yield 200
     js = win.open_file(Gio.File.new_for_path(f"{S}/e2e/data.json"))
     yield 1200
     check("json in second tab", win.tab_view.get_n_pages() == 2 and js.kind == "json")
@@ -563,7 +637,27 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
+        doc.buffer.set_modified(False)
+    buf.set_text("notatka z pierwszego okna")
+    second = app._new_window()
+    second.current.buffer.set_text("szkic z drugiego okna")
+    yield 300
+    app.activate_action("quit", None)
+    yield 800
+    check("ctrl+q with several windows does not ask", not new_win.get_visible() and not second.get_visible()
+          and new_win.get_visible_dialog() is None and second.get_visible_dialog() is None)
+    entries = _json.loads((_session.data_dir() / "session.json").read_text())["documents"]
+    drafts = {_session.read_draft(e["draft"]) for e in entries if e["draft"]}
+    check("ctrl+q keeps the drafts of every window", {"notatka z pierwszego okna", "szkic z drugiego okna"} <= drafts
+          and any(e["uri"] and e["uri"].endswith("notatki.md") and e["draft"] for e in entries))
+    last_win = app._new_window()
+    app._restore_session(last_win)
+    yield 800
+    texts = {d.buffer.get_property("text") for d in last_win.documents}
+    check("ctrl+q session restores every window", {"notatka z pierwszego okna", "szkic z drugiego okna"} <= texts)
+    for doc in last_win.documents:
         doc.buffer.set_modified(False)
     app.release()
     app.quit()
@@ -586,7 +680,7 @@ def on_activate(app):
     GLib.timeout_add(500, tick)
 
 app.connect("activate", on_activate)
-GLib.timeout_add_seconds(60, lambda: app.quit() or False)
+GLib.timeout_add_seconds(120, lambda: app.quit() or False)
 app.run([])
 for name, ok in results:
     print(("OK  " if ok else "FAIL"), name)
