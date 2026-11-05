@@ -67,12 +67,6 @@ def buffer_lines(buffer):
     return _LINE_BREAK.split(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), True))
 
 
-def front_matter_open(lines):
-    """Whether these first lines of a document start a front matter ("---") that they do not close
-    (as mdedit.literal_lines: a "---" or "..." line from the third line on)."""
-    return bool(lines) and lines[0].rstrip() == "---" and not any(line.rstrip() in ("---", "...") for line in lines[2:])
-
-
 def _rgba(spec):
     color = Gdk.RGBA()
     color.parse(spec)
@@ -787,7 +781,7 @@ class Document(Gtk.Box):
             return False
         before = buffer.get_text(buffer.get_start_iter(), start, True).split("\n")[:-1]
         following = []
-        if front_matter_open(before):
+        if mdedit.front_matter_open(before):
             # Only an unclosed front matter needs the rest: its closing line decides whether it is one.
             following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
         if mdedit.in_literal_block(before, following):
