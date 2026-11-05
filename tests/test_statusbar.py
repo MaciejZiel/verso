@@ -62,3 +62,8 @@ def test_parse_goto():
     assert parse_goto("12:5", 100) == (12, 5)
     assert parse_goto("500", 100) == (100, 0)
     assert parse_goto("abc", 100) == (None, None)
+
+
+def test_markdown_prose_fast_path_keeps_text():
+    text = "Plain *Markdown* with no code.\n\n- item\n"
+    assert markdown_prose(text) is text

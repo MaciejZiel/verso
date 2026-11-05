@@ -119,3 +119,12 @@ def test_literal_lines_front_matter_needs_closing_line():
     assert literal_lines(["---", "a: 1", "...", "x"]) == [True, True, True, False]
     assert literal_lines(["---", "---", "x"]) == [False, False, False]  # "---\n---" is no front matter in md either
     assert find_tables(["---", "", "| a | b |", "| - | - |", "| 1 | 2 |"]) == [(2, 5)]
+
+
+def test_toggle_wrap_follows_the_parser():
+    assert toggle_wrap("*a\\*b*", "*") == "a\\*b"  # an escaped star inside does not end the span
+    assert toggle_wrap("**a\\**b**", "**") == "****a\\**b****"  # CommonMark reads no bold span here
+    assert toggle_wrap("*a *b* c*", "*") == "a *b* c"  # nested italic: the outer span goes
+    assert toggle_wrap("***both***", "**") == "*both*"
+    assert toggle_wrap("**bold**", "_") == "_**bold**_"
+    assert toggle_wrap("_it_", "*") == "*_it_*"  # an underscore span is not a star span

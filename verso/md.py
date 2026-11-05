@@ -253,6 +253,13 @@ def render(text):
     return prefix + body, env.get("toc", []), features
 
 
+def inline_tokens(text):
+    """The inline tokens of one line of Markdown (for the formatting shortcuts)."""
+    tokens = _parser().parseInline(text)
+    children = (tokens[0].children or []) if tokens else []
+    return [token for token in children if token.type != "text" or token.content]
+
+
 def outline(text):
     """The headings as (level, anchor, title, source line), without rendering HTML (for the outline sidebar)."""
     env = {}
