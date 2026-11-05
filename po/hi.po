@@ -470,6 +470,7 @@ msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका, इसलिए उसे संपादित नहीं किया जा सकता: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -498,7 +499,7 @@ msgstr "फ़ाइल अभी लोड हो रही है। लोड
 
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
-msgstr ""
+msgstr "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका। सहेजने से पहले उसे फिर से लोड करें।"
 
 #: verso/document.py:531
 #, python-brace-format
@@ -511,7 +512,7 @@ msgstr "छवियाँ चिपकाने के लिए पहले �
 
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
-msgstr ""
+msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से चिपकाकर देखें।"
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format

@@ -479,6 +479,7 @@ msgstr "Dosya açılamadı: {error}"
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
+"Dosyanın yalnızca bir kısmı okunabildi, bu nedenle düzenlenemez: {error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -509,6 +510,7 @@ msgstr ""
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
+"Dosyanın yalnızca bir kısmı okunabildi. Kaydetmeden önce yeniden yükleyin."
 
 #: verso/document.py:531
 #, python-brace-format
@@ -522,7 +524,7 @@ msgstr "Görüntü yapıştırmak için önce belgeyi kaydedin."
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
-"Dosya hâlâ yükleniyor. Yükleme tamamlandığında yeniden kaydetmeyi deneyin."
+"Dosya hâlâ yükleniyor. Yükleme tamamlandığında yeniden yapıştırmayı deneyin."
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format
