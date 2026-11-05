@@ -553,6 +553,9 @@ def export_page(title, classes, content, toc, math=False):
     toc = toc.replace(' class="active"', "")
     return (
         f"<!doctype html>\n<html class=\"{html_lib.escape(kept)}\"><head><meta charset=\"utf-8\">"
+        # Raw HTML from the Markdown (<script>, onclick=…) stays in the content; this keeps it inert.
+        # Math and diagrams are already rendered (HTML and SVG), so the page needs no scripts.
+        f"<meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'none'; object-src 'none'\">"
         f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         f"<meta name=\"generator\" content=\"Verso\"><title>{html_lib.escape(title)}</title>"
         f"<style>{styles}</style></head>\n<body><div id=\"root\"><div id=\"layout\">{content}{toc}</div></div></body></html>\n"

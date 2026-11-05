@@ -419,3 +419,13 @@ def test_markdown_front_matter_with_crlf():
     html, toc, _ = render_markdown(text)
     assert "<th>title</th><td>x</td>" in html and "<hr" not in html
     assert toc == md.outline(text) == [(1, "hi", "Hi", 3)]
+
+
+def test_export_page_blocks_scripts():
+    from verso.render import export_page
+
+    content = '<article id="content"><script>alert(1)</script><img src=x onerror="alert(2)"></article>'
+    page = export_page("Notes", "theme-github", content, "")
+    head = page[: page.index("</head>")]
+    assert "<meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'none'; object-src 'none'\">" in head
+    assert head.index("Content-Security-Policy") < head.index("<style>")
