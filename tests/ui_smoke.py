@@ -200,6 +200,12 @@ def steps(win):
     }
     opened = {}
     Path(f"{S}/e2e/inna.html").write_text("<p>RAMKA</p>")
+    probe = win.open_file(Gio.File.new_for_path(f"{S}/e2e/inna.html"))
+    yield 300
+    check("html opens in the editor by default", probe.mode == "edit")
+    win.tab_view.close_page(win.tab_view.get_page(probe))
+    from verso import settings as _web
+    _web.get().set_string("default-mode-web", "preview")  # the checks below read the HTML and SVG previews
     for name, content in files.items():
         Path(f"{S}/e2e/{name}").write_text(content)
         opened[name] = win.open_file(Gio.File.new_for_path(f"{S}/e2e/{name}"))
