@@ -1,0 +1,1057 @@
+# Dutch translations for verso package.
+# Copyright (C) 2026 THE verso'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the verso package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: verso\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 19:50+0100\n"
+"PO-Revision-Date: 2026-11-05 19:50+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:3
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:6
+msgid "Verso"
+msgstr "Verso"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:4
+msgid "Text Editor"
+msgstr "Teksteditor"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:5
+msgid "Edit and preview Markdown, JSON and other text files"
+msgstr "Markdown, JSON en andere tekstbestanden bewerken en bekijken"
+
+#. Translators: search terms for finding this application; keep the semicolons.
+#: data/io.github.maciejziel.Verso.desktop.in.in:7
+msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
+msgstr "tekst;editor;markdown;json;voorbeeld;csv;yaml;notities;"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:239
+#: verso/window.py:87
+msgid "New Window"
+msgstr "Nieuw venster"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:7
+msgid "Edit text with live previews"
+msgstr "Tekst bewerken met live voorbeeld"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:12
+msgid ""
+"Verso is a text editor for GNOME that shows what your files look like while "
+"you write them."
+msgstr ""
+"Verso is een teksteditor voor GNOME die laat zien hoe uw bestanden eruitzien "
+"terwijl u ze schrijft."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:13
+msgid "Features:"
+msgstr "Functies:"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:15
+msgid ""
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
+"highlighted code"
+msgstr ""
+"Live Markdown-voorbeeld met tabellen, takenlijsten, voetnoten, wiskunde, "
+"diagrammen en gemarkeerde code"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:16
+msgid "Edit, preview or both side by side, with synchronized scrolling"
+msgstr ""
+"Bewerken, voorbeeld of beide naast elkaar, met gesynchroniseerd scrollen"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:17
+msgid "Outline of the headings to move around long documents"
+msgstr "Overzicht van de koppen om door lange documenten te navigeren"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:18
+msgid ""
+"Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
+"and links, pasted images saved next to the document, aligned tables"
+msgstr ""
+"Hulp bij het schrijven: lijsten gaan verder na Enter, sneltoetsen voor vet, "
+"cursief, code en koppelingen, geplakte afbeeldingen naast het document "
+"opgeslagen, uitgelijnde tabellen"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:19
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree"
+msgstr ""
+"JSON, JSON met opmerkingen, JSON Lines, YAML, TOML, XML, INI en .env-"
+"bestanden als inklapbare, doorzoekbare boom"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:20
+msgid "CSV and TSV as a table you can sort and filter"
+msgstr "CSV en TSV als tabel die u kunt sorteren en filteren"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
+msgstr ""
+"Syntaxismarkering voor vele talen en alle stijlschema’s van GtkSourceView"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "Focus mode that hides everything but the text"
+msgstr "Focusmodus die alles behalve de tekst verbergt"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+msgid "Indentation from the project's .editorconfig"
+msgstr "Inspringing uit het .editorconfig-bestand van het project"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr ""
+"Niet-opgeslagen wijzigingen blijven bewaard na het sluiten van de app en het "
+"herstarten van de computer"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+msgid ""
+"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+msgstr ""
+"Tabbladen, zoeken en vervangen, spellingcontrole, afdrukken en exporteren "
+"naar PDF of HTML"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+msgid "Markdown with a live preview side by side"
+msgstr "Markdown met een live voorbeeld ernaast"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+msgid "Preview with the outline of headings, in dark mode"
+msgstr "Voorbeeld met het overzicht van de koppen, in donkere modus"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+msgid "JSON as a collapsible, searchable tree"
+msgstr "JSON als inklapbare, doorzoekbare boom"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+msgid "CSV as a table you can sort and filter"
+msgstr "CSV als tabel die u kunt sorteren en filteren"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+msgid "Focus mode: only the text, full screen"
+msgstr "Focusmodus: alleen de tekst, op volledig scherm"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+msgid "First release."
+msgstr "Eerste uitgave."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:7
+msgid "Window width"
+msgstr "Vensterbreedte"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:11
+msgid "Window height"
+msgstr "Vensterhoogte"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:15
+msgid "Window maximized"
+msgstr "Venster gemaximaliseerd"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:19
+msgid "Restore session"
+msgstr "Sessie herstellen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:20
+msgid ""
+"Reopen the documents from the last session when Verso starts without files."
+msgstr ""
+"De documenten van de vorige sessie opnieuw openen wanneer Verso zonder "
+"bestanden wordt gestart."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:25
+msgid "Zoom level"
+msgstr "Zoomniveau"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:29
+msgid "Wrap lines"
+msgstr "Regels afbreken"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:33
+msgid "Check spelling"
+msgstr "Spelling controleren"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:37
+msgid "Style scheme"
+msgstr "Stijlschema"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:38
+msgid ""
+"Syntax highlighting scheme; its light or dark variant follows the system "
+"style."
+msgstr ""
+"Schema voor syntaxismarkering; de lichte of donkere variant volgt de "
+"systeemstijl."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:42
+msgid "Use the system monospace font"
+msgstr "Het systeemlettertype met vaste breedte gebruiken"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:46
+msgid "Editor font"
+msgstr "Lettertype van de editor"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:50
+msgid "Show line numbers"
+msgstr "Regelnummers tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:54
+msgid "Highlight the current line"
+msgstr "De huidige regel markeren"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:58
+msgid "Show the overview map"
+msgstr "De overzichtskaart tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:62
+msgid "Show the status bar"
+msgstr "De statusbalk tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:66
+msgid "Show the outline"
+msgstr "Het overzicht tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:67
+msgid "Show a sidebar with the headings of Markdown documents."
+msgstr "Een zijbalk met de koppen van Markdown-documenten tonen."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:71
+msgid "Show spaces and tabs"
+msgstr "Spaties en tabs tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:75
+msgid "Show the right margin"
+msgstr "De rechtermarge tonen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:80
+msgid "Right margin position"
+msgstr "Positie van de rechtermarge"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:85
+msgid "Tab width"
+msgstr "Tabbreedte"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:89
+msgid "Insert spaces instead of tabs"
+msgstr "Spaties invoegen in plaats van tabs"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:93
+msgid "Automatic indentation"
+msgstr "Automatisch inspringen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:97
+msgid "Close brackets and quotes automatically"
+msgstr "Haakjes en aanhalingstekens automatisch sluiten"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:103
+msgid "Preview style"
+msgstr "Voorbeeldstijl"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:108
+msgid "Width of the preview text"
+msgstr "Breedte van de voorbeeldtekst"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:112
+msgid "Synchronized scrolling"
+msgstr "Gesynchroniseerd scrollen"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:113
+msgid "Scroll the editor and the preview together in the side by side view."
+msgstr "De editor en het voorbeeld samen scrollen in de weergave naast elkaar."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:118
+msgid "Default view for Markdown files"
+msgstr "Standaardweergave voor Markdown-bestanden"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:123
+msgid "Default view for JSON and other data files"
+msgstr "Standaardweergave voor JSON en andere gegevensbestanden"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "Standaardweergave voor HTML- en SVG-bestanden"
+
+#: verso/app.py:56
+msgid "Open a new window"
+msgstr "Een nieuw venster openen"
+
+#: verso/app.py:221
+#, python-brace-format
+msgid "Zoom: {percent}%"
+msgstr "Zoom: {percent}%"
+
+#: verso/app.py:231
+msgid "Text editor with live previews for Markdown, JSON and more"
+msgstr "Teksteditor met live voorbeeld voor Markdown, JSON en meer"
+
+#: verso/app.py:239
+msgid "Files"
+msgstr "Bestanden"
+
+#: verso/app.py:239 verso/window.py:79
+msgid "Open"
+msgstr "Openen"
+
+#: verso/app.py:239
+msgid "New Tab"
+msgstr "Nieuw tabblad"
+
+#: verso/app.py:240 verso/window.py:88
+msgid "Save"
+msgstr "Opslaan"
+
+#: verso/app.py:240 verso/window.py:348
+msgid "Save As"
+msgstr "Opslaan als"
+
+#: verso/app.py:240
+msgid "Print"
+msgstr "Afdrukken"
+
+#: verso/app.py:241
+msgid "Close Tab"
+msgstr "Tabblad sluiten"
+
+#: verso/app.py:242
+msgid "View"
+msgstr "Beeld"
+
+#: verso/app.py:242
+msgid "Switch Between Edit and Preview"
+msgstr "Wisselen tussen bewerken en voorbeeld"
+
+#: verso/app.py:242 verso/window.py:104
+msgid "Show Outline"
+msgstr "Overzicht tonen"
+
+#: verso/app.py:242 verso/window.py:101
+msgid "Focus Mode"
+msgstr "Focusmodus"
+
+#: verso/app.py:243
+msgid "Zoom In"
+msgstr "Inzoomen"
+
+#: verso/app.py:244
+msgid "Zoom Out"
+msgstr "Uitzoomen"
+
+#: verso/app.py:244
+msgid "Reset Zoom"
+msgstr "Zoomniveau herstellen"
+
+#: verso/app.py:245
+msgid "Next Tab"
+msgstr "Volgend tabblad"
+
+#: verso/app.py:245
+msgid "Previous Tab"
+msgstr "Vorig tabblad"
+
+#: verso/app.py:246 verso/preferences.py:112
+msgid "Editing"
+msgstr "Bewerken"
+
+#: verso/app.py:246 verso/document.py:219
+msgid "Find"
+msgstr "Zoeken"
+
+#: verso/app.py:246
+msgid "Find and Replace"
+msgstr "Zoeken en vervangen"
+
+#: verso/app.py:246
+msgid "Go to Line"
+msgstr "Ga naar regel"
+
+#: verso/app.py:247
+msgid "Format JSON"
+msgstr "JSON opmaken"
+
+#: verso/app.py:247
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: verso/app.py:247
+msgid "Redo"
+msgstr "Opnieuw"
+
+#: verso/app.py:248 verso/preferences.py:146
+msgid "Markdown"
+msgstr "Markdown"
+
+#: verso/app.py:248
+msgid "Bold"
+msgstr "Vet"
+
+#: verso/app.py:248
+msgid "Italic"
+msgstr "Cursief"
+
+#: verso/app.py:248
+msgid "Code"
+msgstr "Code"
+
+#: verso/app.py:249
+msgid "Insert Link"
+msgstr "Koppeling invoegen"
+
+#: verso/app.py:249
+msgid "Format Table"
+msgstr "Tabel opmaken"
+
+#: verso/document.py:147
+msgid "The file has changed on disk."
+msgstr "Het bestand is gewijzigd op de schijf."
+
+#: verso/document.py:147
+msgid "_Reload"
+msgstr "_Herladen"
+
+#: verso/document.py:228
+msgid "Previous Match (Shift+Enter)"
+msgstr "Vorige overeenkomst (Shift+Enter)"
+
+#: verso/document.py:230
+msgid "Next Match (Enter)"
+msgstr "Volgende overeenkomst (Enter)"
+
+#: verso/document.py:236
+msgid "Replace (Ctrl+H)"
+msgstr "Vervangen (Ctrl+H)"
+
+#: verso/document.py:237 verso/document.py:238
+msgid "Match Case"
+msgstr "Hoofdlettergevoelig"
+
+#: verso/document.py:240
+msgid "Close Search (Esc)"
+msgstr "Zoeken sluiten (Esc)"
+
+#: verso/document.py:247
+msgid "Replace with"
+msgstr "Vervangen door"
+
+#: verso/document.py:249
+msgid "Replace"
+msgstr "Vervangen"
+
+#: verso/document.py:251
+msgid "Replace All"
+msgstr "Alles vervangen"
+
+#: verso/document.py:270
+#, python-brace-format
+msgid "New Document {number}"
+msgstr "Nieuw document {number}"
+
+#: verso/document.py:270 verso/window.py:349
+msgid "New Document"
+msgstr "Nieuw document"
+
+#: verso/document.py:276
+msgid "Draft"
+msgstr "Concept"
+
+#. Loaded, but some bytes did not fit the encoding and were replaced.
+#: verso/document.py:311
+msgid ""
+"Some characters could not be read correctly. Try reopening the file with "
+"another encoding."
+msgstr ""
+"Sommige tekens konden niet correct worden gelezen. Probeer het bestand "
+"opnieuw te openen met een andere tekenset."
+
+#: verso/document.py:319
+#, python-brace-format
+msgid "Could not open the file: {error}"
+msgstr "Kon het bestand niet openen: {error}"
+
+#: verso/document.py:376
+msgid "Discard Changes and Reopen?"
+msgstr "Wijzigingen verwerpen en opnieuw openen?"
+
+#: verso/document.py:377
+#, python-brace-format
+msgid ""
+"Reopening “{title}” with another encoding replaces your unsaved changes with "
+"the file on disk."
+msgstr ""
+"Als u ‘{title}’ opnieuw opent met een andere tekenset, worden uw niet-"
+"opgeslagen wijzigingen vervangen door het bestand op de schijf."
+
+#: verso/document.py:379 verso/window.py:454
+msgid "_Cancel"
+msgstr "_Annuleren"
+
+#: verso/document.py:380
+msgid "_Discard and Reopen"
+msgstr "_Verwerpen en opnieuw openen"
+
+#: verso/document.py:427
+#, python-brace-format
+msgid "Could not save the file: {error}"
+msgstr "Kon het bestand niet opslaan: {error}"
+
+#: verso/document.py:773
+msgid "Save the document first to paste images."
+msgstr "Sla het document eerst op om afbeeldingen te plakken."
+
+#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#, python-brace-format
+msgid "Could not paste the image: {error}"
+msgstr "Kon de afbeelding niet plakken: {error}"
+
+#: verso/document.py:897
+msgid "There is no table to format."
+msgstr "Er is geen tabel om op te maken."
+
+#: verso/document.py:928
+msgid "Formatting is available only for JSON files."
+msgstr "Opmaken is alleen beschikbaar voor JSON-bestanden."
+
+#: verso/document.py:934
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "Ongeldige JSON. {error}"
+
+#: verso/document.py:1198
+msgid "Page %N of %Q"
+msgstr "Pagina %N van %Q"
+
+#: verso/document.py:1451
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{position} van {total}"
+
+#: verso/document.py:1451
+msgid "No matches"
+msgstr "Geen overeenkomsten"
+
+#: verso/document.py:1464
+#, python-brace-format
+msgid "Replaced {count} match"
+msgid_plural "Replaced {count} matches"
+msgstr[0] "{count} overeenkomst vervangen"
+msgstr[1] "{count} overeenkomsten vervangen"
+
+#: verso/document.py:1500
+#, python-brace-format
+msgid "Could not keep a backup of unsaved changes: {error}"
+msgstr "Kon geen reservekopie van niet-opgeslagen wijzigingen bewaren: {error}"
+
+#: verso/render.py:73 verso/render.py:313
+#, python-brace-format
+msgid "Line {line}, column {column}: {message}"
+msgstr "Regel {line}, kolom {column}: {message}"
+
+#: verso/render.py:149 verso/render.py:386
+#, python-brace-format
+msgid "Invalid {format}. {error}"
+msgstr "Ongeldige {format}. {error}"
+
+#. Translators: the table preview shows only the start of very long files.
+#: verso/render.py:152 verso/render.py:241
+#, python-brace-format
+msgid "Showing the first {shown} of {total} rows"
+msgstr "De eerste {shown} van {total} rijen worden getoond"
+
+#: verso/render.py:185
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Regel {line}: {text}"
+
+#: verso/render.py:229
+msgid "Contents"
+msgstr "Inhoud"
+
+#: verso/render.py:230
+msgid "Search keys and values…"
+msgstr "Sleutels en waarden doorzoeken…"
+
+#: verso/render.py:231
+msgid "Expand All"
+msgstr "Alles uitklappen"
+
+#: verso/render.py:232
+msgid "Collapse All"
+msgstr "Alles inklappen"
+
+#: verso/render.py:233
+msgid "Raw"
+msgstr "Ruw"
+
+#. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
+#: verso/render.py:235
+#, python-brace-format
+msgid "Matches: {count}"
+msgstr "Overeenkomsten: {count}"
+
+#: verso/render.py:236
+msgid "No preview for this file type."
+msgstr "Geen voorbeeld voor dit bestandstype."
+
+#: verso/render.py:237
+msgid "Filter rows…"
+msgstr "Rijen filteren…"
+
+#. Translators: e.g. "Rows: 120"
+#: verso/render.py:239
+#, python-brace-format
+msgid "Rows: {count}"
+msgstr "Rijen: {count}"
+
+#: verso/render.py:242
+msgid "The file has no rows."
+msgstr "Het bestand heeft geen rijen."
+
+#: verso/render.py:262
+msgid "The document is too large or has too many repeated aliases to preview."
+msgstr ""
+"Het document is te groot of bevat te veel herhaalde aliassen om te tonen."
+
+#: verso/render.py:287
+#, python-brace-format
+msgid "Line {line}, column {column}: "
+msgstr "Regel {line}, kolom {column}: "
+
+#: verso/render.py:345
+#, python-brace-format
+msgid "Could not read the table: {error}"
+msgstr "Kon de tabel niet lezen: {error}"
+
+#. Valid JSONC: say why it is still an error here.
+#: verso/render.py:365
+msgid "Comments and trailing commas are allowed only in .jsonc files."
+msgstr ""
+"Opmerkingen en afsluitende komma’s zijn alleen toegestaan in .jsonc-"
+"bestanden."
+
+#: verso/window.py:35
+msgid "New Tab (Ctrl+T)"
+msgstr "Nieuw tabblad (Ctrl+T)"
+
+#: verso/window.py:56
+msgid "Search Recent Documents"
+msgstr "Recente documenten doorzoeken"
+
+#: verso/window.py:60
+msgid "No Recent Documents"
+msgstr "Geen recente documenten"
+
+#: verso/window.py:66
+msgid "Browse Files…"
+msgstr "Bestanden doorbladeren…"
+
+#: verso/window.py:76
+msgid "Open a File (Ctrl+O)"
+msgstr "Een bestand openen (Ctrl+O)"
+
+#: verso/window.py:89
+msgid "Save As…"
+msgstr "Opslaan als…"
+
+#: verso/window.py:90
+msgid "Print…"
+msgstr "Afdrukken…"
+
+#: verso/window.py:91
+msgid "Export as PDF…"
+msgstr "Exporteren als PDF…"
+
+#: verso/window.py:92
+msgid "Export as HTML…"
+msgstr "Exporteren als HTML…"
+
+#: verso/window.py:95
+msgid "Find…"
+msgstr "Zoeken…"
+
+#: verso/window.py:96
+msgid "Find and Replace…"
+msgstr "Zoeken en vervangen…"
+
+#: verso/window.py:97
+msgid "Go to Line…"
+msgstr "Ga naar regel…"
+
+#: verso/window.py:98
+msgid "Format"
+msgstr "Opmaken"
+
+#: verso/window.py:102 verso/preferences.py:115
+msgid "Check Spelling"
+msgstr "Spelling controleren"
+
+#: verso/window.py:103 verso/preferences.py:114
+msgid "Wrap Lines"
+msgstr "Regels afbreken"
+
+#: verso/window.py:107 verso/preferences.py:26
+msgid "Preferences"
+msgstr "Voorkeuren"
+
+#: verso/window.py:108
+msgid "Keyboard Shortcuts"
+msgstr "Sneltoetsen"
+
+#: verso/window.py:109
+msgid "About Verso"
+msgstr "Over Verso"
+
+#: verso/window.py:111
+msgid "Main Menu"
+msgstr "Hoofdmenu"
+
+#: verso/window.py:116 verso/preferences.py:48
+msgid "Edit"
+msgstr "Bewerken"
+
+#: verso/window.py:116
+msgid "Edit and Preview Side by Side"
+msgstr "Bewerken en voorbeeld naast elkaar"
+
+#: verso/window.py:116 verso/preferences.py:48 verso/preferences.py:133
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#: verso/window.py:117
+#, python-brace-format
+msgid "{mode} (Ctrl+E to switch)"
+msgstr "{mode} (Ctrl+E om te wisselen)"
+
+#: verso/window.py:203
+msgid "Focus mode. Press F11 to leave it."
+msgstr "Focusmodus. Druk op F11 om deze te verlaten."
+
+#: verso/window.py:269
+msgid "Open File"
+msgstr "Bestand openen"
+
+#: verso/window.py:271
+msgid "Text Files"
+msgstr "Tekstbestanden"
+
+#: verso/window.py:276
+msgid "All Files"
+msgstr "Alle bestanden"
+
+#: verso/window.py:298
+msgid "Export as PDF"
+msgstr "Exporteren als PDF"
+
+#: verso/window.py:312 verso/window.py:333
+#, python-brace-format
+msgid "Saved as {name}"
+msgstr "Opgeslagen als {name}"
+
+#: verso/window.py:312
+msgid "Could not export the PDF"
+msgstr "Kon de PDF niet exporteren"
+
+#: verso/window.py:321
+msgid "Export as HTML"
+msgstr "Exporteren als HTML"
+
+#: verso/window.py:333
+msgid "Could not export the HTML file"
+msgstr "Kon het HTML-bestand niet exporteren"
+
+#: verso/window.py:451
+msgid "Save Changes?"
+msgstr "Wijzigingen opslaan?"
+
+#: verso/window.py:452
+#, python-brace-format
+msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
+msgstr ""
+"Niet-opgeslagen wijzigingen in ‘{title}’ gaan verloren als u ze niet opslaat."
+
+#: verso/window.py:455
+msgid "_Discard"
+msgstr "_Verwerpen"
+
+#: verso/window.py:456
+msgid "_Save"
+msgstr "_Opslaan"
+
+#: verso/preferences.py:48 verso/preferences.py:150
+msgid "Side by Side"
+msgstr "Naast elkaar"
+
+#: verso/preferences.py:54 verso/preferences.py:134
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+#: verso/preferences.py:56 verso/preferences.py:135
+msgid "Style"
+msgstr "Stijl"
+
+#: verso/preferences.py:74
+msgid "Font"
+msgstr "Lettertype"
+
+#: verso/preferences.py:75
+msgid "Use System Font"
+msgstr "Systeemlettertype gebruiken"
+
+#: verso/preferences.py:77 verso/preferences.py:78
+msgid "Editor Font"
+msgstr "Lettertype van de editor"
+
+#: verso/preferences.py:89
+msgid "Display"
+msgstr "Weergave"
+
+#: verso/preferences.py:90
+msgid "Line Numbers"
+msgstr "Regelnummers"
+
+#: verso/preferences.py:91
+msgid "Highlight Current Line"
+msgstr "Huidige regel markeren"
+
+#: verso/preferences.py:92
+msgid "Overview Map"
+msgstr "Overzichtskaart"
+
+#: verso/preferences.py:92
+msgid "A miniature of the document next to the scrollbar"
+msgstr "Een miniatuur van het document naast de schuifbalk"
+
+#: verso/preferences.py:93
+msgid "Show Spaces and Tabs"
+msgstr "Spaties en tabs tonen"
+
+#: verso/preferences.py:94
+msgid "Status Bar"
+msgstr "Statusbalk"
+
+#: verso/preferences.py:94
+msgid "Word count, cursor position, language, indentation and encoding"
+msgstr "Aantal woorden, cursorpositie, taal, inspringing en tekenset"
+
+#: verso/preferences.py:95 verso/outline.py:20 verso/outline.py:27
+msgid "Outline"
+msgstr "Overzicht"
+
+#: verso/preferences.py:95
+msgid "Sidebar with the headings of Markdown documents (F9)"
+msgstr "Zijbalk met de koppen van Markdown-documenten (F9)"
+
+#: verso/preferences.py:96
+msgid "Right Margin"
+msgstr "Rechtermarge"
+
+#: verso/preferences.py:98
+msgid "Margin Position"
+msgstr "Positie van de marge"
+
+#: verso/preferences.py:104
+msgid "Behavior"
+msgstr "Gedrag"
+
+#: verso/preferences.py:106 verso/statusbar.py:57
+msgid "Indentation"
+msgstr "Inspringing"
+
+#: verso/preferences.py:107
+msgid "Tab Width"
+msgstr "Tabbreedte"
+
+#: verso/preferences.py:108
+msgid "Insert Spaces Instead of Tabs"
+msgstr "Spaties invoegen in plaats van tabs"
+
+#: verso/preferences.py:109
+msgid "Automatic Indentation"
+msgstr "Automatisch inspringen"
+
+#: verso/preferences.py:113
+msgid "Close Brackets and Quotes"
+msgstr "Haakjes en aanhalingstekens sluiten"
+
+#: verso/preferences.py:113
+msgid "Typing ( [ { \" ' inserts the closing character"
+msgstr "Het typen van ( [ { \" ' voegt het afsluitende teken in"
+
+#: verso/preferences.py:118
+msgid "Session"
+msgstr "Sessie"
+
+#: verso/preferences.py:119
+msgid "Restore Session"
+msgstr "Sessie herstellen"
+
+#: verso/preferences.py:119
+msgid "Reopen the documents from last time"
+msgstr "De documenten van de vorige keer opnieuw openen"
+
+#: verso/preferences.py:136
+msgid "GitHub"
+msgstr "GitHub"
+
+#: verso/preferences.py:136
+msgid "Document"
+msgstr "Document"
+
+#: verso/preferences.py:136
+msgid "Reader"
+msgstr "Lezer"
+
+#: verso/preferences.py:138
+msgid "Text Width"
+msgstr "Tekstbreedte"
+
+#: verso/preferences.py:139
+msgid "Narrow"
+msgstr "Smal"
+
+#: verso/preferences.py:139
+msgid "Normal"
+msgstr "Normaal"
+
+#: verso/preferences.py:139
+msgid "Wide"
+msgstr "Breed"
+
+#: verso/preferences.py:139
+msgid "Full Width"
+msgstr "Volledige breedte"
+
+#: verso/preferences.py:143
+msgid "Default View"
+msgstr "Standaardweergave"
+
+#: verso/preferences.py:144
+msgid "How files open; Ctrl+E switches at any time"
+msgstr "Hoe bestanden worden geopend; Ctrl+E wisselt op elk moment"
+
+#: verso/preferences.py:147
+msgid "JSON and Data Files"
+msgstr "JSON en gegevensbestanden"
+
+#: verso/preferences.py:148
+msgid "HTML and SVG"
+msgstr "HTML en SVG"
+
+#: verso/preferences.py:151
+msgid "Synchronized Scrolling"
+msgstr "Gesynchroniseerd scrollen"
+
+#: verso/preferences.py:151
+msgid "The preview follows the editor and the other way round"
+msgstr "Het voorbeeld volgt de editor en andersom"
+
+#: verso/statusbar.py:22
+msgid "Unix and macOS (LF)"
+msgstr "Unix en macOS (LF)"
+
+#: verso/statusbar.py:23
+msgid "Windows (CRLF)"
+msgstr "Windows (CRLF)"
+
+#: verso/statusbar.py:24
+msgid "Classic Mac OS (CR)"
+msgstr "Klassiek Mac OS (CR)"
+
+#: verso/statusbar.py:52
+msgid "Go to Line (Ctrl+L)"
+msgstr "Ga naar regel (Ctrl+L)"
+
+#: verso/statusbar.py:54
+msgid "Syntax Highlighting"
+msgstr "Syntaxismarkering"
+
+#: verso/statusbar.py:59
+msgid "Encoding"
+msgstr "Tekenset"
+
+#: verso/statusbar.py:61
+msgid "Line Endings"
+msgstr "Regeleinden"
+
+#: verso/statusbar.py:81 verso/statusbar.py:196 verso/statusbar.py:198
+msgid "Plain Text"
+msgstr "Platte tekst"
+
+#: verso/statusbar.py:84
+#, python-brace-format
+msgid "Spaces: {width}"
+msgstr "Spaties: {width}"
+
+#: verso/statusbar.py:86
+#, python-brace-format
+msgid "Tab Width: {width}"
+msgstr "Tabbreedte: {width}"
+
+#: verso/statusbar.py:99
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "Rg {line}, Kol {column}"
+
+#: verso/statusbar.py:128
+#, python-brace-format
+msgid "{count} word selected"
+msgid_plural "{count} words selected"
+msgstr[0] "{count} woord geselecteerd"
+msgstr[1] "{count} woorden geselecteerd"
+
+#: verso/statusbar.py:129
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} teken"
+msgstr[1] "{count} tekens"
+
+#: verso/statusbar.py:132
+#, python-brace-format
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} woord"
+msgstr[1] "{count} woorden"
+
+#: verso/statusbar.py:144
+msgid "Line or line:column"
+msgstr "Regel of regel:kolom"
+
+#: verso/statusbar.py:148
+msgid "Go"
+msgstr "Ga"
+
+#: verso/statusbar.py:189
+msgid "Search Languages"
+msgstr "Talen zoeken"
+
+#: verso/statusbar.py:229
+msgid "Spaces"
+msgstr "Spaties"
+
+#: verso/statusbar.py:230
+msgid "Tabs"
+msgstr "Tabs"
+
+#: verso/statusbar.py:233
+msgid "Width"
+msgstr "Breedte"
+
+#: verso/statusbar.py:274
+msgid "Save With Encoding"
+msgstr "Opslaan met tekenset"
+
+#: verso/statusbar.py:274
+msgid "Reopen With Encoding"
+msgstr "Opnieuw openen met tekenset"
+
+#: verso/outline.py:34
+msgid "No headings"
+msgstr "Geen koppen"
