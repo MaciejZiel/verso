@@ -36,15 +36,24 @@ def continue_line(line):
     return (None, None)
 
 
+def _front_matter_end(lines):
+    """Index of the line closing the front matter, or -1. As md._FRONT_MATTER: "---" on the first line
+    and a closing "---" or "..." line from the third line on; without it, the first line is a thematic break."""
+    if lines and lines[0].rstrip() == "---":
+        return next((i for i in range(2, len(lines)) if lines[i].rstrip() in ("---", "...")), -1)
+    return -1
+
+
+def front_matter_open(lines):
+    """Whether these first lines of a document start a front matter that they do not close yet."""
+    return bool(lines) and lines[0].rstrip() == "---" and _front_matter_end(lines) == -1
+
+
 def literal_lines(lines):
     """For each line, whether it is inside a fenced code block or the front matter (one pass)."""
     flags = []
     fence = None
-    # As md._FRONT_MATTER: "---" on the first line and a closing "---" or "..." line further down;
-    # without the closing line, the first line is a thematic break.
-    front_end = -1
-    if lines and lines[0].rstrip() == "---":
-        front_end = next((i for i in range(2, len(lines)) if lines[i].rstrip() in ("---", "...")), -1)
+    front_end = _front_matter_end(lines)
     for index, line in enumerate(lines):
         if index <= front_end:
             flags.append(True)

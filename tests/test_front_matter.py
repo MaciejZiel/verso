@@ -1,12 +1,8 @@
 import itertools
 
-import gi
 import pytest
 
-gi.require_version("Gtk", "4.0")
-
-from verso.document import front_matter_open  # noqa: E402
-from verso.mdedit import in_literal_block  # noqa: E402
+from verso.mdedit import front_matter_open, in_literal_block
 
 
 @pytest.mark.parametrize("lines, expected", [
