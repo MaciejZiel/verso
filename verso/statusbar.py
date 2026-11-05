@@ -85,6 +85,9 @@ class StatusBar(Gtk.Box):
 
         self.words = _flat_button(_("Document Statistics"))
         self.words.set_popover(self._stats_popover())
+        # Computed only when opened (the full statistics are too slow to redo on every change), and before
+        # the popover is shown: changing its contents while it maps makes GTK close it again at once.
+        self.words.set_create_popup_func(lambda _button: self._fill_stats())
         self.append(self.words)
         self.append(Gtk.Box(hexpand=True))
 
@@ -193,8 +196,6 @@ class StatusBar(Gtk.Box):
         box.append(self.stats_header)
         box.append(self.stats_list)
         popover = Gtk.Popover(child=box)
-        # Computed only when shown: the full statistics are too slow to redo on every change.
-        popover.connect("show", lambda *_: self._fill_stats())
         return popover
 
     def _fill_stats(self):

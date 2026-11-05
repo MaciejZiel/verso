@@ -328,6 +328,17 @@ def steps(win):
     md.buffer.select_range(md.buffer.get_start_iter(), md.buffer.get_iter_at_offset(9))
     yield 500
     check("selection word count", sb.words.get_child().get_text().startswith("2 words selected"))
+    sb.words.popup()
+    yield 600
+    stats_rows = []
+    row = sb.stats_list.get_first_child()
+    while row is not None:
+        stats_rows.append(row)
+        row = row.get_next_sibling()
+    # the popover used to close again at once because it was filled while it was being shown
+    check("statistics popover stays open", sb.words.get_popover().get_visible() and len(stats_rows) == 7)
+    sb.words.popdown()
+    yield 200
     win.lookup_action("goto-line").activate(None)
     yield 300
     sb.goto_entry.set_text("3:6")
