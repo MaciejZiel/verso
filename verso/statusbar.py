@@ -131,6 +131,10 @@ class StatusBar(Gtk.Box):
         newline = self.doc.newline_type
         _set_label(self.newline, next(short for kind, short, _label in NEWLINES if kind == newline))
         self.newline_action.set_state(GLib.Variant.new_string(next(short for kind, short, _l in NEWLINES if kind == newline)))
+        # The loader sets the encoding, line endings and modified flag when it finishes: a choice made
+        # before that would be lost (reopening with another encoding is queued, so it stays available).
+        self.save_encoding_action.set_enabled(not self.doc.loading)
+        self.newline_action.set_enabled(not self.doc.loading)
         self._schedule_count()
 
     def _update_position(self):
@@ -359,7 +363,7 @@ class StatusBar(Gtk.Box):
 
     def _install_actions(self):
         group = Gio.SimpleActionGroup()
-        save_as = Gio.SimpleAction.new("save-encoding", GLib.VariantType.new("s"))
+        self.save_encoding_action = save_as = Gio.SimpleAction.new("save-encoding", GLib.VariantType.new("s"))
         save_as.connect("activate", lambda _a, value: self.doc.set_save_encoding(GtkSource.Encoding.get_from_charset(value.get_string())))
         reopen = Gio.SimpleAction.new("reopen-encoding", GLib.VariantType.new("s"))
         reopen.connect("activate", lambda _a, value: self.doc.reopen_with_encoding(GtkSource.Encoding.get_from_charset(value.get_string())))
@@ -393,9 +397,11 @@ class StatusBar(Gtk.Box):
         return menu
 
     def _on_newline(self, action, value):
-        action.set_state(value)
         kind = next(kind for kind, short, _l in NEWLINES if short == value.get_string())
         self.doc.set_newline_type(kind)
+        # The state follows the document, which may have refused the change.
+        current = self.doc.newline_type
+        action.set_state(GLib.Variant.new_string(next(short for k, short, _l in NEWLINES if k == current)))
 
 
 def parse_goto(text, line_count):
