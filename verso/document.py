@@ -674,7 +674,8 @@ class Document(Gtk.Box):
         if action is None:
             return False
         before = buffer.get_text(buffer.get_start_iter(), start, True).split("\n")[:-1]
-        if mdedit.in_literal_block(before):
+        following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
+        if mdedit.in_literal_block(before, following):
             return False
         buffer.begin_user_action()
         if action == "end":

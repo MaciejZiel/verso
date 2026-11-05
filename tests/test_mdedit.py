@@ -52,7 +52,8 @@ def test_literal_blocks():
     assert not in_literal_block(["```", "code", "```", "- item"])
     assert in_literal_block(["~~~~", "~~~", "still code"])  # a shorter fence does not close
     assert not in_literal_block(["````", "````", "after"])
-    assert in_literal_block(["---", "tags:", "  - a"])
+    assert in_literal_block(["---", "tags:", "  - a"], ["---", "# Title"])
+    assert not in_literal_block(["---", "- a"], ["- b"])  # a thematic break, not front matter
     assert not in_literal_block(["---", "title: x", "---", "- item"])
     assert not in_literal_block([])
 
@@ -107,3 +108,12 @@ def test_toggle_wrap_unwraps_only_a_single_span():
     assert toggle_wrap("*a **b** c*", "*") == "a **b** c"
     assert toggle_wrap("**a *b* c**", "**") == "a *b* c"
     assert toggle_wrap("_snake_case_", "_") == "snake_case"
+
+
+def test_literal_lines_front_matter_needs_closing_line():
+    from verso.mdedit import find_tables, literal_lines
+
+    assert literal_lines(["---", "- a", "- b"]) == [False, False, False]
+    assert literal_lines(["---", "a: 1", "...", "x"]) == [True, True, True, False]
+    assert literal_lines(["---", "---", "x"]) == [False, False, False]  # "---\n---" is no front matter in md either
+    assert find_tables(["---", "", "| a | b |", "| - | - |", "| 1 | 2 |"]) == [(2, 5)]
