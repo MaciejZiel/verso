@@ -73,19 +73,84 @@ def _json_error(error, line=None):
     return _("Line {line}, column {column}: {message}").format(line=line or error.lineno, column=error.colno, message=error.msg)
 
 
-def parse_json(text, allow_comments=False):
-    """Zwraca (dane, None) albo (None, opis błędu z numerem linii). With allow_comments, also JSON with
-    comments and trailing commas (tsconfig.json, VS Code settings, .jsonc)."""
+class JsonNumber:
+    """A JSON number as written in the file: 1.10, 1e400 and 12345678901234567890123 stay exactly
+    that, where float would round them (or turn 1e400 into Infinity, which is not JSON)."""
+
+    __slots__ = ("text",)
+
+    def __init__(self, text):
+        self.text = text
+
+    def __eq__(self, other):
+        return isinstance(other, JsonNumber) and other.text == self.text
+
+    def __hash__(self):
+        return hash(self.text)
+
+    def __repr__(self):
+        return f"JsonNumber({self.text!r})"
+
+
+class _NotJson(ValueError):
+    """NaN or Infinity: Python's json reads them, but they are not JSON."""
+
+
+class DuplicateKey(ValueError):
+    def __init__(self, key):
+        super().__init__(key)
+        self.key = key
+
+
+_JSON_CONSTANT = re.compile(r'"(?:\\.|[^"\\])*"|(-?(?:NaN|Infinity))')
+
+
+def _reject_constant(name):
+    raise _NotJson(name)
+
+
+def _unique_object(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise DuplicateKey(key)
+        data[key] = value
+    return data
+
+
+def _loads(text, literal_numbers=False, unique_keys=False):
+    """json.loads that refuses NaN and Infinity, with an error at their place in the text."""
+    options = {"parse_constant": _reject_constant}
+    if literal_numbers:
+        options.update(parse_float=JsonNumber, parse_int=JsonNumber)
+    if unique_keys:
+        options["object_pairs_hook"] = _unique_object
     try:
-        return json.loads(text), None
-    except json.JSONDecodeError as error:
-        if allow_comments:
-            try:
-                return json.loads(strip_jsonc(text)), None
-            except json.JSONDecodeError as relaxed:
-                if relaxed.lineno != error.lineno or relaxed.colno != error.colno:
-                    return None, _json_error(relaxed)  # the comments were fine; this is the real problem
-        return None, _json_error(error)
+        return json.loads(text, **options)
+    except _NotJson:
+        # The text parsed up to the constant, so its first appearance outside strings is the culprit.
+        position = next((m.start(1) for m in _JSON_CONSTANT.finditer(text) if m.group(1)), 0)
+        raise json.JSONDecodeError("Expecting value", text, position) from None
+
+
+def parse_json(text, allow_comments=False, literal_numbers=False, unique_keys=False):
+    """Zwraca (dane, None) albo (None, opis błędu z numerem linii). With allow_comments, also JSON with
+    comments and trailing commas (tsconfig.json, VS Code settings, .jsonc). literal_numbers keeps
+    numbers as JsonNumber; unique_keys raises DuplicateKey instead of keeping the last value."""
+    options = {"literal_numbers": literal_numbers, "unique_keys": unique_keys}
+    try:
+        try:
+            return _loads(text, **options), None
+        except json.JSONDecodeError as error:
+            if allow_comments:
+                try:
+                    return _loads(strip_jsonc(text), **options), None
+                except json.JSONDecodeError as relaxed:
+                    if relaxed.lineno != error.lineno or relaxed.colno != error.colno:
+                        return None, _json_error(relaxed)  # the comments were fine; this is the real problem
+            return None, _json_error(error)
+    except RecursionError:
+        return None, _("The data is nested too deeply.")
 
 
 def strip_jsonc(text):
@@ -143,7 +208,7 @@ def jsonl_payload(text):
     records = []
     for number, line in lines[:JSONL_LIMIT]:
         try:
-            records.append(json.loads(line))
+            records.append(_loads(line))
         except json.JSONDecodeError as error:
             message = _json_error(error, line=number)
             return {"kind": "tree", "format": "jsonl", "error": _("Invalid {format}. {error}").format(format="JSON Lines", error=message)}
@@ -207,11 +272,36 @@ def parse_env(text):
 
 
 def format_json(text, indent=2):
-    """Ładnie sformatowany JSON albo None, gdy tekst nie jest poprawnym JSON-em."""
-    data, error = parse_json(text)
+    """(Ładnie sformatowany JSON, None) albo (None, komunikat błędu). Numbers stay as written, and
+    duplicate keys are an error: formatting must not change the data."""
+    try:
+        data, error = parse_json(text, literal_numbers=True, unique_keys=True)
+    except DuplicateKey as duplicate:
+        return None, _("The key {key} appears twice in one object; formatting would keep only the last value.").format(
+            key=json.dumps(duplicate.key, ensure_ascii=False))
     if error:
-        return None
-    return json.dumps(data, ensure_ascii=False, indent=indent) + "\n"
+        return None, _("Invalid JSON. {error}").format(error=error)
+    try:
+        return _dump_json(data, " " * indent, "") + "\n", None
+    except RecursionError:
+        return None, _("The data is nested too deeply.")
+
+
+def _dump_json(value, step, indent):
+    """json.dumps(indent=…, ensure_ascii=False) that writes JsonNumber as it was written."""
+    if isinstance(value, JsonNumber):
+        return value.text
+    inner = indent + step
+    if isinstance(value, dict):
+        if not value:
+            return "{}"
+        items = (f"{inner}{json.dumps(key, ensure_ascii=False)}: {_dump_json(child, step, inner)}" for key, child in value.items())
+        return "{\n" + ",\n".join(items) + f"\n{indent}}}"
+    if isinstance(value, list):
+        if not value:
+            return "[]"
+        return "[\n" + ",\n".join(inner + _dump_json(child, step, inner) for child in value) + f"\n{indent}]"
+    return json.dumps(value, ensure_ascii=False)
 
 
 def to_tree(value):

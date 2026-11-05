@@ -928,10 +928,9 @@ class Document(Gtk.Box):
             self._toast(_("Formatting is available only for JSON files."))
             return
         text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
-        formatted = render.format_json(text)
+        formatted, error = render.format_json(text)
         if formatted is None:
-            _data, error = render.parse_json(text)
-            self._toast(_("Invalid JSON. {error}").format(error=error))
+            self._toast(error)
             return
         if formatted == text:
             return

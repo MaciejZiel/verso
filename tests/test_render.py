@@ -39,8 +39,9 @@ def test_parse_json_error_has_line():
 
 
 def test_format_json_keeps_polish():
-    assert format_json('{"a":"żółć","b":[1,2]}') == '{\n  "a": "żółć",\n  "b": [\n    1,\n    2\n  ]\n}\n'
-    assert format_json("{zły") is None
+    assert format_json('{"a":"żółć","b":[1,2]}') == ('{\n  "a": "żółć",\n  "b": [\n    1,\n    2\n  ]\n}\n', None)
+    formatted, error = format_json("{zły")
+    assert formatted is None and error.startswith("Invalid JSON. Line 1")
 
 
 def test_preview_payload():
@@ -247,7 +248,7 @@ def test_json_with_comments():
     assert preview_payload("json", "[,]", "a.jsonc")["error"]  # a comma without a value is no trailing comma
     assert parse_json(text, allow_comments=True) == ({"url": "http://x/*y*/", "list": [1, 2]}, None)
     assert parse_json(text)[1]  # strict JSON still rejects it
-    assert format_json(text) is None  # formatting must not silently drop the comments
+    assert format_json(text)[0] is None  # formatting must not silently drop the comments
     assert strip_jsonc('"a,]"') == '"a,]"'
     assert len(strip_jsonc(text)) == len(text) and strip_jsonc(text).count("\n") == text.count("\n")
     _data, error = parse_json('{\n  // ok\n  "a": 1\n  "b": 2\n}', allow_comments=True)
@@ -325,3 +326,39 @@ def test_markdown_front_matter_table():
     assert "<th>title</th><td>Notatki</td>" in html
     assert "<th>date</th><td>2024-01-02</td>" in html
     assert "<th>tags</th><td>[&#x27;a&#x27;, &#x27;b&#x27;]</td>" in html
+
+
+def test_format_json_matches_json_dumps():
+    import json
+
+    text = '{"a": {}, "b": [], "c": [true, false, null, "x\\n\\u00e9", {"d": [[]]}], "\\u0001": 1}'
+    assert format_json(text)[0] == json.dumps(json.loads(text), ensure_ascii=False, indent=2) + "\n"
+
+
+def test_format_json_keeps_numbers_as_written():
+    text = '[1e400, 0.1000000000000000055511151231257827, 1.10, -0, 12345678901234567890123, 1E+2]'
+    assert format_json(text)[0] == (
+        "[\n  1e400,\n  0.1000000000000000055511151231257827,\n  1.10,\n  -0,\n  12345678901234567890123,\n  1E+2\n]\n")
+
+
+def test_format_json_refuses_duplicate_keys():
+    formatted, error = format_json('{"a": 1, "b": {"x": 1, "x": 2}}')
+    assert formatted is None
+    assert '"x"' in error and "twice" in error
+
+
+@pytest.mark.parametrize("text", ["NaN", "[1, Infinity]", '{"a": -Infinity}'])
+def test_json_rejects_nan_and_infinity(text):
+    data, error = parse_json(text)
+    assert data is None and error.startswith("Line 1")
+    assert format_json(text)[0] is None
+    assert "error" in preview_payload("json", text, "a.json")
+    assert "error" in preview_payload("json", text, "a.jsonc")
+    assert "error" in preview_payload("jsonl", text)
+
+
+def test_json_constant_error_points_at_it():
+    _data, error = parse_json('{\n  "NaN": "Infinity",\n  "b": NaN\n}')
+    assert error.startswith("Line 3, column 8")
+    _data, error = parse_json('{\n  // NaN\n  "b": NaN\n}', allow_comments=True)
+    assert error.startswith("Line 3, column 8")
