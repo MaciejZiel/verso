@@ -57,6 +57,16 @@ def candidate_encodings():
     return result
 
 
+# Where GtkTextBuffer ends a line (pango_find_paragraph_boundary): LF, CR, CR LF and U+2029.
+_LINE_BREAK = re.compile("\r\n|[\n\r\u2029]")
+
+
+def buffer_lines(buffer):
+    """The buffer's lines without their line breaks, numbered as the buffer numbers them
+    (str.split("\\n") would miss a lone CR or a paragraph separator and shift every later line)."""
+    return _LINE_BREAK.split(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), True))
+
+
 def _rgba(spec):
     color = Gdk.RGBA()
     color.parse(spec)
@@ -947,7 +957,7 @@ class Document(Gtk.Box):
 
     def format_tables(self):
         buffer = self.buffer
-        lines = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), True).split("\n")
+        lines = buffer_lines(buffer)
         tables = mdedit.find_tables(lines)
         if not tables:
             self._toast(_("There is no table to format."))
