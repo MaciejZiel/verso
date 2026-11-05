@@ -152,10 +152,12 @@
   });
 
   // ---------- JSON tree ----------
-  // Nodes keep the file's key order: {o: [[key, node], …]} object, {a: [node, …]} array, {v: value} scalar.
+  // Nodes keep the file's key order: {o: [[key, node], …]} object, {a: [node, …]} array, {v: value} scalar,
+  // {n: "1.10"} a number as written in the file (a JS number would round it).
   function kindOf(node) {
     if (node.o) return "object";
     if (node.a) return "array";
+    if (node.n !== undefined) return "number";
     const value = node.v;
     if (value === null) return "null";
     return typeof value;
@@ -190,6 +192,7 @@
   }
 
   function scalarText(node) {
+    if (node.n !== undefined) return node.n;
     return typeof node.v === "string" ? node.v : String(node.v);
   }
 
@@ -217,12 +220,12 @@
       if (!node.a.length) return "[]";
       return "[\n" + node.a.map((v) => inner + treeToText(v, inner)).join(",\n") + "\n" + indent + "]";
     }
-    return JSON.stringify(node.v);
+    return node.n !== undefined ? node.n : JSON.stringify(node.v);
   }
 
   function scalar(node, query) {
     const kind = kindOf(node);
-    const text = kind === "string" ? JSON.stringify(node.v) : String(node.v);
+    const text = kind === "string" ? JSON.stringify(node.v) : scalarText(node);
     const cls = { string: "jstr", number: "jnum", boolean: "jbool", null: "jnull" }[kind] || "";
     const span = el("span", cls);
     span.append(withMarks(text, query));

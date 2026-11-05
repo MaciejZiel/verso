@@ -208,7 +208,7 @@ def jsonl_payload(text):
     records = []
     for number, line in lines[:JSONL_LIMIT]:
         try:
-            records.append(_loads(line))
+            records.append(_loads(line, literal_numbers=True))
         except json.JSONDecodeError as error:
             message = _json_error(error, line=number)
             return {"kind": "tree", "format": "jsonl", "error": _("Invalid {format}. {error}").format(format="JSON Lines", error=message)}
@@ -305,7 +305,12 @@ def _dump_json(value, step, indent):
 
 
 def to_tree(value):
-    """Data for the JS tree that keeps key order (JS objects put numeric-looking keys first)."""
+    """Data for the JS tree that keeps key order (JS objects put numeric-looking keys first).
+    Numbers a JS double would change (12345678901234567890123, 1.10) go as their text: {"n": "1.10"}."""
+    if isinstance(value, JsonNumber):
+        return {"n": value.text}
+    if isinstance(value, int) and not isinstance(value, bool) and abs(value) > 2**53:
+        return {"n": str(value)}
     if isinstance(value, dict):
         return {"o": [[key, to_tree(child)] for key, child in value.items()]}
     if isinstance(value, list):
@@ -448,8 +453,8 @@ def table_payload(text, name=""):
 
 def _parse_json_preview(text, name):
     if json_allows_comments(name):
-        return parse_json(text, allow_comments=True)
-    data, error = parse_json(text)
+        return parse_json(text, allow_comments=True, literal_numbers=True)
+    data, error = parse_json(text, literal_numbers=True)
     if error and len(text) < 200_000 and parse_json(text, allow_comments=True)[1] is None:
         # Valid JSONC: say why it is still an error here.
         error += " " + _("Comments and trailing commas are allowed only in .jsonc files.")
