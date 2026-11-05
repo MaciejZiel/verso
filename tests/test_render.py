@@ -310,3 +310,18 @@ def test_markdown_blocks_take_direction_from_their_text():
 def test_markdown_fence_with_blank_info_string():
     html, _, _ = render_markdown("``` \nx\n```\n")
     assert "<code>x\n</code>" in html
+
+
+def test_markdown_front_matter_alias_bomb_is_not_expanded():
+    lines = ["a0: &a0 [" + ", ".join(["x"] * 10) + "]"]
+    lines += [f"a{i}: &a{i} [" + ", ".join([f"*a{i - 1}"] * 10) + "]" for i in range(1, 9)]
+    html, _, _ = render_markdown("---\n" + "\n".join(lines) + "\n---\n# T\n")
+    assert len(html) < 10_000
+    assert '<pre class="front-matter"' in html
+
+
+def test_markdown_front_matter_table():
+    html, _, _ = render_markdown("---\ntitle: Notatki\ndate: 2024-01-02\ntags: [a, b]\n---\n# T\n")
+    assert "<th>title</th><td>Notatki</td>" in html
+    assert "<th>date</th><td>2024-01-02</td>" in html
+    assert "<th>tags</th><td>[&#x27;a&#x27;, &#x27;b&#x27;]</td>" in html
