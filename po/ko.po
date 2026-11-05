@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:36+0100\n"
+"POT-Creation-Date: 2026-11-05 20:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -351,7 +351,7 @@ msgstr "이전 탭"
 msgid "Editing"
 msgstr "편집"
 
-#: verso/app.py:261 verso/document.py:238
+#: verso/app.py:261 verso/document.py:239
 msgid "Find"
 msgstr "찾기"
 
@@ -399,61 +399,61 @@ msgstr "링크 삽입"
 msgid "Format Table"
 msgstr "표 서식 지정"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "The file has changed on disk."
 msgstr "디스크에서 파일이 바뀌었습니다."
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "_Reload"
 msgstr "다시 읽기(_R)"
 
-#: verso/document.py:247
+#: verso/document.py:248
 msgid "Previous Match (Shift+Enter)"
 msgstr "이전 일치 항목 (Shift+Enter)"
 
-#: verso/document.py:249
+#: verso/document.py:250
 msgid "Next Match (Enter)"
 msgstr "다음 일치 항목 (Enter)"
 
-#: verso/document.py:255
+#: verso/document.py:256
 msgid "Replace (Ctrl+H)"
 msgstr "바꾸기 (Ctrl+H)"
 
-#: verso/document.py:256 verso/document.py:257
+#: verso/document.py:257 verso/document.py:258
 msgid "Match Case"
 msgstr "대소문자 구분"
 
-#: verso/document.py:259
+#: verso/document.py:260
 msgid "Close Search (Esc)"
 msgstr "검색 닫기 (Esc)"
 
-#: verso/document.py:266
+#: verso/document.py:267
 msgid "Replace with"
 msgstr "바꿀 내용"
 
-#: verso/document.py:268
+#: verso/document.py:269
 msgid "Replace"
 msgstr "바꾸기"
 
-#: verso/document.py:270
+#: verso/document.py:271
 msgid "Replace All"
 msgstr "모두 바꾸기"
 
-#: verso/document.py:289
+#: verso/document.py:290
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "새 문서 {number}"
 
-#: verso/document.py:289 verso/window.py:350
+#: verso/document.py:290 verso/window.py:350
 msgid "New Document"
 msgstr "새 문서"
 
-#: verso/document.py:295
+#: verso/document.py:296
 msgid "Draft"
 msgstr "초안"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:357
+#: verso/document.py:361
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -461,16 +461,18 @@ msgstr ""
 "일부 문자를 올바르게 읽을 수 없습니다. 다른 인코딩으로 파일을 다시 열어 보십"
 "시오."
 
-#: verso/document.py:370
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:373
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "파일을 열 수 없습니다: {error}"
 
-#: verso/document.py:444
+#: verso/document.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "변경 사항을 버리고 다시 엽니까?"
 
-#: verso/document.py:445
+#: verso/document.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -479,65 +481,65 @@ msgstr ""
 "“{title}” 파일을 다른 인코딩으로 다시 열면 저장하지 않은 변경 사항이 디스크"
 "의 파일 내용으로 바뀝니다."
 
-#: verso/document.py:447 verso/window.py:463
+#: verso/document.py:452 verso/window.py:463
 msgid "_Cancel"
 msgstr "취소(_C)"
 
-#: verso/document.py:448
+#: verso/document.py:453
 msgid "_Discard and Reopen"
 msgstr "버리고 다시 열기(_D)"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:480
+#: verso/document.py:485
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "파일을 아직 불러오는 중입니다. 불러오기가 끝나면 다시 저장해 보십시오."
 
-#: verso/document.py:501
+#: verso/document.py:506
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "파일을 저장할 수 없습니다: {error}"
 
-#: verso/document.py:859
+#: verso/document.py:864
 msgid "Save the document first to paste images."
 msgstr "그림을 붙여 넣으려면 먼저 문서를 저장하십시오."
 
-#: verso/document.py:869
+#: verso/document.py:875
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
 
-#: verso/document.py:896 verso/document.py:913 verso/document.py:928
+#: verso/document.py:902 verso/document.py:919 verso/document.py:934
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "그림을 붙여 넣을 수 없습니다: {error}"
 
-#: verso/document.py:995
+#: verso/document.py:1001
 msgid "There is no table to format."
 msgstr "서식을 지정할 표가 없습니다."
 
-#: verso/document.py:1026
+#: verso/document.py:1032
 msgid "Formatting is available only for JSON files."
 msgstr "서식 지정은 JSON 파일에서만 사용할 수 있습니다."
 
-#: verso/document.py:1295
+#: verso/document.py:1301
 msgid "Page %N of %Q"
 msgstr "%Q쪽 중 %N쪽"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{total}개 중 {position}번째"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 msgid "No matches"
 msgstr "일치 항목 없음"
 
-#: verso/document.py:1563
+#: verso/document.py:1569
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "일치 항목 {count}개를 바꿨습니다"
 
-#: verso/document.py:1601
+#: verso/document.py:1607
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "저장하지 않은 변경 사항의 백업을 보관할 수 없습니다: {error}"
