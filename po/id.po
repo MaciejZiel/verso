@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:10+0100\n"
+"POT-Creation-Date: 2026-11-05 20:15+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -35,8 +35,8 @@ msgstr "Sunting dan pratinjau berkas Markdown, JSON, dan berkas teks lainnya"
 msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "teks;penyunting;editor;markdown;json;pratinjau;csv;yaml;catatan;"
 
-#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:239
-#: verso/window.py:87
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:254
+#: verso/window.py:88
 msgid "New Window"
 msgstr "Jendela Baru"
 
@@ -285,187 +285,187 @@ msgstr "Tampilan bawaan untuk berkas HTML dan SVG"
 msgid "Open a new window"
 msgstr "Buka jendela baru"
 
-#: verso/app.py:221
+#: verso/app.py:236
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "Zum: {percent}%"
 
-#: verso/app.py:231
+#: verso/app.py:246
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr ""
 "Penyunting teks dengan pratinjau langsung untuk Markdown, JSON, dan lainnya"
 
-#: verso/app.py:239
+#: verso/app.py:254
 msgid "Files"
 msgstr "Berkas"
 
-#: verso/app.py:239 verso/window.py:79
+#: verso/app.py:254 verso/window.py:80
 msgid "Open"
 msgstr "Buka"
 
-#: verso/app.py:239
+#: verso/app.py:254
 msgid "New Tab"
 msgstr "Tab Baru"
 
-#: verso/app.py:240 verso/window.py:88
+#: verso/app.py:255 verso/window.py:89
 msgid "Save"
 msgstr "Simpan"
 
-#: verso/app.py:240 verso/window.py:348
+#: verso/app.py:255 verso/window.py:349
 msgid "Save As"
 msgstr "Simpan Sebagai"
 
-#: verso/app.py:240
+#: verso/app.py:255
 msgid "Print"
 msgstr "Cetak"
 
-#: verso/app.py:241
+#: verso/app.py:256
 msgid "Close Tab"
 msgstr "Tutup Tab"
 
-#: verso/app.py:242
+#: verso/app.py:257
 msgid "View"
 msgstr "Tampilan"
 
-#: verso/app.py:242
+#: verso/app.py:257
 msgid "Switch Between Edit and Preview"
 msgstr "Beralih Antara Sunting dan Pratinjau"
 
-#: verso/app.py:242 verso/window.py:104
+#: verso/app.py:257 verso/window.py:105
 msgid "Show Outline"
 msgstr "Tampilkan Kerangka"
 
-#: verso/app.py:242 verso/window.py:101
+#: verso/app.py:257 verso/window.py:102
 msgid "Focus Mode"
 msgstr "Mode Fokus"
 
-#: verso/app.py:243
+#: verso/app.py:258
 msgid "Zoom In"
 msgstr "Perbesar"
 
-#: verso/app.py:244
+#: verso/app.py:259
 msgid "Zoom Out"
 msgstr "Perkecil"
 
-#: verso/app.py:244
+#: verso/app.py:259
 msgid "Reset Zoom"
 msgstr "Kembalikan Zum"
 
-#: verso/app.py:245
+#: verso/app.py:260
 msgid "Next Tab"
 msgstr "Tab Berikutnya"
 
-#: verso/app.py:245
+#: verso/app.py:260
 msgid "Previous Tab"
 msgstr "Tab Sebelumnya"
 
-#: verso/app.py:246 verso/preferences.py:112
+#: verso/app.py:261 verso/preferences.py:112
 msgid "Editing"
 msgstr "Penyuntingan"
 
-#: verso/app.py:246 verso/document.py:219
+#: verso/app.py:261 verso/document.py:232
 msgid "Find"
 msgstr "Cari"
 
-#: verso/app.py:246
+#: verso/app.py:261
 msgid "Find and Replace"
 msgstr "Cari dan Ganti"
 
-#: verso/app.py:246
+#: verso/app.py:261
 msgid "Go to Line"
 msgstr "Pergi ke Baris"
 
-#: verso/app.py:247
+#: verso/app.py:262
 msgid "Format JSON"
 msgstr "Format JSON"
 
-#: verso/app.py:247
+#: verso/app.py:262
 msgid "Undo"
 msgstr "Tak Jadi"
 
-#: verso/app.py:247
+#: verso/app.py:262
 msgid "Redo"
 msgstr "Jadi Lagi"
 
-#: verso/app.py:248 verso/preferences.py:146
+#: verso/app.py:263 verso/preferences.py:146
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:248
+#: verso/app.py:263
 msgid "Bold"
 msgstr "Tebal"
 
-#: verso/app.py:248
+#: verso/app.py:263
 msgid "Italic"
 msgstr "Miring"
 
-#: verso/app.py:248
+#: verso/app.py:263
 msgid "Code"
 msgstr "Kode"
 
-#: verso/app.py:249
+#: verso/app.py:264
 msgid "Insert Link"
 msgstr "Sisipkan Tautan"
 
-#: verso/app.py:249
+#: verso/app.py:264
 msgid "Format Table"
 msgstr "Format Tabel"
 
-#: verso/document.py:147
+#: verso/document.py:160
 msgid "The file has changed on disk."
 msgstr "Berkas telah berubah pada diska."
 
-#: verso/document.py:147
+#: verso/document.py:160
 msgid "_Reload"
 msgstr "_Muat Ulang"
 
-#: verso/document.py:228
+#: verso/document.py:241
 msgid "Previous Match (Shift+Enter)"
 msgstr "Kecocokan Sebelumnya (Shift+Enter)"
 
-#: verso/document.py:230
+#: verso/document.py:243
 msgid "Next Match (Enter)"
 msgstr "Kecocokan Berikutnya (Enter)"
 
-#: verso/document.py:236
+#: verso/document.py:249
 msgid "Replace (Ctrl+H)"
 msgstr "Ganti (Ctrl+H)"
 
-#: verso/document.py:237 verso/document.py:238
+#: verso/document.py:250 verso/document.py:251
 msgid "Match Case"
 msgstr "Cocokkan Huruf Besar/Kecil"
 
-#: verso/document.py:240
+#: verso/document.py:253
 msgid "Close Search (Esc)"
 msgstr "Tutup Pencarian (Esc)"
 
-#: verso/document.py:247
+#: verso/document.py:260
 msgid "Replace with"
 msgstr "Ganti dengan"
 
-#: verso/document.py:249
+#: verso/document.py:262
 msgid "Replace"
 msgstr "Ganti"
 
-#: verso/document.py:251
+#: verso/document.py:264
 msgid "Replace All"
 msgstr "Ganti Semua"
 
-#: verso/document.py:270
+#: verso/document.py:283
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Dokumen Baru {number}"
 
-#: verso/document.py:270 verso/window.py:349
+#: verso/document.py:283 verso/window.py:350
 msgid "New Document"
 msgstr "Dokumen Baru"
 
-#: verso/document.py:276
+#: verso/document.py:289
 msgid "Draft"
 msgstr "Draf"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:311
+#: verso/document.py:354
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -473,16 +473,16 @@ msgstr ""
 "Beberapa karakter tidak dapat dibaca dengan benar. Coba buka ulang berkas "
 "dengan enkoding lain."
 
-#: verso/document.py:319
+#: verso/document.py:364
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Tidak dapat membuka berkas: {error}"
 
-#: verso/document.py:376
+#: verso/document.py:433
 msgid "Discard Changes and Reopen?"
 msgstr "Buang Perubahan dan Buka Ulang?"
 
-#: verso/document.py:377
+#: verso/document.py:434
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -491,56 +491,61 @@ msgstr ""
 "Membuka ulang “{title}” dengan enkoding lain akan mengganti perubahan Anda "
 "yang belum disimpan dengan berkas pada diska."
 
-#: verso/document.py:379 verso/window.py:454
+#: verso/document.py:436 verso/window.py:462
 msgid "_Cancel"
 msgstr "_Batal"
 
-#: verso/document.py:380
+#: verso/document.py:437
 msgid "_Discard and Reopen"
 msgstr "_Buang dan Buka Ulang"
 
-#: verso/document.py:427
+#. The buffer holds only part of the file: writing it would cut the file short.
+#: verso/document.py:469
+msgid "The file is still loading. Try saving again when it has loaded."
+msgstr ""
+
+#: verso/document.py:490
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Tidak dapat menyimpan berkas: {error}"
 
-#: verso/document.py:774
+#: verso/document.py:845
 msgid "Save the document first to paste images."
 msgstr "Simpan dokumen terlebih dahulu untuk menempelkan gambar."
 
-#: verso/document.py:801 verso/document.py:818 verso/document.py:833
+#: verso/document.py:872 verso/document.py:889 verso/document.py:904
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Tidak dapat menempelkan gambar: {error}"
 
-#: verso/document.py:898
+#: verso/document.py:971
 msgid "There is no table to format."
 msgstr "Tidak ada tabel untuk diformat."
 
-#: verso/document.py:929
+#: verso/document.py:1002
 msgid "Formatting is available only for JSON files."
 msgstr "Pemformatan hanya tersedia untuk berkas JSON."
 
-#: verso/document.py:1198
+#: verso/document.py:1271
 msgid "Page %N of %Q"
 msgstr "Halaman %N dari %Q"
 
-#: verso/document.py:1451
+#: verso/document.py:1524
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} dari {total}"
 
-#: verso/document.py:1451
+#: verso/document.py:1524
 msgid "No matches"
 msgstr "Tidak ada kecocokan"
 
-#: verso/document.py:1464
+#: verso/document.py:1539
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "Mengganti {count} kecocokan"
 
-#: verso/document.py:1500
+#: verso/document.py:1577
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Tidak dapat menyimpan cadangan perubahan yang belum disimpan: {error}"
@@ -665,148 +670,148 @@ msgstr "Tidak dapat menyimpan berkas: {error}"
 msgid "New Tab (Ctrl+T)"
 msgstr "Tab Baru (Ctrl+T)"
 
-#: verso/window.py:56
+#: verso/window.py:57
 msgid "Search Recent Documents"
 msgstr "Cari Dokumen Terkini"
 
-#: verso/window.py:60
+#: verso/window.py:61
 msgid "No Recent Documents"
 msgstr "Tidak Ada Dokumen Terkini"
 
-#: verso/window.py:66
+#: verso/window.py:67
 msgid "Browse Files…"
 msgstr "Ramban Berkas…"
 
-#: verso/window.py:76
+#: verso/window.py:77
 msgid "Open a File (Ctrl+O)"
 msgstr "Buka Berkas (Ctrl+O)"
 
-#: verso/window.py:89
+#: verso/window.py:90
 msgid "Save As…"
 msgstr "Simpan Sebagai…"
 
-#: verso/window.py:90
+#: verso/window.py:91
 msgid "Print…"
 msgstr "Cetak…"
 
-#: verso/window.py:91
+#: verso/window.py:92
 msgid "Export as PDF…"
 msgstr "Ekspor sebagai PDF…"
 
-#: verso/window.py:92
+#: verso/window.py:93
 msgid "Export as HTML…"
 msgstr "Ekspor sebagai HTML…"
 
-#: verso/window.py:95
+#: verso/window.py:96
 msgid "Find…"
 msgstr "Cari…"
 
-#: verso/window.py:96
+#: verso/window.py:97
 msgid "Find and Replace…"
 msgstr "Cari dan Ganti…"
 
-#: verso/window.py:97
+#: verso/window.py:98
 msgid "Go to Line…"
 msgstr "Pergi ke Baris…"
 
-#: verso/window.py:98
+#: verso/window.py:99
 msgid "Format"
 msgstr "Format"
 
-#: verso/window.py:102 verso/preferences.py:115
+#: verso/window.py:103 verso/preferences.py:115
 msgid "Check Spelling"
 msgstr "Periksa Ejaan"
 
-#: verso/window.py:103 verso/preferences.py:114
+#: verso/window.py:104 verso/preferences.py:114
 msgid "Wrap Lines"
 msgstr "Lipat Baris"
 
-#: verso/window.py:107 verso/preferences.py:26
+#: verso/window.py:108 verso/preferences.py:26
 msgid "Preferences"
 msgstr "Preferensi"
 
-#: verso/window.py:108
+#: verso/window.py:109
 msgid "Keyboard Shortcuts"
 msgstr "Pintasan Papan Ketik"
 
-#: verso/window.py:109
+#: verso/window.py:110
 msgid "About Verso"
 msgstr "Tentang Verso"
 
-#: verso/window.py:111
+#: verso/window.py:112
 msgid "Main Menu"
 msgstr "Menu Utama"
 
-#: verso/window.py:116 verso/preferences.py:48
+#: verso/window.py:117 verso/preferences.py:48
 msgid "Edit"
 msgstr "Sunting"
 
-#: verso/window.py:116
+#: verso/window.py:117
 msgid "Edit and Preview Side by Side"
 msgstr "Sunting dan Pratinjau Berdampingan"
 
-#: verso/window.py:116 verso/preferences.py:48 verso/preferences.py:133
+#: verso/window.py:117 verso/preferences.py:48 verso/preferences.py:133
 msgid "Preview"
 msgstr "Pratinjau"
 
-#: verso/window.py:117
+#: verso/window.py:118
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (Ctrl+E untuk beralih)"
 
-#: verso/window.py:203
+#: verso/window.py:204
 msgid "Focus mode. Press F11 to leave it."
 msgstr "Mode fokus. Tekan F11 untuk keluar."
 
-#: verso/window.py:269
+#: verso/window.py:270
 msgid "Open File"
 msgstr "Buka Berkas"
 
-#: verso/window.py:271
+#: verso/window.py:272
 msgid "Text Files"
 msgstr "Berkas Teks"
 
-#: verso/window.py:276
+#: verso/window.py:277
 msgid "All Files"
 msgstr "Semua Berkas"
 
-#: verso/window.py:298
+#: verso/window.py:299
 msgid "Export as PDF"
 msgstr "Ekspor sebagai PDF"
 
-#: verso/window.py:312 verso/window.py:333
+#: verso/window.py:313 verso/window.py:334
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "Disimpan sebagai {name}"
 
-#: verso/window.py:312
+#: verso/window.py:313
 msgid "Could not export the PDF"
 msgstr "Tidak dapat mengekspor PDF"
 
-#: verso/window.py:321
+#: verso/window.py:322
 msgid "Export as HTML"
 msgstr "Ekspor sebagai HTML"
 
-#: verso/window.py:333
+#: verso/window.py:334
 msgid "Could not export the HTML file"
 msgstr "Tidak dapat mengekspor berkas HTML"
 
-#: verso/window.py:451
+#: verso/window.py:459
 msgid "Save Changes?"
 msgstr "Simpan Perubahan?"
 
-#: verso/window.py:452
+#: verso/window.py:460
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr ""
 "Perubahan pada “{title}” yang belum disimpan akan hilang jika Anda tidak "
 "menyimpannya."
 
-#: verso/window.py:455
+#: verso/window.py:463
 msgid "_Discard"
 msgstr "_Buang"
 
-#: verso/window.py:456
+#: verso/window.py:464
 msgid "_Save"
 msgstr "_Simpan"
 
