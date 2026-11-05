@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:50+0100\n"
+"POT-Creation-Date: 2026-11-05 19:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (traditional)\n"
@@ -838,7 +838,7 @@ msgstr "邊界位置"
 msgid "Behavior"
 msgstr "行為"
 
-#: verso/preferences.py:106 verso/statusbar.py:57
+#: verso/preferences.py:106 verso/statusbar.py:96
 msgid "Indentation"
 msgstr "縮排"
 
@@ -878,7 +878,7 @@ msgstr "重新開啟上次的文件"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136
+#: verso/preferences.py:136 verso/statusbar.py:205
 msgid "Document"
 msgstr "文件"
 
@@ -930,100 +930,147 @@ msgstr "同步捲動"
 msgid "The preview follows the editor and the other way round"
 msgstr "預覽會跟隨編輯器，反之亦然"
 
-#: verso/statusbar.py:22
+#: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
 msgstr "Unix 與 macOS (LF)"
 
-#: verso/statusbar.py:23
+#: verso/statusbar.py:26
 msgid "Windows (CRLF)"
 msgstr "Windows (CRLF)"
 
-#: verso/statusbar.py:24
+#: verso/statusbar.py:27
 msgid "Classic Mac OS (CR)"
 msgstr "傳統 Mac OS (CR)"
 
-#: verso/statusbar.py:52
+#: verso/statusbar.py:67
+msgid "< 1 min"
+msgstr ""
+
+#: verso/statusbar.py:67
+#, python-brace-format
+msgid "{minutes} min"
+msgstr ""
+
+#: verso/statusbar.py:86 verso/statusbar.py:190
+msgid "Document Statistics"
+msgstr ""
+
+#: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
 msgstr "前往行（Ctrl+L）"
 
-#: verso/statusbar.py:54
+#: verso/statusbar.py:93
 msgid "Syntax Highlighting"
 msgstr "語法突顯"
 
-#: verso/statusbar.py:59
+#: verso/statusbar.py:98
 msgid "Encoding"
 msgstr "編碼"
 
-#: verso/statusbar.py:61
+#: verso/statusbar.py:100
 msgid "Line Endings"
 msgstr "行尾字元"
 
-#: verso/statusbar.py:81 verso/statusbar.py:196 verso/statusbar.py:198
+#: verso/statusbar.py:120 verso/statusbar.py:296 verso/statusbar.py:298
 msgid "Plain Text"
 msgstr "純文字"
 
-#: verso/statusbar.py:84
+#: verso/statusbar.py:123
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "空格：{width}"
 
-#: verso/statusbar.py:86
+#: verso/statusbar.py:125
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "定位寬度：{width}"
 
-#: verso/statusbar.py:99
+#: verso/statusbar.py:138
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "第 {line} 行，第 {column} 欄"
 
-#: verso/statusbar.py:128
+#: verso/statusbar.py:171
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "已選取 {count} 個字詞"
 
-#: verso/statusbar.py:129
+#: verso/statusbar.py:172
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} 個字元"
 
-#: verso/statusbar.py:132
+#: verso/statusbar.py:176
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} 個字詞"
 
-#: verso/statusbar.py:144
+#: verso/statusbar.py:205
+msgid "Selection"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Words"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters without spaces"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Lines"
+msgstr "自動換行"
+
+#: verso/statusbar.py:224
+msgid "Paragraphs"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Sentences"
+msgstr "偏好設定"
+
+#: verso/statusbar.py:224
+msgid "Reading time"
+msgstr ""
+
+#: verso/statusbar.py:244
 msgid "Line or line:column"
 msgstr "行或行:欄"
 
-#: verso/statusbar.py:148
+#: verso/statusbar.py:248
 msgid "Go"
 msgstr "前往"
 
-#: verso/statusbar.py:189
+#: verso/statusbar.py:289
 msgid "Search Languages"
 msgstr "搜尋語言"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:329
 msgid "Spaces"
 msgstr "空格"
 
-#: verso/statusbar.py:230
+#: verso/statusbar.py:330
 msgid "Tabs"
 msgstr "定位字元"
 
-#: verso/statusbar.py:233
+#: verso/statusbar.py:333
 msgid "Width"
 msgstr "寬度"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Save With Encoding"
 msgstr "以指定編碼儲存"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Reopen With Encoding"
 msgstr "以指定編碼重新開啟"
 

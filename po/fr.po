@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:50+0100\n"
+"POT-Creation-Date: 2026-11-05 19:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: French\n"
@@ -868,7 +868,7 @@ msgstr "Position de la marge"
 msgid "Behavior"
 msgstr "Comportement"
 
-#: verso/preferences.py:106 verso/statusbar.py:57
+#: verso/preferences.py:106 verso/statusbar.py:96
 msgid "Indentation"
 msgstr "Indentation"
 
@@ -908,7 +908,7 @@ msgstr "Rouvrir les documents de la dernière fois"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136
+#: verso/preferences.py:136 verso/statusbar.py:205
 msgid "Document"
 msgstr "Document"
 
@@ -960,103 +960,150 @@ msgstr "Défilement synchronisé"
 msgid "The preview follows the editor and the other way round"
 msgstr "L’aperçu suit l’éditeur et inversement"
 
-#: verso/statusbar.py:22
+#: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
 msgstr "Unix et macOS (LF)"
 
-#: verso/statusbar.py:23
+#: verso/statusbar.py:26
 msgid "Windows (CRLF)"
 msgstr "Windows (CRLF)"
 
-#: verso/statusbar.py:24
+#: verso/statusbar.py:27
 msgid "Classic Mac OS (CR)"
 msgstr "Mac OS classique (CR)"
 
-#: verso/statusbar.py:52
+#: verso/statusbar.py:67
+msgid "< 1 min"
+msgstr ""
+
+#: verso/statusbar.py:67
+#, python-brace-format
+msgid "{minutes} min"
+msgstr ""
+
+#: verso/statusbar.py:86 verso/statusbar.py:190
+msgid "Document Statistics"
+msgstr ""
+
+#: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
 msgstr "Aller à la ligne (Ctrl+L)"
 
-#: verso/statusbar.py:54
+#: verso/statusbar.py:93
 msgid "Syntax Highlighting"
 msgstr "Coloration syntaxique"
 
-#: verso/statusbar.py:59
+#: verso/statusbar.py:98
 msgid "Encoding"
 msgstr "Encodage"
 
-#: verso/statusbar.py:61
+#: verso/statusbar.py:100
 msgid "Line Endings"
 msgstr "Fins de ligne"
 
-#: verso/statusbar.py:81 verso/statusbar.py:196 verso/statusbar.py:198
+#: verso/statusbar.py:120 verso/statusbar.py:296 verso/statusbar.py:298
 msgid "Plain Text"
 msgstr "Texte brut"
 
-#: verso/statusbar.py:84
+#: verso/statusbar.py:123
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "Espaces : {width}"
 
-#: verso/statusbar.py:86
+#: verso/statusbar.py:125
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "Largeur des tabulations : {width}"
 
-#: verso/statusbar.py:99
+#: verso/statusbar.py:138
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Ligne {line}, col. {column}"
 
-#: verso/statusbar.py:128
+#: verso/statusbar.py:171
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "{count} mot sélectionné"
 msgstr[1] "{count} mots sélectionnés"
 
-#: verso/statusbar.py:129
+#: verso/statusbar.py:172
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} caractère"
 msgstr[1] "{count} caractères"
 
-#: verso/statusbar.py:132
+#: verso/statusbar.py:176
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} mot"
 msgstr[1] "{count} mots"
 
-#: verso/statusbar.py:144
+#: verso/statusbar.py:205
+msgid "Selection"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Words"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters"
+msgstr ""
+
+#: verso/statusbar.py:223
+msgid "Characters without spaces"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Lines"
+msgstr "Retour à la ligne automatique"
+
+#: verso/statusbar.py:224
+msgid "Paragraphs"
+msgstr ""
+
+#: verso/statusbar.py:224
+#, fuzzy
+msgid "Sentences"
+msgstr "Préférences"
+
+#: verso/statusbar.py:224
+msgid "Reading time"
+msgstr ""
+
+#: verso/statusbar.py:244
 msgid "Line or line:column"
 msgstr "Ligne ou ligne:colonne"
 
-#: verso/statusbar.py:148
+#: verso/statusbar.py:248
 msgid "Go"
 msgstr "Aller"
 
-#: verso/statusbar.py:189
+#: verso/statusbar.py:289
 msgid "Search Languages"
 msgstr "Rechercher des langages"
 
-#: verso/statusbar.py:229
+#: verso/statusbar.py:329
 msgid "Spaces"
 msgstr "Espaces"
 
-#: verso/statusbar.py:230
+#: verso/statusbar.py:330
 msgid "Tabs"
 msgstr "Tabulations"
 
-#: verso/statusbar.py:233
+#: verso/statusbar.py:333
 msgid "Width"
 msgstr "Largeur"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Save With Encoding"
 msgstr "Enregistrer avec l’encodage"
 
-#: verso/statusbar.py:274
+#: verso/statusbar.py:374
 msgid "Reopen With Encoding"
 msgstr "Rouvrir avec l’encodage"
 
