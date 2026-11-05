@@ -120,7 +120,8 @@ def _line_attr(token):
 
 def _render_fence(self, tokens, idx, options, env):
     token = tokens[idx]
-    lang = (token.info or "").strip().split()[0] if token.info else ""
+    words = (token.info or "").split()
+    lang = words[0] if words else ""  # "``` " has an info string of spaces only
     code = token.content
     if lang.lower() == "mermaid":
         return f'<div class="mermaid-diagram"{_line_attr(token)}><pre class="mermaid">{html.escape(code)}</pre></div>\n'
