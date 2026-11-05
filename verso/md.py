@@ -32,6 +32,9 @@ _FRONT_MATTER = re.compile(r"\A---[ \t]*\n(.*?)\n(?:---|\.\.\.)[ \t]*(?:\n|\Z)",
 _TASK = re.compile(r"^\[([ xX])\]\s")
 _FOOTNOTE_ID = re.compile(r"fn(ref)?\d+(:\d+)?")  # ids the footnote plugin gives its links and notes
 _FORMATTER = HtmlFormatter(nowrap=True)
+# Ids of the preview page itself (preview.js, preview.css, the HTML export): a heading "## TOC" must not
+# take id="toc", or the page would find the heading instead of its contents panel.
+_PAGE_IDS = {"root", "layout", "content", "toc", "json-bar", "json-search", "json-count", "json-raw", "json-tree"}
 
 
 # ---------- math ----------
@@ -107,7 +110,7 @@ def _slug(text, used):
     text = unicodedata.normalize("NFKC", text).strip().lower()
     slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-") or "section"
     candidate, n = slug, 1
-    while candidate in used or _FOOTNOTE_ID.fullmatch(candidate):
+    while candidate in used or candidate in _PAGE_IDS or _FOOTNOTE_ID.fullmatch(candidate):
         candidate = f"{slug}-{n}"
         n += 1
     used.add(candidate)
