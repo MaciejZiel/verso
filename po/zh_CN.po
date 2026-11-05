@@ -482,7 +482,7 @@ msgstr "放弃并重新打开(_D)"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "文件仍在加载。加载完成后请再次保存。"
 
 #: verso/document.py:490
 #, python-brace-format
@@ -537,11 +537,11 @@ msgstr "第 {line} 行，第 {column} 列：{message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "数据嵌套层级过深。"
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN 和 Infinity 不是有效的 JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -562,14 +562,14 @@ msgstr "显示前 {shown} 行，共 {total} 行"
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "第 {line} 行：节 [{name}] 与上方的某个键同名。"
 
 #: verso/render.py:286
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
-msgstr ""
+msgstr "键 {key} 在同一对象中出现了两次；格式化后只会保留最后一个值。"
 
 #: verso/render.py:289
 #, python-brace-format
@@ -640,9 +640,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "注释和尾随逗号仅允许在 .jsonc 文件中使用。"
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "无法保存文件：{error}"
+msgstr "无法生成预览：{error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -973,16 +973,16 @@ msgstr "经典 Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 分钟"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} 分钟"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "文档统计"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1039,37 +1039,35 @@ msgstr[0] "{count} 个词"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "选区"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "词数"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "字符数"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "字符数（不含空格）"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "自动换行"
+msgstr "行数"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "段落数"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "首选项"
+msgstr "句数"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "阅读时间"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

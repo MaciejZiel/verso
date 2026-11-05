@@ -497,7 +497,7 @@ msgstr "_Zahodit a znovu otevřít"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "Soubor se stále načítá. Zkuste jej uložit znovu, až se načte."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -554,11 +554,11 @@ msgstr "Řádek {line}, sloupec {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Data jsou vnořena příliš hluboko."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN a Infinity nejsou platný JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -579,7 +579,7 @@ msgstr "Zobrazeno prvních {shown} z {total} řádků"
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "Řádek {line}: sekce [{name}] má název klíče uvedeného výše."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -587,6 +587,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"Klíč {key} se v jednom objektu vyskytuje dvakrát; formátování by zachovalo "
+"jen poslední hodnotu."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -659,9 +661,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Komentáře a koncové čárky jsou povoleny pouze v souborech .jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Soubor nelze uložit: {error}"
+msgstr "Náhled nelze vytvořit: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -992,16 +994,16 @@ msgstr "Klasický Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 min"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} min"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Statistiky dokumentu"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1064,37 +1066,35 @@ msgstr[2] "{count} slov"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Výběr"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Slova"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Znaky"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Znaky bez mezer"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Zalamovat řádky"
+msgstr "Řádky"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Odstavce"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Předvolby"
+msgstr "Věty"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Doba čtení"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

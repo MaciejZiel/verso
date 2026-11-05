@@ -488,7 +488,7 @@ msgstr "त्यागें और फिर से खोलें (_D)"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से सहेजकर देखें।"
 
 #: verso/document.py:490
 #, python-brace-format
@@ -544,11 +544,11 @@ msgstr "पंक्ति {line}, स्तंभ {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "डेटा बहुत गहराई तक नेस्टेड है।"
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN और Infinity मान्य JSON नहीं हैं"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -569,14 +569,14 @@ msgstr "{total} में से पहली {shown} पंक्तिया�
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "पंक्ति {line}: अनुभाग [{name}] का नाम ऊपर दी गई किसी कुंजी के नाम जैसा है।"
 
 #: verso/render.py:286
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
-msgstr ""
+msgstr "कुंजी {key} एक ही ऑब्जेक्ट में दो बार आती है; फ़ॉर्मैट करने पर केवल अंतिम मान बचेगा।"
 
 #: verso/render.py:289
 #, python-brace-format
@@ -647,9 +647,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "टिप्पणियों और अंत के अल्पविरामों की अनुमति केवल .jsonc फ़ाइलों में है।"
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
+msgstr "पूर्वावलोकन नहीं बनाया जा सका: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -980,16 +980,16 @@ msgstr "क्लासिक Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 मिनट"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} मिनट"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "दस्तावेज़ आँकड़े"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1049,37 +1049,35 @@ msgstr[1] "{count} शब्द"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "चयन"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "शब्द"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "वर्ण"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "रिक्त स्थान के बिना वर्ण"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "पंक्तियाँ लपेटें"
+msgstr "पंक्तियाँ"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "अनुच्छेद"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "वरीयताएँ"
+msgstr "वाक्य"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "पढ़ने का समय"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

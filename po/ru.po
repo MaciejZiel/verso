@@ -503,7 +503,7 @@ msgstr "_Сбросить и открыть повторно"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "Файл ещё загружается. Попробуйте сохранить снова, когда он загрузится."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -560,11 +560,11 @@ msgstr "Строка {line}, столбец {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Слишком глубокая вложенность данных."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN и Infinity не являются допустимым JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -585,7 +585,7 @@ msgstr "Показаны первые {shown} из {total} строк"
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "Строка {line}: раздел [{name}] называется так же, как ключ выше."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -593,6 +593,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"Ключ {key} встречается в одном объекте дважды; при форматировании сохранится "
+"только последнее значение."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -665,9 +667,9 @@ msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Комментарии и завершающие запятые допускаются только в файлах .jsonc."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Не удалось сохранить файл: {error}"
+msgstr "Не удалось создать предпросмотр: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -999,16 +1001,16 @@ msgstr "Классическая Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 мин"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} мин"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Статистика документа"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1071,37 +1073,35 @@ msgstr[2] "{count} слов"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Выделение"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Слова"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Символы"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Символы без пробелов"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Перенос строк"
+msgstr "Строки"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Абзацы"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Параметры"
+msgstr "Предложения"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Время чтения"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"

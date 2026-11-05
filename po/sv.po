@@ -503,7 +503,7 @@ msgstr "_Förkasta och öppna igen"
 #. The buffer holds only part of the file: writing it would cut the file short.
 #: verso/document.py:469
 msgid "The file is still loading. Try saving again when it has loaded."
-msgstr ""
+msgstr "Filen läses fortfarande in. Försök spara igen när den har lästs in."
 
 #: verso/document.py:490
 #, python-brace-format
@@ -559,11 +559,11 @@ msgstr "Rad {line}, kolumn {column}: {message}"
 
 #: verso/render.py:77
 msgid "The data is nested too deeply."
-msgstr ""
+msgstr "Datan är nästlad för djupt."
 
 #: verso/render.py:134
 msgid "NaN and Infinity are not valid JSON"
-msgstr ""
+msgstr "NaN och Infinity är inte giltig JSON"
 
 #: verso/render.py:214 verso/render.py:256
 #, python-brace-format
@@ -584,7 +584,7 @@ msgstr "Visar de första {shown} av {total} raderna"
 #: verso/render.py:251
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
-msgstr ""
+msgstr "Rad {line}: avsnittet [{name}] har samma namn som en nyckel ovanför."
 
 #: verso/render.py:286
 #, python-brace-format
@@ -592,6 +592,8 @@ msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr ""
+"Nyckeln {key} förekommer två gånger i samma objekt; formateringen skulle "
+"bara behålla det sista värdet."
 
 #: verso/render.py:289
 #, python-brace-format
@@ -665,9 +667,9 @@ msgstr ""
 "Kommentarer och avslutande kommatecken är endast tillåtna i .jsonc-filer."
 
 #: verso/render.py:487
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not make the preview: {error}"
-msgstr "Kunde inte spara filen: {error}"
+msgstr "Kunde inte skapa förhandsgranskningen: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -998,16 +1000,16 @@ msgstr "Klassiskt Mac OS (CR)"
 
 #: verso/statusbar.py:67
 msgid "< 1 min"
-msgstr ""
+msgstr "< 1 min"
 
 #: verso/statusbar.py:67
 #, python-brace-format
 msgid "{minutes} min"
-msgstr ""
+msgstr "{minutes} min"
 
 #: verso/statusbar.py:86 verso/statusbar.py:190
 msgid "Document Statistics"
-msgstr ""
+msgstr "Dokumentstatistik"
 
 #: verso/statusbar.py:91
 msgid "Go to Line (Ctrl+L)"
@@ -1067,37 +1069,35 @@ msgstr[1] "{count} ord"
 
 #: verso/statusbar.py:205
 msgid "Selection"
-msgstr ""
+msgstr "Markering"
 
 #: verso/statusbar.py:223
 msgid "Words"
-msgstr ""
+msgstr "Ord"
 
 #: verso/statusbar.py:223
 msgid "Characters"
-msgstr ""
+msgstr "Tecken"
 
 #: verso/statusbar.py:223
 msgid "Characters without spaces"
-msgstr ""
+msgstr "Tecken utan blanksteg"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Lines"
-msgstr "Radbrytning"
+msgstr "Rader"
 
 #: verso/statusbar.py:224
 msgid "Paragraphs"
-msgstr ""
+msgstr "Stycken"
 
 #: verso/statusbar.py:224
-#, fuzzy
 msgid "Sentences"
-msgstr "Inställningar"
+msgstr "Meningar"
 
 #: verso/statusbar.py:224
 msgid "Reading time"
-msgstr ""
+msgstr "Lästid"
 
 #: verso/statusbar.py:244
 msgid "Line or line:column"
