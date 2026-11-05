@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:36+0100\n"
+"POT-Creation-Date: 2026-11-05 20:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -350,7 +350,7 @@ msgstr "पिछला टैब"
 msgid "Editing"
 msgstr "संपादन"
 
-#: verso/app.py:261 verso/document.py:238
+#: verso/app.py:261 verso/document.py:239
 msgid "Find"
 msgstr "ढूँढें"
 
@@ -398,77 +398,79 @@ msgstr "लिंक डालें"
 msgid "Format Table"
 msgstr "तालिका फ़ॉर्मैट करें"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "The file has changed on disk."
 msgstr "डिस्क पर फ़ाइल बदल गई है।"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "_Reload"
 msgstr "फिर से लोड करें (_R)"
 
-#: verso/document.py:247
+#: verso/document.py:248
 msgid "Previous Match (Shift+Enter)"
 msgstr "पिछला मिलान (Shift+Enter)"
 
-#: verso/document.py:249
+#: verso/document.py:250
 msgid "Next Match (Enter)"
 msgstr "अगला मिलान (Enter)"
 
-#: verso/document.py:255
+#: verso/document.py:256
 msgid "Replace (Ctrl+H)"
 msgstr "बदलें (Ctrl+H)"
 
-#: verso/document.py:256 verso/document.py:257
+#: verso/document.py:257 verso/document.py:258
 msgid "Match Case"
 msgstr "अक्षर का आकार मिलाएँ"
 
-#: verso/document.py:259
+#: verso/document.py:260
 msgid "Close Search (Esc)"
 msgstr "खोज बंद करें (Esc)"
 
-#: verso/document.py:266
+#: verso/document.py:267
 msgid "Replace with"
 msgstr "इससे बदलें"
 
-#: verso/document.py:268
+#: verso/document.py:269
 msgid "Replace"
 msgstr "बदलें"
 
-#: verso/document.py:270
+#: verso/document.py:271
 msgid "Replace All"
 msgstr "सभी बदलें"
 
-#: verso/document.py:289
+#: verso/document.py:290
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "नया दस्तावेज़ {number}"
 
-#: verso/document.py:289 verso/window.py:350
+#: verso/document.py:290 verso/window.py:350
 msgid "New Document"
 msgstr "नया दस्तावेज़"
 
-#: verso/document.py:295
+#: verso/document.py:296
 msgid "Draft"
 msgstr "मसौदा"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:357
+#: verso/document.py:361
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
 msgstr ""
 "कुछ वर्ण सही ढंग से नहीं पढ़े जा सके। फ़ाइल को किसी अन्य एन्कोडिंग के साथ फिर से खोलकर देखें।"
 
-#: verso/document.py:370
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:373
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
 
-#: verso/document.py:444
+#: verso/document.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "बदलाव त्यागकर फिर से खोलें?"
 
-#: verso/document.py:445
+#: verso/document.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -477,66 +479,66 @@ msgstr ""
 "“{title}” को किसी अन्य एन्कोडिंग के साथ फिर से खोलने पर आपके सहेजे न गए बदलाव डिस्क पर "
 "मौजूद फ़ाइल से बदल जाएँगे।"
 
-#: verso/document.py:447 verso/window.py:463
+#: verso/document.py:452 verso/window.py:463
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: verso/document.py:448
+#: verso/document.py:453
 msgid "_Discard and Reopen"
 msgstr "त्यागें और फिर से खोलें (_D)"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:480
+#: verso/document.py:485
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से सहेजकर देखें।"
 
-#: verso/document.py:501
+#: verso/document.py:506
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
 
-#: verso/document.py:859
+#: verso/document.py:864
 msgid "Save the document first to paste images."
 msgstr "छवियाँ चिपकाने के लिए पहले दस्तावेज़ सहेजें।"
 
-#: verso/document.py:869
+#: verso/document.py:875
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
 
-#: verso/document.py:896 verso/document.py:913 verso/document.py:928
+#: verso/document.py:902 verso/document.py:919 verso/document.py:934
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "छवि चिपकाई नहीं जा सकी: {error}"
 
-#: verso/document.py:995
+#: verso/document.py:1001
 msgid "There is no table to format."
 msgstr "फ़ॉर्मैट करने के लिए कोई तालिका नहीं है।"
 
-#: verso/document.py:1026
+#: verso/document.py:1032
 msgid "Formatting is available only for JSON files."
 msgstr "फ़ॉर्मैटिंग केवल JSON फ़ाइलों के लिए उपलब्ध है।"
 
-#: verso/document.py:1295
+#: verso/document.py:1301
 msgid "Page %N of %Q"
 msgstr "पृष्ठ %N / %Q"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{total} में से {position}"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 msgid "No matches"
 msgstr "कोई मिलान नहीं"
 
-#: verso/document.py:1563
+#: verso/document.py:1569
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "{count} मिलान बदला गया"
 msgstr[1] "{count} मिलान बदले गए"
 
-#: verso/document.py:1601
+#: verso/document.py:1607
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "सहेजे न गए बदलावों का बैकअप नहीं रखा जा सका: {error}"

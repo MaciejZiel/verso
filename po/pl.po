@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:36+0100\n"
+"POT-Creation-Date: 2026-11-05 20:40+0100\n"
 "PO-Revision-Date: 2026-10-31 22:09+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -363,7 +363,7 @@ msgstr "Poprzednia karta"
 msgid "Editing"
 msgstr "Edycja"
 
-#: verso/app.py:261 verso/document.py:238
+#: verso/app.py:261 verso/document.py:239
 msgid "Find"
 msgstr "Znajdź"
 
@@ -411,61 +411,61 @@ msgstr "Wstaw odnośnik"
 msgid "Format Table"
 msgstr "Formatuj tabelę"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "The file has changed on disk."
 msgstr "Plik zmienił się na dysku."
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "_Reload"
 msgstr "_Wczytaj ponownie"
 
-#: verso/document.py:247
+#: verso/document.py:248
 msgid "Previous Match (Shift+Enter)"
 msgstr "Poprzednie wystąpienie (Shift+Enter)"
 
-#: verso/document.py:249
+#: verso/document.py:250
 msgid "Next Match (Enter)"
 msgstr "Następne wystąpienie (Enter)"
 
-#: verso/document.py:255
+#: verso/document.py:256
 msgid "Replace (Ctrl+H)"
 msgstr "Zamień (Ctrl+H)"
 
-#: verso/document.py:256 verso/document.py:257
+#: verso/document.py:257 verso/document.py:258
 msgid "Match Case"
 msgstr "Uwzględniaj wielkość liter"
 
-#: verso/document.py:259
+#: verso/document.py:260
 msgid "Close Search (Esc)"
 msgstr "Zamknij wyszukiwanie (Esc)"
 
-#: verso/document.py:266
+#: verso/document.py:267
 msgid "Replace with"
 msgstr "Zamień na"
 
-#: verso/document.py:268
+#: verso/document.py:269
 msgid "Replace"
 msgstr "Zamień"
 
-#: verso/document.py:270
+#: verso/document.py:271
 msgid "Replace All"
 msgstr "Zamień wszystkie"
 
-#: verso/document.py:289
+#: verso/document.py:290
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nowy dokument {number}"
 
-#: verso/document.py:289 verso/window.py:350
+#: verso/document.py:290 verso/window.py:350
 msgid "New Document"
 msgstr "Nowy dokument"
 
-#: verso/document.py:295
+#: verso/document.py:296
 msgid "Draft"
 msgstr "Szkic"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:357
+#: verso/document.py:361
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -473,16 +473,18 @@ msgstr ""
 "Części znaków nie udało się poprawnie odczytać. Spróbuj otworzyć plik "
 "ponownie z innym kodowaniem."
 
-#: verso/document.py:370
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:373
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Nie udało się otworzyć pliku: {error}"
 
-#: verso/document.py:444
+#: verso/document.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "Odrzucić zmiany i otworzyć ponownie?"
 
-#: verso/document.py:445
+#: verso/document.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -491,59 +493,59 @@ msgstr ""
 "Ponowne otwarcie „{title}” z innym kodowaniem zastąpi niezapisane zmiany "
 "zawartością pliku z dysku."
 
-#: verso/document.py:447 verso/window.py:463
+#: verso/document.py:452 verso/window.py:463
 msgid "_Cancel"
 msgstr "_Anuluj"
 
-#: verso/document.py:448
+#: verso/document.py:453
 msgid "_Discard and Reopen"
 msgstr "_Odrzuć i otwórz ponownie"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:480
+#: verso/document.py:485
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "Plik wciąż się wczytuje. Zapisz go ponownie, gdy się wczyta."
 
-#: verso/document.py:501
+#: verso/document.py:506
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Nie udało się zapisać pliku: {error}"
 
-#: verso/document.py:859
+#: verso/document.py:864
 msgid "Save the document first to paste images."
 msgstr "Aby wkleić obraz, najpierw zapisz dokument."
 
-#: verso/document.py:869
+#: verso/document.py:875
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr "Plik wciąż się wczytuje. Wklej ponownie, gdy się wczyta."
 
-#: verso/document.py:896 verso/document.py:913 verso/document.py:928
+#: verso/document.py:902 verso/document.py:919 verso/document.py:934
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Nie udało się wkleić obrazu: {error}"
 
-#: verso/document.py:995
+#: verso/document.py:1001
 msgid "There is no table to format."
 msgstr "Nie ma tabeli do sformatowania."
 
-#: verso/document.py:1026
+#: verso/document.py:1032
 msgid "Formatting is available only for JSON files."
 msgstr "Formatowanie działa tylko dla plików JSON."
 
-#: verso/document.py:1295
+#: verso/document.py:1301
 msgid "Page %N of %Q"
 msgstr "Strona %N z %Q"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} z {total}"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 msgid "No matches"
 msgstr "Brak wyników"
 
-#: verso/document.py:1563
+#: verso/document.py:1569
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
@@ -551,7 +553,7 @@ msgstr[0] "Zamieniono {count} wystąpienie"
 msgstr[1] "Zamieniono {count} wystąpienia"
 msgstr[2] "Zamieniono {count} wystąpień"
 
-#: verso/document.py:1601
+#: verso/document.py:1607
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Nie udało się zachować kopii niezapisanych zmian: {error}"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:36+0100\n"
+"POT-Creation-Date: 2026-11-05 20:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (traditional)\n"
@@ -348,7 +348,7 @@ msgstr "上一個分頁"
 msgid "Editing"
 msgstr "編輯"
 
-#: verso/app.py:261 verso/document.py:238
+#: verso/app.py:261 verso/document.py:239
 msgid "Find"
 msgstr "尋找"
 
@@ -396,141 +396,143 @@ msgstr "插入連結"
 msgid "Format Table"
 msgstr "格式化表格"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "The file has changed on disk."
 msgstr "檔案已在磁碟上變更。"
 
-#: verso/document.py:166
+#: verso/document.py:167
 msgid "_Reload"
 msgstr "重新載入(_R)"
 
-#: verso/document.py:247
+#: verso/document.py:248
 msgid "Previous Match (Shift+Enter)"
 msgstr "上一個符合項目（Shift+Enter）"
 
-#: verso/document.py:249
+#: verso/document.py:250
 msgid "Next Match (Enter)"
 msgstr "下一個符合項目（Enter）"
 
-#: verso/document.py:255
+#: verso/document.py:256
 msgid "Replace (Ctrl+H)"
 msgstr "取代（Ctrl+H）"
 
-#: verso/document.py:256 verso/document.py:257
+#: verso/document.py:257 verso/document.py:258
 msgid "Match Case"
 msgstr "區分大小寫"
 
-#: verso/document.py:259
+#: verso/document.py:260
 msgid "Close Search (Esc)"
 msgstr "關閉搜尋（Esc）"
 
-#: verso/document.py:266
+#: verso/document.py:267
 msgid "Replace with"
 msgstr "取代為"
 
-#: verso/document.py:268
+#: verso/document.py:269
 msgid "Replace"
 msgstr "取代"
 
-#: verso/document.py:270
+#: verso/document.py:271
 msgid "Replace All"
 msgstr "全部取代"
 
-#: verso/document.py:289
+#: verso/document.py:290
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "新文件 {number}"
 
-#: verso/document.py:289 verso/window.py:350
+#: verso/document.py:290 verso/window.py:350
 msgid "New Document"
 msgstr "新文件"
 
-#: verso/document.py:295
+#: verso/document.py:296
 msgid "Draft"
 msgstr "草稿"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:357
+#: verso/document.py:361
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
 msgstr "部分字元無法正確讀取。請嘗試以其他編碼重新開啟檔案。"
 
-#: verso/document.py:370
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:373
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "無法開啟檔案：{error}"
 
-#: verso/document.py:444
+#: verso/document.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "捨棄變更並重新開啟？"
 
-#: verso/document.py:445
+#: verso/document.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
 "the file on disk."
 msgstr "以其他編碼重新開啟「{title}」會以磁碟上的檔案取代您未儲存的變更。"
 
-#: verso/document.py:447 verso/window.py:463
+#: verso/document.py:452 verso/window.py:463
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: verso/document.py:448
+#: verso/document.py:453
 msgid "_Discard and Reopen"
 msgstr "捨棄並重新開啟(_D)"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:480
+#: verso/document.py:485
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "檔案仍在載入中。載入完成後請再次儲存。"
 
-#: verso/document.py:501
+#: verso/document.py:506
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "無法儲存檔案：{error}"
 
-#: verso/document.py:859
+#: verso/document.py:864
 msgid "Save the document first to paste images."
 msgstr "請先儲存文件再貼上圖片。"
 
-#: verso/document.py:869
+#: verso/document.py:875
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
 
-#: verso/document.py:896 verso/document.py:913 verso/document.py:928
+#: verso/document.py:902 verso/document.py:919 verso/document.py:934
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "無法貼上圖片：{error}"
 
-#: verso/document.py:995
+#: verso/document.py:1001
 msgid "There is no table to format."
 msgstr "沒有可格式化的表格。"
 
-#: verso/document.py:1026
+#: verso/document.py:1032
 msgid "Formatting is available only for JSON files."
 msgstr "格式化僅適用於 JSON 檔案。"
 
-#: verso/document.py:1295
+#: verso/document.py:1301
 msgid "Page %N of %Q"
 msgstr "第 %N 頁，共 %Q 頁"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "第 {position} 個，共 {total} 個"
 
-#: verso/document.py:1548
+#: verso/document.py:1554
 msgid "No matches"
 msgstr "沒有符合項目"
 
-#: verso/document.py:1563
+#: verso/document.py:1569
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "已取代 {count} 個符合項目"
 
-#: verso/document.py:1601
+#: verso/document.py:1607
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "無法保留未儲存變更的備份：{error}"
