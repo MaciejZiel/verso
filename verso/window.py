@@ -47,6 +47,7 @@ class Window(Adw.ApplicationWindow):
         self._install_drop_target()
         self.connect("close-request", self._on_close_request)
         self._closing = False
+        self._quitting = False  # closed by Ctrl+Q after the session was saved for every window
 
     # ---------- pasek ----------
 
@@ -393,9 +394,9 @@ class Window(Adw.ApplicationWindow):
         if self._closing:
             return False
         pending = [d for d in self.documents if d.modified]
-        # Like GNOME Text Editor: with session restore, closing the last window keeps unsaved
-        # documents as drafts and brings them back next time, so there is nothing to ask.
-        if pending and settings.get().get_boolean("restore-session") and self._is_last_window():
+        # Like GNOME Text Editor: with session restore, closing the last window (or quitting) keeps
+        # unsaved documents as drafts and brings them back next time, so there is nothing to ask.
+        if pending and settings.get().get_boolean("restore-session") and (self._quitting or self._is_last_window()):
             for doc in pending:
                 doc.flush_draft()
             pending = []
@@ -417,6 +418,13 @@ class Window(Adw.ApplicationWindow):
         step(True)
         return True
 
+    def close_for_quit(self):
+        """Ctrl+Q with session restore: the application has already saved the session and the drafts
+        of every window, so this window closes without asking and without writing the session again
+        (it would leave out the windows closed before it)."""
+        self._quitting = True
+        self.close()
+
     def _finish_close(self):
         """Everything that must happen exactly once before the window goes away."""
         self._closing = True
@@ -435,7 +443,7 @@ class Window(Adw.ApplicationWindow):
             prefs.set_int("window-width", width)
             prefs.set_int("window-height", height)
         app = self.get_application()
-        if app is not None and self._is_last_window():
+        if app is not None and self._is_last_window() and not self._quitting:
             app.save_session_now(closing=self)
 
     def is_closing(self):

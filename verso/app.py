@@ -166,8 +166,23 @@ class Application(Adw.Application):
         session.save_session(documents, selected)
 
     def _quit(self):
+        windows = list(self.get_windows())
+        if settings.get().get_boolean("restore-session"):
+            # One session for all windows, written before any of them closes: closed one by one, only
+            # the last would count as last, the others would ask and drop out of the session.
+            for window in windows:
+                if isinstance(window, Window):
+                    for doc in window.documents:
+                        doc.flush_draft()
+            self.save_session_now()
+            for window in windows:
+                if isinstance(window, Window):
+                    window.close_for_quit()
+                else:
+                    window.close()
+            return
         # Przez close(), żeby każde okno zapytało o niezapisane zmiany (sam quit() to pomija).
-        for window in list(self.get_windows()):
+        for window in windows:
             window.close()
 
     def _new_window(self):
