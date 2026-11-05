@@ -72,7 +72,7 @@ GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh pyt
 
 ## Translations
 
-Translations live in `po/`; Polish is complete and serves as the reference. To update the template after changing strings: `meson compile -C _build verso-pot verso-update-po`.
+Translations live in `po/`: Verso speaks 21 languages. Polish is the reviewed reference; the other 20 (de, fr, es, pt_BR, it, ru, uk, zh_CN, zh_TW, ja, ko, tr, nl, cs, sv, hu, fi, ar, hi, id) are first drafts that still need a native speaker's review, so corrections are very welcome. To update the template after changing strings: `meson compile -C _build verso-pot verso-update-po`.
 
 ## Roadmap
 
