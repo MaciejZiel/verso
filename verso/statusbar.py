@@ -34,6 +34,8 @@ def count_words(text):
 
 def markdown_prose(text):
     """Markdown without the front matter and fenced code blocks, which are not read as prose."""
+    if "```" not in text and "~~~" not in text and not text.startswith("---"):
+        return text  # nothing to leave out: skip the line-by-line scan while typing in long documents
     lines = md._split_front_matter(text)[1].split("\n")
     # The leading empty line keeps a "---" rule at the top from being taken for unclosed front matter.
     literal = mdedit.literal_lines(["", *lines])[1:]
@@ -157,6 +159,10 @@ class StatusBar(Gtk.Box):
         else:
             self._count_timer = GLib.timeout_add(COUNT_DELAY_MS, self._update_count)
 
+    def _prose(self, text):
+        """The words that count: in Markdown, the selection or document without code blocks and front matter."""
+        return markdown_prose(text) if self.doc.kind == "markdown" else text
+
     def _countable(self):
         return self.doc.buffer.get_char_count() <= COUNT_LIMIT and self.doc.kind not in render.DATA_KINDS
 
@@ -169,13 +175,13 @@ class StatusBar(Gtk.Box):
             return GLib.SOURCE_REMOVE
         bounds = buffer.get_selection_bounds()
         if bounds:
-            selected = count_words(buffer.get_text(*bounds, False))
+            selected = count_words(self._prose(buffer.get_text(*bounds, False)))
             chars = bounds[1].get_offset() - bounds[0].get_offset()
             text = ngettext("{count} word selected", "{count} words selected", selected).format(count=selected)
             text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
         else:
             text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
-            total = count_words(markdown_prose(text) if self.doc.kind == "markdown" else text)
+            total = count_words(self._prose(text))
             text = ngettext("{count} word", "{count} words", total).format(count=total)
         _set_label(self.words, text)
         self.words.set_visible(True)
@@ -200,9 +206,10 @@ class StatusBar(Gtk.Box):
 
     def _fill_stats(self):
         buffer = self.doc.buffer
-        whole = document_stats(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False), self.doc.kind == "markdown")
+        markdown = self.doc.kind == "markdown"
+        whole = document_stats(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False), markdown)
         bounds = buffer.get_selection_bounds()
-        columns = [whole, document_stats(buffer.get_text(*bounds, False))] if bounds else [whole]
+        columns = [whole, document_stats(buffer.get_text(*bounds, False), markdown)] if bounds else [whole]
         names = [_("Document"), _("Selection")][:len(columns)]
         value_sizes = [Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL) for _c in columns]
         name_size = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)

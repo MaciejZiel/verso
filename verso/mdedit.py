@@ -69,33 +69,46 @@ def in_literal_block(lines, following=()):
 
 
 def toggle_wrap(text, marker):
-    """Wraps text in marker (** for bold, * or _ for italic, ` for code), or unwraps it when it
-    already is. A single * does not mistake bold (**x**) for italic: ***x*** is both."""
-    char = marker[0]
-    run = min(len(text) - len(text.lstrip(char)), len(text) - len(text.rstrip(char)))
-    if len(text) > 2 * len(marker) and run >= len(marker):
-        wrapped = run % 2 == 1 if len(marker) == 1 and char in "*_" else True
-        if wrapped and not _closes_inside(text[len(marker):-len(marker)], marker):
-            return text[len(marker):-len(marker)]
+    """Wraps text in marker (** for bold, * or _ for italic, ` for code), or unwraps it when the
+    whole text already is one such span. A single * does not mistake bold (**x**) for italic: ***x*** is both."""
+    if len(text) > 2 * len(marker) and _is_one_span(text, marker):
+        return text[len(marker):-len(marker)]
     return f"{marker}{text}{marker}"
 
 
-def _closes_inside(inner, marker):
-    """Whether a marker inside the text ends the first span early: in "*foo* and *bar*" the outer
-    stars belong to two spans, and removing them would leave "foo* and *bar". Other markers stay:
-    bold inside italic (*a **b** c*), italic inside bold, snake_case inside _italic_."""
-    char = marker[0]
-    for match in re.finditer(re.escape(char) + "+", inner):
-        start, end, length = match.start(), match.end(), match.end() - match.start()
-        before = inner[start - 1] if start else " "
-        after = inner[end] if end < len(inner) else " "
-        if char == "_" and before.isalnum() and after.isalnum():
-            continue  # intraword underscores are no emphasis
-        if char != "`" and before.isspace() and after.isspace():
-            continue  # "a * b": a literal star, not emphasis
-        if length == len(marker) or (marker in ("*", "_") and length % 2 == 1):
-            return True  # for italic, *** closes italic and bold; for bold, *** inside is a nested pair
+_SPAN_TYPES = {"*": "em", "_": "em", "**": "strong", "__": "strong"}
+
+
+def _is_one_span(text, marker):
+    """Whether the Markdown parser reads the whole text as one span made with this marker: not
+    "*foo* and *bar*" (two spans), "*a\\*b*" (an escaped star) or "a * b" (a literal star)."""
+    from . import md  # markdown-it is loaded only when formatting is used
+
+    tokens = md.inline_tokens(text)
+    if marker == "`":
+        return len(tokens) == 1 and tokens[0].type == "code_inline" and tokens[0].markup == "`"
+    wanted = _SPAN_TYPES.get(marker)
+    last = len(tokens) - 1
+    # Walk the spans that wrap everything, outermost first (***x*** is italic around bold).
+    for i in range(len(tokens) // 2):
+        opening = tokens[i]
+        if not opening.type.endswith("_open") or _matching_close(tokens, i) != last - i:
+            return False
+        if opening.type == f"{wanted}_open" and opening.markup == marker:
+            return True
     return False
+
+
+def _matching_close(tokens, index):
+    kind, depth = tokens[index].type[: -len("_open")], 0
+    for j in range(index, len(tokens)):
+        if tokens[j].type == f"{kind}_open":
+            depth += 1
+        elif tokens[j].type == f"{kind}_close":
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
 
 
 def is_url(text):
