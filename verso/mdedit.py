@@ -40,12 +40,14 @@ def literal_lines(lines):
     """For each line, whether it is inside a fenced code block or the front matter (one pass)."""
     flags = []
     fence = None
-    front = bool(lines) and lines[0].rstrip() == "---"
+    # As md._FRONT_MATTER: "---" on the first line and a closing "---" or "..." line further down;
+    # without the closing line, the first line is a thematic break.
+    front_end = -1
+    if lines and lines[0].rstrip() == "---":
+        front_end = next((i for i in range(2, len(lines)) if lines[i].rstrip() in ("---", "...")), -1)
     for index, line in enumerate(lines):
-        if front:
+        if index <= front_end:
             flags.append(True)
-            if index > 0 and line.rstrip() in ("---", "..."):
-                front = False
             continue
         match = _FENCE.match(line)
         flags.append(fence is not None or match is not None)
@@ -59,10 +61,11 @@ def literal_lines(lines):
     return flags
 
 
-def in_literal_block(lines):
+def in_literal_block(lines, following=()):
     """True when the line after these lines is inside a fenced code block or the front matter,
-    where list markers are just text."""
-    return bool(lines) and literal_lines(lines + [""])[-1]
+    where list markers are just text. following: the lines after that one, where the front
+    matter's closing line may be."""
+    return bool(lines) and literal_lines([*lines, "", *following])[len(lines)]
 
 
 def toggle_wrap(text, marker):
