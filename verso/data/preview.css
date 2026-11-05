@@ -54,7 +54,7 @@ html.width-full #layout { justify-content: stretch; }
 #toc {
   flex: 0 0 220px; position: sticky; top: 24px; align-self: flex-start;
   max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px;
-  border-left: 1px solid var(--border); padding-left: 14px;
+  border-inline-start: 1px solid var(--border); padding-inline-start: 14px;
 }
 #toc[hidden] { display: none; }
 #toc .toc-title { font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .06em; margin-bottom: 8px; }
@@ -75,12 +75,12 @@ html.width-full #layout { justify-content: stretch; }
 .markdown p, .markdown ul, .markdown ol, .markdown table, .markdown pre, .markdown blockquote { margin: 0 0 1em; }
 .markdown a { color: var(--link); text-decoration: none; }
 .markdown a:hover { text-decoration: underline; }
-.markdown ul, .markdown ol { padding-left: 2em; }
+.markdown ul, .markdown ol { padding-inline-start: 2em; }
 .markdown li + li { margin-top: .25em; }
-.markdown li.task-list-item { list-style: none; margin-left: -1.4em; }
-.markdown li.task-list-item input { margin: 0 .45em 0 0; vertical-align: -1px; accent-color: var(--accent); }
+.markdown li.task-list-item { list-style: none; margin-inline-start: -1.4em; }
+.markdown li.task-list-item input { margin: 0; margin-inline-end: .45em; vertical-align: -1px; accent-color: var(--accent); }
 .markdown hr { border: 0; height: 1px; background: var(--border); margin: 1.8em 0; }
-.markdown blockquote { margin-left: 0; padding: .1em 1em; color: var(--muted); border-left: 4px solid var(--border); }
+.markdown blockquote { margin-inline-start: 0; padding: .1em 1em; color: var(--muted); border-inline-start: 4px solid var(--border); }
 .markdown img { max-width: 100%; border-radius: 6px; }
 .markdown code {
   font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", "Source Code Pro", monospace;
@@ -92,7 +92,8 @@ html.width-full #layout { justify-content: stretch; }
 .markdown .highlight { background: transparent !important; }
 .markdown pre code { background: none; padding: 0; font-size: .86em; }
 .markdown table { border-collapse: collapse; display: block; width: max-content; max-width: 100%; overflow-x: auto; font-size: .94em; }
-.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; vertical-align: top; }
+.markdown > table:dir(rtl) { margin-left: auto; }  /* right-to-left tables sit at the right edge */
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 12px; text-align: start; vertical-align: top; }
 .markdown th { font-weight: 600; background: var(--soft); }
 .markdown tr:nth-child(2n) td { background: var(--soft); }
 .markdown .highlight[data-lang] { position: relative; }
@@ -109,7 +110,7 @@ html.width-full #layout { justify-content: stretch; }
 .markdown pre.front-matter { font-size: .85em; color: var(--muted); }
 .markdown dl { margin: 0 0 1em; }
 .markdown dt { font-weight: 600; margin-top: .6em; }
-.markdown dd { margin: .2em 0 0 1.6em; }
+.markdown dd { margin: .2em 0 0; margin-inline-start: 1.6em; }
 .markdown sup.footnote-ref { font-size: .75em; line-height: 0; }
 .markdown sup.footnote-ref a { padding: 0 .1em; }
 .markdown hr.footnotes-sep { margin-top: 2.4em; }
@@ -173,7 +174,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 /* The wrapper is the scroll area (both directions), so the header sticks to its top. */
 .table-wrap { height: calc(100vh - 49px); overflow: auto; padding: 0 12px; }
 table.data-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
-.data-table th, .data-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: left; white-space: nowrap; }
+.data-table th, .data-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: start; white-space: nowrap; }
 .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .data-table th.num { text-align: right; }
 .data-table thead th {
