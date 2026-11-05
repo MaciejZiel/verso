@@ -214,7 +214,8 @@ def _front_matter_html(text):
 
         # Aliases may repeat a list inside a list into billions of values (a: &a [x, x], b: &b [*a, *a] …):
         # the node budget stops that before str() would expand it on every keystroke.
-        data = _plain(yaml.safe_load(text), _budget=[FRONT_MATTER_NODE_LIMIT])
+        data = yaml.safe_load(text)
+        _plain(data, _budget=[FRONT_MATTER_NODE_LIMIT])  # raises TooLarge; within the budget str() is cheap
     except Exception:  # noqa: BLE001 — any YAML problem, or too large: show the raw block instead
         data = None
     if isinstance(data, dict) and data:

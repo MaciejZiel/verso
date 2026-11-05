@@ -326,6 +326,8 @@ def test_markdown_front_matter_table():
     assert "<th>title</th><td>Notatki</td>" in html
     assert "<th>date</th><td>2024-01-02</td>" in html
     assert "<th>tags</th><td>[&#x27;a&#x27;, &#x27;b&#x27;]</td>" in html
+    html, _, _ = render_markdown("---\nwhen: 2024-01-02 10:00:00\n---\n")
+    assert "<td>2024-01-02 10:00:00</td>" in html  # as written, not ISO with a T
 
 
 def test_format_json_matches_json_dumps():
@@ -350,7 +352,7 @@ def test_format_json_refuses_duplicate_keys():
 @pytest.mark.parametrize("text", ["NaN", "[1, Infinity]", '{"a": -Infinity}'])
 def test_json_rejects_nan_and_infinity(text):
     data, error = parse_json(text)
-    assert data is None and error.startswith("Line 1")
+    assert data is None and error.startswith("Line 1") and "NaN and Infinity" in error
     assert format_json(text)[0] is None
     assert "error" in preview_payload("json", text, "a.json")
     assert "error" in preview_payload("json", text, "a.jsonc")
@@ -427,5 +429,16 @@ def test_export_page_blocks_scripts():
     content = '<article id="content"><script>alert(1)</script><img src=x onerror="alert(2)"></article>'
     page = export_page("Notes", "theme-github", content, "")
     head = page[: page.index("</head>")]
-    assert "<meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'none'; object-src 'none'\">" in head
+    csp = head.split('http-equiv="Content-Security-Policy" content="')[1].split('"')[0]
+    assert "default-src 'none'" in csp and "script-src" not in csp
+    assert "base-uri 'none'" in csp and "form-action 'none'" in csp
+    assert "style-src 'unsafe-inline'" in csp and "font-src data:" in csp  # our styles and KaTeX fonts
     assert head.index("Content-Security-Policy") < head.index("<style>")
+
+
+def test_huge_integers_give_a_parser_error():
+    digits = "1" * 5000
+    error = preview_payload("json", '{"a": %s, }' % digits, "x.json")["error"]
+    assert error.startswith("Invalid JSON. Line 1") and "jsonc" in error
+    assert preview_payload("json", "[%s]" % digits, "x.json")["tree"] == {"a": [{"n": digits}]}
+    assert preview_payload("toml", "a = " + digits)["error"].startswith("Invalid TOML. ")

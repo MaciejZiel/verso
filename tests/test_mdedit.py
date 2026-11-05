@@ -108,6 +108,8 @@ def test_toggle_wrap_unwraps_only_a_single_span():
     assert toggle_wrap("*a **b** c*", "*") == "a **b** c"
     assert toggle_wrap("**a *b* c**", "**") == "a *b* c"
     assert toggle_wrap("_snake_case_", "_") == "snake_case"
+    assert toggle_wrap("*a * b*", "*") == "a * b"  # a lone star between spaces is no emphasis
+    assert toggle_wrap("**a ***b*** c**", "**") == "a ***b*** c"
 
 
 def test_literal_lines_front_matter_needs_closing_line():
