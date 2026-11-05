@@ -63,4 +63,5 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 
 - Promotion: This Week in GNOME, r/gnome, r/linux; GNOME Circle application
 - Weblate for community translations
-- Ideas: snippets, document statistics, split editor (two files side by side)
+- Ideas: snippets, split editor (two files side by side)
+- [x] Document statistics: a popover on the status bar word count (words, characters, lines, paragraphs, sentences, reading time)
