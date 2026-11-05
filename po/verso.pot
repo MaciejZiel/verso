@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 12:44+0100\n"
+"POT-Creation-Date: 2026-11-05 19:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -258,6 +258,10 @@ msgstr ""
 msgid "Default view for JSON and other data files"
 msgstr ""
 
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr ""
+
 #: verso/app.py:56
 msgid "Open a new window"
 msgstr ""
@@ -476,49 +480,49 @@ msgstr ""
 msgid "Could not save the file: {error}"
 msgstr ""
 
-#: verso/document.py:774
+#: verso/document.py:773
 msgid "Save the document first to paste images."
 msgstr ""
 
-#: verso/document.py:801 verso/document.py:818 verso/document.py:833
+#: verso/document.py:800 verso/document.py:817 verso/document.py:832
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr ""
 
-#: verso/document.py:898
+#: verso/document.py:897
 msgid "There is no table to format."
 msgstr ""
 
-#: verso/document.py:929
+#: verso/document.py:928
 msgid "Formatting is available only for JSON files."
 msgstr ""
 
-#: verso/document.py:935
+#: verso/document.py:934
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr ""
 
-#: verso/document.py:1199
+#: verso/document.py:1198
 msgid "Page %N of %Q"
 msgstr ""
 
-#: verso/document.py:1452
+#: verso/document.py:1451
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr ""
 
-#: verso/document.py:1452
+#: verso/document.py:1451
 msgid "No matches"
 msgstr ""
 
-#: verso/document.py:1465
+#: verso/document.py:1464
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] ""
 msgstr[1] ""
 
-#: verso/document.py:1501
+#: verso/document.py:1500
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
@@ -754,7 +758,7 @@ msgstr ""
 msgid "_Save"
 msgstr ""
 
-#: verso/preferences.py:48 verso/preferences.py:149
+#: verso/preferences.py:48 verso/preferences.py:150
 msgid "Side by Side"
 msgstr ""
 
@@ -910,11 +914,15 @@ msgstr ""
 msgid "JSON and Data Files"
 msgstr ""
 
-#: verso/preferences.py:150
+#: verso/preferences.py:148
+msgid "HTML and SVG"
+msgstr ""
+
+#: verso/preferences.py:151
 msgid "Synchronized Scrolling"
 msgstr ""
 
-#: verso/preferences.py:150
+#: verso/preferences.py:151
 msgid "The preview follows the editor and the other way round"
 msgstr ""
 

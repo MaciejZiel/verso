@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 12:44+0100\n"
+"POT-Creation-Date: 2026-11-05 19:50+0100\n"
 "PO-Revision-Date: 2026-10-31 22:09+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -277,6 +277,10 @@ msgstr "Domyślny widok plików Markdown"
 msgid "Default view for JSON and other data files"
 msgstr "Domyślny widok plików JSON i innych plików danych"
 
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "Domyślny widok plików HTML i SVG"
+
 #: verso/app.py:56
 msgid "Open a new window"
 msgstr "Otwiera nowe okno"
@@ -500,42 +504,42 @@ msgstr "_Odrzuć i otwórz ponownie"
 msgid "Could not save the file: {error}"
 msgstr "Nie udało się zapisać pliku: {error}"
 
-#: verso/document.py:774
+#: verso/document.py:773
 msgid "Save the document first to paste images."
 msgstr "Aby wkleić obraz, najpierw zapisz dokument."
 
-#: verso/document.py:801 verso/document.py:818 verso/document.py:833
+#: verso/document.py:800 verso/document.py:817 verso/document.py:832
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Nie udało się wkleić obrazu: {error}"
 
-#: verso/document.py:898
+#: verso/document.py:897
 msgid "There is no table to format."
 msgstr "Nie ma tabeli do sformatowania."
 
-#: verso/document.py:929
+#: verso/document.py:928
 msgid "Formatting is available only for JSON files."
 msgstr "Formatowanie działa tylko dla plików JSON."
 
-#: verso/document.py:935
+#: verso/document.py:934
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "Niepoprawny JSON. {error}"
 
-#: verso/document.py:1199
+#: verso/document.py:1198
 msgid "Page %N of %Q"
 msgstr "Strona %N z %Q"
 
-#: verso/document.py:1452
+#: verso/document.py:1451
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} z {total}"
 
-#: verso/document.py:1452
+#: verso/document.py:1451
 msgid "No matches"
 msgstr "Brak wyników"
 
-#: verso/document.py:1465
+#: verso/document.py:1464
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
@@ -543,7 +547,7 @@ msgstr[0] "Zamieniono {count} wystąpienie"
 msgstr[1] "Zamieniono {count} wystąpienia"
 msgstr[2] "Zamieniono {count} wystąpień"
 
-#: verso/document.py:1501
+#: verso/document.py:1500
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Nie udało się zachować kopii niezapisanych zmian: {error}"
@@ -782,7 +786,7 @@ msgstr "_Odrzuć"
 msgid "_Save"
 msgstr "_Zapisz"
 
-#: verso/preferences.py:48 verso/preferences.py:149
+#: verso/preferences.py:48 verso/preferences.py:150
 msgid "Side by Side"
 msgstr "Obok siebie"
 
@@ -938,11 +942,15 @@ msgstr "Jak otwierają się pliki; Ctrl+E przełącza w każdej chwili"
 msgid "JSON and Data Files"
 msgstr "JSON i pliki danych"
 
-#: verso/preferences.py:150
+#: verso/preferences.py:148
+msgid "HTML and SVG"
+msgstr "HTML i SVG"
+
+#: verso/preferences.py:151
 msgid "Synchronized Scrolling"
 msgstr "Synchroniczne przewijanie"
 
-#: verso/preferences.py:150
+#: verso/preferences.py:151
 msgid "The preview follows the editor and the other way round"
 msgstr "Podgląd podąża za edytorem i odwrotnie"
 
