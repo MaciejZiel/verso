@@ -87,16 +87,14 @@ def _closes_inside(inner, marker):
     char = marker[0]
     for match in re.finditer(re.escape(char) + "+", inner):
         start, end, length = match.start(), match.end(), match.end() - match.start()
-        if char == "_" and 0 < start and end < len(inner) and inner[start - 1].isalnum() and inner[end].isalnum():
+        before = inner[start - 1] if start else " "
+        after = inner[end] if end < len(inner) else " "
+        if char == "_" and before.isalnum() and after.isalnum():
             continue  # intraword underscores are no emphasis
-        if char == "`":
-            if length == len(marker):
-                return True
-        elif len(marker) == 1:
-            if length % 2 == 1:
-                return True
-        elif length >= 2:
-            return True
+        if char != "`" and before.isspace() and after.isspace():
+            continue  # "a * b": a literal star, not emphasis
+        if length == len(marker) or (marker in ("*", "_") and length % 2 == 1):
+            return True  # for italic, *** closes italic and bold; for bold, *** inside is a nested pair
     return False
 
 

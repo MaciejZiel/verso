@@ -73,6 +73,10 @@ def _json_error(error, line=None):
     return _("Line {line}, column {column}: {message}").format(line=line or error.lineno, column=error.colno, message=error.msg)
 
 
+def _too_deep():
+    return _("The data is nested too deeply.")
+
+
 class JsonNumber:
     """A JSON number as written in the file: 1.10, 1e400 and 12345678901234567890123 stay exactly
     that, where float would round them (or turn 1e400 into Infinity, which is not JSON)."""
@@ -127,7 +131,7 @@ def _loads(text, literal_numbers=False, unique_keys=False):
     except _NotJson:
         # The text parsed up to the constant, so its first appearance outside strings is the culprit.
         position = next((m.start(1) for m in _JSON_CONSTANT.finditer(text) if m.group(1)), 0)
-        raise json.JSONDecodeError("Expecting value", text, position) from None
+        raise json.JSONDecodeError(_("NaN and Infinity are not valid JSON"), text, position) from None
 
 
 def parse_json(text, allow_comments=False, literal_numbers=False, unique_keys=False):
@@ -147,7 +151,7 @@ def parse_json(text, allow_comments=False, literal_numbers=False, unique_keys=Fa
                         return None, _json_error(relaxed)  # the comments were fine; this is the real problem
             return None, _json_error(error)
     except RecursionError:
-        return None, _("The data is nested too deeply.")
+        return None, _too_deep()
 
 
 def strip_jsonc(text):
@@ -208,7 +212,7 @@ def jsonl_payload(text):
             records.append(_loads(line, literal_numbers=True))
         except RecursionError:
             return {"kind": "tree", "format": "jsonl", "error": _("Line {line}: {text}").format(
-                line=number, text=_("The data is nested too deeply."))}
+                line=number, text=_too_deep())}
         except json.JSONDecodeError as error:
             message = _json_error(error, line=number)
             return {"kind": "tree", "format": "jsonl", "error": _("Invalid {format}. {error}").format(format="JSON Lines", error=message)}
@@ -286,7 +290,7 @@ def format_json(text, indent=2):
     try:
         return _dump_json(data, " " * indent, "") + "\n", None
     except RecursionError:
-        return None, _("The data is nested too deeply.")
+        return None, _too_deep()
 
 
 def _dump_json(value, step, indent):
@@ -387,7 +391,7 @@ def parse_yaml(text):
     except TooLarge as error:
         return None, str(error)
     except RecursionError:
-        return None, _("The data is nested too deeply.")
+        return None, _too_deep()
     except ValueError as error:  # a value the YAML resolver accepts but Python cannot hold: a: 2023-02-30
         return None, str(error)
     return data, None
@@ -398,12 +402,10 @@ def parse_toml(text):
 
     try:
         return _plain(tomllib.loads(text)), None
-    except tomllib.TOMLDecodeError as error:
-        return None, str(error)
-    except TooLarge as error:
+    except (tomllib.TOMLDecodeError, ValueError) as error:  # ValueError: an integer of over 4300 digits
         return None, str(error)
     except RecursionError:
-        return None, _("The data is nested too deeply.")
+        return None, _too_deep()
 
 
 def xml_tree(text):
@@ -430,7 +432,7 @@ def xml_tree(text):
     try:
         return {"o": [[root.tag, node(root)]]}, None
     except RecursionError:
-        return None, _("The data is nested too deeply.")
+        return None, _too_deep()
 
 
 def table_payload(text, name=""):
@@ -467,7 +469,7 @@ def _parse_json_preview(text, name):
     if json_allows_comments(name):
         return parse_json(text, allow_comments=True, literal_numbers=True)
     data, error = parse_json(text, literal_numbers=True)
-    if error and len(text) < 200_000 and parse_json(text, allow_comments=True)[1] is None:
+    if error and len(text) < 200_000 and parse_json(text, allow_comments=True, literal_numbers=True)[1] is None:
         # Valid JSONC: say why it is still an error here.
         error += " " + _("Comments and trailing commas are allowed only in .jsonc files.")
     return data, error
@@ -479,7 +481,7 @@ def preview_payload(kind, text, name=""):
     try:
         return _preview_payload(kind, text, name)
     except RecursionError:
-        message = _("The data is nested too deeply.")
+        message = _too_deep()
     except Exception as error:  # noqa: BLE001 — the safety net for a parser bug we have not met yet
         detail = f"{type(error).__name__}: {error}"
         message = _("Could not make the preview: {error}").format(error=detail)
@@ -542,6 +544,12 @@ def _katex_css_inline():
     return re.sub(r"url\(fonts/([^)]+\.woff2)\)", embed, css)
 
 
+# As the preview's policy, without its own scripts: images and media from anywhere, our inline styles and
+# embedded fonts; no scripts, frames, forms or <base> from the document's raw HTML.
+_EXPORT_CSP = ("default-src 'none'; img-src file: data: https: http:; media-src file: data: https: http:; "
+               "style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'")
+
+
 def export_page(title, classes, content, toc, math=False):
     """A standalone HTML file of a rendered Markdown preview: our styles inline, math and diagrams as
     the preview rendered them (KaTeX fonts embedded when there is math), no scripts."""
@@ -553,7 +561,7 @@ def export_page(title, classes, content, toc, math=False):
         f"<!doctype html>\n<html class=\"{html_lib.escape(kept)}\"><head><meta charset=\"utf-8\">"
         # Raw HTML from the Markdown (<script>, onclick=…) stays in the content; this keeps it inert.
         # Math and diagrams are already rendered (HTML and SVG), so the page needs no scripts.
-        f"<meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'none'; object-src 'none'\">"
+        f"<meta http-equiv=\"Content-Security-Policy\" content=\"{_EXPORT_CSP}\">"
         f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         f"<meta name=\"generator\" content=\"Verso\"><title>{html_lib.escape(title)}</title>"
         f"<style>{styles}</style></head>\n<body><div id=\"root\"><div id=\"layout\">{content}{toc}</div></div></body></html>\n"
