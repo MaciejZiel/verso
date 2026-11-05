@@ -105,6 +105,7 @@ class Document(Gtk.Box):
         self._async_features = False  # last Markdown preview had math or diagrams
         self._preview_timer = 0
         self._loading = False
+        self._incomplete = False  # a reload failed partway: the buffer holds only part of the file
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
@@ -307,6 +308,11 @@ class Document(Gtk.Box):
         return self.buffer.get_modified() and not self._loading
 
     @property
+    def _text_locked(self):
+        """No edits: the buffer holds only part of the file (loading, or a reload that failed partway)."""
+        return self._loading or self._incomplete
+
+    @property
     def loading(self):
         return self._loading
 
@@ -367,7 +373,9 @@ class Document(Gtk.Box):
                     self.source_file.set_location(previous)
                 if pending is None:
                     self.emit("state-changed")
-                if pending is None or not pending[0].equal(file):
+                if pending is None and previous is not None and previous.equal(file):
+                    self._keep_incomplete(error)
+                elif pending is None or not pending[0].equal(file):
                     # A reload of the same file asked for meanwhile reports its own errors (this one may
                     # only come from the interruption).
                     self._toast(_("Could not open the file: {error}").format(error=error.message))
@@ -392,9 +400,23 @@ class Document(Gtk.Box):
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
 
+    def _keep_incomplete(self, error):
+        """A reload of this file failed partway: the buffer holds only part of it. Saving that, or
+        keeping it as a draft, would cut the file short, so it stays read-only until a reload works."""
+        self._incomplete = True
+        self.view.set_editable(False)
+        self.buffer.set_modified(False)
+        self.banner.set_title(_("Only part of the file could be read, so it cannot be edited: {error}").format(error=error.message))
+        self.banner.set_revealed(True)
+
+    def _show_changed_on_disk(self):
+        self.banner.set_title(_("The file has changed on disk."))
+        self.banner.set_revealed(True)
+
     def _finish_loading(self):
         """Ends the running load (in every outcome) and hands back the load queued meanwhile, if any."""
         self._loading = False
+        self._incomplete = False
         self._load_cancellable = None
         self.view.set_editable(True)
         pending, self._next_load = self._next_load, None
@@ -419,7 +441,7 @@ class Document(Gtk.Box):
 
     def set_save_encoding(self, encoding):
         """Encoding for the next save (the document counts as changed until then)."""
-        if self._loading:
+        if self._text_locked:
             return  # the loader resets the modified flag: the choice would apply unseen
         if encoding.get_charset() != self.encoding.get_charset():
             self._save_encoding = encoding
@@ -427,7 +449,7 @@ class Document(Gtk.Box):
             self.emit("state-changed")
 
     def set_newline_type(self, newline):
-        if self._loading:
+        if self._text_locked:
             return
         if newline != self.newline_type:
             self._save_newline = newline
@@ -480,9 +502,12 @@ class Document(Gtk.Box):
         target = file or self.file
         if target is None:
             return
-        if self._loading:
+        if self._loading or self._incomplete:
             # The buffer holds only part of the file: writing it would cut the file short.
-            self._toast(_("The file is still loading. Try saving again when it has loaded."))
+            if self._loading:
+                self._toast(_("The file is still loading. Try saving again when it has loaded."))
+            else:
+                self._toast(_("Only part of the file could be read. Reload it before saving."))
             if callback:
                 callback(False)
             return
@@ -563,7 +588,7 @@ class Document(Gtk.Box):
         if info.get_etag() == self._etag:
             return  # nasz własny zapis
         if self.modified:
-            self.banner.set_revealed(True)
+            self._show_changed_on_disk()
         else:
             self.reload()
 
@@ -685,7 +710,7 @@ class Document(Gtk.Box):
     PAIRS = {"(": ")", "[": "]", "{": "}", '"': '"', "'": "'", "`": "`"}
 
     def _on_editor_key(self, _controller, keyval, _code, state):
-        if self._loading:
+        if self._text_locked:
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
             return True
@@ -825,7 +850,7 @@ class Document(Gtk.Box):
     def _writing_markdown(self):
         """The formatting shortcuts act only while the Markdown text itself has the focus
         (not in Preview mode, not in the find bar)."""
-        return self.kind == "markdown" and self.mode != "preview" and self.view.is_focus() and not self._loading
+        return self.kind == "markdown" and self.mode != "preview" and self.view.is_focus() and not self._text_locked
 
     def insert_link(self):
         """[selection]() with the cursor in the parentheses, or []() with it in the brackets."""
@@ -846,7 +871,7 @@ class Document(Gtk.Box):
 
     def _on_paste(self, view):
         """In Markdown: a URL pasted over selected text makes a link; an image is saved next to the file."""
-        if self.kind != "markdown" or self._loading:
+        if self.kind != "markdown" or self._text_locked:
             return
         clipboard = view.get_clipboard()
         formats = clipboard.get_formats()
@@ -873,6 +898,8 @@ class Document(Gtk.Box):
             return False
         if self._loading:
             self._toast(_("The file is still loading. Try pasting again when it has loaded."))
+            return False
+        if self._incomplete:
             return False
         return loads == self._loads  # the selection the paste was meant for is gone with the old text
 
@@ -986,7 +1013,7 @@ class Document(Gtk.Box):
     def format_document(self):
         """Ctrl+Shift+I: formats JSON, or in Markdown the table at the cursor (all tables when the
         cursor is in none)."""
-        if self._loading:
+        if self._text_locked:
             return
         if self.kind == "markdown":
             self.format_tables()
@@ -1554,7 +1581,7 @@ class Document(Gtk.Box):
         self.search_label.set_text(_("{position} of {total}").format(position=max(position, 0), total=total) if total else _("No matches"))
 
     def replace_one(self):
-        if self._loading:
+        if self._text_locked:
             return
         bounds = self.buffer.get_selection_bounds()
         replacement = self.replace_entry.get_text()
@@ -1564,7 +1591,7 @@ class Document(Gtk.Box):
         self._select_match(forward=True)
 
     def replace_all(self):
-        if self.search_entry.get_text() and not self._loading:
+        if self.search_entry.get_text() and not self._text_locked:
             count = self.search_context.replace_all(self.replace_entry.get_text(), -1)
             self._toast(ngettext("Replaced {count} match", "Replaced {count} matches", count).format(count=count))
 
@@ -1636,7 +1663,7 @@ class Document(Gtk.Box):
             current = self._query_etag(file)
             self._etag = etag or current
             if etag is not None and current != etag:
-                self.banner.set_revealed(True)
+                self._show_changed_on_disk()
             self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
