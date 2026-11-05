@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:15+0100\n"
+"POT-Creation-Date: 2026-11-05 20:36+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Russian\n"
@@ -364,7 +364,7 @@ msgstr "Предыдущая вкладка"
 msgid "Editing"
 msgstr "Редактирование"
 
-#: verso/app.py:261 verso/document.py:232
+#: verso/app.py:261 verso/document.py:238
 msgid "Find"
 msgstr "Найти"
 
@@ -412,61 +412,61 @@ msgstr "Вставить ссылку"
 msgid "Format Table"
 msgstr "Форматировать таблицу"
 
-#: verso/document.py:160
+#: verso/document.py:166
 msgid "The file has changed on disk."
 msgstr "Файл изменён на диске."
 
-#: verso/document.py:160
+#: verso/document.py:166
 msgid "_Reload"
 msgstr "_Перезагрузить"
 
-#: verso/document.py:241
+#: verso/document.py:247
 msgid "Previous Match (Shift+Enter)"
 msgstr "Предыдущее совпадение (Shift+Enter)"
 
-#: verso/document.py:243
+#: verso/document.py:249
 msgid "Next Match (Enter)"
 msgstr "Следующее совпадение (Enter)"
 
-#: verso/document.py:249
+#: verso/document.py:255
 msgid "Replace (Ctrl+H)"
 msgstr "Заменить (Ctrl+H)"
 
-#: verso/document.py:250 verso/document.py:251
+#: verso/document.py:256 verso/document.py:257
 msgid "Match Case"
 msgstr "Учитывать регистр"
 
-#: verso/document.py:253
+#: verso/document.py:259
 msgid "Close Search (Esc)"
 msgstr "Закрыть поиск (Esc)"
 
-#: verso/document.py:260
+#: verso/document.py:266
 msgid "Replace with"
 msgstr "Заменить на"
 
-#: verso/document.py:262
+#: verso/document.py:268
 msgid "Replace"
 msgstr "Заменить"
 
-#: verso/document.py:264
+#: verso/document.py:270
 msgid "Replace All"
 msgstr "Заменить все"
 
-#: verso/document.py:283
+#: verso/document.py:289
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Новый документ {number}"
 
-#: verso/document.py:283 verso/window.py:350
+#: verso/document.py:289 verso/window.py:350
 msgid "New Document"
 msgstr "Новый документ"
 
-#: verso/document.py:289
+#: verso/document.py:295
 msgid "Draft"
 msgstr "Черновик"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:354
+#: verso/document.py:357
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -474,16 +474,16 @@ msgstr ""
 "Некоторые символы не удалось прочитать правильно. Попробуйте повторно "
 "открыть файл в другой кодировке."
 
-#: verso/document.py:364
+#: verso/document.py:370
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Не удалось открыть файл: {error}"
 
-#: verso/document.py:433
+#: verso/document.py:444
 msgid "Discard Changes and Reopen?"
 msgstr "Сбросить изменения и открыть повторно?"
 
-#: verso/document.py:434
+#: verso/document.py:445
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -492,55 +492,59 @@ msgstr ""
 "При повторном открытии «{title}» в другой кодировке несохранённые изменения "
 "будут заменены содержимым файла на диске."
 
-#: verso/document.py:436 verso/window.py:462
+#: verso/document.py:447 verso/window.py:463
 msgid "_Cancel"
 msgstr "_Отмена"
 
-#: verso/document.py:437
+#: verso/document.py:448
 msgid "_Discard and Reopen"
 msgstr "_Сбросить и открыть повторно"
 
 #. The buffer holds only part of the file: writing it would cut the file short.
-#: verso/document.py:469
+#: verso/document.py:480
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "Файл ещё загружается. Попробуйте сохранить снова, когда он загрузится."
 
-#: verso/document.py:490
+#: verso/document.py:501
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Не удалось сохранить файл: {error}"
 
-#: verso/document.py:845
+#: verso/document.py:859
 msgid "Save the document first to paste images."
 msgstr "Чтобы вставлять изображения, сначала сохраните документ."
 
-#: verso/document.py:872 verso/document.py:889 verso/document.py:904
+#: verso/document.py:869
+msgid "The file is still loading. Try pasting again when it has loaded."
+msgstr ""
+
+#: verso/document.py:896 verso/document.py:913 verso/document.py:928
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Не удалось вставить изображение: {error}"
 
-#: verso/document.py:971
+#: verso/document.py:995
 msgid "There is no table to format."
 msgstr "Нет таблицы для форматирования."
 
-#: verso/document.py:1002
+#: verso/document.py:1026
 msgid "Formatting is available only for JSON files."
 msgstr "Форматирование доступно только для файлов JSON."
 
-#: verso/document.py:1271
+#: verso/document.py:1295
 msgid "Page %N of %Q"
 msgstr "Страница %N из %Q"
 
-#: verso/document.py:1524
+#: verso/document.py:1548
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} из {total}"
 
-#: verso/document.py:1524
+#: verso/document.py:1548
 msgid "No matches"
 msgstr "Нет совпадений"
 
-#: verso/document.py:1539
+#: verso/document.py:1563
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
@@ -548,7 +552,7 @@ msgstr[0] "Заменено {count} совпадение"
 msgstr[1] "Заменено {count} совпадения"
 msgstr[2] "Заменено {count} совпадений"
 
-#: verso/document.py:1577
+#: verso/document.py:1601
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Не удалось сохранить резервную копию несохранённых изменений: {error}"
@@ -801,21 +805,21 @@ msgstr "Экспорт в HTML"
 msgid "Could not export the HTML file"
 msgstr "Не удалось экспортировать файл HTML"
 
-#: verso/window.py:459
+#: verso/window.py:460
 msgid "Save Changes?"
 msgstr "Сохранить изменения?"
 
-#: verso/window.py:460
+#: verso/window.py:461
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr ""
 "Несохранённые изменения в «{title}» будут потеряны, если их не сохранить."
 
-#: verso/window.py:463
+#: verso/window.py:464
 msgid "_Discard"
 msgstr "_Не сохранять"
 
-#: verso/window.py:464
+#: verso/window.py:465
 msgid "_Save"
 msgstr "_Сохранить"
 
@@ -895,7 +899,7 @@ msgstr "Положение поля"
 msgid "Behavior"
 msgstr "Поведение"
 
-#: verso/preferences.py:106 verso/statusbar.py:96
+#: verso/preferences.py:106 verso/statusbar.py:99
 msgid "Indentation"
 msgstr "Отступы"
 
@@ -935,7 +939,7 @@ msgstr "Повторно открывать документы с прошлог
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136 verso/statusbar.py:205
+#: verso/preferences.py:136 verso/statusbar.py:210
 msgid "Document"
 msgstr "Документ"
 
@@ -1008,46 +1012,46 @@ msgstr "< 1 мин"
 msgid "{minutes} min"
 msgstr "{minutes} мин"
 
-#: verso/statusbar.py:86 verso/statusbar.py:190
+#: verso/statusbar.py:86 verso/statusbar.py:197
 msgid "Document Statistics"
 msgstr "Статистика документа"
 
-#: verso/statusbar.py:91
+#: verso/statusbar.py:94
 msgid "Go to Line (Ctrl+L)"
 msgstr "Перейти к строке (Ctrl+L)"
 
-#: verso/statusbar.py:93
+#: verso/statusbar.py:96
 msgid "Syntax Highlighting"
 msgstr "Подсветка синтаксиса"
 
-#: verso/statusbar.py:98
+#: verso/statusbar.py:101
 msgid "Encoding"
 msgstr "Кодировка"
 
-#: verso/statusbar.py:100
+#: verso/statusbar.py:103
 msgid "Line Endings"
 msgstr "Окончания строк"
 
-#: verso/statusbar.py:120 verso/statusbar.py:296 verso/statusbar.py:298
+#: verso/statusbar.py:123 verso/statusbar.py:301 verso/statusbar.py:303
 msgid "Plain Text"
 msgstr "Обычный текст"
 
-#: verso/statusbar.py:123
+#: verso/statusbar.py:126
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "Пробелы: {width}"
 
-#: verso/statusbar.py:125
+#: verso/statusbar.py:128
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "Ширина табуляции: {width}"
 
-#: verso/statusbar.py:138
+#: verso/statusbar.py:145
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Стр. {line}, стлб. {column}"
 
-#: verso/statusbar.py:171
+#: verso/statusbar.py:178
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
@@ -1055,7 +1059,7 @@ msgstr[0] "Выбрано {count} слово"
 msgstr[1] "Выбрано {count} слова"
 msgstr[2] "Выбрано {count} слов"
 
-#: verso/statusbar.py:172
+#: verso/statusbar.py:179
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
@@ -1063,7 +1067,7 @@ msgstr[0] "{count} символ"
 msgstr[1] "{count} символа"
 msgstr[2] "{count} символов"
 
-#: verso/statusbar.py:176
+#: verso/statusbar.py:183
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
@@ -1071,67 +1075,67 @@ msgstr[0] "{count} слово"
 msgstr[1] "{count} слова"
 msgstr[2] "{count} слов"
 
-#: verso/statusbar.py:205
+#: verso/statusbar.py:210
 msgid "Selection"
 msgstr "Выделение"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Words"
 msgstr "Слова"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Characters"
 msgstr "Символы"
 
-#: verso/statusbar.py:223
+#: verso/statusbar.py:228
 msgid "Characters without spaces"
 msgstr "Символы без пробелов"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Lines"
 msgstr "Строки"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Paragraphs"
 msgstr "Абзацы"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Sentences"
 msgstr "Предложения"
 
-#: verso/statusbar.py:224
+#: verso/statusbar.py:229
 msgid "Reading time"
 msgstr "Время чтения"
 
-#: verso/statusbar.py:244
+#: verso/statusbar.py:249
 msgid "Line or line:column"
 msgstr "Строка или строка:столбец"
 
-#: verso/statusbar.py:248
+#: verso/statusbar.py:253
 msgid "Go"
 msgstr "Перейти"
 
-#: verso/statusbar.py:289
+#: verso/statusbar.py:294
 msgid "Search Languages"
 msgstr "Поиск языков"
 
-#: verso/statusbar.py:329
+#: verso/statusbar.py:334
 msgid "Spaces"
 msgstr "Пробелы"
 
-#: verso/statusbar.py:330
+#: verso/statusbar.py:335
 msgid "Tabs"
 msgstr "Табуляция"
 
-#: verso/statusbar.py:333
+#: verso/statusbar.py:338
 msgid "Width"
 msgstr "Ширина"
 
-#: verso/statusbar.py:374
+#: verso/statusbar.py:379
 msgid "Save With Encoding"
 msgstr "Сохранить в кодировке"
 
-#: verso/statusbar.py:374
+#: verso/statusbar.py:379
 msgid "Reopen With Encoding"
 msgstr "Открыть повторно в кодировке"
 
