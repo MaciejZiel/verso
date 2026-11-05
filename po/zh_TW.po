@@ -466,7 +466,7 @@ msgstr "無法開啟檔案：{error}"
 #: verso/document.py:409
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
-msgstr ""
+msgstr "只能讀取檔案的一部分，因此無法編輯：{error}"
 
 #: verso/document.py:471
 msgid "Discard Changes and Reopen?"
@@ -493,7 +493,7 @@ msgstr "檔案仍在載入中。載入完成後請再次儲存。"
 
 #: verso/document.py:510
 msgid "Only part of the file could be read. Reload it before saving."
-msgstr ""
+msgstr "只能讀取檔案的一部分。儲存前請重新載入。"
 
 #: verso/document.py:531
 #, python-brace-format
@@ -506,7 +506,7 @@ msgstr "請先儲存文件再貼上圖片。"
 
 #: verso/document.py:900
 msgid "The file is still loading. Try pasting again when it has loaded."
-msgstr ""
+msgstr "檔案仍在載入中。載入完成後請再次貼上。"
 
 #: verso/document.py:929 verso/document.py:946 verso/document.py:961
 #, python-brace-format
