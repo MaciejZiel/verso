@@ -28,7 +28,7 @@ try:
 except ImportError:  # optional (not installed with markdown-it on Fedora): bare URLs stay text
     LINKIFY = False
 
-_FRONT_MATTER = re.compile(r"\A---[ \t]*\n(.*?)\n(?:---|\.\.\.)[ \t]*(?:\n|\Z)", re.S)
+_FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\Z)", re.S)  # LF or CRLF
 _TASK = re.compile(r"^\[([ xX])\]\s")
 _FOOTNOTE_ID = re.compile(r"fn(ref)?\d+(:\d+)?")  # ids the footnote plugin gives its links and notes
 _FORMATTER = HtmlFormatter(nowrap=True)

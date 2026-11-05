@@ -410,3 +410,12 @@ def test_preview_payload_never_raises(monkeypatch):
     payload = preview_payload("markdown", "# x")
     assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] == []
     assert "KeyError" in preview_payload("csv", "a,b")["error"]
+
+
+def test_markdown_front_matter_with_crlf():
+    from verso import md
+
+    text = "---\r\ntitle: x\r\n---\r\n# Hi\r\n"
+    html, toc, _ = render_markdown(text)
+    assert "<th>title</th><td>x</td>" in html and "<hr" not in html
+    assert toc == md.outline(text) == [(1, "hi", "Hi", 3)]
