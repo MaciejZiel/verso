@@ -52,7 +52,8 @@ def test_literal_blocks():
     assert not in_literal_block(["```", "code", "```", "- item"])
     assert in_literal_block(["~~~~", "~~~", "still code"])  # a shorter fence does not close
     assert not in_literal_block(["````", "````", "after"])
-    assert in_literal_block(["---", "tags:", "  - a"])
+    assert in_literal_block(["---", "tags:", "  - a"], ["---", "# Title"])
+    assert not in_literal_block(["---", "- a"], ["- b"])  # a thematic break, not front matter
     assert not in_literal_block(["---", "title: x", "---", "- item"])
     assert not in_literal_block([])
 
@@ -97,3 +98,24 @@ def test_table_cells_and_cursor():
     formatted = format_table(["|a|bb|", "|-|-:|", line])[2]
     assert cell_at(line, 5) == (1, 0) and formatted[column_of(formatted, 1, 0)] == "1"
     assert cell_at("| a   |  bb |", 10) == (1, 1) and column_of("| a   |  bb |", 1, 1) == 10
+
+
+def test_toggle_wrap_unwraps_only_a_single_span():
+    assert toggle_wrap("*foo* and *bar*", "*") == "**foo* and *bar**"
+    assert toggle_wrap("**foo** and **bar**", "**") == "****foo** and **bar****"
+    assert toggle_wrap("`a` and `b`", "`") == "``a` and `b``"
+    assert toggle_wrap("_foo_ and _bar_", "_") == "__foo_ and _bar__"
+    assert toggle_wrap("*a **b** c*", "*") == "a **b** c"
+    assert toggle_wrap("**a *b* c**", "**") == "a *b* c"
+    assert toggle_wrap("_snake_case_", "_") == "snake_case"
+    assert toggle_wrap("*a * b*", "*") == "a * b"  # a lone star between spaces is no emphasis
+    assert toggle_wrap("**a ***b*** c**", "**") == "a ***b*** c"
+
+
+def test_literal_lines_front_matter_needs_closing_line():
+    from verso.mdedit import find_tables, literal_lines
+
+    assert literal_lines(["---", "- a", "- b"]) == [False, False, False]
+    assert literal_lines(["---", "a: 1", "...", "x"]) == [True, True, True, False]
+    assert literal_lines(["---", "---", "x"]) == [False, False, False]  # "---\n---" is no front matter in md either
+    assert find_tables(["---", "", "| a | b |", "| - | - |", "| 1 | 2 |"]) == [(2, 5)]

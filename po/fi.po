@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:59+0100\n"
+"POT-Creation-Date: 2026-11-05 20:10+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -503,27 +503,22 @@ msgstr "_Hylkää ja avaa uudelleen"
 msgid "Could not save the file: {error}"
 msgstr "Tiedoston tallentaminen epäonnistui: {error}"
 
-#: verso/document.py:773
+#: verso/document.py:774
 msgid "Save the document first to paste images."
 msgstr "Tallenna asiakirja ensin, jotta voit liittää kuvia."
 
-#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#: verso/document.py:801 verso/document.py:818 verso/document.py:833
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Kuvan liittäminen epäonnistui: {error}"
 
-#: verso/document.py:897
+#: verso/document.py:898
 msgid "There is no table to format."
 msgstr "Muotoiltavaa taulukkoa ei ole."
 
-#: verso/document.py:928
+#: verso/document.py:929
 msgid "Formatting is available only for JSON files."
 msgstr "Muotoilu on käytettävissä vain JSON-tiedostoille."
-
-#: verso/document.py:934
-#, python-brace-format
-msgid "Invalid JSON. {error}"
-msgstr "Virheellinen JSON. {error}"
 
 #: verso/document.py:1198
 msgid "Page %N of %Q"
@@ -551,91 +546,121 @@ msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
 "Tallentamattomien muutosten varmuuskopion säilyttäminen epäonnistui: {error}"
 
-#: verso/render.py:73 verso/render.py:313
+#: verso/render.py:73 verso/render.py:419
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Rivi {line}, sarake {column}: {message}"
 
-#: verso/render.py:149 verso/render.py:386
+#: verso/render.py:77
+msgid "The data is nested too deeply."
+msgstr ""
+
+#: verso/render.py:134
+msgid "NaN and Infinity are not valid JSON"
+msgstr ""
+
+#: verso/render.py:214 verso/render.py:256
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Rivi {line}: {text}"
+
+#: verso/render.py:218 verso/render.py:514
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "Virheellinen {format}. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:152 verso/render.py:241
+#: verso/render.py:221 verso/render.py:342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Näytetään ensimmäiset {shown} riviä {total} rivistä"
 
-#: verso/render.py:185
+#: verso/render.py:251
 #, python-brace-format
-msgid "Line {line}: {text}"
-msgstr "Rivi {line}: {text}"
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
 
-#: verso/render.py:229
+#: verso/render.py:286
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+
+#: verso/render.py:289
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "Virheellinen JSON. {error}"
+
+#: verso/render.py:330
 msgid "Contents"
 msgstr "Sisällys"
 
-#: verso/render.py:230
+#: verso/render.py:331
 msgid "Search keys and values…"
 msgstr "Etsi avaimista ja arvoista…"
 
-#: verso/render.py:231
+#: verso/render.py:332
 msgid "Expand All"
 msgstr "Laajenna kaikki"
 
-#: verso/render.py:232
+#: verso/render.py:333
 msgid "Collapse All"
 msgstr "Supista kaikki"
 
-#: verso/render.py:233
+#: verso/render.py:334
 msgid "Raw"
 msgstr "Raaka"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:235
+#: verso/render.py:336
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Osumia: {count}"
 
-#: verso/render.py:236
+#: verso/render.py:337
 msgid "No preview for this file type."
 msgstr "Tälle tiedostotyypille ei ole esikatselua."
 
-#: verso/render.py:237
+#: verso/render.py:338
 msgid "Filter rows…"
 msgstr "Suodata rivejä…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:239
+#: verso/render.py:340
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Rivejä: {count}"
 
-#: verso/render.py:242
+#: verso/render.py:343
 msgid "The file has no rows."
 msgstr "Tiedostossa ei ole rivejä."
 
-#: verso/render.py:262
+#: verso/render.py:363
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "Asiakirja on liian suuri tai siinä on liian monta toistuvaa aliasta "
 "esikatseltavaksi."
 
-#: verso/render.py:287
+#: verso/render.py:389
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Rivi {line}, sarake {column}: "
 
-#: verso/render.py:345
+#: verso/render.py:454
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Taulukon lukeminen epäonnistui: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:365
+#: verso/render.py:474
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Kommentit ja loppupilkut ovat sallittuja vain .jsonc-tiedostoissa."
+
+#: verso/render.py:487
+#, fuzzy, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Tiedoston tallentaminen epäonnistui: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"

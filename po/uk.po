@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 19:59+0100\n"
+"POT-Creation-Date: 2026-11-05 20:10+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Ukrainian\n"
@@ -506,27 +506,22 @@ msgstr "_Відкинути й відкрити повторно"
 msgid "Could not save the file: {error}"
 msgstr "Не вдалося зберегти файл: {error}"
 
-#: verso/document.py:773
+#: verso/document.py:774
 msgid "Save the document first to paste images."
 msgstr "Щоб вставляти зображення, спочатку збережіть документ."
 
-#: verso/document.py:800 verso/document.py:817 verso/document.py:832
+#: verso/document.py:801 verso/document.py:818 verso/document.py:833
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Не вдалося вставити зображення: {error}"
 
-#: verso/document.py:897
+#: verso/document.py:898
 msgid "There is no table to format."
 msgstr "Немає таблиці для форматування."
 
-#: verso/document.py:928
+#: verso/document.py:929
 msgid "Formatting is available only for JSON files."
 msgstr "Форматування доступне лише для файлів JSON."
-
-#: verso/document.py:934
-#, python-brace-format
-msgid "Invalid JSON. {error}"
-msgstr "Некоректний JSON. {error}"
 
 #: verso/document.py:1198
 msgid "Page %N of %Q"
@@ -554,91 +549,121 @@ msgstr[2] "Замінено {count} збігів"
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Не вдалося зберегти резервну копію незбережених змін: {error}"
 
-#: verso/render.py:73 verso/render.py:313
+#: verso/render.py:73 verso/render.py:419
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Рядок {line}, стовпчик {column}: {message}"
 
-#: verso/render.py:149 verso/render.py:386
+#: verso/render.py:77
+msgid "The data is nested too deeply."
+msgstr ""
+
+#: verso/render.py:134
+msgid "NaN and Infinity are not valid JSON"
+msgstr ""
+
+#: verso/render.py:214 verso/render.py:256
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Рядок {line}: {text}"
+
+#: verso/render.py:218 verso/render.py:514
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "Некоректний {format}. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:152 verso/render.py:241
+#: verso/render.py:221 verso/render.py:342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Показано перші {shown} з {total} рядків"
 
-#: verso/render.py:185
+#: verso/render.py:251
 #, python-brace-format
-msgid "Line {line}: {text}"
-msgstr "Рядок {line}: {text}"
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
 
-#: verso/render.py:229
+#: verso/render.py:286
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+
+#: verso/render.py:289
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "Некоректний JSON. {error}"
+
+#: verso/render.py:330
 msgid "Contents"
 msgstr "Зміст"
 
-#: verso/render.py:230
+#: verso/render.py:331
 msgid "Search keys and values…"
 msgstr "Шукати в ключах і значеннях…"
 
-#: verso/render.py:231
+#: verso/render.py:332
 msgid "Expand All"
 msgstr "Розгорнути все"
 
-#: verso/render.py:232
+#: verso/render.py:333
 msgid "Collapse All"
 msgstr "Згорнути все"
 
-#: verso/render.py:233
+#: verso/render.py:334
 msgid "Raw"
 msgstr "Сирий текст"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:235
+#: verso/render.py:336
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Збігів: {count}"
 
-#: verso/render.py:236
+#: verso/render.py:337
 msgid "No preview for this file type."
 msgstr "Для цього типу файлів перегляд недоступний."
 
-#: verso/render.py:237
+#: verso/render.py:338
 msgid "Filter rows…"
 msgstr "Фільтрувати рядки…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:239
+#: verso/render.py:340
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Рядків: {count}"
 
-#: verso/render.py:242
+#: verso/render.py:343
 msgid "The file has no rows."
 msgstr "Файл не містить рядків."
 
-#: verso/render.py:262
+#: verso/render.py:363
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "Документ завеликий або містить забагато повторюваних псевдонімів для "
 "перегляду."
 
-#: verso/render.py:287
+#: verso/render.py:389
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Рядок {line}, стовпчик {column}:"
 
-#: verso/render.py:345
+#: verso/render.py:454
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Не вдалося прочитати таблицю: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:365
+#: verso/render.py:474
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Коментарі та кінцеві коми дозволені лише у файлах .jsonc."
+
+#: verso/render.py:487
+#, fuzzy, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Не вдалося зберегти файл: {error}"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"

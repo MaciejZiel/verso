@@ -28,10 +28,13 @@ try:
 except ImportError:  # optional (not installed with markdown-it on Fedora): bare URLs stay text
     LINKIFY = False
 
-_FRONT_MATTER = re.compile(r"\A---[ \t]*\n(.*?)\n(?:---|\.\.\.)[ \t]*(?:\n|\Z)", re.S)
+_FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\Z)", re.S)  # LF or CRLF
 _TASK = re.compile(r"^\[([ xX])\]\s")
 _FOOTNOTE_ID = re.compile(r"fn(ref)?\d+(:\d+)?")  # ids the footnote plugin gives its links and notes
 _FORMATTER = HtmlFormatter(nowrap=True)
+# Ids of the preview page itself (preview.js, preview.css, the HTML export): a heading "## TOC" must not
+# take id="toc", or the page would find the heading instead of its contents panel.
+_PAGE_IDS = {"root", "layout", "content", "toc", "json-bar", "json-search", "json-count", "json-raw", "json-tree"}
 
 
 # ---------- math ----------
@@ -107,7 +110,7 @@ def _slug(text, used):
     text = unicodedata.normalize("NFKC", text).strip().lower()
     slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-") or "section"
     candidate, n = slug, 1
-    while candidate in used or _FOOTNOTE_ID.fullmatch(candidate):
+    while candidate in used or candidate in _PAGE_IDS or _FOOTNOTE_ID.fullmatch(candidate):
         candidate = f"{slug}-{n}"
         n += 1
     used.add(candidate)
@@ -120,7 +123,8 @@ def _line_attr(token):
 
 def _render_fence(self, tokens, idx, options, env):
     token = tokens[idx]
-    lang = (token.info or "").strip().split()[0] if token.info else ""
+    words = (token.info or "").split()
+    lang = words[0] if words else ""  # "``` " has an info string of spaces only
     code = token.content
     if lang.lower() == "mermaid":
         return f'<div class="mermaid-diagram"{_line_attr(token)}><pre class="mermaid">{html.escape(code)}</pre></div>\n'
@@ -199,12 +203,20 @@ def _build():
 _MD = None
 
 
+FRONT_MATTER_NODE_LIMIT = 10_000
+
+
 def _front_matter_html(text):
+    from .render import _plain  # render imports this module
+
     try:
         import yaml
 
+        # Aliases may repeat a list inside a list into billions of values (a: &a [x, x], b: &b [*a, *a] …):
+        # the node budget stops that before str() would expand it on every keystroke.
         data = yaml.safe_load(text)
-    except Exception:  # noqa: BLE001 — any YAML problem: show the raw block instead
+        _plain(data, _budget=[FRONT_MATTER_NODE_LIMIT])  # raises TooLarge; within the budget str() is cheap
+    except Exception:  # noqa: BLE001 — any YAML problem, or too large: show the raw block instead
         data = None
     if isinstance(data, dict) and data:
         rows = "".join(
