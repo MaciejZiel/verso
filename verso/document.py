@@ -520,11 +520,14 @@ class Document(Gtk.Box):
                 return
         elif event not in (events.CHANGES_DONE_HINT, events.CREATED, events.MOVED_IN):
             return
+        if self._saving or self._loading or self._closed:
+            # Our own write can be reported before the save has finished and stored the new etag.
+            return
         try:
             info = self.file.query_info("etag::value", Gio.FileQueryInfoFlags.NONE, None)
         except GLib.Error:
             return
-        if info.get_etag() == self._etag or self._loading:
+        if info.get_etag() == self._etag:
             return  # nasz własny zapis
         if self.modified:
             self.banner.set_revealed(True)
