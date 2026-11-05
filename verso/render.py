@@ -209,6 +209,9 @@ def jsonl_payload(text):
     for number, line in lines[:JSONL_LIMIT]:
         try:
             records.append(_loads(line, literal_numbers=True))
+        except RecursionError:
+            return {"kind": "tree", "format": "jsonl", "error": _("Line {line}: {text}").format(
+                line=number, text=_("The data is nested too deeply."))}
         except json.JSONDecodeError as error:
             message = _json_error(error, line=number)
             return {"kind": "tree", "format": "jsonl", "error": _("Invalid {format}. {error}").format(format="JSON Lines", error=message)}
@@ -243,7 +246,9 @@ def parse_ini(text, name=""):
             continue
         if line.startswith("[") and line.endswith("]"):
             title = line[1:-1].strip()
-            section = data[title] if isinstance(data.get(title), dict) else data.setdefault(title, {})
+            if title in data and not isinstance(data[title], dict):
+                return None, _("Line {line}: the section [{name}] has the name of a key above it.").format(line=number, name=title)
+            section = data.setdefault(title, {})
             continue
         pair = _INI_PAIR.match(line)
         if pair is None:
@@ -377,15 +382,18 @@ def parse_yaml(text):
 
     try:
         documents = list(yaml.safe_load_all(text))
+        data = _plain(documents[0] if len(documents) == 1 else documents)
     except yaml.YAMLError as error:
         mark = getattr(error, "problem_mark", None)
         where = _("Line {line}, column {column}: ").format(line=mark.line + 1, column=mark.column + 1) if mark else ""
         return None, where + str(getattr(error, "problem", None) or error)
-    data = documents[0] if len(documents) == 1 else documents
-    try:
-        return _plain(data), None
     except TooLarge as error:
         return None, str(error)
+    except RecursionError:
+        return None, _("The data is nested too deeply.")
+    except ValueError as error:  # a value the YAML resolver accepts but Python cannot hold: a: 2023-02-30
+        return None, str(error)
+    return data, None
 
 
 def parse_toml(text):
@@ -395,6 +403,10 @@ def parse_toml(text):
         return _plain(tomllib.loads(text)), None
     except tomllib.TOMLDecodeError as error:
         return None, str(error)
+    except TooLarge as error:
+        return None, str(error)
+    except RecursionError:
+        return None, _("The data is nested too deeply.")
 
 
 def xml_tree(text):
@@ -418,7 +430,10 @@ def xml_tree(text):
         pairs.extend([child.tag, node(child)] for child in children)
         return {"o": pairs}
 
-    return {"o": [[root.tag, node(root)]]}, None
+    try:
+        return {"o": [[root.tag, node(root)]]}, None
+    except RecursionError:
+        return None, _("The data is nested too deeply.")
 
 
 def table_payload(text, name=""):
@@ -462,7 +477,25 @@ def _parse_json_preview(text, name):
 
 
 def preview_payload(kind, text, name=""):
-    """Data for the preview page (preview.js)."""
+    """Data for the preview page (preview.js). Never raises: a parser failure becomes an error
+    payload, so the preview, printing and export always get an answer."""
+    try:
+        return _preview_payload(kind, text, name)
+    except RecursionError:
+        message = _("The data is nested too deeply.")
+    except Exception as error:  # noqa: BLE001 — the safety net for a parser bug we have not met yet
+        message = _("Could not make the preview: {error}").format(error=f"{type(error).__name__}: {error}")
+    if kind == "markdown":
+        content = f'<div class="error">{html_lib.escape(message)}</div>'
+        return {"kind": "markdown", "html": content, "toc": [], "features": {}}
+    if kind == "csv":
+        return {"kind": "table", "header": [], "rows": [], "total": 0, "error": message}
+    if kind in TREE_KINDS:
+        return {"kind": "tree", "format": kind, "error": message}
+    return {"kind": "none"}
+
+
+def _preview_payload(kind, text, name):
     if kind == "markdown":
         html, toc, features = render_markdown(text)
         return {"kind": "markdown", "html": html, "toc": toc, "features": features}
