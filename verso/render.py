@@ -120,13 +120,10 @@ def _unique_object(pairs):
 
 def _loads(text, literal_numbers=False, unique_keys=False):
     """json.loads that refuses NaN and Infinity, with an error at their place in the text."""
-    options = {"parse_constant": _reject_constant}
-    if literal_numbers:
-        options.update(parse_float=JsonNumber, parse_int=JsonNumber)
-    if unique_keys:
-        options["object_pairs_hook"] = _unique_object
+    number = JsonNumber if literal_numbers else None
     try:
-        return json.loads(text, **options)
+        return json.loads(text, parse_constant=_reject_constant, parse_float=number, parse_int=number,
+                          object_pairs_hook=_unique_object if unique_keys else None)
     except _NotJson:
         # The text parsed up to the constant, so its first appearance outside strings is the culprit.
         position = next((m.start(1) for m in _JSON_CONSTANT.finditer(text) if m.group(1)), 0)
