@@ -186,6 +186,8 @@ class Palette(Gtk.Popover):
         self.scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         self.scroller.set_child(self.list)
 
+        # The entry gets the focus once the popover is mapped (grabbing it before popup() is lost).
+        self.connect("map", lambda *_: self.search.grab_focus())
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         box.append(self.search)
         box.append(self.scroller)
@@ -202,7 +204,6 @@ class Palette(Gtk.Popover):
         rect.x, rect.y, rect.width, rect.height = width // 2, max(top - 6, 0), 1, 1
         self.set_pointing_to(rect)
         self.popup()
-        self.search.grab_focus()
 
     def _refilter(self):
         self.list.remove_all()

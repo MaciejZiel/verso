@@ -749,6 +749,10 @@ def steps(win):
         for key in keys:
             press(*key) if isinstance(key, tuple) else press(key)
             yield 60
+    def focus_in(widget):
+        """The keyboard focus is in this widget or inside it (an entry focuses its inner text)."""
+        focus = widget.get_root().get_focus() if widget.get_root() else None
+        return focus is not None and (focus is widget or focus.is_ancestor(widget))
     pal_win = last_win
     pal_doc = pal_win.new_document()
     pal_win.present()
@@ -757,7 +761,7 @@ def steps(win):
     yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
     yield 400
     palette = pal_win.palette
-    check("ctrl+shift+p opens the command palette", palette is not None and palette.get_visible() and palette.search.has_focus())
+    check("ctrl+shift+p opens the command palette", palette is not None and palette.get_visible() and focus_in(palette.search))
     shown = {row.entry.action: row.entry for row in palette._rows() if row.entry.action}
     check("palette lists menu and shortcut-only actions with their shortcuts", {"win.save", "win.wrap", "win.zoom-in", "app.quit", "app.preferences"} <= set(shown)
           and shown["win.save"].accel == "<Control>s" and shown["win.wrap"].state == _settings.get().get_boolean("wrap-lines"))
@@ -779,7 +783,7 @@ def steps(win):
     yield from type_keys(Gdk.KEY_Down)
     second = palette.list.get_selected_row()
     check("arrow keys move the selection, the search keeps the focus", palette.get_visible() and first is not None
-          and second is not None and second.get_index() == 1 and palette.search.has_focus())
+          and second is not None and second.get_index() == 1 and focus_in(palette.search))
     yield from type_keys(Gdk.KEY_Escape)
     yield 300
     check("escape closes the palette", not palette.get_visible() and _settings.get().get_boolean("wrap-lines") != wrap_before)
@@ -795,6 +799,11 @@ def steps(win):
     palette.popdown()
     pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
     yield 200
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
+    check("typing ( with real keys pairs the bracket", pal_doc.buffer.get_property("text") == "()")
     # Vim keybindings: off by default, then live in every open document
     check("vim keybindings are off by default", pal_doc._vim is None and not _settings.get().get_boolean("vim-mode"))
     _settings.get().set_boolean("vim-mode", True)
