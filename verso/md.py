@@ -7,6 +7,7 @@ Every block element carries data-line (its first source line) for synchronized s
 
 import html
 import re
+import threading
 import unicodedata
 
 from markdown_it import MarkdownIt
@@ -200,7 +201,7 @@ def _build():
     return md
 
 
-_MD = None
+_LOCAL = threading.local()  # one parser per thread: previews of big files render on a worker thread
 
 
 FRONT_MATTER_NODE_LIMIT = 10_000
@@ -227,10 +228,10 @@ def _front_matter_html(text):
 
 
 def _parser():
-    global _MD
-    if _MD is None:
-        _MD = _build()
-    return _MD
+    md = getattr(_LOCAL, "md", None)
+    if md is None:
+        md = _LOCAL.md = _build()
+    return md
 
 
 def _split_front_matter(text):

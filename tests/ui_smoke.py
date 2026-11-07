@@ -702,6 +702,48 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- performance: big files ---
+    import threading as _threading
+    from verso import document as _document
+    big_path = Path(f"{S}/e2e/big.md")
+    big_path.write_text("# Big\n\n" + "Some words in a paragraph.\n\n" * 2000)  # ~56k characters
+    big = new_win.open_file(Gio.File.new_for_path(str(big_path)))
+    yield from wait_loaded(big)
+    big.set_mode("split")
+    for _ in range(100):
+        if big._preview_ready and not big._preview_work.busy:
+            break
+        yield 50
+    render_threads, updates = [], []
+    real_update = _document._preview_update
+    def recording_update(*args):
+        render_threads.append(_threading.current_thread().name)
+        return real_update(*args)
+    _document._preview_update = recording_update
+    real_run_js = big._run_js
+    big._run_js = lambda script: (updates.append(script) if script.startswith("window.verso.update(") else None, real_run_js(script))
+    big.buffer.insert(big.buffer.get_end_iter(), "\n## First edit\n")
+    big._push_preview()
+    big.buffer.insert(big.buffer.get_end_iter(), "\n## Second edit\n")
+    big._push_preview()
+    pushed_at_once = bool(updates)
+    for _ in range(100):
+        if not big._preview_work.busy:
+            break
+        yield 50
+    yield 100
+    check("big file: render runs off the main thread", not pushed_at_once and render_threads
+          and _threading.main_thread().name not in render_threads)
+    check("big file: the stale render is dropped, the newest shown once", len(updates) == 1 and "Second edit" in updates[0])
+    big.set_mode("edit")
+    big.buffer.set_text("# Small\n")
+    updates.clear()
+    big._push_preview(force=True)
+    check("small file: preview still renders at once", len(updates) == 1 and "Small" in updates[0])
+    _document._preview_update = real_update
+    big.buffer.set_modified(False)
+    new_win.tab_view.close_page(new_win.tab_view.get_page(big))
+    yield 200
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)

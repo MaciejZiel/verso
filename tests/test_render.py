@@ -1,3 +1,5 @@
+import threading
+
 import pytest
 
 from verso.render import format_json, kind_of, parse_json, preview_payload, render_markdown
@@ -291,7 +293,7 @@ def test_markdown_renders_without_linkify(monkeypatch):
     from verso import md
 
     monkeypatch.setattr(md, "LINKIFY", False)
-    monkeypatch.setattr(md, "_MD", None)
+    monkeypatch.setattr(md, "_LOCAL", threading.local())  # a fresh parser, built without linkify
     html, toc, _ = render_markdown("# T\n\n~~stare~~ https://example.org [a](https://b.org)\n")
     assert "<s>stare</s>" in html
     assert "https://example.org" in html and '<a href="https://example.org">' not in html
@@ -442,3 +444,17 @@ def test_huge_integers_give_a_parser_error():
     assert error.startswith("Invalid JSON. Line 1") and "jsonc" in error
     assert preview_payload("json", "[%s]" % digits, "x.json")["tree"] == {"a": [{"n": digits}]}
     assert preview_payload("toml", "a = " + digits)["error"].startswith("Invalid TOML. ")
+
+
+def test_yaml_fast_loader_keeps_data_and_messages():
+    import yaml
+
+    from verso.render import parse_yaml
+
+    if getattr(yaml, "CSafeLoader", None) is None:
+        pytest.skip("PyYAML without libyaml")
+    good = "a: 1\nb: [x, 2.5, true, null]\nc: {d: 2024-01-02}\n---\ne: f\n"
+    assert parse_yaml(good) == ([{"a": 1, "b": ["x", 2.5, True, None], "c": {"d": "2024-01-02"}}, {"e": "f"}], None)
+    # libyaml words errors differently ("did not find expected ..."); the message stays the Python loader's
+    assert parse_yaml("a: [1, 2\n") == (None, "Line 2, column 1: expected ',' or ']', but got '<stream end>'")
+    assert parse_yaml('key: "\\q"\n')[1] == "Line 1, column 8: found unknown escape character 'q'"

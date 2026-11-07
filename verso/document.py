@@ -15,7 +15,7 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import editorconfig, fonts, md, mdedit, render, session, settings  # noqa: E402
+from . import editorconfig, fonts, md, mdedit, render, session, settings, worker  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar  # noqa: E402
@@ -31,6 +31,13 @@ _WINDOWS_FIRST = {"ISO-8859-1": "WINDOWS-1252", "ISO-8859-15": "WINDOWS-1252", "
 
 
 _EPHEMERAL = None
+
+
+def _preview_update(kind, text, name):
+    """(math or diagrams?, the page's update call) for this text; pure, so big texts render on the worker."""
+    payload = render.preview_payload(kind, text, name)
+    features = any((payload.get("features") or {}).values())
+    return features, f"window.verso.update({json.dumps(payload, ensure_ascii=False)})"
 
 
 def _preview_session():
@@ -114,6 +121,9 @@ class Document(Gtk.Box):
         self._autosave_timer = 0
         self._saving = False
         self._outline_timer = 0
+        # Big texts render and parse on the worker thread; only the newest result is shown.
+        self._preview_work = worker.Latest(self._on_preview_result)
+        self._outline_work = worker.Latest(self._show_outline)
         self._preview_line = 0.0  # top line of the preview, as reported by the page
         self._zoom = 1.0
         self._focus_mode = False
@@ -1169,7 +1179,8 @@ class Document(Gtk.Box):
         if immediate:
             self._push_preview()
         else:
-            self._preview_timer = GLib.timeout_add(PREVIEW_DELAY_MS, self._push_preview)
+            delay = worker.adaptive_delay(self.buffer.get_char_count(), PREVIEW_DELAY_MS)
+            self._preview_timer = GLib.timeout_add(delay, self._push_preview)
 
     def _push_preview(self, force=False):
         self._preview_timer = 0
@@ -1185,10 +1196,18 @@ class Document(Gtk.Box):
             self._load_page()
             return GLib.SOURCE_REMOVE
         name = self.file.get_basename() if self.file else ""
-        payload = render.preview_payload(self.kind, text, name)
-        self._async_features = any((payload.get("features") or {}).values())
-        self._run_js(f"window.verso.update({json.dumps(payload, ensure_ascii=False)})")
+        if worker.in_background(len(text)):
+            self._preview_work.request(_preview_update, self.kind, text, name)
+        else:
+            self._preview_work.cancel()  # an older, bigger text still rendering must not replace this one
+            self._on_preview_result(_preview_update(self.kind, text, name))
         return GLib.SOURCE_REMOVE
+
+    def _on_preview_result(self, result):
+        if self._closed or not self._preview_ready or self._html_shown:
+            return  # the page is (re)loading; it asks for the current text once it is ready
+        self._async_features, script = result
+        self._run_js(script)
 
     # ---------- printing and PDF ----------
 
@@ -1266,6 +1285,9 @@ class Document(Gtk.Box):
                     GLib.timeout_add(100, lambda: self._when_preview_settled(callback) and False)
 
             handler = self.webview.connect("load-changed", finished)
+            return
+        if self._preview_work.busy:  # a big text is still rendering on the worker
+            GLib.timeout_add(50, lambda: self._when_preview_settled(callback) and False)
             return
         delay = 900 if self._async_features else 200
         GLib.timeout_add(delay, lambda: callback() and False)
@@ -1402,15 +1424,25 @@ class Document(Gtk.Box):
     def _schedule_outline(self):
         if self._outline_timer or not self.outline_visible:
             return
-        self._outline_timer = GLib.timeout_add(OUTLINE_DELAY_MS, self._refresh_outline)
+        delay = worker.adaptive_delay(self.buffer.get_char_count(), OUTLINE_DELAY_MS)
+        self._outline_timer = GLib.timeout_add(delay, self._refresh_outline)
 
     def _refresh_outline(self):
         self._outline_timer = 0
         if self.outline_visible:
             text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
-            self.outline.set_entries(md.outline(text))
-            self._update_outline_current()
+            if worker.in_background(len(text)):
+                self._outline_work.request(md.outline, text)
+            else:
+                self._outline_work.cancel()
+                self._show_outline(md.outline(text))
         return GLib.SOURCE_REMOVE
+
+    def _show_outline(self, entries):
+        if self._closed or not self.outline_visible:
+            return
+        self.outline.set_entries(entries)
+        self._update_outline_current()
 
     def _update_outline_current(self):
         """Highlights the section at the top of the editor, or of the preview when only the preview is shown."""
@@ -1705,6 +1737,8 @@ class Document(Gtk.Box):
         if self._outline_timer:
             GLib.source_remove(self._outline_timer)
             self._outline_timer = 0
+        self._preview_work.close()
+        self._outline_work.close()
         if self.webview is not None:
             self.webview.terminate_web_process()
             self.webview = None  # waiting prints and exports see the tab is gone

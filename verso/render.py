@@ -378,11 +378,23 @@ def _plain(value, _stack=None, _budget=None):
     return str(value)
 
 
+def _yaml_documents(yaml, text):
+    """libyaml's loader when PyYAML has it: the same data, about seven times faster on big files.
+    Its error messages are vaguer, so an invalid file is read again by the Python loader for the message."""
+    fast = getattr(yaml, "CSafeLoader", None)
+    if fast is not None:
+        try:
+            return list(yaml.load_all(text, Loader=fast))
+        except yaml.YAMLError:
+            pass
+    return list(yaml.safe_load_all(text))
+
+
 def parse_yaml(text):
     import yaml
 
     try:
-        documents = list(yaml.safe_load_all(text))
+        documents = _yaml_documents(yaml, text)
         data = _plain(documents[0] if len(documents) == 1 else documents)
     except yaml.YAMLError as error:
         mark = getattr(error, "problem_mark", None)

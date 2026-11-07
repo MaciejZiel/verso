@@ -7,7 +7,7 @@ from gettext import ngettext
 
 from gi.repository import Gio, GLib, Gtk, GtkSource
 
-from . import md, mdedit, render
+from . import md, mdedit, render, worker
 
 COUNT_DELAY_MS = 300
 COUNT_LIMIT = 2_000_000  # characters; above this the word count would slow typing down
@@ -30,6 +30,11 @@ NEWLINES = (
 
 def count_words(text):
     return len(_WORD.findall(text))
+
+
+def _count(text, markdown, chars):
+    """(words, chars) for the status bar; pure, so big texts are counted on the worker thread."""
+    return count_words(markdown_prose(text) if markdown else text), chars
 
 
 def markdown_prose(text):
@@ -84,6 +89,7 @@ class StatusBar(Gtk.Box):
         super().__init__(css_classes=["verso-statusbar"], spacing=2)
         self.doc = document
         self._count_timer = 0
+        self._count_work = worker.Latest(self._show_count)  # counts of big texts run on the worker thread
 
         self.words = _flat_button(_("Document Statistics"))
         self.words.set_popover(self._stats_popover())
@@ -161,11 +167,8 @@ class StatusBar(Gtk.Box):
         if immediate:
             self._update_count()
         else:
-            self._count_timer = GLib.timeout_add(COUNT_DELAY_MS, self._update_count)
-
-    def _prose(self, text):
-        """The words that count: in Markdown, the selection or document without code blocks and front matter."""
-        return markdown_prose(text) if self.doc.kind == "markdown" else text
+            delay = worker.adaptive_delay(self.doc.buffer.get_char_count(), COUNT_DELAY_MS)
+            self._count_timer = GLib.timeout_add(delay, self._update_count)
 
     def _countable(self):
         return self.doc.buffer.get_char_count() <= COUNT_LIMIT and self.doc.kind not in render.DATA_KINDS
@@ -174,24 +177,34 @@ class StatusBar(Gtk.Box):
         self._count_timer = 0
         buffer = self.doc.buffer
         if not self._countable():
+            self._count_work.cancel()
             self.words.popdown()
             self.words.set_visible(False)
             return GLib.SOURCE_REMOVE
         bounds = buffer.get_selection_bounds()
-        if bounds:
-            selected = count_words(self._prose(buffer.get_text(*bounds, False)))
-            chars = bounds[1].get_offset() - bounds[0].get_offset()
-            text = ngettext("{count} word selected", "{count} words selected", selected).format(count=selected)
-            text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
+        chars = bounds[1].get_offset() - bounds[0].get_offset() if bounds else None
+        text = buffer.get_text(*(bounds or buffer.get_bounds()), False)
+        markdown = self.doc.kind == "markdown"
+        if worker.in_background(len(text)):
+            self._count_work.request(_count, text, markdown, chars)
         else:
-            text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
-            total = count_words(self._prose(text))
-            text = ngettext("{count} word", "{count} words", total).format(count=total)
-        _set_label(self.words, text)
-        self.words.set_visible(True)
+            self._count_work.cancel()
+            self._show_count(_count(text, markdown, chars))
         return GLib.SOURCE_REMOVE
 
+    def _show_count(self, result):
+        """result: (words, selected characters or None for the whole document)."""
+        words, chars = result
+        if chars is not None:
+            text = ngettext("{count} word selected", "{count} words selected", words).format(count=words)
+            text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
+        else:
+            text = ngettext("{count} word", "{count} words", words).format(count=words)
+        _set_label(self.words, text)
+        self.words.set_visible(True)
+
     def shutdown(self):
+        self._count_work.close()
         if self._count_timer:
             GLib.source_remove(self._count_timer)
             self._count_timer = 0
