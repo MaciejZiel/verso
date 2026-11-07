@@ -29,7 +29,8 @@ KINDS = {
 }
 TREE_KINDS = {"json", "jsonl", "yaml", "toml", "xml", "ini"}  # shown with the collapsible tree
 DATA_KINDS = TREE_KINDS | {"csv"}  # no spell checking or word count
-TABLE_ROW_LIMIT = 5000
+TABLE_ROW_LIMIT = 200_000  # the page draws only the rows in view
+TABLE_CELL_LIMIT = 3_000_000  # wide tables show fewer rows
 
 
 
@@ -324,6 +325,121 @@ def to_tree(value):
     return {"v": value}
 
 
+# A key (a string and its colon), an opening bracket, a closing bracket or another value; commas
+# and colons never match on their own.
+_JSON_TOKEN = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"(\s*:)?|([{\[])|([}\]])|[^\s{}\[\]:,"]+')
+
+
+def source_line(kind, text, name, path):
+    """0-based source line of a tree node, or None. path: child positions from the root as in the
+    tree payload (for XML: element positions among element children). For a member of a mapping
+    it is the line of its key."""
+    if not isinstance(path, list) or len(path) > 1000 or not all(type(i) is int and i >= 0 for i in path):
+        return None
+    try:
+        if kind == "json":
+            if json_allows_comments(name) and "/" in text:
+                text = strip_jsonc(text)  # comments may hold brackets and quotes
+            return json_line(text, path)
+        if kind == "jsonl":
+            lines = [number for number, line in enumerate(text.split("\n")) if line.strip()]
+            return lines[path[0]] if path and path[0] < len(lines) else None
+        if kind == "yaml":
+            return yaml_line(text, path)
+        if kind == "xml":
+            return xml_line(text, path)
+    except Exception:  # noqa: BLE001 — the text changed into something unparsable: no jump
+        return None
+    return None
+
+
+def json_line(text, path):
+    """Line of the value at path in valid JSON (see source_line)."""
+    counts, objects = [], []  # per open container: children seen so far, whether it is an object
+    on_path = 0  # open containers that lie on the path
+    line = position = key_line = 0
+    for match in _JSON_TOKEN.finditer(text):
+        group = match.lastindex
+        if group == 3:
+            if len(counts) == on_path:
+                return None  # the innermost container on the path ended: no such child
+            counts.pop()
+            objects.pop()
+            continue
+        start = match.start()
+        line += text.count("\n", position, start)
+        position = start
+        if group == 1:
+            key_line = line
+            continue
+        depth = len(counts)
+        here = on_path == depth
+        if depth:
+            here = here and path[depth - 1] == counts[-1]
+            counts[-1] += 1
+        if here and depth == len(path):
+            return key_line if depth and objects[-1] else line
+        if group == 2:
+            counts.append(0)
+            objects.append(text[start] == "{")
+            on_path += here
+    return None
+
+
+def yaml_line(text, path):
+    """Line of the node at path in YAML (several documents are a list of documents)."""
+    import yaml
+
+    documents = list(yaml.compose_all(text, Loader=yaml.SafeLoader))
+    node, line = (documents[0], None) if len(documents) == 1 else (yaml.SequenceNode("", documents), None)
+    for index in path:
+        if node is None or not isinstance(node.value, list) or index >= len(node.value):
+            return None
+        child = node.value[index]
+        if isinstance(child, tuple):  # a mapping entry: (key, value)
+            line, node = child[0].start_mark.line, child[1]
+        else:
+            node = child
+            line = None if node is None else node.start_mark.line
+    if not path and node is not None:
+        line = node.start_mark.line
+    return line
+
+
+class _Found(Exception):
+    pass
+
+
+def xml_line(text, path):
+    """Line of the element at path (positions among element children, from the document)."""
+    from xml.parsers import expat
+
+    parser = expat.ParserCreate()
+    counts = [0]  # children seen in each open element; the first entry is the document
+    on_path = [0]
+
+    def start(_name, _attributes):
+        depth = len(counts) - 1
+        here = on_path[0] == depth and depth < len(path) and path[depth] == counts[-1]
+        counts[-1] += 1
+        if here and depth == len(path) - 1:
+            raise _Found(parser.CurrentLineNumber - 1)
+        counts.append(0)
+        on_path[0] += here
+
+    def end(_name):
+        counts.pop()
+        if on_path[0] > len(counts) - 1:
+            raise _Found(None)  # an element on the path closed without the child
+
+    parser.StartElementHandler, parser.EndElementHandler = start, end
+    try:
+        parser.Parse(text, True)
+    except _Found as found:
+        return found.args[0]
+    return None
+
+
 def preview_strings():
     """Translated strings for preview.js."""
     return {
@@ -341,6 +457,20 @@ def preview_strings():
         # Translators: the table preview shows only the start of very long files.
         "truncated": _("Showing the first {shown} of {total} rows"),
         "emptyTable": _("The file has no rows."),
+        "copyPath": _("Copy Path"),
+        "copyValue": _("Copy Value"),
+        "copied": _("Copied"),
+        # Translators: tooltip of the search box above a JSON/YAML/XML tree.
+        "pathHint": _("Text to find, or a path such as $.items[*].name to show only the matching nodes"),
+        "badPath": _("Invalid path"),
+        "copyColumn": _("Copy Column"),
+        "copyMarkdown": _("Copy as Markdown Table"),
+        # Translators: statistics of a numeric column below the table preview.
+        "statCount": _("Count"),
+        "statSum": _("Sum"),
+        "statMin": _("Min"),
+        "statMax": _("Max"),
+        "statMean": _("Mean"),
     }
 
 
@@ -459,7 +589,7 @@ def table_payload(text, name=""):
     return {
         "kind": "table",
         "header": header,
-        "rows": body[:TABLE_ROW_LIMIT],
+        "rows": body[:min(TABLE_ROW_LIMIT, max(1000, TABLE_CELL_LIMIT // len(header)))],
         "total": len(body),
         "delimiter": {",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe"}.get(dialect.delimiter, dialect.delimiter),
     }

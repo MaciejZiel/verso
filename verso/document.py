@@ -1364,6 +1364,9 @@ class Document(Gtk.Box):
             message = json.loads(value.to_string())  # the page posts a JSON string
         except (TypeError, ValueError):
             return
+        if isinstance(message, dict) and message.get("type") in ("copy", "goto"):
+            self._on_data_tool_message(message)
+            return
         if not isinstance(message, dict) or message.get("type") != "scroll":
             return
         line = message.get("line", 0)
@@ -1385,6 +1388,25 @@ class Document(Gtk.Box):
             target = line_y + (line - whole) * height
         self._lock_scroll()
         adjustment.set_value(max(0, target))
+
+    def _on_data_tool_message(self, message):
+        """Data previews: "copy" puts text on the clipboard; "goto" (a click on a tree node in Side by
+        Side mode) moves the editor to the node's source line."""
+        if message["type"] == "copy":
+            text = message.get("text")
+            if isinstance(text, str):
+                self.get_clipboard().set(text)
+            return
+        if self.mode != "split" or self.kind not in render.TREE_KINDS:
+            return
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        name = self.file.get_basename() if self.file else ""
+        line = render.source_line(self.kind, text, name, message.get("path"))
+        if line is None:
+            return
+        _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
+        self.buffer.place_cursor(it)
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
 
     # ---------- outline sidebar (Markdown) ----------
 
