@@ -702,6 +702,69 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- clipboard: rich text paste, plain paste, copy as rich text, dropped files ---
+    def html_content(html, text=None):
+        html_provider = Gdk.ContentProvider.new_for_bytes("text/html", GLib.Bytes.new(html.encode()))
+        if text is None:
+            return html_provider
+        return Gdk.ContentProvider.new_union([html_provider, Gdk.ContentProvider.new_for_value(text)])
+    clipboard = notes.view.get_clipboard()
+    notes.set_mode("edit")
+    buf.set_text("")
+    clipboard.set_content(html_content("<meta charset='utf-8'><h2>Plan</h2><p><b>Bold</b> and "
+                                       "<a href='https://gnome.org'>link</a></p><ul><li>one<ul><li>two</li></ul></li></ul>"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasted html becomes markdown", buf.get_property("text") == "## Plan\n\n**Bold** and [link](https://gnome.org)\n\n- one\n  - two")
+    buf.set_text("```\n\n```")
+    buf.place_cursor(buf.get_iter_at_line(1)[1])
+    clipboard.set_content(html_content("<p><b>x</b></p><p>y</p>", "x\ny"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasted html stays plain text in a code block", buf.get_property("text") == "```\nx\ny\n```")
+    buf.set_text("")
+    clipboard.set_content(html_content("<p><b>x</b></p>", "plain *x*"))
+    notes.paste_plain()
+    yield 300
+    check("ctrl+shift+v pastes the plain text", buf.get_property("text") == "plain *x*")
+    buf.set_text("GNOME")
+    buf.select_range(buf.get_start_iter(), buf.get_end_iter())
+    clipboard.set_content(html_content("<a href='https://gnome.org'>https://gnome.org</a>", "https://gnome.org"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasting a url with html over text makes a link", buf.get_property("text") == "[GNOME](https://gnome.org)")
+    buf.set_text("# T\n\n**b** `c`")
+    new_win.lookup_action("copy-rich").activate(None)
+    formats = clipboard.get_formats()
+    copied = {}
+    def html_read(c, result):
+        stream, _mime = c.read_finish(result)
+        copied["html"] = stream.read_bytes(65536, None).get_data().decode()
+    clipboard.read_async(["text/html"], GLib.PRIORITY_DEFAULT, None, html_read)
+    clipboard.read_text_async(None, lambda c, r: copied.setdefault("text", c.read_text_finish(r)))
+    yield 300
+    check("copy as rich text offers html and markdown", formats.contain_mime_type("text/html")
+          and "<strong>b</strong>" in copied.get("html", "") and 'style="' in copied.get("html", "")
+          and "<script" not in copied.get("html", "") and copied.get("text") == "# T\n\n**b** `c`")
+    buf.set_text("")
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("own rich copy pastes back as markdown", buf.get_property("text") == "# T\n\n**b** `c`")
+    outside = Path(S) / "outside"
+    outside.mkdir()
+    (outside / "photo shot.png").write_bytes(texture.save_to_png_bytes().get_data())
+    Path(f"{S}/e2e/sub").mkdir()
+    Path(f"{S}/e2e/sub/inside.jpg").write_bytes(b"jpg")
+    buf.set_text("")
+    dropped = Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png")),
+                                          Gio.File.new_for_path(f"{S}/e2e/sub/inside.jpg"),
+                                          Gio.File.new_for_path(str(outside.parent / "report.pdf")),
+                                          Gio.File.new_for_uri("https://gnome.org/a")])
+    notes._on_drop(None, dropped, 0, 0)
+    yield 400
+    check("dropped files become relative links", buf.get_property("text") == (
+        "![photo shot](<images/photo shot.png>)\n![inside](sub/inside.jpg)\n[report.pdf](../report.pdf)\n<https://gnome.org/a>"))
+    check("dropped image from outside is copied into images", Path(f"{S}/e2e/images/photo shot.png").read_bytes()[:4] == b"\x89PNG")
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)
