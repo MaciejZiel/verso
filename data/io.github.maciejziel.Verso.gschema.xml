@@ -127,5 +127,10 @@
       <default>'edit'</default>
       <summary>Default view for HTML and SVG files</summary>
     </key>
+    <key name="word-completion" type="b">
+      <default>false</default>
+      <summary>Word completion</summary>
+      <description>Suggest words from the open documents, and snippets in Markdown, while typing. Ctrl+Space shows the suggestions at any time.</description>
+    </key>
   </schema>
 </schemalist>

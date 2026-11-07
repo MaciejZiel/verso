@@ -730,6 +730,92 @@ def steps(win):
     yield 800
     texts = {d.buffer.get_property("text") for d in last_win.documents}
     check("ctrl+q session restores every window", {"notatka z pierwszego okna", "szkic z drugiego okna"} <= texts)
+    # --- completion and snippets ---
+    def press(view, keyval, state=0):
+        """A key press as the view's key controllers see it, in their order (GtkSourceView's own first)."""
+        return any(c.emit("key-pressed", keyval, 0, state) for c in view.observe_controllers()
+                   if isinstance(c, Gtk.EventControllerKey))
+    Path(f"{S}/e2e/comp/images").mkdir(parents=True)
+    Path(f"{S}/e2e/comp/zwierzaki.md").write_text("Zwierzęta domowe\n")
+    Path(f"{S}/e2e/comp/notes.md").write_text("Notatki\n")
+    other_md = last_win.open_file(Gio.File.new_for_path(f"{S}/e2e/comp/zwierzaki.md"))
+    comp = last_win.open_file(Gio.File.new_for_path(f"{S}/e2e/comp/notes.md"))
+    yield 800
+    comp.set_mode("edit")
+    comp.view.grab_focus()
+    cbuf = comp.buffer
+    yield 200
+    cbuf.set_text("table")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    press(comp.view, Gdk.KEY_Tab)
+    first = cbuf.get_selection_bounds()
+    check("snippet table+Tab expands to a table", cbuf.get_property("text").startswith(
+          "| Column | Column | Column |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n")
+          and first and cbuf.get_text(first[0], first[1], True) == "Column")
+    cbuf.set_text("Lista\n\ntask")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    press(comp.view, Gdk.KEY_Tab)
+    cbuf.delete_selection(True, True)
+    cbuf.insert_at_cursor("mleko ")
+    comp._on_editor_key(None, Gdk.KEY_parenleft, 0, 0)
+    pair = cbuf.get_property("text")
+    press(comp.view, Gdk.KEY_Return)
+    check("auto-pair and list continuation inside a snippet", pair == "Lista\n\n- [ ] mleko ()"
+          and cbuf.get_property("text") == "Lista\n\n- [ ] mleko ()\n- [ ] ")
+    cbuf.set_text("front")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    press(comp.view, Gdk.KEY_Tab)
+    import datetime as _dt
+    check("front matter snippet has today's date", f"date: {_dt.date.today().isoformat()}\n" in cbuf.get_property("text"))
+    cbuf.set_text("word")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    press(comp.view, Gdk.KEY_Escape)
+    press(comp.view, Gdk.KEY_Tab)
+    tab_text = cbuf.get_property("text")
+    check("Tab after an ordinary word indents", tab_text in ("word\t", "word" + " " * (4 - len("word") % 4))
+          or (tab_text.startswith("word") and tab_text[4:].strip(" ") == ""), )
+    shows = []
+    show_handler = comp.view.get_completion().connect("show", lambda *_: shows.append(1))
+    prefs = Gio.Settings.new("io.github.maciejziel.Verso")
+    prefs.set_boolean("word-completion", False)
+    cbuf.set_text("Pomarańcze są słodkie.\n")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    for char in "Pom":
+        cbuf.insert_interactive_at_cursor(char, -1, True)
+        yield 60
+    yield 600
+    check("word completion off: typing shows nothing", not shows)
+    comp.view.emit("show-completion")
+    yield 600
+    check("ctrl+space shows completion with word completion off", shows)
+    comp.view.get_completion().hide()
+    yield 200
+    prefs.set_boolean("word-completion", True)
+    shows.clear()
+    cbuf.set_text("Pomarańcze są słodkie.\n")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    for char in "Zwi":  # the word is only in the other open document
+        cbuf.insert_interactive_at_cursor(char, -1, True)
+        yield 60
+    yield 600
+    check("word completion on: a prefix of a word in an open document shows completion", shows)
+    comp.view.get_completion().hide()
+    prefs.set_boolean("word-completion", False)
+    yield 200
+    shows.clear()
+    cbuf.set_text("![kot](")
+    cbuf.place_cursor(cbuf.get_end_iter())
+    cbuf.insert_interactive_at_cursor("i", -1, True)
+    yield 600
+    selected = press(comp.view, Gdk.KEY_Return)
+    yield 200
+    check("path completion inside a markdown image", shows and selected and cbuf.get_property("text") == "![kot](images/")
+    comp.view.get_completion().hide()
+    comp.view.get_completion().disconnect(show_handler)
+    for doc in (comp, other_md):
+        doc.buffer.set_modified(False)
+        last_win.tab_view.close_page(last_win.tab_view.get_page(doc))
+    yield 300
     for doc in last_win.documents:
         doc.buffer.set_modified(False)
     app.release()

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Snippets shipped with Verso: type the trigger and press Tab; Tab moves to the next field.
+     GtkSourceView 5.18 reads only the underscored _group, _name and _description attributes. -->
+<snippets _group="Verso">
+  <snippet _name="Table" trigger="table" _description="Table with three columns and two rows">
+    <text languages="markdown"><![CDATA[| ${1:Column} | ${2:Column} | ${3:Column} |
+| --- | --- | --- |
+| $4 | $5 | $6 |
+| $7 | $8 | $9 |
+$0]]></text>
+  </snippet>
+  <snippet _name="Code Block" trigger="code" _description="Fenced code block with its language">
+    <text languages="markdown"><![CDATA[```${1:language}
+$2
+```
+$0]]></text>
+  </snippet>
+  <snippet _name="Link" trigger="link" _description="Link with its text and address">
+    <text languages="markdown"><![CDATA[[${1:text}](${2:address})$0]]></text>
+  </snippet>
+  <snippet _name="Image" trigger="img" _description="Image with its description and file">
+    <text languages="markdown"><![CDATA[![${1:description}](${2:image.png})$0]]></text>
+  </snippet>
+  <snippet _name="Task" trigger="task" _description="Task list item">
+    <text languages="markdown"><![CDATA[- [ ] ${1:task}$0]]></text>
+  </snippet>
+  <snippet _name="Details" trigger="details" _description="Collapsible section with a summary">
+    <text languages="markdown"><![CDATA[<details>
+<summary>${1:Summary}</summary>
+
+$2
+
+</details>
+$0]]></text>
+  </snippet>
+  <snippet _name="Front Matter" trigger="front" _description="YAML front matter with a title and today’s date">
+    <text languages="markdown"><![CDATA[---
+title: ${1:Title}
+date: $VERSO_DATE
+---
+
+$0]]></text>
+  </snippet>
+  <snippet _name="Callout" trigger="callout" _description="Note, tip or warning box">
+    <text languages="markdown"><![CDATA[> [!${1:NOTE}]
+> ${2:text}
+$0]]></text>
+  </snippet>
+  <snippet _name="Date" trigger="date" _description="Today’s date (YYYY-MM-DD)">
+    <text languages="markdown"><![CDATA[$VERSO_DATE]]></text>
+  </snippet>
+  <snippet _name="Time" trigger="time" _description="Current time (HH:MM)">
+    <text languages="markdown"><![CDATA[$CURRENT_HOUR:$CURRENT_MINUTE]]></text>
+  </snippet>
+</snippets>
