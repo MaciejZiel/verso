@@ -702,6 +702,84 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- data tools: node paths, $ filter, copying, CSV stats and Markdown ---
+    def read_clipboard(widget, store):
+        store.pop("clip", None)
+        widget.get_clipboard().read_text_async(None, lambda c, r, _u: store.__setitem__("clip", c.read_text_finish(r)), None)
+    Path(f"{S}/e2e/tools.json").write_text('{\n  "servers": [\n    {"host": "a", "port": 1},\n    {"host": "b", "port": 2}\n  ],\n  "name": "x"\n}\n')
+    tools = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/tools.json"))
+    yield 600
+    tools.set_mode("split")
+    yield 1200
+    dt = {}
+    host_row = "[...document.querySelectorAll('.jkey')].filter(k => k.textContent === '\"host\"')[1].parentElement"
+    js_value(tools.webview, "document.querySelectorAll('#json-bar button')[0].click();"  # Expand All
+             f"{host_row}.dispatchEvent(new MouseEvent('mouseover', {{bubbles: true}}));"
+             "document.getElementById('json-path').textContent", dt, "hover")
+    yield 300
+    check("data tree shows the path of a node", dt.get("hover") == "$.servers[1].host")
+    js_value(tools.webview, f"{host_row}.click(); document.querySelector('.jactions button').click(); 'x'", dt, "click")
+    yield 400
+    cursor = tools.buffer.get_iter_at_mark(tools.buffer.get_insert())
+    check("clicking a node moves the editor to its line", cursor.get_line() == 3)
+    read_clipboard(tools, dt)
+    yield 300
+    check("copy path puts the path on the clipboard", dt.get("clip") == "$.servers[1].host")
+    js_value(tools.webview, "[...document.querySelectorAll('.jkey')].filter(k => k.textContent === '1')[0].parentElement.click();"
+             "document.querySelectorAll('.jactions button')[1].click(); 'x'", dt, "value")
+    yield 400
+    read_clipboard(tools, dt)
+    yield 300
+    check("copy value gives the node as JSON", dt.get("clip") == '{\n  "host": "b",\n  "port": 2\n}')
+    js_value(tools.webview, "const s = document.getElementById('json-search'); s.value = '$.servers[*].host';"
+             "s.dispatchEvent(new Event('input')); 'x'", dt, "filter")
+    yield 500
+    js_value(tools.webview, "JSON.stringify([document.querySelectorAll('.jrow.jhit').length,"
+             "[...document.querySelectorAll('.jkey')].map(k => k.textContent).join(' ')])", dt, "filtered")
+    yield 300
+    check("$ path filters the tree", dt.get("filtered") == '[2,"\\"servers\\" 0 \\"host\\" 1 \\"host\\""]')
+    Path(f"{S}/e2e/kwoty.csv").write_text("name;amount\na;1,500\nb;20\nc;2.5\n")
+    sheet = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/kwoty.csv"))
+    yield 1500
+    stats_js = "JSON.stringify(Object.assign({}, document.querySelectorAll('tfoot td')[1].dataset))"
+    js_value(sheet.webview, stats_js, dt, "stats")
+    yield 300
+    check("csv footer has stats of numeric columns", dt.get("stats") == '{"count":"3","sum":"1522.5","min":"2.5","max":"1500","mean":"507.5"}')
+    js_value(sheet.webview, "document.getElementById('copy-markdown').click(); 'x'", dt, "md")
+    yield 400
+    read_clipboard(sheet, dt)
+    yield 300
+    check("copy as markdown table", dt.get("clip") == "| name | amount |\n| ---- | -----: |\n| a    |  1,500 |\n"
+          "| b    |     20 |\n| c    |    2.5 |\n")
+    js_value(sheet.webview, "const t = document.getElementById('json-search'); t.value = 'b';"
+             "t.dispatchEvent(new Event('input')); 'x'", dt, "csvfilter")
+    yield 500
+    dt.pop("stats")
+    js_value(sheet.webview, stats_js, dt, "stats")
+    yield 300
+    check("csv stats follow the filter", dt.get("stats") == '{"count":"1","sum":"20","min":"20","max":"20","mean":"20"}')
+    js_value(sheet.webview, "document.querySelectorAll('thead .th-copy')[1].click(); 'x'", dt, "col")
+    yield 400
+    read_clipboard(sheet, dt)
+    yield 300
+    check("copy column copies the visible values", dt.get("clip") == "20\n")
+    Path(f"{S}/e2e/duza.csv").write_text("id,value\n" + "".join(f"{i},{i % 10}\n" for i in range(100000)))
+    big = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/duza.csv"))
+    yield 3000
+    js_value(big.webview, "const w = document.querySelector('.table-wrap'); w.scrollTop = 1500000;"
+             "w.dispatchEvent(new Event('scroll')); 'x'", dt, "scroll")
+    yield 500
+    js_value(big.webview, "JSON.stringify([document.querySelectorAll('tbody tr:not(.spacer)').length,"
+             "Number(document.querySelector('tbody tr:not(.spacer) td').textContent),"
+             "document.querySelectorAll('tfoot td')[1].dataset.count])", dt, "big")
+    yield 300
+    big_state = _json.loads(dt.get("big") or "[0, 0, 0]")
+    check("100k-row csv draws only the rows in view", 0 < big_state[0] < 400 and 30000 < big_state[1] < 60000
+          and big_state[2] == "100000")
+    for doc in (tools, sheet, big):
+        doc.buffer.set_modified(False)
+        new_win.tab_view.close_page(new_win.tab_view.get_page(doc))
+    yield 300
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)

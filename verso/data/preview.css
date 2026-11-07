@@ -184,8 +184,36 @@ table.data-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%
 .data-table thead th:hover { background: var(--hover); }
 .data-table thead th[data-sort="asc"]::after { content: " ▲"; font-size: .7em; color: var(--accent); }
 .data-table thead th[data-sort="desc"]::after { content: " ▼"; font-size: .7em; color: var(--accent); }
-.data-table tbody tr:nth-child(2n) td { background: var(--soft); }
+.data-table tbody tr.alt td { background: var(--soft); }
 .data-table tbody tr:hover td { background: var(--hover); }
+
+.data-table tr.spacer td { padding: 0; border: 0; background: none; }
+.data-table thead th .th-copy {
+  font: inherit; color: var(--muted); background: none; border: 0; border-radius: 4px; padding: 2px 4px;
+  margin-inline-start: 4px; vertical-align: middle; cursor: pointer; line-height: 0; opacity: 0;
+}
+.data-table thead th:hover .th-copy, .data-table thead th .th-copy:focus-visible { opacity: 1; }
+.data-table thead th .th-copy:hover { color: var(--fg); background: var(--border); }
+.data-table tfoot td {
+  position: sticky; bottom: 0; z-index: 1; background: var(--bg); box-shadow: inset 0 1px var(--border);
+  font-size: 12px; line-height: 1.4; vertical-align: top; font-variant-numeric: tabular-nums;
+}
+.data-table tfoot .stat-label { color: var(--muted); }
+.data-table tfoot td.stats-num { text-align: right; }
+
+/* ---------- data tools: node path and copy buttons ---------- */
+#json-path {
+  flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end;
+  font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 12px; color: var(--muted);
+}
+.jrow.jsel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.jrow.jhit { box-shadow: inset 3px 0 var(--accent); }
+.jactions { margin-inline-start: 10px; font-family: system-ui, sans-serif; }
+.jactions button {
+  font: inherit; font-size: 11.5px; color: var(--fg); background: var(--hover); border: 0; border-radius: 5px;
+  padding: 1px 7px; margin-inline-end: 4px; cursor: pointer;
+}
+.jactions button:hover { background: var(--border); }
 
 /* ---------- SVG ---------- */
 .image-preview {
@@ -219,11 +247,11 @@ html.theme-reader #toc, html.outline-shown #toc { display: none; }
   html, html.dark, html.theme-reader:not(.dark) {
     --bg: #ffffff; --fg: #000000; --muted: #555555; --border: #cccccc; --soft: #f5f5f5; --code-bg: #f3f3f3; --link: #1c4fa8;
   }
-  #toc, #json-bar { display: none !important; }
+  #toc, #json-bar, .jactions, .th-copy, .data-table tr.spacer { display: none !important; }
   #layout { padding: 0; display: block; }
   #content { max-width: none; }
   .markdown pre, .markdown table, .markdown img, .mermaid-diagram, .math-display { break-inside: avoid; }
   .markdown h1, .markdown h2, .markdown h3 { break-after: avoid; }
   .table-wrap { height: auto; overflow: visible; }
-  .data-table thead th { position: static; }
+  .data-table thead th, .data-table tfoot td { position: static; }
 }
