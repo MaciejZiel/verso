@@ -17,6 +17,7 @@ install_data(
   '__init__.py',
   '__main__.py',
   'app.py',
+  'completion.py',
   'document.py',
   'editorconfig.py',
   'fonts.py',
@@ -36,6 +37,11 @@ install_data(
   'data/preview.css',
   'data/preview.js',
   install_dir: moduledir / 'data',
+)
+
+install_data(
+  'data/snippets/verso.snippets',
+  install_dir: moduledir / 'data' / 'snippets',
 )
 
 install_subdir(

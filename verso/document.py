@@ -15,7 +15,7 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import editorconfig, fonts, md, mdedit, render, session, settings  # noqa: E402
+from . import completion, editorconfig, fonts, md, mdedit, render, session, settings  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar  # noqa: E402
@@ -188,6 +188,7 @@ class Document(Gtk.Box):
         pairs.connect("key-pressed", self._on_editor_key)
         self.view.add_controller(pairs)
         self.view.connect("paste-clipboard", self._on_paste)
+        self._build_completion()
 
         self.buffer.connect("modified-changed", self._on_modified_changed)
         self.buffer.connect("changed", self._on_buffer_changed)
@@ -591,7 +592,7 @@ class Document(Gtk.Box):
     EDITOR_KEYS = {
         "show-line-numbers", "highlight-current-line", "show-map", "show-whitespace", "show-right-margin",
         "right-margin-position", "tab-width", "insert-spaces", "auto-indent", "wrap-lines", "spellcheck",
-        "show-statusbar",
+        "show-statusbar", "word-completion",
     }
 
     def _on_setting_changed(self, _settings, key):
@@ -637,6 +638,7 @@ class Document(Gtk.Box):
                 GtkSource.SpaceTypeFlags.SPACE | GtkSource.SpaceTypeFlags.TAB | GtkSource.SpaceTypeFlags.NBSP,
             )
         drawer.set_enable_matrix(prefs.get_boolean("show-whitespace"))
+        self._apply_completion()
         self._update_spelling()
         self._update_statusbar_visibility()
         self.statusbar.update()
@@ -1694,6 +1696,7 @@ class Document(Gtk.Box):
             self.source_scroller.get_hadjustment().disconnect(self._focus_handler)
             self._focus_handler = 0
         settings.get().disconnect(self._settings_handler)
+        completion.shared_words().unregister(self.buffer)
         self.statusbar.shutdown()
         Adw.StyleManager.get_default().disconnect(self._style_handler)
         if self._monitor is not None:
@@ -1708,6 +1711,48 @@ class Document(Gtk.Box):
         if self.webview is not None:
             self.webview.terminate_web_process()
             self.webview = None  # waiting prints and exports see the tab is gone
+
+    # ---------- completion and snippets ----------
+
+    def _build_completion(self):
+        """Words from all open documents, Verso's snippets and, in Markdown links, the files next to the document."""
+        completion.install_snippets()
+        completion.shared_words().register(self.buffer)
+        self.view.connect("push-snippet", completion.on_push_snippet)
+        # Ctrl+Space lists words even with interactive word completion off; they go again when the list closes.
+        self.view.connect("show-completion", lambda *_: self._set_providers(True))
+        self.view.get_completion().connect("hide", lambda *_: self._set_providers(False))
+        self._snippet_provider = GtkSource.CompletionSnippets()
+        self._path_provider = completion.PathProvider(self._folder)
+        self._providers = set()
+
+    def _folder(self):
+        parent = self.file.get_parent() if self.file is not None else None
+        return parent.get_path() if parent is not None else None
+
+    def _apply_completion(self):
+        markdown = self.kind == "markdown"
+        self.view.set_enable_snippets(markdown)  # Tab after a snippet's name expands it
+        self._set_providers(False)
+
+    def _set_providers(self, on_demand):
+        """Attaches the completion providers this document wants now; words and snippets pop up while
+        typing only with the Word Completion preference, but always on Ctrl+Space (on_demand)."""
+        markdown = self.kind == "markdown"
+        words = on_demand or settings.get().get_boolean("word-completion")
+        wanted = set()
+        if words:
+            wanted.add(completion.shared_words())
+            if markdown:
+                wanted.add(self._snippet_provider)
+        if markdown:
+            wanted.add(self._path_provider)
+        view_completion = self.view.get_completion()
+        for provider in self._providers - wanted:
+            view_completion.remove_provider(provider)
+        for provider in wanted - self._providers:
+            view_completion.add_provider(provider)
+        self._providers = wanted
 
     # ---------- pomocnicze ----------
 

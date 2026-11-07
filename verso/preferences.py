@@ -111,6 +111,8 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
         editing = Adw.PreferencesGroup(title=_("Editing"))
         editing.add(self._switch("auto-pair", _("Close Brackets and Quotes"), _("Typing ( [ { \" ' inserts the closing character")))
+        editing.add(self._switch("word-completion", _("Word Completion"),
+                                 _("Suggest words and snippets while typing; Ctrl+Space shows them at any time")))
         editing.add(self._switch("wrap-lines", _("Wrap Lines")))
         editing.add(self._switch("spellcheck", _("Check Spelling")))
         page.add(editing)
