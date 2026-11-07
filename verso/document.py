@@ -148,6 +148,8 @@ class Document(Gtk.Box):
         self.append(self.split_view)
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
+        self._vim = None  # (key controller, Vim input method, status labels) while Vim keybindings are on
+        self._apply_vim()
 
         style = Adw.StyleManager.get_default()
         self._style_handler = style.connect("notify::dark", lambda *_: self._apply_theme())
@@ -601,6 +603,8 @@ class Document(Gtk.Box):
             self._apply_preview_options()
         elif key == "show-outline":
             self._update_outline()
+        elif key == "vim-mode":
+            self._apply_vim()
         elif key in self.EDITOR_KEYS:
             self._apply_editor_settings()
 
@@ -1715,3 +1719,68 @@ class Document(Gtk.Box):
         window = self.get_root()
         if hasattr(window, "toast"):
             window.toast(message)
+
+    # ---------- Vim keybindings ----------
+
+    VIM_QUIT = {"q", "quit", "q!", "quit!", "close"}
+    VIM_SAVE_QUIT = {"wq", "x", "xit", "exit"}
+
+    def _apply_vim(self):
+        """Vim keybindings as in GNOME Text Editor: GtkSourceView's Vim input method on a key controller
+        that sees the keys before the view (and before the bracket pairing and list continuation)."""
+        on = settings.get().get_boolean("vim-mode")
+        if on == (self._vim is not None):
+            return
+        if on:
+            im = GtkSource.VimIMContext()
+            im.set_client_widget(self.view)
+            controller = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+            controller.set_im_context(im)
+            self.view.add_controller(controller)
+            # Left: the mode or the command being typed (":w"); next to it the pending keys ("d2").
+            bar = Gtk.Label(css_classes=["caption", "monospace"], margin_start=6, xalign=0)
+            keys = Gtk.Label(css_classes=["caption", "monospace", "dim-label"], margin_start=6, margin_end=6)
+            im.bind_property("command-bar-text", bar, "label", GObject.BindingFlags.SYNC_CREATE)
+            im.bind_property("command-text", keys, "label", GObject.BindingFlags.SYNC_CREATE)
+            self.statusbar.prepend(keys)
+            self.statusbar.prepend(bar)
+            im.connect("execute-command", self._on_vim_command)
+            im.connect("write", lambda _im, _view, path: self._vim_write(path))
+            im.connect("edit", lambda _im, _view, path: path and self.emit("open-file", Gio.File.new_for_path(path)))
+            if self.view.has_focus():
+                im.focus_in()
+            self._vim = (controller, im, bar, keys)
+        else:
+            controller, im, bar, keys = self._vim
+            self._vim = None
+            im.reset()
+            im.set_client_widget(None)
+            self.view.remove_controller(controller)
+            self.statusbar.remove(bar)
+            self.statusbar.remove(keys)
+            self.view.set_overwrite(False)  # normal mode draws a block cursor through overwrite mode
+
+    def _vim_write(self, path):
+        window = self.get_root()
+        if path:
+            self.save(Gio.File.new_for_path(path))
+        elif hasattr(window, "save_document"):
+            window.save_document(self)
+
+    def _on_vim_command(self, _im, command):
+        """Commands that close the tab; everything else (":w", ":e", ":s/…/…/", ":42") is GtkSourceView's."""
+        name = command.lstrip(":").strip()
+        window = self.get_root()
+        if not hasattr(window, "tab_view") or name not in self.VIM_QUIT | self.VIM_SAVE_QUIT:
+            return False
+
+        def close(ok=True):
+            page = window.tab_view.get_page(self)
+            if ok and page is not None:
+                window.tab_view.close_page(page)
+
+        if name in self.VIM_SAVE_QUIT and (self.modified or self.file is None):
+            window.save_document(self, close)
+        else:
+            close()
+        return True
