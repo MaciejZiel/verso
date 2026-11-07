@@ -186,8 +186,11 @@ class Document(Gtk.Box):
         self.editor_box = Gtk.Box(hexpand=True, vexpand=True)
         self.editor_box.append(self.source_scroller)
 
-        pairs = Gtk.EventControllerKey()
+        # Capture phase: the view's input method would otherwise take "(" and Enter before this sees them.
+        pairs = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         pairs.connect("key-pressed", self._on_editor_key)
+        self._preedit = ""  # text an input method is still composing: its keys (Enter picks a candidate) are its own
+        self.view.connect("preedit-changed", lambda _view, text: setattr(self, "_preedit", text))
         self.view.add_controller(pairs)
         self.view.connect("paste-clipboard", self._on_paste)
 
@@ -710,6 +713,8 @@ class Document(Gtk.Box):
     def _on_editor_key(self, _controller, keyval, _code, state):
         if self._text_locked:
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
+        if self._vim is not None or self._preedit:
+            return False  # Vim keybindings: its modes decide what a key does (Enter, "(" in normal mode)
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
             return True
         if not settings.get().get_boolean("auto-pair"):
