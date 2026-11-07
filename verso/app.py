@@ -44,6 +44,7 @@ SHORTCUTS = {
     "app.quit": ["<Control>q"],
     "app.shortcuts": ["<Control>question"],
     "app.preferences": ["<Control>comma"],
+    "win.command-palette": ["<Control><Shift>p"],
 }
 
 
@@ -254,7 +255,7 @@ class Application(Adw.Application):
             (_("Files"), ((_("Open"), "<Control>o"), (_("New Tab"), "<Control>t"), (_("New Window"), "<Control><Shift>n"),
                           (_("Save"), "<Control>s"), (_("Save As"), "<Control><Shift>s"), (_("Print"), "<Control>p"),
                           (_("Close Tab"), "<Control>w"))),
-            (_("View"), ((_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
+            (_("View"), ((_("Command Palette"), "<Control><Shift>p"), (_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
                          (_("Zoom In"), "<Control>plus"),
                          (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
                          (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"))),
