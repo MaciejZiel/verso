@@ -1185,7 +1185,8 @@ class Document(Gtk.Box):
             self._load_page()
             return GLib.SOURCE_REMOVE
         name = self.file.get_basename() if self.file else ""
-        payload = render.preview_payload(self.kind, text, name)
+        folder = self.file.get_parent().get_path() if self.file and self.file.get_parent() else None
+        payload = render.preview_payload(self.kind, text, name, folder)
         self._async_features = any((payload.get("features") or {}).values())
         self._run_js(f"window.verso.update({json.dumps(payload, ensure_ascii=False)})")
         return GLib.SOURCE_REMOVE
@@ -1363,6 +1364,9 @@ class Document(Gtk.Box):
         try:
             message = json.loads(value.to_string())  # the page posts a JSON string
         except (TypeError, ValueError):
+            return
+        if isinstance(message, dict) and message.get("type") == "copy" and isinstance(message.get("text"), str):
+            self.webview.get_clipboard().set(message["text"])  # the # next to a heading in the preview
             return
         if not isinstance(message, dict) or message.get("type") != "scroll":
             return

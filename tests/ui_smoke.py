@@ -702,6 +702,40 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- Markdown extras: alerts, wiki links, heading anchors ---
+    Path(f"{S}/e2e/wiki/sub").mkdir(parents=True, exist_ok=True)
+    Path(f"{S}/e2e/wiki/sub/Cel notatki.md").write_text("# Cel\n")
+    Path(f"{S}/e2e/wiki/start.md").write_text(
+        "# Start\n\n> [!WARNING]\n> Uwaga ==ważne== :tada:\n\n[[Cel notatki|do celu]] i [[Brak]]\n")
+    wiki = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/wiki/start.md"))
+    yield 1500
+    extras = {}
+    js_value(wiki.webview, "[document.querySelector('#content div.markdown-alert-warning[data-line=\"2\"][dir=auto]')"
+             " ? document.querySelector('.markdown-alert-title').textContent : '',"
+             " !!document.querySelector('#content mark'), document.querySelector('#content a.wikilink').getAttribute('href'),"
+             " !!document.querySelector('#content a.wikilink-missing:not([href])'),"
+             " !!document.querySelector('#content h1 > a.heading-anchor[href=\"#start\"]'),"
+             " document.querySelector('#content h1').textContent].join('|')", extras, "page")
+    yield 400
+    check("alert renders with its class and title", extras.get("page", "").startswith("Warning|true|"))
+    check("wiki link points at the note in a subfolder, missing one is marked",
+          extras.get("page", "").split("|")[2:5] == ["sub/Cel%20notatki.md", "true", "true"])
+    check("heading anchor leaves the heading text alone", extras.get("page", "").endswith("|Start"))
+    wiki.webview.evaluate_javascript("document.querySelector('#content a.heading-anchor').click()", -1, None, None, None, None, None)
+    yield 400
+    wiki.webview.get_clipboard().read_text_async(
+        None, lambda c, r, _u: extras.setdefault("clip", c.read_text_finish(r)), None)
+    yield 300
+    check("heading anchor copies #anchor", extras.get("clip") == "#start")
+    pages = new_win.tab_view.get_n_pages()
+    wiki.webview.evaluate_javascript("document.querySelector('#content a.wikilink').click()", -1, None, None, None, None, None)
+    yield 1200
+    target = new_win.current
+    check("wiki link opens the note in a new tab", new_win.tab_view.get_n_pages() == pages + 1 and target is not wiki
+          and target.file is not None and target.file.get_path() == f"{S}/e2e/wiki/sub/Cel notatki.md")
+    for doc in (target, wiki):
+        new_win.tab_view.close_page(new_win.tab_view.get_page(doc))
+    yield 300
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)
