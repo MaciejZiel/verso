@@ -127,6 +127,8 @@ class Application(Adw.Application):
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
                 doc = window.open_file(file)
+            if doc is not None and entry.get("goal"):
+                doc.set_word_goal(entry["goal"])
             restored.append(doc)
         session.prune_drafts(keep)
         selected = data["selected"]

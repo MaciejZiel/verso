@@ -15,7 +15,7 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import editorconfig, fonts, md, mdedit, render, session, settings  # noqa: E402
+from . import editorconfig, focus, fonts, md, mdedit, render, session, settings  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar  # noqa: E402
@@ -23,6 +23,9 @@ from .statusbar import StatusBar  # noqa: E402
 PREVIEW_DELAY_MS = 250
 OUTLINE_DELAY_MS = 300
 AUTOSAVE_DELAY_MS = 1500
+DIM_DELAY_MS = 40  # the dimmed text follows the cursor and the scrolling this much later
+TYPEWRITER_MS = 120  # length of the typewriter scroll animation
+DIM_ALPHA = 0.3  # opacity of the text outside the current sentence or paragraph
 
 # Windows code pages first: they are supersets of the ISO ones for printable text, and files from
 # Windows are far more common. GtkSourceView's own order makes cp1250 Polish text look broken.
@@ -119,6 +122,7 @@ class Document(Gtk.Box):
         self._focus_mode = False
         self._focus_handler = 0
         self._focus_layout = None  # (width, character width) the margins were computed for
+        self.word_goal = 0  # words the writer aims for in this document; 0: none (kept in the session)
 
         self._build_banner()
         self._build_search()
@@ -148,6 +152,7 @@ class Document(Gtk.Box):
         self.append(self.split_view)
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
+        self.editor_overlay.add_overlay(self.statusbar.goal_badge)
 
         style = Adw.StyleManager.get_default()
         self._style_handler = style.connect("notify::dark", lambda *_: self._apply_theme())
@@ -182,7 +187,8 @@ class Document(Gtk.Box):
         # clears the editor's selection shortly after it is made (breaks find next/previous).
         self.map = None
         self.editor_box = Gtk.Box(hexpand=True, vexpand=True)
-        self.editor_box.append(self.source_scroller)
+        self.editor_overlay = Gtk.Overlay(child=self.source_scroller, hexpand=True, vexpand=True)
+        self.editor_box.append(self.editor_overlay)
 
         pairs = Gtk.EventControllerKey()
         pairs.connect("key-pressed", self._on_editor_key)
@@ -202,6 +208,7 @@ class Document(Gtk.Box):
         self.search_settings = GtkSource.SearchSettings(wrap_around=True)
         self.search_context = GtkSource.SearchContext(buffer=self.buffer, settings=self.search_settings)
         self.search_context.connect("notify::occurrences-count", lambda *_: self._update_search_label())
+        self._build_writing()
 
     def _on_map(self, *_):
         if self.mode != "edit" and self.webview is None:
@@ -603,6 +610,10 @@ class Document(Gtk.Box):
             self._update_outline()
         elif key in self.EDITOR_KEYS:
             self._apply_editor_settings()
+        elif key == "typewriter-scrolling":
+            self._apply_typewriter()
+        elif key == "focus-highlight":
+            self._schedule_dim()
 
     def _apply_editor_settings(self):
         prefs = settings.get()
@@ -675,6 +686,9 @@ class Document(Gtk.Box):
                 self._focus_handler = 0
             self.view.set_left_margin(6)
             self.view.set_right_margin(12)
+        self._update_extra_menu()
+        self._schedule_dim()
+        self.statusbar.update()  # the word goal shows in the corner in focus mode
 
     def _center_text(self):
         if not self._focus_mode:
@@ -1003,6 +1017,7 @@ class Document(Gtk.Box):
             self.webview.set_background_color(_rgba("#1e1e1e" if dark else "#ffffff"))
         if self._preview_ready:
             self._run_js(f"window.verso.setDark({json.dumps(dark)})")
+        self._schedule_dim()
 
     def format_document(self):
         """Ctrl+Shift+I: formats JSON, or in Markdown the table at the cursor (all tables when the
@@ -1145,7 +1160,7 @@ class Document(Gtk.Box):
     def _create_spelling(self):
         self._spelling_idle = 0
         self.spelling = Spelling.TextBufferAdapter.new(self.buffer, Spelling.Checker.get_default())
-        self.view.set_extra_menu(self.spelling.get_menu_model())
+        self._update_extra_menu()
         self.view.insert_action_group("spelling", self.spelling)
         self._update_spelling()
         return GLib.SOURCE_REMOVE
@@ -1675,6 +1690,7 @@ class Document(Gtk.Box):
             "encoding": self.encoding.get_charset(),
             "newline": newline,
             "etag": self._etag if self.file else None,
+            "goal": self.word_goal or None,
         }
 
     def shutdown(self):
@@ -1693,6 +1709,7 @@ class Document(Gtk.Box):
         if self._focus_handler:
             self.source_scroller.get_hadjustment().disconnect(self._focus_handler)
             self._focus_handler = 0
+        self._stop_writing()
         settings.get().disconnect(self._settings_handler)
         self.statusbar.shutdown()
         Adw.StyleManager.get_default().disconnect(self._style_handler)
@@ -1715,3 +1732,190 @@ class Document(Gtk.Box):
         window = self.get_root()
         if hasattr(window, "toast"):
             window.toast(message)
+
+    # ---------- typewriter scrolling and dimmed text ----------
+
+    def _build_writing(self):
+        """Typewriter scrolling (the cursor line stays in the middle) and, in focus mode, the text
+        outside the current sentence or paragraph drawn dimmed."""
+        self._typewriter_height = 0  # page height the typewriter margins were computed for
+        self._typewriter_idle = 0
+        self._typewriter_tick = 0
+        self._typewriter_from = self._typewriter_to = self._typewriter_start = 0
+        self._pointer_down = False
+        self._dim_timer = 0
+        self._dim_tag = self.buffer.create_tag(None)
+        # A click or a drag only moves the cursor where the pointer is: scrolling under it would select the wrong text.
+        pointer = Gtk.EventControllerLegacy()
+        pointer.connect("event", self._on_pointer_event)
+        self.view.add_controller(pointer)
+        self.buffer.connect("notify::cursor-position", lambda *_: self._on_cursor_moved())
+        vadjustment = self.source_scroller.get_vadjustment()
+        vadjustment.connect("changed", lambda *_: self._update_typewriter_margins())
+        vadjustment.connect("value-changed", lambda *_: self._schedule_dim())
+        actions = Gio.SimpleActionGroup()
+        for key in ("typewriter-scrolling", "focus-highlight"):
+            actions.add_action(settings.get().create_action(key))
+        self.insert_action_group("writing", actions)
+        self._apply_typewriter()
+
+    def _update_extra_menu(self):
+        """The editor's context menu: spelling suggestions, and in focus mode the writing options."""
+        menu = Gio.Menu()
+        if self.spelling is not None:
+            menu.append_section(None, self.spelling.get_menu_model())
+        if self._focus_mode:
+            section = Gio.Menu()
+            section.append(_("Typewriter Scrolling"), "writing.typewriter-scrolling")
+            highlight = Gio.Menu()
+            for value, label in (("none", _("Nothing")), ("sentence", _("Sentence")), ("paragraph", _("Paragraph"))):
+                item = Gio.MenuItem.new(label, None)
+                item.set_action_and_target_value("writing.focus-highlight", GLib.Variant.new_string(value))
+                highlight.append_item(item)
+            section.append_submenu(_("Highlight Current"), highlight)
+            menu.append_section(None, section)
+        self.view.set_extra_menu(menu)
+
+    def _on_pointer_event(self, _controller, event):
+        kind = event.get_event_type()
+        if kind in (Gdk.EventType.BUTTON_PRESS, Gdk.EventType.TOUCH_BEGIN):
+            self._pointer_down = True
+        elif kind in (Gdk.EventType.BUTTON_RELEASE, Gdk.EventType.TOUCH_END, Gdk.EventType.TOUCH_CANCEL):
+            self._pointer_down = False
+        return False
+
+    def _on_cursor_moved(self):
+        self._schedule_dim()
+        if self._typewriter_height and not self._pointer_down and not self._loading and not self._typewriter_idle:
+            # After GtkTextView has laid out the new text (its validation runs at a higher priority).
+            self._typewriter_idle = GLib.idle_add(self._center_cursor)
+
+    def _apply_typewriter(self):
+        self._typewriter_height = -1  # recompute the margins
+        self._update_typewriter_margins()
+        self._on_cursor_moved()
+
+    def _update_typewriter_margins(self):
+        """With typewriter scrolling, half a page above the first line and below the last one,
+        so either can reach the middle of the view."""
+        page = int(self.source_scroller.get_vadjustment().get_page_size())
+        height = page if settings.get().get_boolean("typewriter-scrolling") else 0
+        if height == self._typewriter_height:
+            return
+        self._typewriter_height = height
+        if height:
+            metrics = self.view.get_pango_context().get_metrics(None, None)
+            line = (metrics.get_ascent() + metrics.get_descent()) / Pango.SCALE
+            margin = max(10, int((height - line) / 2))
+            self.view.set_top_margin(margin)
+            self.view.set_bottom_margin(margin)
+            self._on_cursor_moved()  # the window was resized or went full screen
+        else:
+            self.view.set_top_margin(10)
+            self.view.set_bottom_margin(120)
+
+    def _center_cursor(self):
+        self._typewriter_idle = 0
+        view = self.view
+        if not self._typewriter_height or not view.get_mapped():
+            return GLib.SOURCE_REMOVE
+        adjustment = self.source_scroller.get_vadjustment()
+        rect = view.get_iter_location(self.buffer.get_iter_at_mark(self.buffer.get_insert()))
+        _x, y = view.buffer_to_window_coords(Gtk.TextWindowType.TEXT, rect.x, rect.y)
+        # Where the cursor line is now on screen, relative to an animation that may still be running.
+        current = adjustment.get_value()
+        target = current + y + rect.height / 2 - adjustment.get_page_size() / 2
+        target = max(adjustment.get_lower(), min(target, adjustment.get_upper() - adjustment.get_page_size()))
+        if self._typewriter_tick:
+            target_now = self._typewriter_to
+            if abs(target - target_now) < 1:
+                return GLib.SOURCE_REMOVE
+        elif abs(target - current) < 1:
+            return GLib.SOURCE_REMOVE
+        clock = view.get_frame_clock()
+        if clock is None or not view.get_settings().get_property("gtk-enable-animations"):
+            adjustment.set_value(target)
+            return GLib.SOURCE_REMOVE
+        self._typewriter_from, self._typewriter_to = current, target
+        self._typewriter_start = clock.get_frame_time()
+        if not self._typewriter_tick:
+            self._typewriter_tick = view.add_tick_callback(self._typewriter_step)
+        return GLib.SOURCE_REMOVE
+
+    def _typewriter_step(self, _view, clock):
+        progress = min(1.0, (clock.get_frame_time() - self._typewriter_start) / (TYPEWRITER_MS * 1000))
+        eased = 1 - (1 - progress) ** 3
+        self.source_scroller.get_vadjustment().set_value(
+            self._typewriter_from + (self._typewriter_to - self._typewriter_from) * eased
+        )
+        if progress >= 1:
+            self._typewriter_tick = 0
+            return GLib.SOURCE_REMOVE
+        return GLib.SOURCE_CONTINUE
+
+    def _dim_unit(self):
+        unit = settings.get().get_string("focus-highlight")
+        return unit if self._focus_mode and unit in ("sentence", "paragraph") else None
+
+    def _schedule_dim(self):
+        if not self._dim_timer and not self._closed:
+            self._dim_timer = GLib.timeout_add(DIM_DELAY_MS, self._update_dim)
+
+    def _dim_color(self):
+        """The scheme's text colour (or the view's), faded: readable as text in light and dark schemes alike."""
+        scheme = self.buffer.get_style_scheme()
+        style = scheme.get_style("text") if scheme is not None else None
+        color = None
+        if style is not None and style.props.foreground_set:
+            color = _rgba(style.props.foreground)
+        if color is None:
+            color = self.view.get_color()
+        color.alpha *= DIM_ALPHA
+        return color
+
+    def _update_dim(self):
+        """Dims the visible text outside the current sentence or paragraph. Tags change neither the
+        text, the modified flag nor the undo history; only the visible lines are tagged."""
+        self._dim_timer = 0
+        buffer = self.buffer
+        buffer.remove_tag(self._dim_tag, *buffer.get_bounds())
+        unit = self._dim_unit()
+        if unit is None or self._loading:
+            return GLib.SOURCE_REMOVE
+        visible = self.view.get_visible_rect()
+        top = self.view.get_iter_at_location(visible.x, visible.y)[1]
+        bottom = self.view.get_iter_at_location(visible.x, visible.y + visible.height)[1]
+        top.set_line_offset(0)
+        if not bottom.ends_line():
+            bottom.forward_to_line_end()
+        self._dim_tag.props.foreground_rgba = self._dim_color()
+        # Above the highlighting tags of the language, which are made later and would win.
+        self._dim_tag.set_priority(buffer.get_tag_table().get_size() - 1)
+        cursor = buffer.get_iter_at_mark(buffer.get_insert())
+        if not top.compare(cursor) <= 0 <= bottom.compare(cursor):
+            buffer.apply_tag(self._dim_tag, top, bottom)  # the cursor is off screen: nothing visible is current
+            return GLib.SOURCE_REMOVE
+        base = top.get_offset()
+        # get_slice keeps one character per embedded object, so offsets match the buffer's.
+        start, end = focus.current_range(buffer.get_slice(top, bottom, True), cursor.get_offset() - base, unit)
+        buffer.apply_tag(self._dim_tag, top, buffer.get_iter_at_offset(base + start))
+        buffer.apply_tag(self._dim_tag, buffer.get_iter_at_offset(base + end), bottom)
+        return GLib.SOURCE_REMOVE
+
+    def _stop_writing(self):
+        for name in ("_typewriter_idle", "_dim_timer"):
+            if getattr(self, name):
+                GLib.source_remove(getattr(self, name))
+                setattr(self, name, 0)
+        if self._typewriter_tick:
+            self.view.remove_tick_callback(self._typewriter_tick)
+            self._typewriter_tick = 0
+
+    def set_word_goal(self, goal):
+        """Word goal of this document (0: none); shown in the status bar and in focus mode."""
+        goal = max(0, int(goal or 0))
+        if goal == self.word_goal:
+            return
+        self.word_goal = goal
+        self.statusbar.update()
+        self.emit("state-changed")  # saved with the session

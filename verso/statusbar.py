@@ -91,6 +91,12 @@ class StatusBar(Gtk.Box):
         # the popover is shown: changing its contents while it maps makes GTK close it again at once.
         self.words.set_create_popup_func(lambda _button: self._fill_stats())
         self.append(self.words)
+        # Word goal: a thin bar here, and in focus mode (no status bar) a quiet count in the editor's corner.
+        self.goal_bar = Gtk.ProgressBar(valign=Gtk.Align.CENTER, width_request=56, visible=False)
+        self.goal_bar.update_property([Gtk.AccessibleProperty.LABEL], [_("Word Goal")])
+        self.append(self.goal_bar)
+        self.goal_badge = Gtk.Label(css_classes=["caption", "numeric", "dim-label"], halign=Gtk.Align.END,
+                                    valign=Gtk.Align.END, margin_end=18, margin_bottom=12, visible=False, can_target=False)
         self.append(Gtk.Box(hexpand=True))
 
         self.position = _flat_button(_("Go to Line (Ctrl+L)"))
@@ -176,6 +182,8 @@ class StatusBar(Gtk.Box):
         if not self._countable():
             self.words.popdown()
             self.words.set_visible(False)
+            self.goal_bar.set_visible(False)
+            self.goal_badge.set_visible(False)
             return GLib.SOURCE_REMOVE
         bounds = buffer.get_selection_bounds()
         if bounds:
@@ -187,9 +195,20 @@ class StatusBar(Gtk.Box):
             text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
             total = count_words(self._prose(text))
             text = ngettext("{count} word", "{count} words", total).format(count=total)
+            self._update_goal(total)
+            if self.doc.word_goal:
+                text = goal_text(total, self.doc.word_goal)
         _set_label(self.words, text)
         self.words.set_visible(True)
         return GLib.SOURCE_REMOVE
+
+    def _update_goal(self, total):
+        goal = self.doc.word_goal
+        self.goal_bar.set_visible(bool(goal))
+        self.goal_badge.set_visible(bool(goal) and self.doc._focus_mode)
+        if goal:
+            self.goal_bar.set_fraction(min(1.0, total / goal))
+            self.goal_badge.set_text(goal_text(total, goal))
 
     def shutdown(self):
         if self._count_timer:
@@ -205,10 +224,25 @@ class StatusBar(Gtk.Box):
         self.stats_header = Gtk.Box(spacing=12, margin_start=12, margin_end=12)
         box.append(self.stats_header)
         box.append(self.stats_list)
+        self.goal_spin = Gtk.SpinButton.new_with_range(0, 1_000_000, 100)
+        self.goal_spin.set_tooltip_text(_("0 means no goal"))
+        self.goal_spin.update_property([Gtk.AccessibleProperty.LABEL], [_("Word Goal")])
+        self.goal_spin.connect("value-changed", self._on_goal_changed)
+        goal_row = Gtk.Box(spacing=12, margin_top=6, margin_start=12, margin_end=6)
+        goal_row.append(Gtk.Label(label=_("Word Goal"), xalign=0, hexpand=True))
+        goal_row.append(self.goal_spin)
+        box.append(goal_row)
         popover = Gtk.Popover(child=box)
         return popover
 
+    def _on_goal_changed(self, spin):
+        if not getattr(self, "_syncing_goal", False):
+            self.doc.set_word_goal(int(spin.get_value()))
+
     def _fill_stats(self):
+        self._syncing_goal = True
+        self.goal_spin.set_value(self.doc.word_goal)
+        self._syncing_goal = False
         buffer = self.doc.buffer
         markdown = self.doc.kind == "markdown"
         whole = document_stats(buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False), markdown)
@@ -409,6 +443,11 @@ class StatusBar(Gtk.Box):
         # The state follows the document, which may have refused the change.
         current = self.doc.newline_type
         action.set_state(GLib.Variant.new_string(next(short for k, short, _l in NEWLINES if k == current)))
+
+
+def goal_text(count, goal):
+    """'512 / 1000 words': progress towards the word goal of the document."""
+    return ngettext("{count} / {goal} word", "{count} / {goal} words", goal).format(count=count, goal=goal)
 
 
 def parse_goto(text, line_count):
