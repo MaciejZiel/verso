@@ -265,3 +265,54 @@ def outline(text):
     env = {}
     _parser().parse(_split_front_matter(text)[1], env)
     return env.get("toc", [])
+
+
+# ---------- copy as rich text ----------
+
+# Inline styles: mail clients and online editors drop <style> elements and classes.
+_RICH_STYLES = {
+    "pre": "background:#f6f8fa;padding:8px 12px;border-radius:6px;white-space:pre-wrap;",
+    "code": "font-family:monospace;",
+    "blockquote": "margin:0 0 1em;padding:0 1em;border-left:4px solid #d0d7de;color:#57606a;",
+    "table": "border-collapse:collapse;",
+    "th": "border:1px solid #d0d7de;padding:4px 8px;background:#f6f8fa;",
+    "td": "border:1px solid #d0d7de;padding:4px 8px;",
+    "img": "max-width:100%;",
+}
+_INLINE_CODE_STYLE = "background:#eff1f3;padding:1px 4px;border-radius:4px;"
+_UNSAFE = re.compile(r"<(script|style|iframe|object|embed|frameset|frame)\b.*?</\1\s*>|<(?:script|style|iframe|object|embed|"
+                     r"frameset|frame|link|meta|base)\b[^>]*>", re.S | re.I)
+_DROPPED_ATTR = re.compile(r"\s(?:on\w+|data-line)\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
+_URL_ATTR = re.compile(r"""\s(href|src)\s*=\s*("[^"]*"|'[^']*')""", re.I)
+
+
+def rich_html(text, base=None):
+    """The Markdown as an HTML fragment for the clipboard (Copy as Rich Text): minimal styles inline,
+    no scripts or event handlers, no front matter; relative links and images resolved against base (a folder URI
+    ending in /), so they still point at the files in other apps."""
+    from urllib.parse import urljoin
+
+    body = render(_split_front_matter(text)[1])[0]
+    body = _UNSAFE.sub("", body)
+
+    def url(match):
+        name, value = match.group(1), match.group(2)[1:-1]
+        if re.match(r"\s*javascript:", html.unescape(value), re.I):
+            return ""
+        if base and value and not value.startswith("#") and not re.match(r"[A-Za-z][\w+.-]*:", value):
+            value = html.escape(urljoin(base, html.unescape(value)), quote=True)
+        return f' {name}="{value}"'
+
+    body = re.sub(r"<[A-Za-z][^>]*>", lambda tag: _URL_ATTR.sub(url, _DROPPED_ATTR.sub("", tag.group(0))), body)
+
+    def style(match):
+        tag, attrs = match.group(1).lower(), match.group(2)
+        css = _RICH_STYLES[tag]
+        if tag == "code" and not match.string.endswith("<pre>", 0, match.start()):
+            css += _INLINE_CODE_STYLE
+        if re.search(r"\sstyle\s*=\s*\"", attrs):
+            return f"<{match.group(1)}" + re.sub(r"(\sstyle\s*=\s*\")", lambda m: m.group(1) + css, attrs, count=1) + ">"
+        return f'<{match.group(1)} style="{css}"{attrs}>'
+
+    body = re.sub(r"<(pre|code|blockquote|table|th|td|img)\b([^>]*)>", style, body, flags=re.I)
+    return '<meta charset="utf-8">' + body

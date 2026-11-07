@@ -97,6 +97,7 @@ class Window(Adw.ApplicationWindow):
         section.append(_("Find and Replace…"), "win.replace")
         section.append(_("Go to Line…"), "win.goto-line")
         section.append(_("Format"), "win.format-json")
+        section.append(_("Copy as Rich Text"), "win.copy-rich")
         menu.append_section(None, section)
         section = Gio.Menu()
         section.append(_("Focus Mode"), "win.focus-mode")
@@ -149,6 +150,7 @@ class Window(Adw.ApplicationWindow):
         add("italic", lambda: self.current and self.current.wrap_selection("*"))
         add("code", lambda: self.current and self.current.wrap_selection("`"))
         add("link", lambda: self.current and self.current.insert_link())
+        add("copy-rich", lambda: self.current and self.current.copy_rich_text())
         add("zoom-in", lambda: self.get_application().change_zoom(+1))
         add("zoom-out", lambda: self.get_application().change_zoom(-1))
         add("zoom-reset", lambda: self.get_application().change_zoom(0))
@@ -506,6 +508,7 @@ class Window(Adw.ApplicationWindow):
         jsonc = doc.file is not None and render.json_allows_comments(doc.file.get_basename())
         self.lookup_action("format-json").set_enabled((doc.kind == "json" and not jsonc) or doc.kind == "markdown")
         self.lookup_action("export-html").set_enabled(doc.kind == "markdown")
+        self.lookup_action("copy-rich").set_enabled(doc.kind == "markdown")
 
     def _on_mode_toggled(self, group, _pspec):
         if getattr(self, "_syncing_mode", False):

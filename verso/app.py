@@ -34,6 +34,7 @@ SHORTCUTS = {
     "win.italic": ["<Control>i"],
     "win.code": ["<Control>grave"],
     "win.link": ["<Control>k"],
+    "win.copy-rich": ["<Control><Shift>c"],
     "win.outline": ["F9"],
     "win.print": ["<Control>p"],
     "win.zoom-in": ["<Control>plus", "<Control>equal", "<Control>KP_Add"],
@@ -259,9 +260,11 @@ class Application(Adw.Application):
                          (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
                          (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"))),
             (_("Editing"), ((_("Find"), "<Control>f"), (_("Find and Replace"), "<Control>h"), (_("Go to Line"), "<Control>l"),
-                            (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"))),
+                            (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"),
+                            (_("Paste as Plain Text"), "<Control><Shift>v"))),
             (_("Markdown"), ((_("Bold"), "<Control>b"), (_("Italic"), "<Control>i"), (_("Code"), "<Control>grave"),
-                             (_("Insert Link"), "<Control>k"), (_("Format Table"), "<Control><Shift>i"))),
+                             (_("Insert Link"), "<Control>k"), (_("Format Table"), "<Control><Shift>i"),
+                             (_("Copy as Rich Text"), "<Control><Shift>c"))),
         )
         for title, items in groups:
             section = Adw.ShortcutsSection(title=title)

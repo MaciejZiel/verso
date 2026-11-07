@@ -20,6 +20,7 @@ install_data(
   'document.py',
   'editorconfig.py',
   'fonts.py',
+  'html2md.py',
   'md.py',
   'mdedit.py',
   'outline.py',
