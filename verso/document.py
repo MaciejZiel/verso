@@ -1737,6 +1737,8 @@ class Document(Gtk.Box):
         return True
 
     def _focus_main(self):
+        if getattr(self.get_root(), "current", self) is not self:
+            return  # a document loading in the other pane of a split view must not take the focus
         (self.webview if self.mode == "preview" and self.webview is not None else self.view).grab_focus()
 
     def go_to_heading(self, line):
