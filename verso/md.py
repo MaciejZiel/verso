@@ -12,6 +12,7 @@ import os
 import re
 import time
 import unicodedata
+from html.parser import HTMLParser
 from urllib.parse import quote
 
 from markdown_it import MarkdownIt
@@ -194,22 +195,64 @@ def _render_alert_close(self, tokens, idx, options, env):
 _EMOJI = re.compile(r":([a-z0-9_+\-]+):")
 _LAST_SPACE = re.compile(r".*\s", re.S)  # greedy: one pass, no backtracking per start
 _RUN_AFTER = re.compile(r"\S{0,2000}")
+_URL_BLOCK = 1000
 
 
 def _in_bare_url(state, pos):
     """Whether pos lies in a bare URL that linkify will turn into a link (markdown-it's inline linkify
-    only catches URLs at the start of the pending text, the core rule the rest after inline parsing)."""
+    only catches URLs at the start of the pending text, the core rule the rest after inline parsing).
+
+    linkify looks at the run of non-space text around pos; each run is asked once per text (that took
+    a millisecond for each ":" or "=="). A run longer than 2000 characters is looked at in windows
+    of a few thousand, aligned so that neighbouring positions share one."""
     linkify = getattr(state.md, "linkify", None) if state.md.options.get("linkify") else None
     if linkify is None:
         return False
     src = state.src
-    window = max(0, pos - 2000)
-    space = _LAST_SPACE.match(src, window, pos)
-    start = space.end() if space else window
-    run = src[start : _RUN_AFTER.match(src, pos).end()]
-    if not linkify.pretest(run):
-        return False
-    return any(m.index <= pos - start < m.last_index for m in linkify.match(run) or ())
+    cache = state.env.get("_verso_bare_urls") if isinstance(state.env, dict) else None
+    if cache is None or cache[0] is not src:
+        cache = (src, {})
+        if isinstance(state.env, dict):
+            state.env["_verso_bare_urls"] = cache
+    block = pos // _URL_BLOCK * _URL_BLOCK
+    space = _LAST_SPACE.match(src, max(0, pos - 2000), pos)
+    start = space.end() if space else max(0, block - 2000)
+    end = _RUN_AFTER.match(src, pos).end()
+    if end - pos >= 2000:
+        end = block + 3000
+    spans = cache[1].get((start, end))
+    if spans is None:
+        run = src[start:end]
+        found = linkify.match(run) if linkify.pretest(run) else None
+        spans = cache[1][(start, end)] = [(m.index, m.last_index) for m in found or ()]
+    return any(first <= pos - start < last for first, last in spans)
+
+
+def _join_text(children):
+    """Emoji tokens become text again, joined with the text around them in one pass (markdown-it's own
+    joining adds one token at a time, quadratic in a paragraph of many shortcodes). Image alt text and
+    linkify see them as before."""
+    out = []
+    for token in children:
+        if token.children:
+            token.children = _join_text(token.children)
+        if token.type in ("text", "emoji"):
+            if out and out[-1].type == "text" and isinstance(out[-1].content, list):
+                out[-1].content.append(token.content)
+                continue
+            token.type = "text"
+            token.content = [token.content]
+        out.append(token)
+    for token in out:
+        if token.type == "text" and isinstance(token.content, list):
+            token.content = "".join(token.content)
+    return out
+
+
+def _emoji_to_text(state):
+    for token in state.tokens:
+        if token.type == "inline" and token.children:
+            token.children = _join_text(token.children)
 
 
 def _emoji(state, silent):
@@ -221,7 +264,8 @@ def _emoji(state, silent):
     if not match or match.group(1) not in EMOJI or _in_bare_url(state, pos):
         return False
     if not silent:
-        state.push("text", "", 0).content = EMOJI[match.group(1)]
+        # Not a "text" token: markdown-it joins neighbouring text tokens one by one, in quadratic time.
+        state.push("emoji", "", 0).content = EMOJI[match.group(1)]
     state.pos = match.end()
     return True
 
@@ -348,7 +392,7 @@ def _wikilink(state, silent):
         return False
     target = match.group(1).strip()
     page, _hash, heading = target.partition("#")
-    fragment = "#" + _slug(heading.strip(), set()) if heading.strip() else ""
+    fragment = "#" + _slug(heading.strip(), {}) if heading.strip() else ""
     href = None
     if not page.strip():
         href = fragment or None
@@ -387,6 +431,8 @@ def _mark(state, silent):
             state.pos = wiki.end()
             continue
         state.md.inline.skipToken(state)  # steps over code spans, links and the like as one piece
+        if state.pos <= pos:  # a rule that claims a match without moving on (see _safe_linkify)
+            state.pos = pos + 1
     state.pos = start
     if end < 0:
         return False
@@ -401,16 +447,35 @@ def _mark(state, silent):
     return True
 
 
+def _safe_linkify(state, silent):
+    """markdown-it-py's inline linkify, refused when it would not move forward: with a stale scheme
+    ("example.com[http://http://x](y)") it moved the position by zero or less, and parsing never ended."""
+    from markdown_it.rules_inline.linkify import linkify
+
+    saved = state.pos, state.pending, state.pendingLevel, len(state.tokens), len(state.tokens_meta)
+    if not linkify(state, silent):
+        return False
+    if state.pos > saved[0]:
+        return True
+    state.pos, state.pending, state.pendingLevel = saved[:3]
+    del state.tokens[saved[3]:], state.tokens_meta[saved[4]:]
+    return False
+
+
 # ---------- rendering ----------
 
 def _slug(text, used):
+    """A unique id for a heading. used maps each id given so far to the next number to try for it,
+    so many headings of one name ("## Example") take linear, not quadratic, time."""
     text = unicodedata.normalize("NFKC", text).strip().lower()
     slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-") or "section"
-    candidate, n = slug, 1
+    n = used.get(slug, 0)
+    candidate = f"{slug}-{n}" if n else slug
     while candidate in used or candidate in _PAGE_IDS or _FOOTNOTE_ID.fullmatch(candidate):
-        candidate = f"{slug}-{n}"
         n += 1
-    used.add(candidate)
+        candidate = f"{slug}-{n}"
+    used.setdefault(candidate, 1)
+    used[slug] = n + 1
     return candidate
 
 
@@ -448,7 +513,7 @@ def _render_math_block(self, tokens, idx, options, env):
 def _decorate(state):
     """Core rule: line numbers on blocks, heading ids + TOC, task list checkboxes."""
     tokens = state.tokens
-    used, toc = set(), []
+    used, toc = {}, []
     in_footnote = 0  # footnote bodies are moved to the end, so their headings stay out of the TOC
     for i, token in enumerate(tokens):
         if token.type in ("footnote_open", "footnote_close"):
@@ -461,7 +526,7 @@ def _decorate(state):
             # outer block: dir="auto" ignores the text of children that have their own dir attribute.
             token.attrSet("dir", "auto")
         if token.type == "heading_open" and i + 1 < len(tokens) and not in_footnote:
-            title = "".join(child.content for child in (tokens[i + 1].children or []) if child.type in ("text", "code_inline"))
+            title = "".join(child.content for child in (tokens[i + 1].children or []) if child.type in ("text", "code_inline", "emoji"))
             anchor = _slug(title, used)
             token.attrSet("id", anchor)
             toc.append((int(token.tag[1]), anchor, title, token.map[0] if token.map else 0))
@@ -487,12 +552,15 @@ def _build():
     md.enable(["table", "strikethrough", *(["linkify"] if LINKIFY else [])])
     if footnote_plugin is not None:
         md.use(footnote_plugin).use(deflist_plugin)
+    if LINKIFY:
+        md.inline.ruler.at("linkify", _safe_linkify)
     md.inline.ruler.before("escape", "math_inline", _math_inline)
     md.inline.ruler.before("strikethrough", "emoji", _emoji)  # after linkify, which also starts at ":"
     md.inline.ruler.before("emphasis", "mark", _mark)
     md.inline.ruler.before("link", "wikilink", _wikilink)
     md.block.ruler.before("fence", "math_block", _math_block, {"alt": ["paragraph", "reference", "blockquote", "list"]})
     md.core.ruler.after("block", "verso_alerts", _alerts)
+    md.core.ruler.after("inline", "verso_emoji_text", _emoji_to_text)  # before linkify, as plain text was
     md.core.ruler.push("verso_decorate", _decorate)
     md.add_render_rule("alert_open", _render_alert_open)
     md.add_render_rule("alert_close", _render_alert_close)
@@ -523,7 +591,7 @@ def _front_matter_html(text):
         data = None
     if isinstance(data, dict) and data:
         rows = "".join(
-            f"<tr><th>{html.escape(str(key))}</th><td>{html.escape(str(value))}</td></tr>" for key, value in data.items()
+            f"<tr><th dir=\"auto\">{html.escape(str(key))}</th><td dir=\"auto\">{html.escape(str(value))}</td></tr>" for key, value in data.items()
         )
         return f'<table class="front-matter" data-line="0">{rows}</table>\n'
     return f'<pre class="front-matter" data-line="0">{html.escape(text)}</pre>\n'
@@ -584,44 +652,102 @@ _RICH_STYLES = {
     "img": "max-width:100%;",
 }
 _INLINE_CODE_STYLE = "background:#eff1f3;padding:1px 4px;border-radius:4px;"
-_UNSAFE = re.compile(r"<(script|style|iframe|object|embed|frameset|frame)\b.*?</\1\s*>|<(?:script|style|iframe|object|embed|"
-                     r"frameset|frame|link|meta|base)\b[^>]*>", re.S | re.I)
-_DROPPED_ATTR = re.compile(r"\s(?:on\w+|data-line)\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
-_URL_ATTR = re.compile(r"""\s(href|src|action|formaction|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+)""", re.I)
+# Dropped with their content, and dropped alone (raw HTML in the Markdown: the receiving app must not run or load it).
+_UNSAFE_PAIRED = {"script", "style", "iframe", "object", "frameset", "noembed", "noframes", "noscript", "template",
+                  "textarea", "title", "xmp"}
+_UNSAFE_SINGLE = {"embed", "frame", "link", "meta", "base", "param", "animate", "set", "animatemotion",
+                  "animatetransform", "form"}
+_URL_ATTRS = {"href", "src", "action", "formaction", "xlink:href", "poster", "background", "cite", "longdesc"}
+_ATTR_NAME = re.compile(r"[a-z][\w:.-]*")
+_SAFE_DATA = re.compile(r"data:image/(?:png|gif|jpeg|webp);", re.I)
 _ALERT_STYLE = "margin:0 0 1em;padding:0 1em;border-left:4px solid #0969da;"
+
+
+class _RichCleaner(HTMLParser):
+    """Writes the rendered HTML again tag by tag, as a browser reads it ("<img src=x/onerror=…>" has an
+    onerror attribute): without scripts, event handlers or script URLs, with inline styles added."""
+
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base = base
+        self.out = []
+        self.skip = None  # [tag, depth] of an element dropped with its content
+        self.after_pre = False  # the last thing written was <pre>: a <code> right after it is a code block
+
+    def _url(self, name, value):
+        bare = re.sub(r"[\x00-\x20\x7f]+", "", value).lower()  # browsers ignore tabs and newlines in "java\tscript:"
+        if bare.startswith(("javascript:", "vbscript:", "livescript:")) or (
+                bare.startswith("data:") and not (name == "src" and _SAFE_DATA.match(bare))):
+            return None
+        if self.base and value and not value.startswith("#") and not re.match(r"[A-Za-z][\w+.-]*:", value):
+            from urllib.parse import urljoin
+
+            return urljoin(self.base, value)
+        return value
+
+    def _tag(self, tag, attrs, close):
+        if self.skip:
+            self.skip[1] += tag == self.skip[0] and not close
+            return
+        classes = (dict(attrs).get("class") or "").split()
+        if tag in _UNSAFE_PAIRED or (tag == "svg" and "markdown-alert-icon" in classes):  # mail apps drop or mangle SVG
+            if not close:
+                self.skip = [tag, 1]
+            return
+        if tag in _UNSAFE_SINGLE:
+            return
+        css = _RICH_STYLES.get(tag, "")
+        if tag == "code" and not self.after_pre:
+            css += _INLINE_CODE_STYLE
+        if tag in ("div", "details") and "markdown-alert" in classes:
+            css = _ALERT_STYLE
+        kept = []
+        for name, value in attrs:
+            # A name such as "=onerror" is no attribute to a browser, but a laxer reader might take it for one.
+            if name.startswith("on") or name in ("data-line", "srcdoc") or not _ATTR_NAME.fullmatch(name):
+                continue
+            if value is not None and name in _URL_ATTRS:
+                value = self._url(name, value)
+                if value is None:
+                    continue
+            if name == "style" and css:
+                value, css = css + (value or ""), ""
+            kept.append(name if value is None else f'{name}="{html.escape(value)}"')
+        if css:
+            kept.insert(0, f'style="{css}"')
+        self.out.append(f"<{tag}{''.join(' ' + a for a in kept)}{'/' if close else ''}>")
+        self.after_pre = tag == "pre"
+
+    def handle_starttag(self, tag, attrs):
+        self._tag(tag, attrs, False)
+
+    def handle_startendtag(self, tag, attrs):
+        self._tag(tag, attrs, True)
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip[0]:
+                self.skip[1] -= 1
+                if not self.skip[1]:
+                    self.skip = None
+            return
+        if tag not in _UNSAFE_PAIRED and tag not in _UNSAFE_SINGLE:
+            self.out.append(f"</{tag}>")
+            self.after_pre = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(html.escape(data, quote=False))
+            self.after_pre = False
+
+    # Comments, <!doctype>, <?…?> and <![CDATA[…]]> are dropped.
 
 
 def rich_html(text, base=None, base_dir=None):
     """The Markdown as an HTML fragment for the clipboard (Copy as Rich Text): minimal styles inline,
     no scripts or event handlers, no front matter; relative links and images resolved against base (a folder URI
     ending in /), so they still point at the files in other apps; [[wiki links]] are looked up in base_dir."""
-    from urllib.parse import urljoin
-
-    body = render(_split_front_matter(text)[1], base_dir)[0]
-    body = _UNSAFE.sub("", body)
-    body = re.sub(r'<svg class="markdown-alert-icon".*?</svg>', "", body, flags=re.S)  # mail apps drop or mangle SVG
-
-    def url(match):
-        name, value = match.group(1), match.group(2)
-        if value[0] in "\"'":
-            value = value[1:-1]
-        if re.match(r"\s*(?:javascript|vbscript):", html.unescape(value), re.I):
-            return ""
-        if base and value and not value.startswith("#") and not re.match(r"[A-Za-z][\w+.-]*:", value):
-            value = html.escape(urljoin(base, html.unescape(value)), quote=True)
-        return f' {name}="{value}"'
-
-    body = re.sub(r"<[A-Za-z][^>]*>", lambda tag: _URL_ATTR.sub(url, _DROPPED_ATTR.sub("", tag.group(0))), body)
-
-    def style(match):
-        tag, attrs = match.group(1).lower(), match.group(2)
-        css = _RICH_STYLES[tag]
-        if tag == "code" and not match.string.endswith("<pre>", 0, match.start()):
-            css += _INLINE_CODE_STYLE
-        if re.search(r"\sstyle\s*=\s*\"", attrs):
-            return f"<{match.group(1)}" + re.sub(r"(\sstyle\s*=\s*\")", lambda m: m.group(1) + css, attrs, count=1) + ">"
-        return f'<{match.group(1)} style="{css}"{attrs}>'
-
-    body = re.sub(r"<(pre|code|blockquote|table|th|td|img)\b([^>]*)>", style, body, flags=re.I)
-    body = re.sub(r'<(div|details)( class="markdown-alert )', rf'<\1 style="{_ALERT_STYLE}"\2', body)
-    return '<meta charset="utf-8">' + body
+    cleaner = _RichCleaner(base)
+    cleaner.feed(render(_split_front_matter(text)[1], base_dir)[0])
+    cleaner.close()
+    return '<meta charset="utf-8">' + "".join(cleaner.out)

@@ -181,10 +181,18 @@ def _escape_start(line):
     return _ORDERED_START.sub(r"\1\\\2", line)
 
 
+def _split_space(text):
+    """(leading space, text, trailing space). A regex "(\\s*)(.*?)(\\s*)" took quadratic time on many line breaks."""
+    core = text.strip()
+    if not core:
+        return text, "", ""
+    start = len(text) - len(text.lstrip())
+    return text[:start], core, text[start + len(core):]
+
+
 def _wrap(text, marker):
     """**text** with the surrounding spaces (and line breaks) moved out of the markers."""
-    match = re.fullmatch(r"(\s*)(.*?)(\s*)", text, re.S)
-    lead, core, trail = match.groups()
+    lead, core, trail = _split_space(text)
     return f"{lead}{marker}{core}{marker}{trail}" if core else text
 
 
@@ -272,8 +280,7 @@ class _Converter:
         href = _unwrap_redirect(node.attrs.get("href", "").strip())
         if "a" in ctx or not href or href.lower().startswith("javascript:"):
             return label
-        match = re.fullmatch(r"(\s*)(.*?)(\s*)", label, re.S)
-        lead, core, trail = match.groups()
+        lead, core, trail = _split_space(label)
         if not core:
             return label
         if core == _escape(href) and re.match(r"(?:https?|ftp|mailto):\S+$", href) and not re.search(r"[<>]", href):
