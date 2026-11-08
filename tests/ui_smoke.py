@@ -1231,6 +1231,143 @@ def steps(win):
     yield 300
     for doc in last_win.documents:
         doc.buffer.set_modified(False)
+    # --- Markdown table editing: Tab, Shift+Tab, Enter, Table commands ---
+    # Real key presses through the headless shell's remote desktop API, past every key controller of the view.
+    tb_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def tb_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return tb_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    tb_rd = tb_remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    tb_remote(tb_rd, "Start")
+    def tb_keys(*keys):
+        """Presses each key; a tuple is a chord (modifiers first)."""
+        for key in keys:
+            chord = key if isinstance(key, tuple) else (key,)
+            for keyval in chord:
+                tb_remote(tb_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+            for keyval in reversed(chord):
+                tb_remote(tb_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+            yield 60
+    def tb_type(text):
+        for char in text:
+            yield from tb_keys(Gdk.unicode_to_keyval(ord(char)))
+    def tb_selected():
+        bounds = tbuf.get_selection_bounds()
+        return tbuf.get_text(bounds[0], bounds[1], True) if bounds else None
+    def tb_cursor():
+        it = tbuf.get_iter_at_mark(tbuf.get_insert())
+        return it.get_line(), it.get_line_offset()
+    def tb_set(text, line, column):
+        tbuf.set_text(text)
+        _ok, it = tbuf.get_iter_at_line_offset(line, column)
+        tbuf.place_cursor(it)
+    tb_errors = len(callback_errors)
+    Path(f"{S}/e2e/tabela.md").write_text("Intro\n")
+    tb_win = last_win
+    tb = tb_win.open_file(Gio.File.new_for_path(f"{S}/e2e/tabela.md"))
+    tb_win.present()
+    yield from wait_loaded(tb)
+    yield 300
+    tb.set_mode("edit")
+    tbuf = tb.buffer
+    tb.view.grab_focus()
+    yield 200
+    yield from tb_keys(Gdk.KEY_Shift_L)  # the first key of a session only sets up the keyboard
+    yield 200
+    raw = "Intro\n\n|a|b|\n|-|-|\n|1|2|\n\nOutro"
+    tb_set(raw, 2, 1)
+    yield from tb_keys(Gdk.KEY_Tab)
+    check("table: Tab aligns the table and selects the next cell",
+          tbuf.get_property("text") == "Intro\n\n| a   | b   |\n| --- | --- |\n| 1   | 2   |\n\nOutro"
+          and tb_selected() == "b")
+    yield from tb_keys((Gdk.KEY_Control_L, Gdk.KEY_z))
+    check("table: one Ctrl+Z undoes a Tab with its re-alignment", tbuf.get_property("text") == raw)
+    tb_set(raw, 2, 1)
+    yield from tb_keys(Gdk.KEY_Tab, Gdk.KEY_Tab)
+    check("table: Tab skips the delimiter row", tb_selected() == "1" and tb_cursor()[0] == 4)
+    yield from tb_keys(Gdk.KEY_Tab, Gdk.KEY_Tab)
+    check("table: Tab in the last cell adds a row", tbuf.get_property("text") ==
+          "Intro\n\n| a   | b   |\n| --- | --- |\n| 1   | 2   |\n|     |     |\n\nOutro"
+          and tb_selected() is None and tb_cursor() == (5, 2))
+    yield from tb_type("xyzzy")
+    yield from tb_keys((Gdk.KEY_Shift_L, Gdk.KEY_Tab))
+    check("table: Shift+Tab goes back and re-aligns the widened column", tb_selected() == "2" and tbuf.get_property("text") ==
+          "Intro\n\n| a     | b   |\n| ----- | --- |\n| 1     | 2   |\n| xyzzy |     |\n\nOutro")
+    tb_set("|a|b|\n|-|-|\n|1|2|\n", 2, 2)
+    yield from tb_keys(Gdk.KEY_Return)
+    check("table: Enter adds a row below with the cursor in its first cell",
+          tbuf.get_property("text") == "| a   | b   |\n| --- | --- |\n| 1   | 2   |\n|     |     |\n" and tb_cursor() == (3, 2))
+    yield from tb_type("q")
+    yield from tb_keys(Gdk.KEY_Return, Gdk.KEY_Return)
+    check("table: Enter on an empty last row leaves the table",
+          tbuf.get_property("text") == "| a   | b   |\n| --- | --- |\n| 1   | 2   |\n| q   |     |\n\n" and tb_cursor() == (4, 0))
+    tb_set("|名前|x|\n|-|-|\n|a \\| b|😀|", 0, 1)
+    yield from tb_keys(Gdk.KEY_Tab)
+    check("table: wide characters and escaped pipes align",
+          tbuf.get_property("text") == "| 名前   | x   |\n| ------ | --- |\n| a \\| b | 😀  |" and tb_selected() == "x")
+    tb_set("| a | b |\n| - | - |\n| code |  |", 2, 6)
+    yield from tb_keys(Gdk.KEY_Tab)
+    check("table: a snippet's name in a cell does not expand, Tab moves on",
+          tbuf.get_property("text") == "| a    | b   |\n| ---- | --- |\n| code |     |" and tb_cursor() == (2, 9))
+    tb_set("Intro\n", 1, 0)
+    yield from tb_type("table")
+    yield from tb_keys(Gdk.KEY_Tab)
+    yield 200
+    yield from tb_type("Name")
+    yield from tb_keys(Gdk.KEY_Tab)
+    yield 200
+    check("table: Tab moves through a table snippet's fields", tbuf.get_property("text").startswith("Intro\n| Name | Column |")
+          and tb_selected() == "Column")
+    yield from tb_keys(Gdk.KEY_Escape)
+    yield 100
+    tb_set("|a|b|\n|-|-|", 0, 1)
+    yield from tb_keys(Gdk.KEY_Tab)
+    check("table: after a snippet ends, Tab moves between cells again", tb_selected() == "b")
+    tb_set("abc", 0, 3)
+    yield from tb_keys(Gdk.KEY_Tab)
+    check("table: Tab outside a table still indents", tbuf.get_property("text").startswith("abc")
+          and tbuf.get_property("text")[3:] in ("\t", "    ", " ", "  ", "     "))
+    tb_set("|a|b|\n|-|-|\n|1|2|", 2, 1)
+    yield 200
+    tb_actions = tb._table_actions
+    check("table: the Table commands are enabled in a table, Insert Table is not",
+          tb_actions.lookup_action("insert-row-below").get_enabled() and not tb_actions.lookup_action("insert-table").get_enabled())
+    extra = tb.view.get_extra_menu()
+    labels = [extra.get_item_attribute_value(i, "label", GLib.VariantType.new("s")) for i in range(extra.get_n_items())]
+    check("table: the context menu has a Table submenu", any(l is not None and l.get_string() == "Table" for l in labels))
+    tb.view.activate_action("table.insert-column-right", None)
+    check("table: Insert Column Right", tbuf.get_property("text") == "| a   |     | b   |\n| --- | --- | --- |\n| 1   |     | 2   |"
+          and tb_cursor() == (2, 8))
+    tb.view.activate_action("table.align-center", None)
+    tb.view.activate_action("table.delete-column", None)
+    check("table: Align Column Center and Delete Column", tbuf.get_property("text") == "| a   | b   |\n| --- | --- |\n| 1   | 2   |")
+    tb.view.activate_action("table.align-right", None)
+    check("table: Align Column Right changes the delimiter row", tbuf.get_property("text") == "| a   |   b |\n| --- | --: |\n| 1   |   2 |")
+    tb.view.activate_action("table.insert-row-above", None)
+    tb.view.activate_action("table.delete-row", None)
+    tb.view.activate_action("table.delete-row", None)
+    check("table: Insert Row Above and Delete Row", tbuf.get_property("text") == "| a   |   b |\n| --- | --: |")
+    tb_win.show_palette()
+    yield 400
+    tb_titles = {row.entry.title for row in tb_win.palette._rows()}
+    check("table: the palette offers the table commands in a table", {"Insert Row Above", "Align Column Center"} <= tb_titles
+          and "Insert Table" not in tb_titles)
+    tb_win.palette.popdown()
+    yield 300
+    tb_set("Intro\nOutro", 0, 2)
+    yield 200
+    check("table: outside a table only Insert Table is enabled", tb_actions.lookup_action("insert-table").get_enabled()
+          and not tb_actions.lookup_action("delete-row").get_enabled())
+    tb.view.activate_action("table.insert-table", None)
+    check("table: Insert Table puts a 3x2 table after the line", tbuf.get_property("text") ==
+          "Intro\n\n|     |     |     |\n| --- | --- | --- |\n|     |     |     |\n|     |     |     |\n\nOutro"
+          and tb_cursor() == (2, 2))
+    yield from tb_keys((Gdk.KEY_Control_L, Gdk.KEY_z))
+    check("table: one Ctrl+Z removes the inserted table", tbuf.get_property("text") == "Intro\nOutro")
+    tb_remote(tb_rd, "Stop")
+    check("table: no errors in callbacks", len(callback_errors) == tb_errors)
+    tbuf.set_modified(False)
+    tb_win.tab_view.close_page(tb_win.tab_view.get_page(tb))
+    yield 300
     # --- focus writing: typewriter scrolling, dimmed text, word goal ---
     Path(f"{S}/e2e/skupienie.md").write_text(
         "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")

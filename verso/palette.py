@@ -152,6 +152,9 @@ def window_entries(window):
         modes = (("edit", _("Edit")), ("split", _("Side by Side")), ("preview", _("Preview")))
         for mode, label in modes:
             entries.append(Entry(_("View: {mode}").format(mode=label), lambda mode=mode: doc.set_mode(mode), state=doc.mode == mode))
+    if doc is not None and kind == "markdown":
+        for title, run in doc.table_commands():  # those that apply at the cursor
+            entries.append(Entry(title, run, extra=_("Table")))
     current = doc.file.get_path() if doc is not None and doc.file is not None else None
     for path in [p for p in window.recent_paths(MAX_RECENT + 1) if str(p) != current][:MAX_RECENT]:
         folder = render.shorten_home(str(path.parent))
