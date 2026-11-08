@@ -1,4 +1,4 @@
-from verso.html2md import convert, decode, has_formatting
+from verso.html2md import convert, decode, for_paste, has_formatting
 
 
 def test_headings_paragraphs_and_emphasis():
@@ -192,3 +192,14 @@ def test_decode():
     assert decode("﻿<p>x</p>".encode("utf-16-le")[0:0] + b"\xff\xfe" + "<p>x</p>".encode("utf-16-le")) == "<p>x</p>"
     assert decode(b"<p>x</p>\x00") == "<p>x</p>"
     assert decode(b"\xff<p>") == "�<p>"
+
+
+def test_deep_nesting_does_not_hit_the_recursion_limit():
+    assert convert("<div>" * 5000 + "x") == "x"
+    assert convert("<b>" * 5000 + "x") == "**x**"
+
+
+def test_for_paste_skips_plain_html_only_when_there_is_plain_text():
+    assert for_paste("<span>a</span><br>b", True) == ""
+    assert for_paste("<span>a</span><br>b", False) == "a\\\nb"
+    assert for_paste("<p><b>a</b></p>", True) == "**a**"
