@@ -675,7 +675,7 @@ msgstr "Berkas sudah ada: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Tabel"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -698,45 +698,44 @@ msgid "Highlight Current"
 msgstr "Sorot Bagian Saat Ini"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Format Tabel"
+msgstr "Sisipkan Tabel"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Sisipkan Baris di Atas"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Sisipkan Baris di Bawah"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Hapus Baris"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Sisipkan Kolom di Kiri"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Sisipkan Kolom di Kanan"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Hapus Kolom"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Ratakan Kolom ke Kiri"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Ratakan Kolom ke Tengah"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Ratakan Kolom ke Kanan"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1339,9 +1338,8 @@ msgstr "Akhir Baris"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Cari Bahasa"
+msgstr "Bahasa Pemeriksa Ejaan"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1429,14 +1427,12 @@ msgid "Search Languages"
 msgstr "Cari Bahasa"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Cari Bahasa"
+msgstr "Cari Kamus"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Indentasi otomatis"
+msgstr "Otomatis"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

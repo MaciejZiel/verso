@@ -658,7 +658,7 @@ msgstr "الملف موجود مسبقًا: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "جدول"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -681,45 +681,44 @@ msgid "Highlight Current"
 msgstr "أبرز الجزء الحالي"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "نسّق الجدول"
+msgstr "أدرج جدولًا"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "أدرج صفًا أعلاه"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "أدرج صفًا أسفله"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "احذف الصف"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "أدرج عمودًا إلى اليسار"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "أدرج عمودًا إلى اليمين"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "احذف العمود"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "حاذِ العمود إلى اليسار"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "وسّط العمود"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "حاذِ العمود إلى اليمين"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1311,9 +1310,8 @@ msgstr "نهايات الأسطر"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "ابحث في اللغات"
+msgstr "لغة التدقيق الإملائي"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1416,14 +1414,12 @@ msgid "Search Languages"
 msgstr "ابحث في اللغات"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "ابحث في اللغات"
+msgstr "ابحث في القواميس"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "الإزاحة التلقائية"
+msgstr "تلقائي"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

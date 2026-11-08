@@ -681,7 +681,7 @@ msgstr "A fájl már létezik: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Táblázat"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -704,45 +704,44 @@ msgid "Highlight Current"
 msgstr "Aktuális rész kiemelése"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Táblázat formázása"
+msgstr "Táblázat beszúrása"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Sor beszúrása fölé"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Sor beszúrása alá"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Sor törlése"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Oszlop beszúrása balra"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Oszlop beszúrása jobbra"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Oszlop törlése"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Oszlop balra igazítása"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Oszlop középre igazítása"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Oszlop jobbra igazítása"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1342,9 +1341,8 @@ msgstr "Sorvégek"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Nyelvek keresése"
+msgstr "Helyesírás-ellenőrzés nyelve"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1435,14 +1433,12 @@ msgid "Search Languages"
 msgstr "Nyelvek keresése"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Nyelvek keresése"
+msgstr "Szótárak keresése"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Automatikus behúzás"
+msgstr "Automatikus"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

@@ -683,7 +683,7 @@ msgstr "Il file esiste già: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Tabella"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -706,45 +706,44 @@ msgid "Highlight Current"
 msgstr "Evidenzia parte corrente"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Formatta tabella"
+msgstr "Inserisci tabella"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Inserisci riga sopra"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Inserisci riga sotto"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Elimina riga"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Inserisci colonna a sinistra"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Inserisci colonna a destra"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Elimina colonna"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Allinea colonna a sinistra"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Centra colonna"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Allinea colonna a destra"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1346,9 +1345,8 @@ msgstr "Terminatori di riga"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Cerca linguaggi"
+msgstr "Lingua del controllo ortografico"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1439,14 +1437,12 @@ msgid "Search Languages"
 msgstr "Cerca linguaggi"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Cerca linguaggi"
+msgstr "Cerca dizionari"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Rientro automatico"
+msgstr "Automatica"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

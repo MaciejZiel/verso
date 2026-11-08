@@ -667,7 +667,7 @@ msgstr "Soubor již existuje: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Tabulka"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -690,45 +690,44 @@ msgid "Highlight Current"
 msgstr "Zvýraznit aktuální část"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Formátovat tabulku"
+msgstr "Vložit tabulku"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Vložit řádek nad"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Vložit řádek pod"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Odstranit řádek"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Vložit sloupec vlevo"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Vložit sloupec vpravo"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Odstranit sloupec"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Zarovnat sloupec vlevo"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Zarovnat sloupec na střed"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Zarovnat sloupec vpravo"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1325,9 +1324,8 @@ msgstr "Konce řádků"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Hledat jazyky"
+msgstr "Jazyk kontroly pravopisu"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1421,14 +1419,12 @@ msgid "Search Languages"
 msgstr "Hledat jazyky"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Hledat jazyky"
+msgstr "Hledat slovníky"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Automatické odsazení"
+msgstr "Automaticky"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

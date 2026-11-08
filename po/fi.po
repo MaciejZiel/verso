@@ -677,7 +677,7 @@ msgstr "Tiedosto on jo olemassa: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Taulukko"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -700,45 +700,44 @@ msgid "Highlight Current"
 msgstr "Korosta nykyinen osa"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Muotoile taulukko"
+msgstr "Lisää taulukko"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Lisää rivi yläpuolelle"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Lisää rivi alapuolelle"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Poista rivi"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Lisää sarake vasemmalle"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Lisää sarake oikealle"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Poista sarake"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Tasaa sarake vasemmalle"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Keskitä sarake"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Tasaa sarake oikealle"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1339,9 +1338,8 @@ msgstr "Rivinvaihdot"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Etsi kieliä"
+msgstr "Oikeinkirjoituksen tarkistuksen kieli"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1432,14 +1430,12 @@ msgid "Search Languages"
 msgstr "Etsi kieliä"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Etsi kieliä"
+msgstr "Etsi sanakirjoja"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Automaattinen sisennys"
+msgstr "Automaattinen"
 
 #: verso/statusbar.py:452
 msgid "Spaces"
