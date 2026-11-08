@@ -2,6 +2,7 @@
 
 import gettext
 import json
+import math
 import os
 import re
 import threading
@@ -1494,7 +1495,11 @@ class Document(Gtk.Box):
 
     def _write_html(self, target, on_done):
         script = ("JSON.stringify({classes: document.documentElement.className,"
-                  " content: (document.getElementById('content') || {}).outerHTML || '',"
+                  # <meta http-equiv="refresh"> in raw HTML would send the reader of the file elsewhere
+                  # (its CSP cannot stop that): dropped from a copy, in the DOM, not by a regex.
+                  " content: (function (c) { if (!c) return ''; c = c.cloneNode(true);"
+                  " c.querySelectorAll('meta').forEach(function (m) { m.remove(); }); return c.outerHTML; })"
+                  "(document.getElementById('content')),"
                   " toc: (document.getElementById('toc') || {}).outerHTML || '',"
                   " math: !!document.querySelector('#content .katex')})")
 
@@ -1637,10 +1642,12 @@ class Document(Gtk.Box):
         if not isinstance(message, dict) or message.get("type") != "scroll":
             return
         line = message.get("line", 0)
-        if isinstance(line, (int, float)) and not isinstance(line, bool):
-            self._preview_line = float(line)
-            if self.mode == "preview":
-                self._update_outline_current()
+        # Only a finite number: json.loads takes NaN and Infinity, and int() of them raises below.
+        if not isinstance(line, (int, float)) or isinstance(line, bool) or not math.isfinite(line):
+            return
+        self._preview_line = float(line)
+        if self.mode == "preview":
+            self._update_outline_current()
         if not self._sync_active():
             return
         if GLib.get_monotonic_time() < self._scroll_lock_until:
