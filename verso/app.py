@@ -42,6 +42,8 @@ SHORTCUTS = {
     "win.zoom-reset": ["<Control>0", "<Control>KP_0"],
     "win.next-tab": ["<Control>Page_Down", "<Control>Tab"],
     "win.prev-tab": ["<Control>Page_Up", "<Control><Shift>Tab"],
+    "win.split-view": ["<Control><Alt>backslash"],
+    "win.focus-other-pane": ["F6"],
     "app.quit": ["<Control>q"],
     "app.shortcuts": ["<Control>question"],
     "app.preferences": ["<Control>comma"],
@@ -133,9 +135,14 @@ class Application(Adw.Application):
                 doc.set_word_goal(entry["goal"])
             restored.append(doc)
         session.prune_drafts(keep)
-        selected = data["selected"]
-        if 0 <= selected < len(restored) and restored[selected] is not None:
-            window.tab_view.set_selected_page(window.tab_view.get_page(restored[selected]))
+        panes = session.pane_layout([entry.get("pane", 0) if doc is not None else None for entry, doc in zip(data["documents"], restored)])
+        second = [doc for doc, pane in zip(restored, panes) if pane == 1]
+        if second:
+            window.restore_split(second)
+        # The pane without focus first: selecting the focused document last makes its pane the active one.
+        for selected in (data.get("other_selected"), data["selected"]):
+            if selected is not None and 0 <= selected < len(restored) and restored[selected] is not None:
+                window.select_document(restored[selected])
 
     def schedule_session_save(self):
         if getattr(self, "_session_timer", 0):
@@ -157,7 +164,7 @@ class Application(Adw.Application):
             # No open windows means the last one already wrote the session while closing;
             # writing now would replace it with an empty list and lose the drafts.
             return
-        documents, selected = [], 0
+        documents, selected, other_selected = [], 0, None
         active = self.get_active_window()
         for window in windows:
             for doc in window.documents:
@@ -166,8 +173,12 @@ class Application(Adw.Application):
                     continue
                 if window is active and doc is window.current:
                     selected = len(documents)
+                if window is active and doc is window.other_current:
+                    other_selected = len(documents)
+                if window is active and window.pane_of(doc):  # restore makes one window: keep the active one's split
+                    entry["pane"] = 1
                 documents.append(entry)
-        session.save_session(documents, selected)
+        session.save_session(documents, selected, other_selected)
 
     def _quit(self):
         windows = list(self.get_windows())
@@ -261,7 +272,8 @@ class Application(Adw.Application):
             (_("View"), ((_("Command Palette"), "<Control><Shift>p"), (_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
                          (_("Zoom In"), "<Control>plus"),
                          (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
-                         (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"))),
+                         (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"),
+                         (_("Split View"), "<Control><Alt>backslash"), (_("Switch to Other Pane"), "F6"))),
             (_("Editing"), ((_("Find"), "<Control>f"), (_("Find and Replace"), "<Control>h"), (_("Go to Line"), "<Control>l"),
                             (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"),
                             (_("Paste as Plain Text"), "<Control><Shift>v"), (_("Show Completion"), "<Control>space"))),
