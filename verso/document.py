@@ -29,6 +29,7 @@ DIM_DELAY_MS = 40  # the dimmed text follows the cursor and the scrolling this m
 TYPEWRITER_MS = 120  # length of the typewriter scroll animation
 DIM_ALPHA = 0.3  # opacity of the text outside the current sentence or paragraph
 PREVIEW_FIND_MAX = 1000  # matches WebKit counts in the preview; more show as "1000+"
+COMPLETION_WAIT_US = 500_000  # Ctrl+Space: time the list has to appear before a key ends the request
 
 # Windows code pages first: they are supersets of the ISO ones for printable text, and files from
 # Windows are far more common. GtkSourceView's own order makes cp1250 Polish text look broken.
@@ -747,6 +748,7 @@ class Document(Gtk.Box):
     PAIRS = {"(": ")", "[": "]", "{": "}", '"': '"', "'": "'", "`": "`"}
 
     def _on_editor_key(self, _controller, keyval, _code, state):
+        self._end_unshown_completion()
         if self._text_locked:
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
         if self._vim is not None or self._preedit:
@@ -2155,10 +2157,12 @@ class Document(Gtk.Box):
         self.view.connect("show-completion", self._on_show_completion)
         self._completion_list = None  # GtkSourceView's list of suggestions, once it has been created
         self._completion_watched = False
+        self._completion_asked = 0  # monotonic time of the last Ctrl+Space; 0 when none is pending
         self._snippet_provider = GtkSource.CompletionSnippets()
         self._providers = set()
 
     def _on_show_completion(self, _view):
+        self._completion_asked = GLib.get_monotonic_time()
         self._set_providers(True)
         # A list asked for is a choice to make: Enter takes its first suggestion.
         self.view.get_completion().set_property("select-on-show", True)
@@ -2187,8 +2191,20 @@ class Document(Gtk.Box):
 
     def _on_completion_visible(self, completion_list, _pspec):
         if not completion_list.get_visible():
-            self.view.get_completion().set_property("select-on-show", False)
-            self._set_providers(False)
+            self._end_completion_request()
+
+    def _end_completion_request(self):
+        """Back to typing mode: the providers of the preference, and Enter is a new line again."""
+        self._completion_asked = 0
+        self.view.get_completion().set_property("select-on-show", False)
+        self._set_providers(False)
+
+    def _end_unshown_completion(self):
+        """Ctrl+Space with nothing to suggest never shows the list, so its closing cannot end the request:
+        the next key does, once the list has had time to appear."""
+        if (self._completion_asked and GLib.get_monotonic_time() - self._completion_asked > COMPLETION_WAIT_US
+                and not self._completion_shown()):
+            self._end_completion_request()
 
     def _apply_completion(self):
         markdown = self.kind == "markdown"
