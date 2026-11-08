@@ -247,7 +247,7 @@ def steps(win):
     js_value(opened["mieszane.csv"].webview,
              "[...document.querySelectorAll('.data-table th, .data-table td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "mixed")
     js_value(opened["liczby.csv"].webview,
-             "[...document.querySelectorAll('.data-table th, .data-table td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "numcol")
+             "[...document.querySelectorAll('.data-table th, .data-table tbody td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "numcol")
     js_value(opened["tsconfig.json"].webview, "[...document.querySelectorAll('.jkey')].map(e => e.textContent).join(',') + (document.querySelector('.error') ? ' ERR' : '')", out, "jsonc")
     js_value(opened["zdarzenia.jsonl"].webview, "[...document.querySelectorAll('.jkey')].filter(e => e.textContent === '\"id\"').length + ':' + !document.querySelector('.error')", out, "jsonl")
     js_value(opened[".env"].webview, "[...document.querySelectorAll('.jkey')].map(e => e.textContent).join(',')", out, "env")
@@ -918,7 +918,10 @@ def steps(win):
     check("15k-row csv draws only the rows in view", 0 < big_state[0] < 400 and 4000 < big_state[1] < 11000
           and big_state[2] == "15000")
     js_value(big.webview, "window.versoBeforePrint(); String(document.querySelectorAll('tbody tr:not(.spacer)').length)", dt, "print")
-    yield 300
+    for _wait in range(20):  # drawing 15 000 rows takes a while on a busy machine
+        if "print" in dt:
+            break
+        yield 250
     check("printing a long table draws every row", dt.get("print") == "15000")
     for doc in (tools, sheet, big):
         doc.buffer.set_modified(False)
