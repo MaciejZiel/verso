@@ -16,6 +16,11 @@
   --j-bool: #9141ac;
   --j-null: #77767b;
   --danger: #c01c28;
+  --alert-note: #0969da;
+  --alert-tip: #1a7f37;
+  --alert-important: #8250df;
+  --alert-warning: #9a6700;
+  --alert-caution: #cf222e;
 }
 html.dark {
   --bg: #1e1e1e;
@@ -33,6 +38,11 @@ html.dark {
   --j-bool: #dc8add;
   --j-null: #9a9996;
   --danger: #ff7b63;
+  --alert-note: #4493f8;
+  --alert-tip: #3fb950;
+  --alert-important: #ab7df8;
+  --alert-warning: #d29922;
+  --alert-caution: #f85149;
 }
 
 * { box-sizing: border-box; }
@@ -118,6 +128,42 @@ html.width-full #layout { justify-content: stretch; }
 .markdown section.footnotes p { margin: 0 0 .4em; }
 .markdown .footnote-backref { font-family: system-ui, sans-serif; }
 .markdown [id] { scroll-margin-top: 16px; }
+
+/* GitHub alerts (> [!NOTE]) and Obsidian callouts; folding ones are <details>. */
+.markdown .markdown-alert { margin: 0 0 1em; padding: .5em 1em; border-inline-start: 4px solid var(--alert); }
+.markdown .markdown-alert > :last-child { margin-bottom: 0; }
+.markdown-alert-note { --alert: var(--alert-note); }
+.markdown-alert-tip { --alert: var(--alert-tip); }
+.markdown-alert-important { --alert: var(--alert-important); }
+.markdown-alert-warning { --alert: var(--alert-warning); }
+.markdown-alert-caution { --alert: var(--alert-caution); }
+.markdown .markdown-alert-title {
+  display: flex; align-items: center; gap: .5em; margin: 0 0 .5em; font-weight: 600; line-height: 1.4; color: var(--alert);
+  text-align: start; font-style: normal;
+}
+.markdown .markdown-alert-icon { flex: none; }
+.markdown details.markdown-alert:not([open]) > .markdown-alert-title { margin-bottom: 0; }
+.markdown details.markdown-alert > summary { cursor: pointer; list-style: none; }
+.markdown details.markdown-alert > summary::-webkit-details-marker { display: none; }
+.markdown details.markdown-alert > summary::after {
+  content: ""; width: .4em; height: .4em; margin-inline-start: .15em; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .12s;
+}
+.markdown details.markdown-alert:dir(rtl) > summary::after { transform: rotate(135deg); }
+.markdown details.markdown-alert[open] > summary::after { transform: rotate(45deg); }
+
+/* [[Wiki links]]: a missing note is not a link. */
+.markdown a.wikilink-missing { color: var(--danger); text-decoration: underline dashed; cursor: help; }
+
+/* The # beside a heading (added by preview.js): a link to the section. */
+.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 { position: relative; }
+.markdown .heading-anchor {
+  position: absolute; inset-inline-end: 100%; padding-inline-end: .3em; color: var(--muted);
+  font-weight: 400; opacity: 0; text-decoration: none !important;
+}
+.markdown .heading-anchor::before { content: "#"; }
+.markdown :hover > .heading-anchor, .markdown .heading-anchor:focus-visible { opacity: 1; }
+.markdown .heading-anchor:hover { color: var(--accent); }
 
 /* ---------- JSON ---------- */
 #json-bar {
@@ -219,10 +265,10 @@ html.theme-reader #toc, html.outline-shown #toc { display: none; }
   html, html.dark, html.theme-reader:not(.dark) {
     --bg: #ffffff; --fg: #000000; --muted: #555555; --border: #cccccc; --soft: #f5f5f5; --code-bg: #f3f3f3; --link: #1c4fa8;
   }
-  #toc, #json-bar { display: none !important; }
+  #toc, #json-bar, .heading-anchor { display: none !important; }
   #layout { padding: 0; display: block; }
   #content { max-width: none; }
-  .markdown pre, .markdown table, .markdown img, .mermaid-diagram, .math-display { break-inside: avoid; }
+  .markdown pre, .markdown table, .markdown img, .mermaid-diagram, .math-display, .markdown-alert { break-inside: avoid; }
   .markdown h1, .markdown h2, .markdown h3 { break-after: avoid; }
   .table-wrap { height: auto; overflow: visible; }
   .data-table thead th { position: static; }
