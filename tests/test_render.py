@@ -442,3 +442,23 @@ def test_huge_integers_give_a_parser_error():
     assert error.startswith("Invalid JSON. Line 1") and "jsonc" in error
     assert preview_payload("json", "[%s]" % digits, "x.json")["tree"] == {"a": [{"n": digits}]}
     assert preview_payload("toml", "a = " + digits)["error"].startswith("Invalid TOML. ")
+
+
+def test_export_page_drops_copy_link_tooltip():
+    from verso.render import export_page
+
+    content = ('<article id="content"><h2 id="a"><a class="heading-anchor" href="#a" title="Copy Link to Section">'
+               '</a>A</h2></article>')
+    page = export_page("Notes", "theme-github", content, "")
+    assert '<a class="heading-anchor" href="#a"></a>A' in page and "Copy Link" not in page
+
+
+def test_translatable_modules_are_in_potfiles():
+    import pathlib
+    import re
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    listed = set((root / "po" / "POTFILES.in").read_text(encoding="utf-8").split())
+    for path in sorted((root / "verso").glob("*.py")):
+        if re.search(r"\b(_|ngettext)\(\s*[\"']", path.read_text(encoding="utf-8")):
+            assert f"verso/{path.name}" in listed, path.name
