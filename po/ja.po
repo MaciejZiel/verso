@@ -280,41 +280,44 @@ msgstr "HTML と SVG ファイルのデフォルトのビュー"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim キーバインド"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Vim 風のモード式キーバインド (ノーマル、挿入、ビジュアル、コマンドの各モー"
+"ド) で編集します。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "スクロールの同期"
+msgstr "タイプライタースクロール"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "入力中、カーソルのある行をエディターの中央に保ちます。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "集中モードで強調表示するテキスト"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
-msgstr ""
+msgstr "集中モードでは、現在の文または段落以外のテキストを薄く表示します。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "単語補完"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"入力中に、開いている文書の単語と、Markdown ではスニペットを候補として表示しま"
+"す。Ctrl+Space でいつでも候補を表示できます。"
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -363,7 +366,7 @@ msgstr "表示"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "コマンドパレット"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -426,13 +429,12 @@ msgid "Redo"
 msgstr "やり直す"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "プレーンテキスト"
+msgstr "プレーンテキストとして貼り付け"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "補完候補を表示"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -460,11 +462,11 @@ msgstr "表を整形"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "リッチテキストとしてコピー"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "スニペットを展開"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -593,9 +595,9 @@ msgid "Could not paste the image: {error}"
 msgstr "画像を貼り付けられませんでした: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "画像を貼り付けられませんでした: {error}"
+msgstr "画像をコピーできませんでした: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -632,31 +634,27 @@ msgstr "未保存の変更のバックアップを保持できませんでした
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "ファイルはすでに存在します: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "スクロールの同期"
+msgstr "タイプライタースクロール"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "なし"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "文数"
+msgstr "文"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "段落数"
+msgstr "段落"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "現在の行を強調表示"
+msgstr "現在の部分を強調表示"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -753,15 +751,15 @@ msgstr "ファイルに行がありません。"
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "パスをコピー"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "値をコピー"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -769,43 +767,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"検索するテキスト、または一致するノードだけを表示する $.items[*].name のような"
+"パス"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "無効なパス"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "列をコピー"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Markdown の表としてコピー"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "個数"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "合計"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "最小"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "最大"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "平均"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "セクションへのリンクをコピー"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -835,28 +835,28 @@ msgstr "プレビューを作成できませんでした: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "メモ"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "ヒント"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "重要"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "注意"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "ファイル「{name}」が見つかりません"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1109,20 +1109,20 @@ msgstr "( [ { \" ' を入力すると閉じ文字を挿入します"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "単語補完"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
-msgstr ""
+msgstr "入力中に単語とスニペットを候補として表示 (Ctrl+Space でいつでも表示)"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim キーバインド"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "ノーマル、挿入、コマンドの各モードによるモード式編集"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1193,17 +1193,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "プレビューがエディターに追従し、その逆も同様です"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "編集"
+msgstr "執筆"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "カーソルのある行をエディターの中央に保つ"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "集中モード (F11) では、それ以外のテキストを薄く表示"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1233,7 +1232,7 @@ msgstr "ドキュメントの統計"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "目標語数"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1290,7 +1289,7 @@ msgstr[0] "{count} 語"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 は目標なし"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1357,10 +1356,10 @@ msgid "Reopen With Encoding"
 msgstr "エンコーディングを指定して開き直す"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} 語"
+msgstr[0] "{count} / {goal} 語"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1368,23 +1367,21 @@ msgstr "見出しがありません"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "終了"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "表示: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "コマンドと最近使ったファイルを検索"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "大文字と小文字を区別する"
+msgstr "一致するコマンドはありません"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "開く"
+msgstr "オン"

@@ -272,41 +272,43 @@ msgstr "HTML 및 SVG 파일의 기본 보기"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim 키 바인딩"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Vim 방식의 모드 기반 키 바인딩(일반, 삽입, 비주얼, 명령 모드)으로 편집합니다."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "동기화된 스크롤"
+msgstr "타자기 스크롤"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "입력하는 동안 커서가 있는 줄을 편집기 가운데에 유지합니다."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "집중 모드에서 강조할 텍스트"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
-msgstr ""
+msgstr "집중 모드에서 현재 문장이나 단락 밖의 텍스트를 흐리게 표시합니다."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "단어 자동 완성"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"입력하는 동안 열린 문서의 단어를 제안하고, 마크다운에서는 스니펫도 제안합니"
+"다. Ctrl+Space를 누르면 언제든 제안을 표시합니다."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -355,7 +357,7 @@ msgstr "보기"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "명령 팔레트"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -418,13 +420,12 @@ msgid "Redo"
 msgstr "다시 실행"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "일반 텍스트"
+msgstr "일반 텍스트로 붙여 넣기"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "자동 완성 표시"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -452,11 +453,11 @@ msgstr "표 서식 지정"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "서식 있는 텍스트로 복사"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "스니펫 펼치기"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -582,9 +583,9 @@ msgid "Could not paste the image: {error}"
 msgstr "그림을 붙여 넣을 수 없습니다: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "그림을 붙여 넣을 수 없습니다: {error}"
+msgstr "그림을 복사할 수 없습니다: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -621,31 +622,27 @@ msgstr "저장하지 않은 변경 사항의 백업을 보관할 수 없습니�
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "파일이 이미 있습니다: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "동기화된 스크롤"
+msgstr "타자기 스크롤"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "없음"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
 msgstr "문장"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
 msgstr "단락"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "현재 줄 강조"
+msgstr "현재 부분 강조"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -741,59 +738,59 @@ msgstr "파일에 행이 없습니다."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "경로 복사"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "값 복사"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "복사함"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
-msgstr ""
+msgstr "찾을 텍스트 또는 일치하는 노드만 표시할 $.items[*].name 같은 경로"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "잘못된 경로"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "열 복사"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "마크다운 표로 복사"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "개수"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "합계"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "최소"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "최대"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "평균"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "섹션 링크 복사"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -821,28 +818,28 @@ msgstr "미리 보기를 만들 수 없습니다: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "참고"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "팁"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "중요"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "경고"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "주의"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "“{name}” 파일이 없습니다"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1095,20 +1092,22 @@ msgstr "( [ { \" ' 입력 시 닫는 문자를 삽입합니다"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "단어 자동 완성"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr ""
+"입력하는 동안 단어와 스니펫을 제안합니다. Ctrl+Space로 언제든 표시할 수 있습"
+"니다"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim 키 바인딩"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "일반, 삽입, 명령 모드를 사용하는 모드 기반 편집"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1179,17 +1178,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "미리 보기가 편집기를 따라가고, 편집기도 미리 보기를 따라갑니다"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "편집"
+msgstr "글쓰기"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "커서가 있는 줄을 편집기 가운데에 유지합니다"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "집중 모드(F11)에서 나머지 텍스트를 흐리게 표시합니다"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1219,7 +1217,7 @@ msgstr "문서 통계"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "목표 단어 수"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1276,7 +1274,7 @@ msgstr[0] "단어 {count}개"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0은 목표 없음"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1343,10 +1341,10 @@ msgid "Reopen With Encoding"
 msgstr "인코딩을 지정하여 다시 열기"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "단어 {count}개"
+msgstr[0] "단어 {count} / {goal}개"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1354,23 +1352,21 @@ msgstr "문서에 제목이 없습니다"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "끝내기"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "보기: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "명령 및 최근 파일 검색"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "대소문자 구분"
+msgstr "일치하는 명령 없음"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "열기"
+msgstr "켜짐"
