@@ -6,6 +6,7 @@ GitHub alerts (> [!NOTE], also Obsidian's "> [!tip]- Title"), :emoji: shortcodes
 and, when mdit-py-plugins is installed, footnotes and definition lists.
 Every block element carries data-line (its first source line) for synchronized scrolling."""
 
+from functools import lru_cache
 from gettext import gettext as _
 import html
 import os
@@ -342,6 +343,16 @@ def _line_attr(token):
     return f' data-line="{token.map[0]}"' if token.map else ""
 
 
+@lru_cache(maxsize=64)
+def _lexer(lang):
+    """The Pygments lexer for a fence's language, or None; looking one up takes ~1 ms, a long
+    document has hundreds of fences, and lexers keep no state between highlight() calls."""
+    try:
+        return get_lexer_by_name(lang)
+    except ClassNotFound:
+        return None
+
+
 def _render_fence(self, tokens, idx, options, env):
     token = tokens[idx]
     words = (token.info or "").split()
@@ -349,10 +360,7 @@ def _render_fence(self, tokens, idx, options, env):
     code = token.content
     if lang.lower() == "mermaid":
         return f'<div class="mermaid-diagram"{_line_attr(token)}><pre class="mermaid">{html.escape(code)}</pre></div>\n'
-    try:
-        lexer = get_lexer_by_name(lang) if lang else None
-    except ClassNotFound:
-        lexer = None
+    lexer = _lexer(lang) if lang else None
     body = highlight(code, lexer, _FORMATTER) if lexer else html.escape(code)
     label = f' data-lang="{html.escape(lang)}"' if lang else ""
     return f'<div class="highlight"{_line_attr(token)}{label}><pre><code>{body}</code></pre></div>\n'

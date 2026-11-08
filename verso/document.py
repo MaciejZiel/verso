@@ -35,10 +35,11 @@ _EPHEMERAL = None
 
 
 def _preview_update(kind, text, name, folder=None):
-    """(math or diagrams?, the page's update call) for this text; pure, so big texts render on the worker."""
+    """(math or diagrams?, the page's update call, Markdown headings or None) for this text; pure,
+    so big texts render on the worker."""
     payload = render.preview_payload(kind, text, name, folder)
     features = any((payload.get("features") or {}).values())
-    return features, f"window.verso.update({json.dumps(payload, ensure_ascii=False)})"
+    return features, f"window.verso.update({worker.dumps(payload)})", payload.get("toc")
 
 
 def _preview_session():
@@ -110,6 +111,7 @@ class Document(Gtk.Box):
         self._incomplete = False  # a reload failed partway: the buffer holds only part of the file
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
+        self._load_language = None  # the buffer's language, taken away while a load runs
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
         self._closed = False  # set by shutdown(); late async callbacks must leave the tab alone
         self._change_serial = 0  # grows with every buffer change; detects typing during a save
@@ -353,6 +355,10 @@ class Document(Gtk.Box):
         # Like gedit: no typing into a buffer the loader is still filling.
         self.view.set_editable(False)
         self.emit("state-changed")
+        # Without a language while loading: with one, GtkSourceView makes reading 20 MB of JSON (a
+        # reload) take 40 s instead of 1.5 s. _finish_loading gives it back, in every outcome.
+        self._load_language = self.buffer.get_language()
+        self.buffer.set_language(None)
         self.source_file.set_location(file)
         loader = GtkSource.FileLoader.new(self.buffer, self.source_file)
         loader.set_candidate_encodings([encoding] if encoding else candidate_encodings())
@@ -433,6 +439,8 @@ class Document(Gtk.Box):
         self._incomplete = False
         self._load_cancellable = None
         self.view.set_editable(True)
+        language, self._load_language = self._load_language, None
+        self.buffer.set_language(language)
         pending, self._next_load = self._next_load, None
         return pending
 
@@ -1219,8 +1227,15 @@ class Document(Gtk.Box):
     def _on_preview_result(self, result):
         if self._closed or not self._preview_ready or self._html_shown:
             return  # the page is (re)loading; it asks for the current text once it is ready
-        self._async_features, script = result
+        self._async_features, script, toc = result
         self._run_js(script)
+        if toc is not None and self.outline_visible:
+            # The render found the headings; an outline parse still waiting or running is older.
+            if self._outline_timer:
+                GLib.source_remove(self._outline_timer)
+                self._outline_timer = 0
+            self._outline_work.cancel()
+            self._show_outline(toc)
         self._after_preview_update()
 
     # ---------- printing and PDF ----------
@@ -1289,6 +1304,9 @@ class Document(Gtk.Box):
         """Runs callback once the preview shows the current text: after any page load in progress has
         finished (a new preview, an HTML reload, a new base folder), and with extra time when math
         or diagrams render asynchronously."""
+        if self.webview is None:
+            callback()  # the tab was closed meanwhile; callback knows to do nothing
+            return
         if not self._preview_ready:
             handler = None
 
@@ -1441,6 +1459,8 @@ class Document(Gtk.Box):
     def _schedule_outline(self):
         if self._outline_timer or not self.outline_visible:
             return
+        if self.mode != "edit":
+            return  # the preview renders this change too and brings the headings (_on_preview_result)
         delay = worker.adaptive_delay(self.buffer.get_char_count(), OUTLINE_DELAY_MS)
         self._outline_timer = GLib.timeout_add(delay, self._refresh_outline)
 

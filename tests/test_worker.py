@@ -114,3 +114,56 @@ def test_parser_per_thread_renders_the_same():
 def test_count_words_off_the_main_thread_helper():
     assert _count("one two\n```\ncode here\n```\n", True, None) == (2, None)
     assert _count("one two\n```\ncode here\n```\n", False, 5) == (4, 5)
+
+
+def test_preview_update_brings_the_outline_headings():
+    gi = pytest.importorskip("gi")
+    gi.require_version("Gtk", "4.0")
+    from verso.document import _preview_update
+
+    text = "# Title\n\n## Part *two*\n"
+    features, script, toc = _preview_update("markdown", text, "a.md")
+    assert toc == md.outline(text) and not features and script.startswith("window.verso.update(")
+    assert _preview_update("json", '{"a": 1}', "a.json")[2] is None
+
+
+def test_fence_lexers_are_looked_up_once():
+    md._lexer.cache_clear()
+    html = md.render("```python\nx = 1\n```\n\n```python\ny = 2\n```\n\n```nosuchlang\nz\n```\n")[0]
+    assert html.count('data-lang="python"') == 2 and "nosuchlang" in html
+    info = md._lexer.cache_info()
+    assert info.misses == 2 and info.hits == 1 and md._lexer("nosuchlang") is None
+
+
+def test_jobs_run_with_the_garbage_collector_paused():
+    import gc
+
+    work, manual, results = latest()
+    work.request(gc.isenabled)
+    manual.run_jobs()
+    manual.deliver()
+    assert results == [False] and gc.isenabled()
+    work.request(int, "x")
+    manual.run_jobs()  # a failing job turns it back on too
+    assert gc.isenabled()
+
+
+def test_dumps_in_pieces_matches_json_dumps():
+    import json
+    import random
+
+    rng = random.Random(3)
+
+    def value(depth):
+        pick = rng.random()
+        if depth > 6 or pick < 0.3:
+            return rng.choice([1, -2.5, "żółw \"q\" \\  ", None, True, float("nan"), 10**30])
+        if pick < 0.6:
+            return [value(depth + 1) for _ in range(rng.choice([0, 1, 3, 17, 200] if depth < 2 else [0, 1, 3]))]
+        return {rng.choice(["a", "ą", "k" * 3, "\n"]) + str(i): value(depth + 1) for i in range(rng.choice([0, 2, 5]))}
+
+    samples = [value(0) for _ in range(40)]
+    samples += [{"kind": "tree", "tree": {"a": [{"o": [["id", {"v": i}]]} for i in range(5000)]}},
+                {1: "int key", None: "x"}, ("toc", (1, "a", "A", 0)), [[i] * 300 for i in range(40)], [], {}]
+    for sample in samples:
+        assert worker.dumps(sample) == json.dumps(sample, ensure_ascii=False)

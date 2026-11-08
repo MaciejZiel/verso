@@ -128,7 +128,8 @@ class StatusBar(Gtk.Box):
     def update(self):
         self._update_position()
         language = self.doc.buffer.get_language()
-        _set_label(self.language, language.get_name() if language else _("Plain Text"))
+        if not self.doc.loading:  # a load takes the language away until it ends (Document._start_load)
+            _set_label(self.language, language.get_name() if language else _("Plain Text"))
         view = self.doc.view
         if view.get_insert_spaces_instead_of_tabs():
             label = _("Spaces: {width}").format(width=view.get_tab_width())
@@ -146,6 +147,8 @@ class StatusBar(Gtk.Box):
         self._schedule_count()
 
     def _update_position(self):
+        if self.doc.loading:
+            return  # the loader moves the cursor with every block it inserts; update() follows at the end
         buffer = self.doc.buffer
         cursor = buffer.get_iter_at_mark(buffer.get_insert())
         line = cursor.get_line() + 1
@@ -164,6 +167,8 @@ class StatusBar(Gtk.Box):
         if self._count_timer:
             GLib.source_remove(self._count_timer)
             self._count_timer = 0
+        if self.doc.loading:
+            return  # counting a part of the file is wasted work; update() counts it when it has loaded
         if immediate:
             self._update_count()
         else:

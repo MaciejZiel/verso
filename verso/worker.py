@@ -4,6 +4,8 @@ thread and their results come back on the main loop, so typing in a large file d
 The work is pure Python and holds the GIL, but the main loop gets it back between bytecodes; what
 matters is that no single handler on the main thread runs for seconds."""
 
+import gc
+import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,6 +29,59 @@ def _executor():
     return _pool
 
 
+def _without_gc(fn, args):
+    """fn(*args) with the cyclic garbage collector paused. Building a big tree or token list makes it
+    walk every live object again and again, each time holding the GIL for up to a second (20 MB of
+    JSON: 1.5 s of stalls on the main thread per render); what the job leaves behind is freed by
+    reference counting. Only the one worker thread pauses it, so the calls never overlap."""
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        return fn(*args)
+    finally:
+        if enabled:
+            gc.enable()
+
+
+CHUNK_CHARS = 1 << 16  # JSON text per json.dumps call; about a millisecond of holding the GIL
+
+
+def dumps(value):
+    """json.dumps(value, ensure_ascii=False), made in pieces. One call on a big preview payload
+    (the tree of 20 MB of JSON) holds the GIL for a second; between pieces the main loop gets it."""
+    parts = []
+    _dump_parts(value, parts, 8)
+    return "".join(parts)
+
+
+def _dump_parts(value, parts, depth):
+    if depth and isinstance(value, dict) and all(isinstance(key, str) for key in value):
+        parts.append("{")
+        for i, (key, child) in enumerate(value.items()):
+            parts.append(("" if i == 0 else ", ") + json.dumps(key, ensure_ascii=False) + ": ")
+            _dump_parts(child, parts, depth - 1)
+        parts.append("}")
+    elif depth and isinstance(value, list) and len(value) <= 16:
+        parts.append("[")
+        for i, child in enumerate(value):
+            if i:
+                parts.append(", ")
+            _dump_parts(child, parts, depth - 1)
+        parts.append("]")
+    elif isinstance(value, list):
+        # Long lists go in slices, sized so that each slice gives about CHUNK_CHARS of text.
+        parts.append("[")
+        start, size = 0, 16
+        while start < len(value):
+            text = json.dumps(value[start:start + size], ensure_ascii=False)[1:-1]
+            parts.append(text if start == 0 else ", " + text)
+            start += size
+            size = max(1, min(size * 2, size * CHUNK_CHARS // max(1, len(text))))
+        parts.append("]")
+    else:
+        parts.append(json.dumps(value, ensure_ascii=False))
+
+
 def in_background(chars):
     """Whether work on a text of this many characters should leave the main thread."""
     return chars > BACKGROUND_CHARS
@@ -48,7 +103,9 @@ class Latest:
 
     def __init__(self, on_result, post=None, submit=None):
         self._on_result = on_result
-        self._post = post or (lambda fn, *args: GLib.idle_add(lambda: fn(*args) and False))
+        # Default priority, not idle: GtkSourceView highlights a big file in idle callbacks for many
+        # seconds, and a result waiting behind them would leave the preview (and print) waiting too.
+        self._post = post or (lambda fn, *args: GLib.idle_add(lambda: fn(*args) and False, priority=GLib.PRIORITY_DEFAULT))
         self._submit = submit or (lambda job: _executor().submit(job))
         self._serial = 0
         self._running = False
@@ -82,7 +139,7 @@ class Latest:
 
         def job():
             try:
-                result, error = fn(*args), None
+                result, error = _without_gc(fn, args), None
             except Exception as exc:  # noqa: BLE001 — raised again on the main thread, as if run there
                 result, error = None, exc
             self._post(self._done, serial, result, error)
