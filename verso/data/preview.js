@@ -181,9 +181,13 @@
   });
 
   // A "#" link at the start of each heading (its text comes from CSS, so the heading's text stays the same).
+  // Only these links copy their target: raw HTML in the file may also have class="heading-anchor", and a
+  // click on it must not put text of the file's choosing on the clipboard.
+  const ownAnchors = new WeakSet();
   function addHeadingAnchors(content) {
     for (const heading of content.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")) {
       const anchor = el("a", "heading-anchor");
+      ownAnchors.add(anchor);
       anchor.href = "#" + heading.id;
       anchor.title = T.copyLink;
       heading.prepend(anchor);
@@ -217,7 +221,7 @@
     unfold(target);
     target.scrollIntoView({ behavior: "smooth", block: "start" });
     const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verso;
-    if (handler && link.classList.contains("heading-anchor")) {
+    if (handler && ownAnchors.has(link)) {
       handler.postMessage(JSON.stringify({ type: "copy", text: link.getAttribute("href") }));
     }
   });
@@ -728,7 +732,7 @@
     for (const node of document.querySelectorAll("#content [data-line]")) {
       if (!node.getClientRects().length) continue; // inside a folded alert: not on screen
       const line = Number(node.dataset.line);
-      if (line > last) {
+      if (line > last && Number.isFinite(line)) {
         blocks.push({ line, top: node.getBoundingClientRect().top + window.scrollY });
         last = line;
       }
@@ -784,6 +788,7 @@
     }
     let line = prev.line;
     if (next && next.top > prev.top) line += ((y - prev.top) / (next.top - prev.top)) * (next.line - prev.line);
+    if (!Number.isFinite(line)) return;
     handler.postMessage(JSON.stringify({ type: "scroll", line }));
   }
   window.addEventListener("scroll", () => requestAnimationFrame(reportScroll), { passive: true });
@@ -838,6 +843,9 @@
   }
 
   function renderTable(payload) {
+    // The table scrolls in its own box, made anew on each update: keep where the reader was.
+    const oldWrap = current === "table" && root.querySelector(".table-wrap");
+    const kept = oldWrap ? [oldWrap.scrollTop, oldWrap.scrollLeft] : null;
     root.innerHTML = "";
     if (payload.error) {
       root.append(el("div", "error", payload.error));
@@ -1024,6 +1032,10 @@
     });
     if (current !== "table") tableState = { sortColumn: -1, descending: false, query: "" };
     draw();
+    if (kept) {
+      [wrap.scrollTop, wrap.scrollLeft] = kept;
+      drawWindow(false); // long tables: the rows at the kept position
+    }
   }
 
   // ---------- SVG ----------
