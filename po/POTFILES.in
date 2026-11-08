@@ -10,3 +10,4 @@ verso/preferences.py
 verso/statusbar.py
 verso/outline.py
 verso/session.py
+verso/palette.py
