@@ -32,6 +32,7 @@ install_data(
   'render.py',
   'session.py',
   'settings.py',
+  'spellcheck.py',
   'statusbar.py',
   'window.py',
   install_dir: moduledir,
