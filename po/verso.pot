@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,8 +57,8 @@ msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
@@ -72,62 +72,85 @@ msgstr ""
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
 msgid ""
-"Syntax highlighting for many languages and all GtkSourceView style schemes"
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:23
-msgid "Indentation from the project's .editorconfig"
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:24
-msgid "Unsaved changes survive closing the app and restarting the computer"
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
 msgstr ""
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:25
-msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+msgid "Indentation from the project's .editorconfig"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
+msgid ""
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr ""
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr ""
 

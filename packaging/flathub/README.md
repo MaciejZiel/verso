@@ -28,6 +28,24 @@ build from the tag succeeds, and the repository lint reports only
 build: Flathub's builder mirrors the screenshots to
 `https://dl.flathub.org/media` itself (`--mirror-screenshots-url`).
 
+### Before the next release
+
+The manifest gained no modules or permissions since v1.0.0; the features added
+after it (command palette, snippets and completion, Markdown alerts, clipboard
+conversion, data tools) need only GtkSourceView 5 (in the runtime), the Python
+standard library and the wheels already listed. Still to check on a real
+Flatpak build, which this machine cannot run:
+
+- the CI job (`.github/workflows/flatpak.yml`) builds the bundle; also start it
+  once: `flatpak run io.github.maciejziel.Verso file.md` with footnotes,
+  KaTeX and Mermaid in the preview, and Tab after `table` expands the snippet
+  (snippets are read from `/app/share/verso/verso/data/snippets`);
+- files dropped from Files into a document under the home folder become
+  relative links (the file-transfer portal hands over the real path only for
+  files the app can already read);
+- Copy as Rich Text pastes formatted text into another app, and HTML copied
+  from a browser pastes as Markdown.
+
 ## Submission
 
 1. Fork <https://github.com/flathub/flathub> and clone the `new-pr` branch.
@@ -43,9 +61,10 @@ build: Flathub's builder mirrors the screenshots to
 ### Pull request text
 
 > Verso is a GTK 4 / libadwaita text editor with live previews for Markdown
-> (KaTeX, Mermaid, footnotes), JSON/YAML/TOML/XML/INI trees, CSV tables, HTML
-> and SVG, print and PDF export, session restore, `.editorconfig` support and
-> a focus mode. Source: https://github.com/MaciejZiel/verso (MIT).
+> (KaTeX, Mermaid, footnotes, alerts), JSON/YAML/TOML/XML/INI trees, CSV tables,
+> HTML and SVG, print and PDF export, session restore, `.editorconfig` support,
+> a focus mode, a command palette, snippets and pasting web pages as Markdown.
+> Source: https://github.com/MaciejZiel/verso (MIT).
 >
 > **Permissions**
 >

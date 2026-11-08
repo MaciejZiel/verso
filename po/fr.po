@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: French\n"
@@ -60,11 +60,12 @@ msgstr "Fonctionnalités :"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "Aperçu Markdown en direct avec tableaux, listes de tâches, notes de bas de "
-"page, formules mathématiques, diagrammes et coloration du code"
+"page, formules mathématiques, diagrammes, encadrés d’alerte et coloration du "
+"code"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -78,73 +79,107 @@ msgstr "Plan des titres pour se déplacer dans les longs documents"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
-"Aides à la rédaction : les listes se poursuivent avec Entrée, raccourcis "
-"pour le gras, l’italique, le code et les liens, images collées enregistrées "
-"à côté du document, tableaux alignés"
+"Aides à la rédaction : les listes se poursuivent avec Entrée, raccourcis "
+"pour le gras, l’italique, le code et les liens, tableaux alignés, extraits "
+"et complétion des mots"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"Fichiers JSON, JSON avec commentaires, JSON Lines, YAML, TOML, XML, INI "
-"et .env sous forme d’arborescence repliable et consultable"
+"Le texte collé depuis des pages web et des documents bureautiques devient du "
+"Markdown, et « Copier en texte enrichi » fonctionne avec les logiciels de "
+"courriel et de bureautique"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "CSV et TSV sous forme de tableau que l’on peut trier et filtrer"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Palette de commandes avec toutes les commandes et les fichiers récents, et "
+"raccourcis clavier Vim en option"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"Fichiers JSON, JSON avec commentaires, JSON Lines, YAML, TOML, XML, INI "
+"et .env sous forme d’arborescence repliable et consultable, avec chemins des "
+"nœuds et filtrage"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr ""
+"CSV et TSV sous forme de tableau que l’on peut trier et filtrer, avec "
+"statistiques des colonnes"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr ""
 "Coloration syntaxique pour de nombreux langages et tous les jeux de couleurs "
 "GtkSourceView"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "Mode concentration qui masque tout sauf le texte"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Mode concentration qui masque tout sauf le texte, avec défilement machine à "
+"écrire et objectif de mots"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "Indentation issue du fichier .editorconfig du projet"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr ""
 "Les modifications non enregistrées survivent à la fermeture de l’application "
 "et au redémarrage de l’ordinateur"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"Onglets, recherche et remplacement, vérification orthographique, impression "
-"et export en PDF ou HTML"
+"Onglets, recherche et remplacement (aussi dans l’aperçu), vérification "
+"orthographique, impression et export en PDF ou HTML"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown avec un aperçu en direct côte à côte"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "Aperçu avec le plan des titres, en mode sombre"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "JSON sous forme d’arborescence repliable et consultable"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "CSV sous forme de tableau que l’on peut trier et filtrer"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "Mode concentration : uniquement le texte, en plein écran"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Encadrés d’alerte, formules et diagrammes dans l’aperçu, en mode sombre"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Palette de commandes avec toutes les commandes et leurs raccourcis"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "Première version."
 
