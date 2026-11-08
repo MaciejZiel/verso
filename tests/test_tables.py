@@ -40,6 +40,7 @@ def test_delete_row():
     assert delete_row(three, 3, 0)[1] == (2, 0)  # the last row: the cursor goes to the one above
     assert delete_row(TABLE, 0, 0) == (["| 1   | 2   |", "| --- | --- |"], (0, 0))  # the first row becomes the header
     assert delete_row(["|a|b|", "|-|-|"], 0, 1)[0] == []  # nothing left
+    assert delete_row(TABLE, 1, 0) == (ALIGNED, (1, 0))  # the delimiter row stays
 
 
 def test_insert_and_delete_column():

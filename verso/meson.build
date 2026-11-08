@@ -33,6 +33,7 @@ install_data(
   'session.py',
   'settings.py',
   'statusbar.py',
+  'tables.py',
   'window.py',
   install_dir: moduledir,
 )
