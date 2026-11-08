@@ -19,11 +19,11 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings  # noqa: E402
+from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings, spellcheck  # noqa: E402
 from . import tables  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
-from .statusbar import StatusBar  # noqa: E402
+from .statusbar import StatusBar, markdown_prose  # noqa: E402
 
 PREVIEW_DELAY_MS = 250
 OUTLINE_DELAY_MS = 300
@@ -224,6 +224,9 @@ class Document(Gtk.Box):
         self.spelling = None
         self._spelling_idle = 0
         self._spelling_delay = 0
+        self._spell_user = None  # dictionary chosen for this document (status bar, context menu, session)
+        self._spell_hint = None  # language from the front matter or detected in the text ('pl', 'en-GB')
+        self._spell_hint_front = False  # the hint came from the front matter
 
         self.search_settings = GtkSource.SearchSettings(wrap_around=True)
         self.search_context = GtkSource.SearchContext(buffer=self.buffer, settings=self.search_settings)
@@ -418,6 +421,7 @@ class Document(Gtk.Box):
         self.banner.set_revealed(False)
         first_load = self.kind is None and self._monitor is None
         self._set_kind_from_file()
+        self._detect_spell_language()
         if first_load:
             self.set_mode(self._default_mode())
             self.buffer.place_cursor(self.buffer.get_start_iter())
@@ -577,6 +581,8 @@ class Document(Gtk.Box):
                 if self.kind != old_kind:
                     self.set_mode("split" if self.kind else "edit")
                 self._watch_file()
+            if not typed_meanwhile:
+                self._detect_spell_language()  # a new document gets its language once saved; `lang:` may have changed
             Gtk.RecentManager.get_default().add_item(target.get_uri())
             self.emit("state-changed")
             if callback:
@@ -1419,10 +1425,15 @@ class Document(Gtk.Box):
 
     def _create_spelling(self):
         self._spelling_idle = 0
-        self.spelling = Spelling.TextBufferAdapter.new(self.buffer, Spelling.Checker.get_default())
+        # Each document has its own checker: the shared default one would switch every tab's language.
+        checker = Spelling.Checker.new(Spelling.Provider.get_default(), self.spell_language)
+        self.spelling = Spelling.TextBufferAdapter.new(self.buffer, checker)
+        checker.connect("notify::language", self._on_spelling_language)  # the adapter itself does not notify
+        self.spelling.connect("notify::enabled", lambda *_: self.statusbar.update())
         self._update_extra_menu()
         self.view.insert_action_group("spelling", self.spelling)
         self._update_spelling()
+        self.statusbar.update()
         return GLib.SOURCE_REMOVE
 
     def _update_spelling(self):
@@ -2121,6 +2132,7 @@ class Document(Gtk.Box):
         self.buffer.set_modified(True)
         self.buffer.place_cursor(self.buffer.get_start_iter())
         self._set_kind_from_file()
+        self._detect_spell_language()
         self.set_mode(self._default_mode())
         if file is not None:
             # Compare with the file as it was when the draft was written: changes made on disk in
@@ -2147,6 +2159,7 @@ class Document(Gtk.Box):
             "newline": newline,
             "etag": self._etag if self.file else None,
             "goal": self.word_goal or None,
+            "spell": self._spell_user,
         }
 
     def shutdown(self):
@@ -2789,3 +2802,61 @@ class Document(Gtk.Box):
                 return  # Copy and Cut act on the selection
         buffer.place_cursor(it)
         self._update_table_actions(literal=True)
+
+    # ---------- spell check language ----------
+
+    @property
+    def spell_language(self):
+        """Dictionary code used for this document: the user's choice, else the front matter's `lang:` or the
+        detected language when a dictionary for it is installed, else the default for the user's locale."""
+        if self._spell_user in (code for code, _name in spellcheck.installed_dictionaries()):
+            return self._spell_user
+        return self.automatic_spell_language
+
+    @property
+    def spell_language_chosen(self):
+        """True when the user picked this document's dictionary (False: automatic)."""
+        return self._spell_user is not None
+
+    @property
+    def automatic_spell_language(self):
+        """The dictionary picked without the user: front matter or detected language, else the locale's."""
+        codes = [code for code, _name in spellcheck.installed_dictionaries()]
+        return spellcheck.match_dictionary(self._spell_hint, codes) or spellcheck.default_dictionary()
+
+    def set_spell_language(self, code):
+        """Dictionary for this document (kept in the session); None goes back to the automatic choice."""
+        if code == self._spell_user:
+            return
+        self._spell_user = code
+        if code is None:
+            self._detect_spell_language()
+        self._apply_spell_language()
+        self.emit("state-changed")
+
+    def _detect_spell_language(self):
+        """Reads the language from Markdown front matter or guesses it from the text; code and data are left alone."""
+        prose = self.kind == "markdown" or (self.kind is None and self.buffer.get_language() is None)
+        if not prose:
+            self._spell_hint, self._spell_hint_front = None, False
+        else:
+            text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_iter_at_offset(spellcheck.SAMPLE_CHARS), False)
+            front = spellcheck.front_matter_language(text) if self.kind == "markdown" else None
+            detected = None if front else spellcheck.detect_language(markdown_prose(text) if self.kind == "markdown" else text)
+            # Unsure: keep the last guess, so saving a half-written page does not flip the language back
+            # (but not a `lang:` that has been removed).
+            previous = None if self._spell_hint_front else self._spell_hint
+            self._spell_hint, self._spell_hint_front = front or detected or previous, bool(front)
+        self._apply_spell_language()
+
+    def _apply_spell_language(self):
+        if self.spelling is not None and self.spelling.get_language() != self.spell_language:
+            self.spelling.set_language(self.spell_language)
+        self.statusbar.update()
+
+    def _on_spelling_language(self, checker, _pspec):
+        # Picked in the context menu's Languages submenu: remember it like a choice in the status bar.
+        language = checker.get_language()
+        if language and language != self.spell_language:
+            self._spell_user = language
+            self.emit("state-changed")

@@ -76,3 +76,12 @@ def test_word_goal_is_kept_only_when_valid(store):
     (store.data_dir() / "session.json").write_text(json.dumps({"documents": entries, "selected": 0}))
     goals = [entry.get("goal") for entry in store.load_session()["documents"]]
     assert goals == [1000, None, None, None]
+
+
+def test_spell_language_is_kept_only_when_valid(store):
+    store.data_dir().mkdir(parents=True, exist_ok=True)
+    entries = [{"uri": "file:///a", "spell": "pl_PL"}, {"uri": "file:///b", "spell": "en_GB-ise"}, {"uri": "file:///c", "spell": 5},
+               {"uri": "file:///d", "spell": "../x y"}, {"uri": "file:///e", "spell": ""}, {"uri": "file:///f"}]
+    (store.data_dir() / "session.json").write_text(json.dumps({"documents": entries, "selected": 0}))
+    spells = [entry.get("spell") for entry in store.load_session()["documents"]]
+    assert spells == ["pl_PL", "en_GB-ise", None, None, None, None]

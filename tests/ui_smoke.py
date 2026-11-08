@@ -1539,6 +1539,116 @@ def steps(win):
     for doc in (audit, table):
         doc.buffer.set_modified(False)
         last_win.tab_view.close_page(last_win.tab_view.get_page(doc))
+    # --- spell check language: status bar item, detection, front matter, session ---
+    from gi.repository import Spelling
+    from verso import session as _sp_session, spellcheck as _spellcheck
+    sp_codes = [code for code, _name in _spellcheck.installed_dictionaries()]
+    sp_pl, sp_en = _spellcheck.match_dictionary("pl", sp_codes), _spellcheck.match_dictionary("en", sp_codes)
+    check("spell: Polish and English dictionaries installed for the test", sp_pl and sp_en)
+    sp_polish = ("Pogoda była zimna, więc zostaliśmy w domu i czytaliśmy książki. To jest najlepszy sposób na długi "
+                 "zimowy wieczór, kiedy nie ma nic innego do roboty, a drogi są zasypane śniegiem.\n")
+    Path(f"{S}/e2e/pisownia.md").write_text(sp_polish)
+    Path(f"{S}/e2e/pisownia-en.md").write_text("---\ntitle: Notatka\nlang: en\n---\n" + sp_polish)
+    Path(f"{S}/e2e/pisownia.py").write_text("# " + sp_polish + "x = 1\n")
+    sp_errors = len(callback_errors)
+    sp_win = last_win
+    sp_win.present()
+    sp = sp_win.open_file(Gio.File.new_for_path(f"{S}/e2e/pisownia.md"))
+    yield from wait_loaded(sp)
+    sp.set_mode("edit")
+    for _ in range(60):
+        if sp.spelling is not None:
+            break
+        yield 100
+    yield 200
+    sp_button = sp.statusbar.spell
+    check("spell: each document has its own checker", sp.spelling is not None
+          and sp.spelling.get_checker() is not Spelling.Checker.get_default())
+    check("spell: Polish text detected", sp.spell_language == sp_pl and sp.spelling.get_language() == sp_pl
+          and not sp.spell_language_chosen)
+    check("spell: status bar shows the dictionary", sp_button.get_visible() and sp_button.get_child().get_text() == sp_pl)
+    # The popover is filled by the button's create-popup function. Not popped up for real here: after the
+    # RemoteDesktop sessions above the headless gnome-shell crashes on the next popup (checked separately).
+    sp.statusbar._prepare_spell_popover()
+    yield 100
+    sp_rows = []
+    row = sp.statusbar.spell_list.get_first_child()
+    while row is not None:
+        sp_rows.append(row)
+        row = row.get_next_sibling()
+    sp_listed = [r.code for r in sp_rows]
+    check("spell: popover lists Automatic and the installed dictionaries", sp_button.get_popover() is not None
+          and sp_listed[0] is None and {sp_pl, sp_en} <= set(sp_listed)
+          and len(sp_listed) == 1 + len(_spellcheck.main_dictionaries(sp_codes))
+          and sp_rows[0].check.get_opacity() == 1 and sp_rows[0].code_label.get_text() == sp_pl)
+    sp.statusbar.spell_search.set_text("polsk" if any("pols" in n.lower() for _c, n in _spellcheck.installed_dictionaries()) else "pl_")
+    yield 200
+    check("spell: search filters the dictionaries", [r.code for r in sp_rows if r.get_child_visible()] == [sp_pl])
+    sp.statusbar.spell_search.set_text("")
+    yield 100
+    next(r for r in sp_rows if r.code == sp_en).activate()
+    yield 300
+    check("spell: choosing a dictionary changes the checker", sp.spelling.get_language() == sp_en
+          and sp.spell_language_chosen and sp_button.get_child().get_text() == sp_en
+          and sp.session_entry()["spell"] == sp_en)
+    other_doc = next((d for d in sp_win.documents if d is not sp and d.spelling is not None), None)
+    check("spell: other documents keep their language", other_doc is None or other_doc.spelling.get_language() != sp_en
+          or other_doc.spell_language == sp_en)
+    extra = sp.view.get_extra_menu()
+    check("spell: context menu still has the spelling suggestions", extra is not None and extra.get_n_items() >= 1
+          and extra.get_item_link(0, "section") == sp.spelling.get_menu_model())
+    sp.view.activate_action("spelling.language", GLib.Variant.new_string(sp_pl))
+    yield 200
+    check("spell: language from the context menu is remembered", sp.spell_language == sp_pl and sp.spell_language_chosen
+          and sp_button.get_child().get_text() == sp_pl and sp.session_entry()["spell"] == sp_pl)
+    sp.set_spell_language(sp_en)
+    yield 100
+    # Session round trip: only this document, in a window of its own.
+    sp_session_file = _sp_session.data_dir() / "session.json"
+    sp_saved_session = sp_session_file.read_text() if sp_session_file.exists() else None
+    _sp_session.save_session([sp.session_entry()], 0)
+    sp_win.tab_view.close_page(sp_win.tab_view.get_page(sp))
+    yield 300
+    sp_new_win = app._new_window()
+    app._restore_session(sp_new_win)
+    sp_new_win.present()
+    sp2 = next((d for d in sp_new_win.documents if d.file and d.file.get_basename() == "pisownia.md"), None)
+    if sp2 is not None:
+        yield from wait_loaded(sp2)
+        sp2.set_mode("edit")
+        for _ in range(60):
+            if sp2.spelling is not None:
+                break
+            yield 100
+    yield 200
+    check("spell: chosen dictionary restored from the session (detection does not override it)", sp2 is not None
+          and sp2.spelling is not None and sp2.spelling.get_language() == sp_en and sp2.spell_language_chosen
+          and sp2.statusbar.spell.get_child().get_text() == sp_en)
+    sp2.set_spell_language(None)
+    yield 100
+    check("spell: Automatic goes back to the detected language", sp2 is not None and sp2.spelling.get_language() == sp_pl
+          and not sp2.spell_language_chosen and sp2.session_entry()["spell"] is None)
+    fm = sp_new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/pisownia-en.md"))
+    code_doc = sp_new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/pisownia.py"))
+    yield from wait_loaded(fm)
+    yield from wait_loaded(code_doc)
+    check("spell: front matter lang wins over detection", fm.automatic_spell_language == sp_en)
+    check("spell: no detection in code", code_doc._spell_hint is None)
+    data_doc = sp_new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/data.json"))
+    yield from wait_loaded(data_doc)
+    for _ in range(40):
+        if data_doc.spelling is not None:
+            break
+        yield 100
+    check("spell: no language item for data files", data_doc._spell_hint is None and not data_doc.statusbar.spell.get_visible())
+    check("spell: no errors in callbacks", len(callback_errors) == sp_errors)
+    for doc in sp_new_win.documents:
+        doc.buffer.set_modified(False)
+    sp_new_win.close()
+    yield 500
+    if sp_saved_session is not None:
+        sp_session_file.write_text(sp_saved_session)
+    sp_win.present()
     yield 300
     # --- focus writing: typewriter scrolling, dimmed text, word goal ---
     Path(f"{S}/e2e/skupienie.md").write_text(
