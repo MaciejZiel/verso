@@ -28,6 +28,7 @@
       statMin: "Min",
       statMax: "Max",
       statMean: "Mean",
+      copyLink: "Copy Link to Section",
     },
     window.VERSO_I18N || {},
   );
@@ -117,6 +118,7 @@
     const features = payload.features || {};
     if (features.math) renderMath(content);
     if (features.mermaid) renderMermaid(content);
+    addHeadingAnchors(content);
     lastMarkdown = payload;
     const toc = document.getElementById("toc");
     toc.innerHTML = "";
@@ -133,6 +135,16 @@
         toc.append(a);
       }
       highlightToc();
+    }
+  }
+
+  // A "#" link at the start of each heading (its text comes from CSS, so the heading's text stays the same).
+  function addHeadingAnchors(content) {
+    for (const heading of content.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")) {
+      const anchor = el("a", "heading-anchor");
+      anchor.href = "#" + heading.id;
+      anchor.title = T.copyLink;
+      heading.prepend(anchor);
     }
   }
 
@@ -161,6 +173,10 @@
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verso;
+    if (handler && link.classList.contains("heading-anchor")) {
+      handler.postMessage(JSON.stringify({ type: "copy", text: link.getAttribute("href") }));
+    }
   });
 
   // ---------- JSON tree ----------
@@ -650,6 +666,7 @@
     const blocks = [];
     let last = -1;
     for (const node of document.querySelectorAll("#content [data-line]")) {
+      if (!node.getClientRects().length) continue; // inside a folded alert: not on screen
       const line = Number(node.dataset.line);
       if (line > last) {
         blocks.push({ line, top: node.getBoundingClientRect().top + window.scrollY });

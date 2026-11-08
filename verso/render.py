@@ -65,9 +65,9 @@ def json_allows_comments(name):
             or (base.endswith(".json") and base.startswith(("tsconfig", "jsconfig"))))
 
 
-def render_markdown(text):
+def render_markdown(text, base_dir=None):
     """Returns (html, toc, features); see md.render."""
-    return md.render(text)
+    return md.render(text, base_dir)
 
 
 def _json_error(error, line=None):
@@ -471,6 +471,7 @@ def preview_strings():
         "statMin": _("Min"),
         "statMax": _("Max"),
         "statMean": _("Mean"),
+        "copyLink": _("Copy Link to Section"),
     }
 
 
@@ -605,11 +606,11 @@ def _parse_json_preview(text, name):
     return data, error
 
 
-def preview_payload(kind, text, name=""):
+def preview_payload(kind, text, name="", base_dir=None):
     """Data for the preview page (preview.js). Never raises: a parser failure becomes an error
-    payload, so the preview, printing and export always get an answer."""
+    payload, so the preview, printing and export always get an answer. base_dir: the file's folder."""
     try:
-        return _preview_payload(kind, text, name)
+        return _preview_payload(kind, text, name, base_dir)
     except RecursionError:
         message = _too_deep()
     except Exception as error:  # noqa: BLE001 — the safety net for a parser bug we have not met yet
@@ -625,9 +626,9 @@ def preview_payload(kind, text, name=""):
     return {"kind": "none"}
 
 
-def _preview_payload(kind, text, name):
+def _preview_payload(kind, text, name, base_dir=None):
     if kind == "markdown":
-        html, toc, features = render_markdown(text)
+        html, toc, features = render_markdown(text, base_dir)
         return {"kind": "markdown", "html": html, "toc": toc, "features": features}
     if kind in TREE_KINDS:
         if kind == "jsonl":
