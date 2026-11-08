@@ -27,6 +27,7 @@ _IMPLIED = {"li": ("li", _LISTS), "dt": ("dt dd", {"dl"}), "dd": ("dt dd", {"dl"
 _MONO = re.compile(r"mono|courier|consolas|menlo|monaco|code", re.I)
 _RICH_TAGS = _HEADINGS | _LISTS | {"a", "img", "table", "blockquote", "pre", "code", "hr", "kbd", "samp", "tt", "dl"}
 LIMIT = 4_000_000  # bytes of HTML; larger pastes (a whole page) take the plain text instead
+MAX_DEPTH = 150  # deeper elements are flattened into their parent, so conversion never hits the recursion limit
 
 
 class _Node:
@@ -78,7 +79,7 @@ class _TreeBuilder(HTMLParser):
         self._close_implied(tag)
         node = _Node(tag, {name: value or "" for name, value in attrs})
         self.stack[-1].children.append(node)
-        if tag not in _VOID:
+        if tag not in _VOID and len(self.stack) < MAX_DEPTH:
             self.stack.append(node)
 
     def handle_startendtag(self, tag, attrs):
@@ -503,27 +504,43 @@ def _code_block(node):
 
 def join(blocks):
     """Blocks separated by blank lines; Word list paragraphs stay together as one list."""
-    out, previous = "", None
+    out, previous = [], None
     for block in blocks:
         if not block:
             continue
         if previous is not None:
-            out += "\n" if isinstance(block, _Item) and isinstance(previous, _Item) else "\n\n"
-        out += block
+            out.append("\n" if isinstance(block, _Item) and isinstance(previous, _Item) else "\n\n")
+        out.append(block)
         previous = block
-    return out
+    return "".join(out)
 
 
 def convert(html):
     """Markdown for the HTML: headings, paragraphs, emphasis, links, images, lists, quotes, code, tables."""
-    return join(_Converter().blocks(_parse(html).children)).strip("\n")
+    return _markdown(_parse(html))
+
+
+def _markdown(root):
+    return join(_Converter().blocks(root.children)).strip("\n")
+
+
+def for_paste(html, has_text):
+    """Markdown to paste for the clipboard's HTML, or "" when its plain text (has_text) says as much."""
+    root = _parse(html)
+    if has_text and not _has_formatting(root):
+        return ""
+    return _markdown(root)
 
 
 def has_formatting(html):
     """Whether Markdown made from the HTML says more than its plain text: formatting, links, lists,
     tables, code, or at least two paragraphs. Plain spans and line breaks are not worth converting."""
+    return _has_formatting(_parse(html))
+
+
+def _has_formatting(root):
     paragraphs = 0
-    stack = [_parse(html)]
+    stack = [root]
     while stack:
         node = stack.pop()
         for child in node.children:
