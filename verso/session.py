@@ -92,7 +92,7 @@ def delete_draft(draft_id):
 
 
 def save_session(documents, selected):
-    """documents: list of dicts with uri, draft, encoding, newline, etag (any of them may be None)."""
+    """documents: list of dicts with uri, draft, encoding, newline, etag and goal (any of them may be None)."""
     wait_for_writes()
     _atomic_write(data_dir() / "session.json", json.dumps({"version": 1, "documents": documents, "selected": selected}, indent=1))
 
@@ -105,6 +105,9 @@ def _clean_entry(entry):
     if not isinstance(entry, dict):
         return None
     clean = {key: entry.get(key) if isinstance(entry.get(key), str) else None for key in _ENTRY_KEYS}
+    goal = entry.get("goal")  # word goal, only for documents that have one
+    if isinstance(goal, int) and not isinstance(goal, bool) and goal > 0:
+        clean["goal"] = goal
     return clean if clean["uri"] or clean["draft"] else None
 
 
