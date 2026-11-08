@@ -63,5 +63,11 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 
 - Promotion: This Week in GNOME, r/gnome, r/linux; GNOME Circle application
 - Weblate for community translations
-- Ideas: snippets, split editor (two files side by side)
+- [x] Snippets and word completion (GtkSourceView); path completion in links is blocked by PyGObject (the async completion vfunc gets no task)
+- [x] Command palette (Ctrl+Shift+P) and Vim keybindings
+- [x] Clipboard: rich text pasted as Markdown, drag and drop of images and files, Copy as Rich Text
+- [x] Data tools: node paths, path filter, jump to line, CSV column statistics, Markdown table export
+- [x] Writing: typewriter scrolling, dimmed text around the current sentence or paragraph, word goal
+- [x] Markdown: GitHub alerts and Obsidian callouts, emoji shortcodes, wiki links, ==highlight==, find in the preview
+- Ideas: split editor (two files side by side)
 - [x] Document statistics: a popover on the status bar word count (words, characters, lines, paragraphs, sentences, reading time)
