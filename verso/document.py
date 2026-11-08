@@ -1432,7 +1432,8 @@ class Document(Gtk.Box):
             self._print_source(window, export_file, on_done)
             return
         # Ctrl+P pressed twice while the preview loads gives one print, not two.
-        self._with_settled_preview(lambda: self._print_preview(window, export_file, on_done), key="print")
+        print_preview = lambda: self._print_preview(window, export_file, on_done)  # noqa: E731
+        self._with_settled_preview(lambda: self._before_print(print_preview), key="print")
 
     def export_html(self, target, on_done):
         """Writes the rendered Markdown preview as a standalone HTML file; on_done(True/False)."""
@@ -1597,8 +1598,8 @@ class Document(Gtk.Box):
             message = json.loads(value.to_string())  # the page posts a JSON string
         except (TypeError, ValueError):
             return
-        if isinstance(message, dict) and message.get("type") == "copy" and isinstance(message.get("text"), str):
-            self.webview.get_clipboard().set(message["text"])  # the # next to a heading in the preview
+        if isinstance(message, dict) and message.get("type") in ("copy", "goto"):
+            self._on_data_tool_message(message)
             return
         if not isinstance(message, dict) or message.get("type") != "scroll":
             return
@@ -1621,6 +1622,31 @@ class Document(Gtk.Box):
             target = line_y + (line - whole) * height
         self._lock_scroll()
         adjustment.set_value(max(0, target))
+
+    def _on_data_tool_message(self, message):
+        """Data previews: "copy" puts text on the clipboard; "goto" (a click on a tree node in Side by
+        Side mode) moves the editor to the node's source line."""
+        if message["type"] == "copy":
+            text = message.get("text")
+            if isinstance(text, str):
+                self.get_clipboard().set(text)
+            return
+        if self.mode != "split" or self.kind not in render.TREE_KINDS:
+            return
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        name = self.file.get_basename() if self.file else ""
+        line = render.source_line(self.kind, text, name, message.get("path"))
+        if line is None:
+            return
+        _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
+        self.buffer.place_cursor(it)
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
+
+    def _before_print(self, callback):
+        """Lets the page get ready for printing (a long table draws all of its rows), then runs callback."""
+        self.webview.evaluate_javascript(
+            "window.versoBeforePrint && window.versoBeforePrint(); 0", -1, None, None, None, lambda *_args: callback(), None
+        )
 
     # ---------- outline sidebar (Markdown) ----------
 
