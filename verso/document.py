@@ -3,6 +3,7 @@
 import gettext
 import json
 import re
+import threading
 from gettext import gettext as _
 from gettext import ngettext
 
@@ -1044,11 +1045,20 @@ class Document(Gtk.Box):
             raw = target.steal_as_bytes().get_data() or b""
         except GLib.Error:
             raw = b""
-        html = html2md.decode(raw) if len(raw) <= html2md.LIMIT else ""
         formats = clipboard.get_formats()
         has_text = formats.contain_gtype(GObject.TYPE_STRING) or any(
             m.startswith("text/plain") for m in formats.get_mime_types() or [])
-        markdown = html2md.convert(html) if html and (html2md.has_formatting(html) or not has_text) else ""
+        if not raw or len(raw) > html2md.LIMIT:
+            self._on_html_converted(clipboard, loads, "")
+            return
+
+        def convert():  # a copied web page can take a second or two: not on the main thread
+            markdown = html2md.for_paste(html2md.decode(raw), has_text)
+            GLib.idle_add(lambda: self._on_html_converted(clipboard, loads, markdown) and False)
+
+        threading.Thread(target=convert, name="verso-html2md", daemon=True).start()
+
+    def _on_html_converted(self, clipboard, loads, markdown):
         if not markdown:
             # Plain spans and breaks: the plain text keeps its own spacing and line breaks.
             clipboard.read_text_async(None, self._paste_text, loads)
@@ -1088,7 +1098,7 @@ class Document(Gtk.Box):
         text = buffer.get_text(*bounds, True)
         folder = self.file.get_parent() if self.file is not None else None
         base = folder.get_uri().rstrip("/") + "/" if folder is not None else None
-        page = md.rich_html(text, base)
+        page = md.rich_html(text, base, folder.get_path() if folder is not None else None)
         provider = Gdk.ContentProvider.new_union([
             Gdk.ContentProvider.new_for_bytes("text/html", GLib.Bytes.new(page.encode())),
             Gdk.ContentProvider.new_for_value(text),
@@ -1108,7 +1118,8 @@ class Document(Gtk.Box):
             return False
         bx, by = self.view.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
         _found, where = self.view.get_iter_at_location(bx, by)
-        links = [link for link in (self._dropped_link(file) for file in files) if link]
+        reserved = set()  # names of images copied in this drop, before their files exist
+        links = [link for link in (self._dropped_link(file, reserved) for file in files) if link]
         if links:
             self.insert_links_at(where.get_offset(), links)
         return True
@@ -1121,7 +1132,7 @@ class Document(Gtk.Box):
         buffer.end_user_action()
         self.view.grab_focus()
 
-    def _dropped_link(self, file):
+    def _dropped_link(self, file, reserved):
         """The Markdown for one dropped file or web link; None when nothing goes in (the reason is shown)."""
         uri = file.get_uri()
         if file.get_uri_scheme() in ("http", "https", "ftp"):
@@ -1136,17 +1147,18 @@ class Document(Gtk.Box):
             return mdedit.file_link(name, uri)
         if folder.get_path() and file.get_path():
             if not image or mdedit.is_inside(file.get_path(), folder.get_path()):
-                return mdedit.file_link(name, mdedit.relative_path(file.get_path(), folder.get_path()))
-        elif not image:
-            return mdedit.file_link(name, folder.get_relative_path(file) or uri)
+                return mdedit.file_link(name, mdedit.path_url(mdedit.relative_path(file.get_path(), folder.get_path())))
         elif folder.get_relative_path(file):
-            return mdedit.file_link(name, folder.get_relative_path(file))
-        return self._copy_dropped_image(file, folder, name)
+            return mdedit.file_link(name, mdedit.path_url(folder.get_relative_path(file)))
+        elif not image:
+            return mdedit.file_link(name, uri)
+        return self._copy_dropped_image(file, folder, name, reserved)
 
-    def _copy_dropped_image(self, file, folder, name):
+    def _copy_dropped_image(self, file, folder, name, reserved):
         """An image from outside the document's folder is copied into images/, as pasted images are."""
         images = folder.get_child("images")
-        name = mdedit.unique_name(name, lambda candidate: images.get_child(candidate).query_exists(None))
+        name = mdedit.unique_name(name, lambda candidate: candidate in reserved or images.get_child(candidate).query_exists(None))
+        reserved.add(name)
         try:
             images.make_directory_with_parents(None)
         except GLib.Error as error:
@@ -1170,7 +1182,7 @@ class Document(Gtk.Box):
             target.replace_contents_bytes_async(data, None, False, Gio.FileCreateFlags.NONE, None, written)
 
         file.load_bytes_async(None, loaded)
-        return mdedit.file_link(name, f"images/{name}")
+        return mdedit.file_link(name, mdedit.path_url(f"images/{name}"))
 
     # ---------- widok ----------
 

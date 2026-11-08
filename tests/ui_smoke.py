@@ -710,6 +710,22 @@ def steps(win):
         return Gdk.ContentProvider.new_union([html_provider, Gdk.ContentProvider.new_for_value(text)])
     clipboard = notes.view.get_clipboard()
     notes.set_mode("edit")
+    # Real key presses through the headless shell's remote desktop API, so they pass every key controller.
+    clip_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def clip_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return clip_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    clip_session = clip_remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    clip_remote(clip_session, "Start")
+    def clip_press(*keyvals):
+        for keyval in keyvals:
+            clip_remote(clip_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+        for keyval in reversed(keyvals):
+            clip_remote(clip_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+    new_win.present()
+    notes.view.grab_focus()
+    yield 300
+    clip_press(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    yield 200
     buf.set_text("")
     clipboard.set_content(html_content("<meta charset='utf-8'><h2>Plan</h2><p><b>Bold</b> and "
                                        "<a href='https://gnome.org'>link</a></p><ul><li>one<ul><li>two</li></ul></li></ul>"))
@@ -724,8 +740,9 @@ def steps(win):
     check("pasted html stays plain text in a code block", buf.get_property("text") == "```\nx\ny\n```")
     buf.set_text("")
     clipboard.set_content(html_content("<p><b>x</b></p>", "plain *x*"))
-    notes.paste_plain()
-    yield 300
+    notes.view.grab_focus()
+    clip_press(Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_v)
+    yield 400
     check("ctrl+shift+v pastes the plain text", buf.get_property("text") == "plain *x*")
     buf.set_text("GNOME")
     buf.select_range(buf.get_start_iter(), buf.get_end_iter())
@@ -734,7 +751,8 @@ def steps(win):
     yield 400
     check("pasting a url with html over text makes a link", buf.get_property("text") == "[GNOME](https://gnome.org)")
     buf.set_text("# T\n\n**b** `c`")
-    new_win.lookup_action("copy-rich").activate(None)
+    clip_press(Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_c)
+    yield 200
     formats = clipboard.get_formats()
     copied = {}
     def html_read(c, result):
@@ -765,6 +783,33 @@ def steps(win):
     check("dropped files become relative links", buf.get_property("text") == (
         "![photo shot](<images/photo shot.png>)\n![inside](sub/inside.jpg)\n[report.pdf](../report.pdf)\n<https://gnome.org/a>"))
     check("dropped image from outside is copied into images", Path(f"{S}/e2e/images/photo shot.png").read_bytes()[:4] == b"\x89PNG")
+    other = Path(S) / "outside2"
+    other.mkdir()
+    (other / "photo shot.png").write_bytes(texture.save_to_png_bytes().get_data())
+    buf.set_text("")
+    notes._on_drop(None, Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png")),
+                                                     Gio.File.new_for_path(str(other / "photo shot.png"))]), 0, 0)
+    yield 400
+    check("images with the same name dropped together get their own copies", buf.get_property("text") == (
+        "![photo shot-2](<images/photo shot-2.png>)\n![photo shot-3](<images/photo shot-3.png>)")
+          and Path(f"{S}/e2e/images/photo shot-3.png").exists())
+    unsaved = new_win.new_document()
+    unsaved._on_drop(None, Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png"))]), 0, 0)
+    yield 200
+    check("dropping an image on an unsaved document asks to save first", unsaved.buffer.get_property("text") == "")
+    new_win.tab_view.close_page(new_win.tab_view.get_page(unsaved))
+    buf.set_text("")
+    clipboard.set_content(html_content("<p>" + "<b>bulk</b> " * 200000 + "</p>"))
+    notes.view.emit("paste-clipboard")
+    yield 100
+    check("a large html paste is converted off the main thread", buf.get_property("text") == "")
+    for _ in range(100):
+        if buf.get_property("text"):
+            break
+        yield 100
+    check("a large html paste arrives", buf.get_property("text").startswith("**bulk** **bulk**"))
+    buf.set_text("")
+    clip_remote(clip_session, "Stop")
     # --- Markdown extras: alerts, wiki links, heading anchors ---
     Path(f"{S}/e2e/wiki/sub").mkdir(parents=True, exist_ok=True)
     Path(f"{S}/e2e/wiki/sub/Cel notatki.md").write_text("# Cel\n")
