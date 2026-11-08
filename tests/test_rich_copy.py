@@ -28,3 +28,15 @@ def test_rich_html_keeps_alignment_and_skips_front_matter():
 def test_rich_html_round_trips_through_html2md():
     text = "# Title\n\nSome **bold**, *italic* and `code` with a [link](https://x.org).\n\n- one\n  - two\n- three\n\n> quoted"
     assert html2md.convert(rich_html(text)) == text
+
+
+def test_rich_html_drops_unquoted_script_links_and_styles_alerts():
+    page = rich_html("> [!NOTE]\n> hi\n\n<a href=javascript:alert(1)>x</a> <img src=a.png>", "file:///d/")
+    assert "javascript" not in page and 'src="file:///d/a.png"' in page
+    assert '<div style="margin:0 0 1em;' in page and "<svg" not in page and ">Note</p>" in page
+
+
+def test_rich_html_resolves_wiki_links(tmp_path):
+    (tmp_path / "Other note.md").write_text("x")
+    page = rich_html("[[Other note]]", tmp_path.as_uri() + "/", str(tmp_path))
+    assert f'href="{tmp_path.as_uri()}/Other%20note.md"' in page

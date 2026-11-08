@@ -510,21 +510,25 @@ _INLINE_CODE_STYLE = "background:#eff1f3;padding:1px 4px;border-radius:4px;"
 _UNSAFE = re.compile(r"<(script|style|iframe|object|embed|frameset|frame)\b.*?</\1\s*>|<(?:script|style|iframe|object|embed|"
                      r"frameset|frame|link|meta|base)\b[^>]*>", re.S | re.I)
 _DROPPED_ATTR = re.compile(r"\s(?:on\w+|data-line)\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
-_URL_ATTR = re.compile(r"""\s(href|src)\s*=\s*("[^"]*"|'[^']*')""", re.I)
+_URL_ATTR = re.compile(r"""\s(href|src|action|formaction|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+)""", re.I)
+_ALERT_STYLE = "margin:0 0 1em;padding:0 1em;border-left:4px solid #0969da;"
 
 
-def rich_html(text, base=None):
+def rich_html(text, base=None, base_dir=None):
     """The Markdown as an HTML fragment for the clipboard (Copy as Rich Text): minimal styles inline,
     no scripts or event handlers, no front matter; relative links and images resolved against base (a folder URI
-    ending in /), so they still point at the files in other apps."""
+    ending in /), so they still point at the files in other apps; [[wiki links]] are looked up in base_dir."""
     from urllib.parse import urljoin
 
-    body = render(_split_front_matter(text)[1])[0]
+    body = render(_split_front_matter(text)[1], base_dir)[0]
     body = _UNSAFE.sub("", body)
+    body = re.sub(r'<svg class="markdown-alert-icon".*?</svg>', "", body, flags=re.S)  # mail apps drop or mangle SVG
 
     def url(match):
-        name, value = match.group(1), match.group(2)[1:-1]
-        if re.match(r"\s*javascript:", html.unescape(value), re.I):
+        name, value = match.group(1), match.group(2)
+        if value[0] in "\"'":
+            value = value[1:-1]
+        if re.match(r"\s*(?:javascript|vbscript):", html.unescape(value), re.I):
             return ""
         if base and value and not value.startswith("#") and not re.match(r"[A-Za-z][\w+.-]*:", value):
             value = html.escape(urljoin(base, html.unescape(value)), quote=True)
@@ -542,4 +546,5 @@ def rich_html(text, base=None):
         return f'<{match.group(1)} style="{css}"{attrs}>'
 
     body = re.sub(r"<(pre|code|blockquote|table|th|td|img)\b([^>]*)>", style, body, flags=re.I)
+    body = re.sub(r'<(div|details)( class="markdown-alert )', rf'<\1 style="{_ALERT_STYLE}"\2', body)
     return '<meta charset="utf-8">' + body
