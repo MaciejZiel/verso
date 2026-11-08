@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Czech\n"
@@ -58,11 +58,11 @@ msgstr "Funkce:"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "Živý náhled Markdownu s tabulkami, seznamy úkolů, poznámkami pod čarou, "
-"matematikou, diagramy a zvýrazněným kódem"
+"matematikou, diagramy, upozorněními a zvýrazněným kódem"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -75,70 +75,100 @@ msgstr "Osnova nadpisů pro pohyb v dlouhých dokumentech"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 "Pomocníci při psaní: seznamy pokračují po Enteru, zkratky pro tučné písmo, "
-"kurzívu, kód a odkazy, vložené obrázky uložené vedle dokumentu, zarovnané "
-"tabulky"
+"kurzívu, kód a odkazy, zarovnané tabulky, úryvky a doplňování slov"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"JSON, JSON s komentáři, JSON Lines, YAML, TOML, XML, INI a soubory .env jako "
-"sbalitelný strom s vyhledáváním"
+"Text vložený z webových stránek a kancelářských dokumentů se změní na "
+"Markdown a „Kopírovat jako formátovaný text“ funguje s poštovními a "
+"kancelářskými aplikacemi"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "CSV a TSV jako tabulka, kterou lze řadit a filtrovat"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Paleta příkazů se všemi příkazy a nedávnými soubory a volitelné klávesové "
+"zkratky Vim"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, JSON s komentáři, JSON Lines, YAML, TOML, XML, INI a soubory .env jako "
+"sbalitelný strom s vyhledáváním, cestami uzlů a filtrováním"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr ""
+"CSV a TSV jako tabulka, kterou lze řadit a filtrovat, se statistikami sloupců"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr ""
 "Zvýrazňování syntaxe pro mnoho jazyků a všechna schémata stylů GtkSourceView"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "Soustředěný režim, který skryje vše kromě textu"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Soustředěný režim, který skryje vše kromě textu, s posouváním jako u psacího "
+"stroje a cílovým počtem slov"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "Odsazení ze souboru .editorconfig projektu"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr "Neuložené změny přečkají zavření aplikace i restart počítače"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"Karty, hledání a nahrazování, kontrola pravopisu, tisk a export do PDF nebo "
-"HTML"
+"Karty, hledání a nahrazování (i v náhledu), kontrola pravopisu, tisk a "
+"export do PDF nebo HTML"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown s živým náhledem vedle sebe"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "Náhled s osnovou nadpisů v tmavém režimu"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "JSON jako sbalitelný strom s vyhledáváním"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "CSV jako tabulka, kterou lze řadit a filtrovat"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "Soustředěný režim: jen text, na celou obrazovku"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr "Upozornění, matematika a diagramy v náhledu v tmavém režimu"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Paleta příkazů se všemi příkazy a jejich klávesovými zkratkami"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "První vydání."
 

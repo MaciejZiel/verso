@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Arabic\n"
@@ -57,11 +57,11 @@ msgstr "المزايا:"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "معاينة حية لماركداون مع الجداول وقوائم المهام والحواشي والرياضيات والمخططات "
-"والشفرة الملوّنة"
+"والتنبيهات والشفرة الملوّنة"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -74,67 +74,97 @@ msgstr "مخطط للعناوين للتنقل في المستندات الطو�
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 "مساعدات الكتابة: تستمر القوائم عند الضغط على Enter، واختصارات للخط العريض "
-"والمائل والشفرة والروابط، وتُحفظ الصور الملصقة بجانب المستند، وتُحاذى الجداول"
+"والمائل والشفرة والروابط، وتُحاذى الجداول، ومقتطفات وإكمال الكلمات"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"ملفات JSON وJSON مع تعليقات وJSON Lines وYAML وTOML وXML وINI و.env على هيئة "
-"شجرة قابلة للطي والبحث"
+"يتحول النص الملصق من صفحات الويب والمستندات المكتبية إلى ماركداون، ويعمل "
+"«انسخ كنص منسق» مع تطبيقات البريد والتطبيقات المكتبية"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "ملفات CSV وTSV على هيئة جدول يمكنك فرزه وترشيحه"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"لوحة أوامر تضم كل الأوامر والملفات الأخيرة، واختصارات لوحة مفاتيح اختيارية "
+"بنمط Vim"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"ملفات JSON وJSON مع تعليقات وJSON Lines وYAML وTOML وXML وINI و.env على هيئة "
+"شجرة قابلة للطي والبحث، مع مسارات العُقد والترشيح"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr "ملفات CSV وTSV على هيئة جدول يمكنك فرزه وترشيحه، مع إحصاءات الأعمدة"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr "تلوين الصياغة للعديد من اللغات وجميع مخططات أنماط GtkSourceView"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "وضع التركيز الذي يخفي كل شيء عدا النص"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"وضع التركيز الذي يخفي كل شيء عدا النص، مع تمرير الآلة الكاتبة وهدف عدد "
+"الكلمات"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "الإزاحة من ملف ‎.editorconfig الخاص بالمشروع"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr "تبقى التغييرات غير المحفوظة بعد إغلاق التطبيق وإعادة تشغيل الحاسوب"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"الألسنة والبحث والاستبدال والتدقيق الإملائي والطباعة والتصدير إلى PDF أو HTML"
+"الألسنة والبحث والاستبدال (في المعاينة أيضًا) والتدقيق الإملائي والطباعة "
+"والتصدير إلى PDF أو HTML"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "ماركداون مع معاينة حية جنبًا إلى جنب"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "المعاينة مع مخطط العناوين في الوضع الداكن"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "‏JSON على هيئة شجرة قابلة للطي والبحث"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "‏CSV على هيئة جدول يمكنك فرزه وترشيحه"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "وضع التركيز: النص فقط، على كامل الشاشة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr "التنبيهات والرياضيات والمخططات في المعاينة، في الوضع الداكن"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "لوحة الأوامر مع كل الأوامر واختصاراتها"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "الإصدار الأول."
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hungarian\n"
@@ -58,11 +58,11 @@ msgstr "Szolgáltatások:"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "Élő Markdown-előnézet táblázatokkal, feladatlistákkal, lábjegyzetekkel, "
-"képletekkel, diagramokkal és kiemelt kóddal"
+"képletekkel, diagramokkal, figyelmeztető dobozokkal és kiemelt kóddal"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -77,72 +77,104 @@ msgstr "A címsorok vázlata a hosszú dokumentumokban való mozgáshoz"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 "Írássegítők: a listák Enterre folytatódnak, gyorsbillentyűk a félkövér, "
-"dőlt, kód és hivatkozás formázáshoz, a beillesztett képek a dokumentum mellé "
-"kerülnek mentésre, igazított táblázatok"
+"dőlt, kód és hivatkozás formázáshoz, igazított táblázatok, kódrészletek és "
+"szókiegészítés"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"JSON, megjegyzésekkel ellátott JSON, JSON Lines, YAML, TOML, XML, INI "
-"és .env fájlok összecsukható, kereshető faként"
+"A weboldalakról és irodai dokumentumokból beillesztett szöveg Markdownná "
+"alakul, a „Másolás formázott szövegként” pedig levelező- és irodai "
+"alkalmazásokkal is működik"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "CSV és TSV rendezhető és szűrhető táblázatként"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Parancspaletta az összes paranccsal és a legutóbbi fájlokkal, valamint "
+"választható Vim-billentyűparancsok"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, megjegyzésekkel ellátott JSON, JSON Lines, YAML, TOML, XML, INI "
+"és .env fájlok összecsukható, kereshető faként, csomópont-útvonalakkal és "
+"szűréssel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr "CSV és TSV rendezhető és szűrhető táblázatként, oszlopstatisztikákkal"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr ""
 "Szintaxiskiemelés számos nyelvhez és az összes GtkSourceView stílussémához"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "Fókusz mód, amely a szövegen kívül mindent elrejt"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Fókusz mód, amely a szövegen kívül mindent elrejt, írógépszerű görgetéssel "
+"és szócéllal"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "Behúzás a projekt .editorconfig fájljából"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr ""
 "A mentetlen változtatások megmaradnak az alkalmazás bezárása és a számítógép "
 "újraindítása után is"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"Lapok, keresés és csere, helyesírás-ellenőrzés, nyomtatás és exportálás PDF "
-"vagy HTML formátumba"
+"Lapok, keresés és csere (az előnézetben is), helyesírás-ellenőrzés, "
+"nyomtatás és exportálás PDF vagy HTML formátumba"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown élő előnézettel egymás mellett"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "Előnézet a címsorok vázlatával, sötét módban"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "JSON összecsukható, kereshető faként"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "CSV rendezhető és szűrhető táblázatként"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "Fókusz mód: csak a szöveg, teljes képernyőn"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Figyelmeztető dobozok, képletek és diagramok az előnézetben, sötét módban"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Parancspaletta az összes paranccsal és azok gyorsbillentyűivel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "Első kiadás."
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -58,11 +58,11 @@ msgstr "Ominaisuudet:"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "Reaaliaikainen Markdown-esikatselu, jossa taulukot, tehtävälistat, "
-"alaviitteet, matematiikka, kaaviot ja korostettu koodi"
+"alaviitteet, matematiikka, kaaviot, huomautuslaatikot ja korostettu koodi"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -76,71 +76,104 @@ msgstr "Otsikoiden jäsennys pitkissä asiakirjoissa liikkumiseen"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 "Kirjoitusapuja: luettelot jatkuvat Enterillä, pikanäppäimet lihavoinnille, "
-"kursiiville, koodille ja linkeille, liitetyt kuvat tallennetaan asiakirjan "
-"viereen, tasatut taulukot"
+"kursiiville, koodille ja linkeille, tasatut taulukot, koodinpätkät ja "
+"sanojen täydennys"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"JSON, kommentoitu JSON, JSON Lines, YAML, TOML, XML, INI ja .env-tiedostot "
-"kokoontaitettavana, haettavana puuna"
+"Verkkosivuilta ja toimisto-asiakirjoista liitetty teksti muuttuu "
+"Markdowniksi, ja ”Kopioi muotoiltuna tekstinä” toimii sähköposti- ja "
+"toimisto-ohjelmien kanssa"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "CSV ja TSV taulukkona, jota voi lajitella ja suodattaa"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Komentopaletti, jossa ovat kaikki komennot ja viimeisimmät tiedostot, sekä "
+"valinnaiset Vim-näppäinkomennot"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, kommentoitu JSON, JSON Lines, YAML, TOML, XML, INI ja .env-tiedostot "
+"kokoontaitettavana, haettavana puuna, jossa on solmujen polut ja suodatus"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr ""
+"CSV ja TSV taulukkona, jota voi lajitella ja suodattaa, sarakkeiden "
+"tilastoineen"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr "Syntaksikorostus monille kielille ja kaikki GtkSourceView-tyylimallit"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "Keskittymistila, joka piilottaa kaiken paitsi tekstin"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Keskittymistila, joka piilottaa kaiken paitsi tekstin, "
+"kirjoituskonevierityksen ja sanatavoitteen kanssa"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "Sisennys projektin .editorconfig-tiedostosta"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr ""
 "Tallentamattomat muutokset säilyvät sovelluksen sulkemisen ja tietokoneen "
 "uudelleenkäynnistyksen yli"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"Välilehdet, etsi ja korvaa, oikoluku, tulostus sekä vienti PDF- tai HTML-"
-"muotoon"
+"Välilehdet, etsi ja korvaa (myös esikatselussa), oikoluku, tulostus sekä "
+"vienti PDF- tai HTML-muotoon"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown ja reaaliaikainen esikatselu rinnakkain"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "Esikatselu otsikoiden jäsennyksen kanssa tummassa tilassa"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "JSON kokoontaitettavana, haettavana puuna"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "CSV taulukkona, jota voi lajitella ja suodattaa"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "Keskittymistila: vain teksti, koko näytöllä"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Huomautuslaatikot, matematiikka ja kaaviot esikatselussa tummassa tilassa"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Komentopaletti, jossa ovat kaikki komennot ja niiden pikanäppäimet"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "Ensimmäinen julkaisu."
 

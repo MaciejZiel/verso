@@ -12,17 +12,19 @@
     <p>Verso is a text editor for GNOME that shows what your files look like while you write them.</p>
     <p>Features:</p>
     <ul>
-      <li>Live Markdown preview with tables, task lists, footnotes, math, diagrams and highlighted code</li>
+      <li>Live Markdown preview with tables, task lists, footnotes, math, diagrams, alerts and highlighted code</li>
       <li>Edit, preview or both side by side, with synchronized scrolling</li>
       <li>Outline of the headings to move around long documents</li>
-      <li>Writing helpers: lists continue on Enter, shortcuts for bold, italic, code and links, pasted images saved next to the document, aligned tables</li>
-      <li>JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as a collapsible, searchable tree</li>
-      <li>CSV and TSV as a table you can sort and filter</li>
+      <li>Writing helpers: lists continue on Enter, shortcuts for bold, italic, code and links, aligned tables, snippets and word completion</li>
+      <li>Text pasted from web pages and office documents becomes Markdown, and Copy as Rich Text works with mail and office apps</li>
+      <li>Command palette with every command and recent file, and optional Vim keybindings</li>
+      <li>JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as a collapsible, searchable tree with node paths and filtering</li>
+      <li>CSV and TSV as a table you can sort and filter, with column statistics</li>
       <li>Syntax highlighting for many languages and all GtkSourceView style schemes</li>
-      <li>Focus mode that hides everything but the text</li>
+      <li>Focus mode that hides everything but the text, with typewriter scrolling and a word goal</li>
       <li>Indentation from the project's .editorconfig</li>
       <li>Unsaved changes survive closing the app and restarting the computer</li>
-      <li>Tabs, find and replace, spell checking, printing and export to PDF or HTML</li>
+      <li>Tabs, find and replace (also in the preview), spell checking, printing and export to PDF or HTML</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
@@ -46,6 +48,14 @@
     <screenshot>
       <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/focus-mode.png</image>
       <caption>Focus mode: only the text, full screen</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-alerts-dark.png</image>
+      <caption>Alerts, math and diagrams in the preview, in dark mode</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/command-palette.png</image>
+      <caption>Command palette with every command and its shortcut</caption>
     </screenshot>
   </screenshots>
   <url type="homepage">https://github.com/MaciejZiel/verso</url>
