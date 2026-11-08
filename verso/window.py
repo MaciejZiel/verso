@@ -587,4 +587,5 @@ class Window(Adw.ApplicationWindow):
             self.palette.set_parent(self.toolbar)
             # The toolbar does not know about the popover: unparent it before the toolbar is finalized.
             self.toolbar.connect("destroy", lambda *_: self.palette.unparent())
-        self.palette.present()
+        # Not inside the key event of Ctrl+Shift+P: a popover popped up there stays unmapped (no focus, no keys).
+        GLib.idle_add(lambda: self.palette.open() and False)

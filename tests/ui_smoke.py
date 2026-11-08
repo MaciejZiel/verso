@@ -383,7 +383,10 @@ def steps(win):
     big_path.write_text("".join(f"Wiersz {i:07d}: lorem ipsum dolor sit amet, consectetur adipiscing elit\n" for i in range(110_000)))
     original = big_path.read_bytes()  # about 8 MB
     big = win.open_file(Gio.File.new_for_path(str(big_path)))
-    yield 20
+    for _ in range(200):  # until the loader has written its first part (before that the buffer is not modified)
+        if big.buffer.get_char_count():
+            break
+        yield 5
     check("large file is still loading", big.loading and big.buffer.get_char_count() < len(original))
     check("loading view is read-only", not big.view.get_editable())
     bar = big.statusbar
@@ -919,6 +922,21 @@ def steps(win):
     yield 200
     yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
     check("typing ( with real keys pairs the bracket", pal_doc.buffer.get_property("text") == "()")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_md))
+    pal_md.set_mode("edit")
+    pal_md.buffer.set_text("- pierwszy")
+    pal_md.buffer.place_cursor(pal_md.buffer.get_end_iter())
+    yield 200
+    pal_md.view.grab_focus()
+    yield 100
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys continues a markdown list", pal_md.buffer.get_property("text") == "- pierwszy\n- ")
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys on an empty item ends the list", pal_md.buffer.get_property("text") == "- pierwszy\n")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
+    yield 200
+    pal_doc.view.grab_focus()
+    yield 100
     # Vim keybindings: off by default, then live in every open document
     check("vim keybindings are off by default", pal_doc._vim is None and not _settings.get().get_boolean("vim-mode"))
     _settings.get().set_boolean("vim-mode", True)
@@ -934,6 +952,10 @@ def steps(win):
           and "INSERT" in insert_bar and "INSERT" not in pal_doc._vim[2].get_label() and pal_doc._vim[2].get_parent() is pal_doc.statusbar)
     yield from type_keys(Gdk.KEY_0, Gdk.KEY_x)
     check("vim: x deletes a character in normal mode", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = True  # as after a reload that failed partway: the buffer is only part of the file
+    yield from type_keys(Gdk.KEY_x)
+    check("vim: normal mode cannot edit a partly read file", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = False
     yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft), (Gdk.KEY_Shift_L, Gdk.KEY_quotedbl), Gdk.KEY_Return)
     check("vim: normal mode keys do not pair brackets or insert text", pal_doc.buffer.get_property("text") == "ello")
     yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
