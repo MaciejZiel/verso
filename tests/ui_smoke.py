@@ -19,6 +19,7 @@ os.makedirs(f"{S}/e2e")
 Path(f"{S}/e2e/test.md").write_text("# Test\n\nAla ma kota.\n\n- [ ] zadanie\n")
 Path(f"{S}/e2e/data.json").write_text('{"a":1,"b":[1,2,{"c":"ala"}]}')
 results = []
+finished = []  # set at the very end of the scenario
 app = Application()
 app.set_application_id("io.github.maciejziel.VersoTest")  # nie koliduje z działającą instancją
 
@@ -1340,6 +1341,7 @@ def steps(win):
     remote(rd_session, "Stop")
     for doc in pal_win.documents:
         doc.buffer.set_modified(False)
+    finished.append(True)  # every step ran: the app did not stop early (e.g. the headless shell crashed)
     app.release()
     app.quit()
 
@@ -1365,5 +1367,7 @@ GLib.timeout_add_seconds(120, lambda: app.quit() or False)
 app.run([])
 for name, ok in results:
     print(("OK  " if ok else "FAIL"), name)
+if not finished:
+    print("FAIL the scenario stopped before its end (the app quit early or timed out)")
 
-sys.exit(0 if results and all(ok for _, ok in results) else 1)
+sys.exit(0 if finished and results and all(ok for _, ok in results) else 1)
