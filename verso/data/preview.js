@@ -102,7 +102,9 @@
       root.append(layout);
     }
     const content = document.getElementById("content");
+    const folds = foldState(content);
     content.innerHTML = payload.html || "";
+    restoreFolds(content, folds);
     const features = payload.features || {};
     if (features.math) renderMath(content);
     if (features.mermaid) renderMermaid(content);
@@ -125,6 +127,46 @@
       highlightToc();
     }
   }
+
+  // Folded callouts (<details>) keep what the reader opened or closed when the text changes: matched by
+  // position while their number stays the same (lines added above shift data-line), else by data-line.
+  // A change of the callout's own default ("[!tip]-" to "+") wins over the remembered state.
+  const foldDefault = new WeakMap(); // <details> → open as rendered (kept off the DOM, so exports don't carry it)
+  function foldState(content) {
+    return Array.from(content.querySelectorAll("details"), (node) => ({
+      line: node.dataset.line,
+      initial: foldDefault.get(node),
+      open: node.open && !printUnfolded.includes(node), // opened only for printing
+    }));
+  }
+
+  function restoreFolds(content, previous) {
+    const nodes = content.querySelectorAll("details");
+    const byLine = new Map(previous.filter((p) => p.line !== undefined).map((p) => [p.line, p]));
+    nodes.forEach((node, i) => {
+      foldDefault.set(node, node.open);
+      const before = nodes.length === previous.length ? previous[i] : byLine.get(node.dataset.line);
+      if (before && before.initial === node.open) node.open = before.open;
+    });
+  }
+
+  // Opens the folded callouts around node, so a link to a heading inside one shows it.
+  function unfold(node) {
+    for (let details = node.closest("details"); details; details = details.parentElement.closest("details")) {
+      details.open = true;
+    }
+  }
+
+  // Printing and PDF show folded callouts open; the preview closes them again afterwards.
+  let printUnfolded = [];
+  window.addEventListener("beforeprint", () => {
+    printUnfolded = Array.from(document.querySelectorAll("#content details:not([open])"));
+    printUnfolded.forEach((node) => (node.open = true));
+  });
+  window.addEventListener("afterprint", () => {
+    printUnfolded.forEach((node) => (node.open = false));
+    printUnfolded = [];
+  });
 
   // A "#" link at the start of each heading (its text comes from CSS, so the heading's text stays the same).
   function addHeadingAnchors(content) {
@@ -160,6 +202,7 @@
     }
     if (!target) return;
     event.preventDefault();
+    unfold(target);
     target.scrollIntoView({ behavior: "smooth", block: "start" });
     const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verso;
     if (handler && link.classList.contains("heading-anchor")) {

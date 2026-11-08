@@ -4,6 +4,7 @@ data/io.github.maciejziel.Verso.gschema.xml
 verso/app.py
 verso/document.py
 verso/render.py
+verso/md.py
 verso/window.py
 verso/preferences.py
 verso/statusbar.py
