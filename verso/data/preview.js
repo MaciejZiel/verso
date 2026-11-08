@@ -16,6 +16,18 @@
       rows: "Rows: {count}",
       truncated: "Showing the first {shown} of {total} rows",
       emptyTable: "The file has no rows.",
+      copyPath: "Copy Path",
+      copyValue: "Copy Value",
+      copied: "Copied",
+      pathHint: "Text to find, or a path such as $.items[*].name to show only the matching nodes",
+      badPath: "Invalid path",
+      copyColumn: "Copy Column",
+      copyMarkdown: "Copy as Markdown Table",
+      statCount: "Count",
+      statSum: "Sum",
+      statMin: "Min",
+      statMax: "Max",
+      statMean: "Mean",
       copyLink: "Copy Link to Section",
     },
     window.VERSO_I18N || {},
@@ -23,7 +35,7 @@
   const root = document.getElementById("root");
   let lastMarkdown = null;
   let current = null;
-  let jsonState = { open: new Set(["$"]), raw: false, query: "" };
+  let jsonState = { open: new Set(["$"]), raw: false, query: "", selected: null };
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -291,12 +303,215 @@
     return span;
   }
 
-  function buildNode(key, node, path, isLast, query, counter) {
+  // ---------- tree paths: what the status line shows, Copy Path, the $ filter, jumps to the source ----------
+  let treeFormat = "";
+  let treeFilter = null; // {matched, ancestors, open}: sets of position paths while a $ path filters the tree
+  const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
+  // XML names without their {namespace}: the URI holds "/", which a path could not read back.
+  const localName = (key) => String(key).replace(/^(@?)\{[^}]*\}/, "$1");
+
+  function rootInfo() {
+    return { label: treeFormat === "xml" ? "" : "$", goto: [], gotoDone: false, inside: false };
+  }
+
+  function shownLabel(info) {
+    return info.label || "/";
+  }
+
+  // JSONPath-like for JSON, YAML, TOML and INI ($.servers[2].host), XPath-like for XML (/rss/item[2]/@id).
+  // goto: child positions sent to Python for the source line (for XML, among element children only).
+  function childInfos(parent, entries, path) {
+    const xml = treeFormat === "xml";
+    const totals = new Map();
+    const seen = new Map();
+    const names = entries.map(([key]) => (xml ? localName(key) : key));
+    if (xml) names.forEach((name) => totals.set(name, (totals.get(name) || 0) + 1));
+    let elements = 0;
+    return entries.map(([key], i) => {
+      const info = { goto: parent.goto, gotoDone: parent.gotoDone };
+      info.inside = parent.inside || (!!treeFilter && treeFilter.matched.has(path + "/" + i));
+      if (!xml) {
+        info.label = parent.label + (typeof key === "number" ? "[" + key + "]" : IDENTIFIER.test(key) ? "." + key : "[" + JSON.stringify(key) + "]");
+        if (!parent.gotoDone) info.goto = parent.goto.concat(i);
+      } else if (key[0] === "@" || key === "#text") {
+        info.label = parent.label + "/" + (key === "#text" ? "text()" : names[i]);
+        info.gotoDone = true; // attributes and text: the line of their element
+      } else {
+        const n = (seen.get(names[i]) || 0) + 1;
+        seen.set(names[i], n);
+        info.label = parent.label + "/" + names[i] + (totals.get(names[i]) > 1 ? "[" + n + "]" : "");
+        if (!parent.gotoDone) info.goto = parent.goto.concat(elements);
+        elements++;
+      }
+      return info;
+    });
+  }
+
+  // A path expression: null when the text is not one (plain search), false when it is malformed,
+  // otherwise steps {name | wild | index, desc (..), group (XML: the n-th of the same tags)}.
+  // Only text starting with "$." or "$[" (or "/" in XML) is a path: "$ref" and "$schema" stay text.
+  // $.a.b, $["a b"], $.items[*].name, $..id, $.list[-1]; for XML also /rss/channel/item[2]/@id and //title.
+  function parsePath(text, xml) {
+    const s = text.trim();
+    if (xml && s[0] === "/") return parseXPath(s);
+    if (!/^\$[.[]/.test(s)) return null;
+    const steps = [];
+    let i = 1;
+    while (i < s.length) {
+      let desc = false;
+      if (s.startsWith("..", i)) {
+        desc = true;
+        i += 2;
+      } else if (s[i] === ".") i += 1;
+      else if (s[i] !== "[") return false;
+      const rest = s.slice(i);
+      let m;
+      if (s[i] === "[") {
+        m = /^\[\s*(?:(\*)|(-?\d+)|"((?:[^"\\]|\\.)*)"|'([^']*)')\s*\]/.exec(rest);
+        if (!m) return false;
+        let name = m[4];
+        if (m[3] !== undefined) {
+          try {
+            name = JSON.parse('"' + m[3] + '"');
+          } catch (error) {
+            return false;
+          }
+        }
+        steps.push({ desc, wild: !!m[1], index: m[2] !== undefined ? Number(m[2]) : undefined, name, group: xml });
+      } else {
+        m = /^(\*|[^.[\]\s]+)/.exec(rest);
+        if (!m) return false;
+        steps.push(m[1] === "*" ? { desc, wild: true } : { desc, name: m[1] });
+      }
+      i += m[0].length;
+    }
+    return steps;
+  }
+
+  function parseXPath(s) {
+    const steps = [];
+    let i = 0;
+    while (i < s.length) {
+      let desc = false;
+      if (s.startsWith("//", i)) {
+        desc = true;
+        i += 2;
+      } else if (s[i] === "/") i += 1;
+      else return false;
+      const m = /^([^/[\]\s]+)(?:\[(\d+)\])?/.exec(s.slice(i));
+      if (!m || (m[2] !== undefined && Number(m[2]) < 1)) return false;
+      i += m[0].length;
+      const name = m[1] === "text()" ? "#text" : m[1];
+      steps.push(name === "*" ? { desc, wild: true } : { desc, name });
+      if (m[2] !== undefined) steps.push({ index: Number(m[2]) - 1, group: true });
+    }
+    return steps;
+  }
+
+  // Position paths ("$/0/2") of the nodes a parsed path selects.
+  function evalPath(tree, steps) {
+    let current = [[tree, "$"]];
+    for (const step of steps) {
+      let sources = current;
+      if (step.desc) {
+        sources = [];
+        const stack = current.slice().reverse();
+        while (stack.length) {
+          const [node, path] = stack.pop();
+          sources.push([node, path]);
+          const kids = childrenOf(node);
+          for (let i = kids.length - 1; i >= 0; i--) stack.push([kids[i][1], path + "/" + i]);
+        }
+      }
+      const next = [];
+      const groups = new Map();
+      for (const [node, path] of sources) {
+        if (step.index === undefined) {
+          if (step.name === "#text" && treeFormat === "xml" && "v" in node) next.push([node, path]); // <t>text</t> is a leaf
+          childrenOf(node).forEach(([key, child], i) => {
+            const named = node.o ? key === step.name || (treeFormat === "xml" && localName(key) === step.name) : String(i) === step.name;
+            if (step.wild || named) next.push([child, path + "/" + i]);
+          });
+        } else if (node.a) {
+          const i = step.index < 0 ? node.a.length + step.index : step.index;
+          if (i >= 0 && i < node.a.length) next.push([node.a[i], path + "/" + i]);
+        } else if (step.group) {
+          // XML: item[1] is the second <item> among its siblings
+          const parent = path.slice(0, path.lastIndexOf("/"));
+          if (!groups.has(parent)) groups.set(parent, []);
+          groups.get(parent).push([node, path]);
+        }
+      }
+      groups.forEach((group) => {
+        const picked = group[step.index < 0 ? group.length + step.index : step.index];
+        if (picked) next.push(picked);
+      });
+      const seen = new Set();
+      current = next.filter(([, path]) => !seen.has(path) && seen.add(path));
+    }
+    return current.map(([, path]) => path);
+  }
+
+  function post(message) {
+    const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verso;
+    if (handler) handler.postMessage(JSON.stringify(message));
+    return !!handler;
+  }
+
+  // The app puts the text on the clipboard (navigator.clipboard needs a secure origin).
+  function copyText(text) {
+    if (!post({ type: "copy", text }) && navigator.clipboard) navigator.clipboard.writeText(text);
+    const status = document.getElementById("json-path");
+    if (status) {
+      status.textContent = T.copied;
+      clearTimeout(status._timer);
+      status._timer = setTimeout(showSelectedPath, 1200);
+    }
+  }
+
+  function showSelectedPath() {
+    const status = document.getElementById("json-path");
+    const row = document.querySelector(".jrow.jsel");
+    if (status) status.textContent = row ? shownLabel(row.parentElement._info) : "";
+  }
+
+  function selectRow(row, jump) {
+    const old = document.querySelector(".jrow.jsel");
+    if (old === row) {
+      if (jump) post({ type: "goto", path: row.parentElement._info.goto });
+      return;
+    }
+    if (old) {
+      old.classList.remove("jsel");
+      old.querySelectorAll(".jactions").forEach((n) => n.remove());
+    }
+    row.classList.add("jsel");
+    const info = row.parentElement._info;
+    jsonState.selected = info.path;
+    const actions = el("span", "jactions");
+    const copyPath = el("button", "", T.copyPath);
+    const copyValue = el("button", "", T.copyValue);
+    copyPath.addEventListener("click", () => copyText(shownLabel(info)));
+    copyValue.addEventListener("click", () => copyText(treeToText(info.node, "")));
+    actions.append(copyPath, copyValue);
+    row.append(actions);
+    showSelectedPath();
+    if (jump) post({ type: "goto", path: info.goto });
+  }
+
+  function buildNode(key, node, path, isLast, query, counter, info) {
     const kind = kindOf(node);
     const container = kind === "object" || kind === "array";
     const wrapper = el("div", container ? "jnode" : "jleaf");
     const row = el("div", "jrow");
     wrapper.append(row);
+    info.node = node;
+    info.path = path;
+    wrapper._info = info;
+    if (treeFilter && treeFilter.matched.has(path)) {
+      row.classList.add("jhit");
+      counter.n++;
+    }
 
     if (key !== null) {
       const keySpan = el("span", "jkey");
@@ -310,6 +525,7 @@
       if (matches(scalarText(node), query)) counter.n++;
       row.append(scalar(node, query));
       if (!isLast) row.append(el("span", "jpunct", ","));
+      if (path === jsonState.selected) selectRow(row, false);
       return wrapper;
     }
 
@@ -335,29 +551,39 @@
     function build() {
       if (built) return;
       built = true;
-      entries.forEach(([childKey, child], i) => {
+      const infos = childInfos(info, entries, path);
+      // With a path filter, only the matches, the nodes leading to them and everything inside them.
+      const shown = entries.map((_entry, i) => i).filter((i) => !treeFilter || infos[i].inside || treeFilter.ancestors.has(path + "/" + i));
+      shown.forEach((i, n) => {
         // Paths use positions, not keys: XML repeats tags (<item>…<item>), and each must open on its own.
-        kids.append(buildNode(childKey, child, path + "/" + i, i === entries.length - 1, query, counter));
+        kids.append(buildNode(entries[i][0], entries[i][1], path + "/" + i, n === shown.length - 1, query, counter, infos[i]));
       });
     }
     function setOpen(state) {
       if (state) build();
       wrapper.classList.toggle("jopen", state);
-      if (state) jsonState.open.add(path);
-      else jsonState.open.delete(path);
+      if (state) openPaths().add(path);
+      else openPaths().delete(path);
     }
     wrapper._setOpen = setOpen;
     toggle.addEventListener("click", () => setOpen(!wrapper.classList.contains("jopen")));
     summary.addEventListener("click", () => setOpen(true));
     if (!entries.length) toggle.style.visibility = "hidden";
-    if (jsonState.open.has(path) && entries.length) setOpen(true);
+    if (path === jsonState.selected) selectRow(row, false); // after the row is complete: its buttons go last
+    if (openPaths().has(path) && entries.length) setOpen(true);
     return wrapper;
+  }
+
+  // While a path filters the tree, nodes open and close in a set of their own, so clearing the
+  // filter brings back what the user had open.
+  function openPaths() {
+    return treeFilter ? treeFilter.open : jsonState.open;
   }
 
   function setAll(state) {
     // Expanding goes level by level, because children are created only when a node opens.
     if (!state) {
-      jsonState.open = new Set();
+      openPaths().clear();
       document.querySelectorAll(".jnode").forEach((n) => n._setOpen && n._setOpen(false));
       return;
     }
@@ -383,8 +609,11 @@
     search.type = "search";
     search.placeholder = T.searchJson;
     search.value = jsonState.query;
+    search.title = T.pathHint;
     const count = el("span");
     count.id = "json-count";
+    const status = el("span");
+    status.id = "json-path";
     const expand = el("button", "", T.expandAll);
     const collapse = el("button", "", T.collapseAll);
     const raw = el("button", jsonState.raw ? "on" : "", T.raw);
@@ -393,14 +622,28 @@
     // "Raw" pretty-prints JSON; for YAML/TOML/XML the editor already shows the source.
     if (payload.format === "json") bar.append(raw);
     else jsonState.raw = false;
+    bar.append(status);
     root.append(bar);
+    treeFormat = payload.format;
 
     const body = el("div");
     root.append(body);
 
     function draw() {
       body.innerHTML = "";
-      const query = jsonState.query.trim().toLowerCase();
+      const parsed = parsePath(jsonState.query, payload.format === "xml");
+      const matched = parsed ? new Set(evalPath(payload.tree, parsed)) : new Set();
+      // A path that selects nothing ("/usr/bin" in XML) is searched for as text.
+      const steps = matched.size ? parsed : null;
+      treeFilter = null;
+      if (steps) {
+        const ancestors = new Set();
+        matched.forEach((path) => {
+          for (let i = path.indexOf("/"); i !== -1; i = path.indexOf("/", i + 1)) ancestors.add(path.slice(0, i));
+        });
+        treeFilter = { matched, ancestors, open: new Set(ancestors) };
+      }
+      const query = steps ? "" : jsonState.query.trim().toLowerCase();
       if (jsonState.raw) {
         const pre = el("pre");
         pre.id = "json-raw";
@@ -417,11 +660,26 @@
       const tree = el("div");
       tree.id = "json-tree";
       const counter = { n: 0 };
-      tree.append(buildNode(null, payload.tree, "$", true, query, counter));
+      const top = rootInfo();
+      top.inside = !!treeFilter && treeFilter.matched.has("$");
+      tree.append(buildNode(null, payload.tree, "$", true, query, counter, top));
       body.append(tree);
-      count.textContent = query ? T.matches.replace("{count}", String(counter.n)) : "";
-      const first = tree.querySelector("mark");
-      if (first && query) first.scrollIntoView({ block: "center" });
+      if (parsed === false && !counter.n) count.textContent = T.badPath;
+      else count.textContent = query || steps ? T.matches.replace("{count}", String(counter.n)) : "";
+      const first = tree.querySelector(steps ? ".jhit" : "mark");
+      if (first && (query || steps)) first.scrollIntoView({ block: "center" });
+      // The status line shows the path of the node under the pointer, else of the selected one.
+      tree.addEventListener("mouseover", (event) => {
+        const row = event.target.closest(".jrow");
+        if (row && row.parentElement._info) status.textContent = shownLabel(row.parentElement._info);
+      });
+      tree.addEventListener("mouseleave", showSelectedPath);
+      tree.addEventListener("click", (event) => {
+        const row = event.target.closest(".jrow");
+        if (!row || event.target.closest(".jtoggle, .jsum, .jactions") || !row.parentElement._info) return;
+        selectRow(row.parentElement.firstElementChild, true); // the closing bracket selects its node
+      });
+      showSelectedPath();
     }
 
     let timer = null;
@@ -443,6 +701,7 @@
     // First open: two levels expanded, and chains of single containers (XML wrappers, {"data": {...}})
     // keep opening until something with more than one child shows up.
     if (current !== payload.kind) {
+      jsonState.selected = null;
       jsonState.open = new Set(["$"]);
       childrenOf(payload.tree).forEach((_entry, i) => jsonState.open.add("$/" + i));
       let node = payload.tree;
@@ -541,6 +800,43 @@
     return null;
   }
 
+  const ALL_ROWS_UP_TO = 2000; // longer tables draw only the rows in view (and around it)
+  let beforePrint = null; // set by a long table
+  // The app calls this before printing; beforeprint covers a print started some other way.
+  window.versoBeforePrint = () => {
+    if (beforePrint && current === "table") beforePrint();
+  };
+  window.addEventListener("beforeprint", () => window.versoBeforePrint());
+  const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 6 });
+  const collator = new Intl.Collator(undefined, { numeric: true });
+  const COPY_ICON =
+    '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M5 1h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v-2h1V3H5v1H3V3a2 2 0 0 1 2-2zM3 5h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v6h8V7z"/></svg>';
+
+  // Count, sum, min, max and mean of the numbers in one column.
+  function columnStats(rows, c) {
+    let count = 0, sum = 0, min = Infinity, max = -Infinity;
+    for (const row of rows) {
+      const value = sortKey(row[c] || "");
+      if (value === null) continue;
+      count++;
+      sum += value;
+      if (value < min) min = value;
+      if (value > max) max = value;
+    }
+    return count ? { count, sum, min, max, mean: sum / count } : { count };
+  }
+
+  // The rows as a Markdown table with aligned columns; numeric columns align right.
+  function markdownTable(header, rows, numeric) {
+    const clean = (text) => String(text || "").replace(/\|/g, "\\|").replace(/\r?\n|\r/g, "<br>");
+    const lines = [header.map(clean), ...rows.map((row) => header.map((_name, c) => clean(row[c])))];
+    const widths = header.map((_name, c) => Math.max(3, ...lines.map((line) => line[c].length)));
+    const pad = (text, c) => (numeric[c] ? text.padStart(widths[c]) : text.padEnd(widths[c]));
+    const rule = widths.map((w, c) => (numeric[c] ? "-".repeat(w - 1) + ":" : "-".repeat(w)));
+    const out = [lines[0].map(pad), rule, ...lines.slice(1).map((line) => line.map(pad))];
+    return out.map((cells) => "| " + cells.join(" | ") + " |").join("\n") + "\n";
+  }
+
   function renderTable(payload) {
     root.innerHTML = "";
     if (payload.error) {
@@ -560,10 +856,15 @@
     search.value = tableState.query;
     const count = el("span");
     count.id = "json-count";
+    const copyMarkdown = el("button", "", T.copyMarkdown);
+    copyMarkdown.id = "copy-markdown";
+    const status = el("span");
+    status.id = "json-path";
     bar.append(search, count);
     if (payload.total > payload.rows.length) {
       bar.append(el("span", "table-note", T.truncated.replace("{shown}", payload.rows.length).replace("{total}", payload.total)));
     }
+    bar.append(status, copyMarkdown);
     root.append(bar);
 
     const wrap = el("div", "table-wrap");
@@ -572,19 +873,36 @@
     const headRow = el("tr");
     head.append(headRow);
     const body = el("tbody");
-    table.append(head, body);
+    const foot = el("tfoot");
+    table.append(head, body, foot);
     wrap.append(table);
     root.append(wrap);
 
     const width = payload.header.length;
     // A column is numeric (right-aligned, sorted by value) only when all of its values are numbers.
     const numeric = payload.header.map((_name, c) => {
-      const values = payload.rows.map((row) => row[c] || "").filter((cell) => cell !== "");
-      return values.length > 0 && values.every((cell) => sortKey(cell) !== null);
+      let any = false;
+      for (const row of payload.rows) {
+        const cell = row[c] || "";
+        if (cell === "") continue;
+        if (sortKey(cell) === null) return false;
+        any = true;
+      }
+      return any;
     });
+    let shown = payload.rows; // the rows after filtering and sorting
     payload.header.forEach((name, column) => {
       const th = el("th", numeric[column] ? "num" : "", name || String(column + 1));
       if (!numeric[column]) th.dir = "auto";
+      const copy = el("button", "th-copy");
+      copy.innerHTML = COPY_ICON;
+      copy.title = T.copyColumn;
+      copy.setAttribute("aria-label", T.copyColumn);
+      copy.addEventListener("click", (event) => {
+        event.stopPropagation(); // not a sort
+        copyText(shown.map((row) => row[column] || "").join("\n") + "\n");
+      });
+      th.append(copy);
       th.addEventListener("click", () => {
         if (tableState.sortColumn === column) tableState.descending = !tableState.descending;
         else {
@@ -595,6 +913,85 @@
       });
       headRow.append(th);
     });
+    copyMarkdown.addEventListener("click", () => copyText(markdownTable(payload.header, shown, numeric)));
+
+    function makeRow(row, index, query) {
+      const tr = el("tr", index % 2 ? "alt" : "");
+      for (let i = 0; i < width; i++) {
+        const cell = row[i] || "";
+        const td = el("td", numeric[i] ? "num" : "");
+        if (!numeric[i]) td.dir = "auto"; // Arabic or Hebrew cells read right to left
+        td.append(withMarks(cell, query));
+        tr.append(td);
+      }
+      return tr;
+    }
+
+    // Long tables: spacer rows stand in for the rows above and below the drawn window.
+    let rowHeight = 0;
+    let drawn = [-1, -1];
+    function spacer(height) {
+      const tr = el("tr", "spacer");
+      const td = el("td");
+      td.colSpan = width;
+      td.style.height = height + "px";
+      tr.append(td);
+      return tr;
+    }
+    function drawWindow(force, all) {
+      const query = tableState.query.trim().toLowerCase();
+      let first = 0, last = shown.length;
+      if (shown.length > ALL_ROWS_UP_TO && !all) {
+        const height = rowHeight || 30;
+        const top = Math.max(0, wrap.scrollTop - head.offsetHeight);
+        const span = Math.ceil(wrap.clientHeight / height) + 60;
+        first = Math.min(Math.max(0, Math.floor(top / height) - 30), Math.max(0, shown.length - span));
+        last = Math.min(shown.length, first + span);
+      }
+      if (!force && first === drawn[0] && last === drawn[1]) return;
+      drawn = [first, last];
+      const fragment = document.createDocumentFragment();
+      if (first > 0) fragment.append(spacer(first * (rowHeight || 30)));
+      for (let i = first; i < last; i++) fragment.append(makeRow(shown[i], i, query));
+      if (last < shown.length) fragment.append(spacer((shown.length - last) * (rowHeight || 30)));
+      body.innerHTML = "";
+      body.append(fragment);
+      const sample = body.querySelector("tr:not(.spacer)");
+      if (shown.length > ALL_ROWS_UP_TO && sample && !rowHeight && !all) {
+        rowHeight = sample.getBoundingClientRect().height || 30;
+        drawWindow(true); // spacers in the measured height
+        return;
+      }
+      // Columns only grow while scrolling, so they do not jump with each window of rows.
+      if (shown.length > ALL_ROWS_UP_TO) {
+        for (const th of headRow.children) th.style.minWidth = Math.max(parseFloat(th.style.minWidth) || 0, th.getBoundingClientRect().width) + "px";
+      }
+    }
+    wrap.addEventListener("scroll", () => requestAnimationFrame(() => drawWindow(false)), { passive: true });
+    // Printing and PDF export need every row; the next scroll goes back to the rows in view.
+    beforePrint = () => drawWindow(false, true);
+
+    function drawStats() {
+      foot.innerHTML = "";
+      if (!numeric.some(Boolean)) return;
+      const tr = el("tr");
+      for (let c = 0; c < width; c++) {
+        const td = el("td", numeric[c] ? "stats stats-num" : "stats");
+        if (numeric[c]) {
+          const stats = columnStats(shown, c);
+          const labels = { count: T.statCount, sum: T.statSum, min: T.statMin, max: T.statMax, mean: T.statMean };
+          for (const name of ["count", "sum", "min", "max", "mean"]) {
+            if (stats[name] === undefined) continue;
+            td.dataset[name] = String(stats[name]);
+            const line = el("div");
+            line.append(el("span", "stat-label", labels[name] + " "), name === "count" ? String(stats[name]) : numberFormat.format(stats[name]));
+            td.append(line);
+          }
+        }
+        tr.append(td);
+      }
+      foot.append(tr);
+    }
 
     function draw() {
       const query = tableState.query.trim().toLowerCase();
@@ -602,29 +999,18 @@
       if (query) rows = rows.filter((row) => row.some((cell) => cell.toLowerCase().includes(query)));
       if (tableState.sortColumn >= 0) {
         const c = tableState.sortColumn;
-        rows = [...rows].sort((a, b) => {
-          const x = a[c] || "", y = b[c] || "";
-          const order = numeric[c] ? (sortKey(x) ?? -Infinity) - (sortKey(y) ?? -Infinity) : x.localeCompare(y, undefined, { numeric: true });
-          return tableState.descending ? -order : order;
-        });
+        // Keys once per row, not once per comparison: this sorts 100 000 rows quickly.
+        const keyed = rows.map((row) => [numeric[c] ? sortKey(row[c] || "") ?? -Infinity : row[c] || "", row]);
+        const sign = tableState.descending ? -1 : 1;
+        keyed.sort(numeric[c] ? (a, b) => sign * (a[0] - b[0]) : (a, b) => sign * collator.compare(a[0], b[0]));
+        rows = keyed.map((pair) => pair[1]);
       }
+      shown = rows;
       [...headRow.children].forEach((th, i) => {
         th.dataset.sort = i === tableState.sortColumn ? (tableState.descending ? "desc" : "asc") : "";
       });
-      body.innerHTML = "";
-      const fragment = document.createDocumentFragment();
-      for (const row of rows) {
-        const tr = el("tr");
-        for (let i = 0; i < width; i++) {
-          const cell = row[i] || "";
-          const td = el("td", numeric[i] ? "num" : "");
-          if (!numeric[i]) td.dir = "auto";  // Arabic or Hebrew cells read right to left
-          td.append(withMarks(cell, query));
-          tr.append(td);
-        }
-        fragment.append(tr);
-      }
-      body.append(fragment);
+      drawWindow(true);
+      drawStats();
       count.textContent = T.rows.replace("{count}", String(rows.length));
     }
 
