@@ -20,6 +20,7 @@ install_data(
   'completion.py',
   'document.py',
   'editorconfig.py',
+  'emoji.py',
   'fonts.py',
   'md.py',
   'mdedit.py',
