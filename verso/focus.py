@@ -2,8 +2,6 @@
 
 import re
 
-UNITS = ("none", "sentence", "paragraph")  # also the <choices> of the focus-highlight key
-
 _BLANK_LINE = re.compile(r"\n[ \t]*(?=\n)")
 # A run of . ! ? … ends a sentence, with closing quotes or brackets, when whitespace or the end follows.
 _SENTENCE_END = re.compile(r"[.!?…]+[\"'”’»)\]]*(?=\s|$)")
@@ -45,7 +43,9 @@ def sentence_range(text, offset):
 
 
 def current_range(text, offset, unit):
-    """The range that stays bright for this unit ("sentence" or "paragraph"); None for "none"."""
+    """The range that stays bright for this unit ("sentence" or "paragraph"); None for "none".
+    Any line break works (\r\n, \r, U+2029), the offsets stay those of the text."""
+    text = text.replace("\r\n", " \n").replace("\r", "\n").replace("\u2029", "\n")  # same length
     if unit == "sentence":
         return sentence_range(text, offset)
     if unit == "paragraph":

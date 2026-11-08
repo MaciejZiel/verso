@@ -63,3 +63,11 @@ def test_current_range_units():
     assert current_range(TEXT, 3, "none") is None
     assert span(TEXT, current_range(TEXT, 3, "paragraph")) == "# Title"
     assert span(TEXT, current_range(TEXT, TEXT.index("Third"), "sentence")) == "Third"
+
+
+def test_other_line_breaks():
+    text = "One. Two.\r\n\r\nThree.\rStill three.\u2029\u2029Four."
+    assert span(text, current_range(text, 1, "paragraph")) == "One. Two.\r"
+    assert span(text, current_range(text, text.index("Still"), "paragraph")) == "Three.\rStill three."
+    assert span(text, current_range(text, text.index("Two"), "sentence")) == "Two."
+    assert span(text, current_range(text, text.index("Four"), "paragraph")) == "Four."

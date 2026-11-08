@@ -192,6 +192,7 @@ class StatusBar(Gtk.Box):
             chars = bounds[1].get_offset() - bounds[0].get_offset()
             text = ngettext("{count} word selected", "{count} words selected", selected).format(count=selected)
             text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
+            self._update_goal(None)  # the bar and the corner count keep the last total
         else:
             text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
             total = count_words(self._prose(text))
@@ -204,10 +205,11 @@ class StatusBar(Gtk.Box):
         return GLib.SOURCE_REMOVE
 
     def _update_goal(self, total):
+        """The goal bar, and in focus mode the count in the editor's corner; total None: only which are shown."""
         goal = self.doc.word_goal
         self.goal_bar.set_visible(bool(goal))
         self.goal_badge.set_visible(bool(goal) and self.doc._focus_mode)
-        if goal:
+        if goal and total is not None:
             self.goal_bar.set_fraction(min(1.0, total / goal))
             self.goal_badge.set_text(goal_text(total, goal))
 
