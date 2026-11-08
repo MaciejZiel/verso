@@ -10,7 +10,8 @@ Run from the source tree (no display needed; generated files go to a temporary f
 For each step it prints the time in ms and where Verso runs it: "main" steps block typing for that
 long, "worker" steps run on the background thread (see verso/worker.py), "main, after Nms" runs on
 the main thread once typing has paused for N ms. Peak memory (VmRSS) of this process is printed at
-the end. Typing latency in the real window is measured separately with a GUI harness, not here.
+the end. In Side by Side and Preview the outline takes its headings from the preview's render.
+Typing latency in the real window: tools/bench_gui.py.
 """
 
 import argparse
@@ -100,7 +101,7 @@ def bench(name, kind, text):
     rows.append(("preview payload + JSON", ms, where(chars, PREVIEW_DELAY_MS)))
     if kind == "markdown":
         ms, _ = timed(lambda: md.outline(text))
-        rows.append(("outline (when shown)", ms, where(chars, OUTLINE_DELAY_MS)))
+        rows.append(("outline (shown, Edit mode)", ms, where(chars, OUTLINE_DELAY_MS)))
         if chars <= statusbar.COUNT_LIMIT:
             ms, _ = timed(lambda: statusbar._count(text, True, None))
             rows.append(("word count", ms, where(chars, statusbar.COUNT_DELAY_MS)))
