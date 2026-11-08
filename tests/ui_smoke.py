@@ -702,6 +702,121 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- Markdown extras: alerts, wiki links, heading anchors ---
+    Path(f"{S}/e2e/wiki/sub").mkdir(parents=True, exist_ok=True)
+    Path(f"{S}/e2e/wiki/sub/Cel notatki.md").write_text("# Cel\n")
+    Path(f"{S}/e2e/wiki/start.md").write_text(
+        "# Start\n\n> [!WARNING]\n> Uwaga ==ważne== :tada:\n\n[[Cel notatki|do celu]] i [[Brak]]\n")
+    wiki = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/wiki/start.md"))
+    yield 1500
+    extras = {}
+    js_value(wiki.webview, "[document.querySelector('#content div.markdown-alert-warning[data-line=\"2\"][dir=auto]')"
+             " ? document.querySelector('.markdown-alert-title').textContent : '',"
+             " !!document.querySelector('#content mark'), document.querySelector('#content a.wikilink').getAttribute('href'),"
+             " !!document.querySelector('#content a.wikilink-missing:not([href])'),"
+             " !!document.querySelector('#content h1 > a.heading-anchor[href=\"#start\"]'),"
+             " document.querySelector('#content h1').textContent].join('|')", extras, "page")
+    yield 400
+    check("alert renders with its class and title", extras.get("page", "").startswith("Warning|true|"))
+    check("wiki link points at the note in a subfolder, missing one is marked",
+          extras.get("page", "").split("|")[2:5] == ["sub/Cel%20notatki.md", "true", "true"])
+    check("heading anchor leaves the heading text alone", extras.get("page", "").endswith("|Start"))
+    wiki.webview.evaluate_javascript("document.querySelector('#content a.heading-anchor').click()", -1, None, None, None, None, None)
+    yield 400
+    wiki.webview.get_clipboard().read_text_async(
+        None, lambda c, r, _u: extras.setdefault("clip", c.read_text_finish(r)), None)
+    yield 300
+    check("heading anchor copies #anchor", extras.get("clip") == "#start")
+    pages = new_win.tab_view.get_n_pages()
+    wiki.webview.evaluate_javascript("document.querySelector('#content a.wikilink').click()", -1, None, None, None, None, None)
+    yield 1200
+    target = new_win.current
+    check("wiki link opens the note in a new tab", new_win.tab_view.get_n_pages() == pages + 1 and target is not wiki
+          and target.file is not None and target.file.get_path() == f"{S}/e2e/wiki/sub/Cel notatki.md")
+    for doc in (target, wiki):
+        new_win.tab_view.close_page(new_win.tab_view.get_page(doc))
+    yield 300
+    # --- find in the preview ---
+    Path(f"{S}/e2e/szukaj.md").write_text("# Szukaj\n\nKot pierwszy.\n\nDrugi kot.\n\nTrzeci KOT.\n")
+    found = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/szukaj.md"))
+    yield 1200
+    found.set_mode("preview")
+    yield 400
+    new_win.lookup_action("find").activate(None)
+    yield 200
+    check("find in preview opens the bar without replace", found.search_revealer.get_reveal_child()
+          and not found.replace_toggle.get_visible() and found._search_surface == "preview")
+    found.search_entry.set_text("kot")
+    yield 600
+    check("find in preview counts matches", found.search_label.get_text() == "1 of 3")
+    found.find_next()
+    yield 300
+    picked = {}
+    js_value(found.webview, "window.getSelection().toString()", picked, "sel")
+    yield 200
+    check("find next in preview moves", found.search_label.get_text() == "2 of 3" and picked.get("sel", "").lower() == "kot")
+    found.find_prev()
+    found.find_prev()
+    yield 300
+    check("find previous in preview wraps", found.search_label.get_text() == "3 of 3")
+    found.search_entry.emit("stop-search")
+    yield 200
+    check("esc closes the preview search", not found.search_revealer.get_reveal_child()
+          and found.search_label.get_text() == "" and found._preview_matches == 0)
+    found.set_mode("edit")
+    new_win.lookup_action("find").activate(None)
+    print("DBG0", found.buffer.get_has_selection(), found.search_context.get_occurrences_count(), found.search_settings.get_search_text())
+    it = found.buffer.get_iter_at_mark(found.buffer.get_insert())
+    r = found.search_context.forward(it)
+    print("DBGF", it.get_offset(), r[0], r[1].get_offset() if r[0] else None, found.view.get_mapped(), found.view.get_width())
+    found.buffer.select_range(r[1], r[2])
+    print("DBGS", found.buffer.get_has_selection())
+    yield 50
+    print("DBG1", found.buffer.get_has_selection())
+    yield 350
+    print("DBG", found._search_surface, found.replace_toggle.get_visible(), found.buffer.get_has_selection(), repr(found.search_label.get_text()))
+    check("edit mode still searches the text", found._search_surface == "buffer" and found.replace_toggle.get_visible()
+          and found.buffer.get_has_selection() and found.search_label.get_text().endswith("of 3"))
+    found.set_mode("preview")
+    yield 600
+    check("switching to preview moves the search there", found._search_surface == "preview"
+          and found.search_label.get_text() == "1 of 3" and not found.replace_toggle.get_visible())
+    found.hide_search()
+    found.set_mode("split")
+    yield 400
+    found.webview.grab_focus()
+    new_win.lookup_action("find").activate(None)
+    yield 400
+    check("side by side searches the focused preview", found._search_surface == "preview" and found.search_label.get_text() == "1 of 3")
+    found.hide_search()
+    found.view.grab_focus()
+    new_win.lookup_action("find").activate(None)
+    yield 300
+    check("side by side searches the focused editor", found._search_surface == "buffer")
+    found.hide_search()
+    found.buffer.set_modified(False)
+    Path(f"{S}/e2e/strona2.html").write_text("<p>Pierwszy akapit</p><p>Drugi akapit</p><script>document.body.append('akapit')</script>")
+    page = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/strona2.html"))
+    yield 600
+    page.set_mode("preview")
+    yield 600
+    new_win.lookup_action("find").activate(None)
+    page.search_entry.set_text("akapit")
+    yield 600
+    check("find in html preview, scripts still off", page.search_label.get_text() == "1 of 2")
+    page.hide_search()
+    Path(f"{S}/e2e/szukaj.json").write_text('{"imie": "Ala", "lista": [1, 2]}')
+    data = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/szukaj.json"))
+    yield 1200
+    data.set_mode("preview")
+    yield 600
+    new_win.lookup_action("find").activate(None)
+    yield 400
+    active = {}
+    js_value(data.webview, "document.activeElement ? document.activeElement.id : ''", active, "id")
+    yield 200
+    check("find in a data preview focuses its search box", active.get("id") == "json-search"
+          and not data.search_revealer.get_reveal_child() and new_win.get_focus() is data.webview)
     # --- data tools: node paths, $ filter, copying, CSV stats and Markdown ---
     def read_clipboard(widget, store):
         store.pop("clip", None)
