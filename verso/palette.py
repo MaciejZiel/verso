@@ -101,6 +101,8 @@ def other_actions():
         ("win.zoom-reset", _("Reset Zoom")),
         ("win.next-tab", _("Next Tab")),
         ("win.prev-tab", _("Previous Tab")),
+        ("win.move-to-other-pane", _("Move to Other Pane")),
+        ("win.focus-other-pane", _("Switch to Other Pane")),
         ("win.vim-mode", _("Vim Keybindings")),
         ("app.quit", _("Quit")),
     )
