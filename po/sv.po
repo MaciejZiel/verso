@@ -284,41 +284,45 @@ msgstr "Standardvy för HTML- och SVG-filer"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim-tangentbindningar"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Redigera med modala tangentbindningar i Vim-stil (normalläge, "
+"infogningsläge, visuellt läge och kommandoläge)."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "Synkroniserad rullning"
+msgstr "Skrivmaskinsrullning"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "Håll raden med markören i mitten av redigeraren medan du skriver."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "Text som markeras i fokusläge"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
 msgstr ""
+"I fokusläge tonas text utanför aktuell mening eller aktuellt stycke ned."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "Ordkomplettering"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"Föreslå ord från de öppna dokumenten, och kodsnuttar i Markdown, medan du "
+"skriver. Ctrl+Blanksteg visar förslagen när som helst."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -368,7 +372,7 @@ msgstr "Visa"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "Kommandopalett"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -431,13 +435,12 @@ msgid "Redo"
 msgstr "Gör om"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "Oformaterad text"
+msgstr "Klistra in som oformaterad text"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "Visa förslag"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -465,11 +468,11 @@ msgstr "Formatera tabell"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "Kopiera som formaterad text"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "Expandera kodsnutt"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -594,9 +597,9 @@ msgid "Could not paste the image: {error}"
 msgstr "Kunde inte klistra in bilden: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "Kunde inte klistra in bilden: {error}"
+msgstr "Kunde inte kopiera bilden: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -634,31 +637,27 @@ msgstr "Kunde inte spara en säkerhetskopia av osparade ändringar: {error}"
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "Filen finns redan: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "Synkroniserad rullning"
+msgstr "Skrivmaskinsrullning"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "Inget"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "Meningar"
+msgstr "Mening"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "Stycken"
+msgstr "Stycke"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "Markera aktuell rad"
+msgstr "Markera aktuell del"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -754,15 +753,15 @@ msgstr "Filen har inga rader."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "Kopiera sökväg"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "Kopiera värde"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "Kopierat"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -770,43 +769,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"Text att söka efter, eller en sökväg som $.items[*].name för att bara visa "
+"matchande noder"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "Ogiltig sökväg"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "Kopiera kolumn"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Kopiera som Markdown-tabell"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "Antal"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "Summa"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "Min"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "Max"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "Medel"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "Kopiera länk till avsnitt"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -837,28 +838,28 @@ msgstr "Kunde inte skapa förhandsgranskningen: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "Obs"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "Tips"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "Viktigt"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "Varning"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "Försiktighet"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "Ingen fil ”{name}” hittades"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1111,20 +1112,22 @@ msgstr "Att skriva ( [ { \" ' infogar det avslutande tecknet"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "Ordkomplettering"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr ""
+"Föreslå ord och kodsnuttar medan du skriver; Ctrl+Blanksteg visar dem när "
+"som helst"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim-tangentbindningar"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "Modal redigering med normalläge, infogningsläge och kommandoläge"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1195,17 +1198,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "Förhandsgranskningen följer redigeraren och tvärtom"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "Redigering"
+msgstr "Skrivande"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "Raden med markören stannar i mitten av redigeraren"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "I fokusläge (F11) tonas resten av texten ned"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1235,7 +1237,7 @@ msgstr "Dokumentstatistik"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "Ordmål"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1295,7 +1297,7 @@ msgstr[1] "{count} ord"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 betyder inget mål"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1362,11 +1364,11 @@ msgid "Reopen With Encoding"
 msgstr "Öppna igen med teckenkodning"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} ord"
-msgstr[1] "{count} ord"
+msgstr[0] "{count} / {goal} ord"
+msgstr[1] "{count} / {goal} ord"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1374,23 +1376,21 @@ msgstr "Inga rubriker"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "Avsluta"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "Vy: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "Sök efter kommandon och senaste filer"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "Matcha skiftläge"
+msgstr "Inga matchande kommandon"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "Öppna"
+msgstr "På"

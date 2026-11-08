@@ -283,41 +283,45 @@ msgstr "Visão padrão para arquivos HTML e SVG"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Atalhos de teclado do Vim"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Edita com atalhos de teclado modais no estilo do Vim (modos normal, "
+"inserção, visual e comando)."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "Rolagem sincronizada"
+msgstr "Rolagem de máquina de escrever"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "Mantém a linha do cursor no meio do editor durante a digitação."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "Texto destacado no modo de foco"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
 msgstr ""
+"No modo de foco, o texto fora da frase ou do parágrafo atual fica esmaecido."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "Completação de palavras"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"Sugere palavras dos documentos abertos e, em Markdown, trechos prontos "
+"durante a digitação. Ctrl+Espaço mostra as sugestões a qualquer momento."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -367,7 +371,7 @@ msgstr "Visualizar"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "Paleta de comandos"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -430,13 +434,12 @@ msgid "Redo"
 msgstr "Refazer"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "Texto simples"
+msgstr "Colar como texto simples"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "Mostrar sugestões"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -464,11 +467,11 @@ msgstr "Formatar tabela"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "Copiar como texto formatado"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "Expandir trecho"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -598,9 +601,9 @@ msgid "Could not paste the image: {error}"
 msgstr "Não foi possível colar a imagem: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "Não foi possível colar a imagem: {error}"
+msgstr "Não foi possível copiar a imagem: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -638,31 +641,27 @@ msgstr "Não foi possível manter um backup das alterações não salvas: {error
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "O arquivo já existe: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "Rolagem sincronizada"
+msgstr "Rolagem de máquina de escrever"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "Nada"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "Frases"
+msgstr "Frase"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "Parágrafos"
+msgstr "Parágrafo"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "Destacar linha atual"
+msgstr "Destacar trecho atual"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -758,15 +757,15 @@ msgstr "O arquivo não tem linhas."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "Copiar caminho"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "Copiar valor"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "Copiado"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -774,43 +773,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"Texto a localizar, ou um caminho como $.items[*].name para mostrar apenas os "
+"nós correspondentes"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "Caminho inválido"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "Copiar coluna"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Copiar como tabela Markdown"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "Contagem"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "Soma"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "Mín."
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "Máx."
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "Média"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "Copiar link para a seção"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -841,28 +842,28 @@ msgstr "Não foi possível criar a pré-visualização: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "Dica"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "Importante"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "Aviso"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "Cuidado"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "Nenhum arquivo “{name}” encontrado"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1117,20 +1118,22 @@ msgstr "Digitar ( [ { \" ' insere o caractere de fechamento"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "Completação de palavras"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr ""
+"Sugere palavras e trechos durante a digitação; Ctrl+Espaço os mostra a "
+"qualquer momento"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Atalhos de teclado do Vim"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "Edição modal com os modos normal, inserção e comando"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1201,17 +1204,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "A pré-visualização acompanha o editor e vice-versa"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "Edição"
+msgstr "Escrita"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "Mantém a linha do cursor no meio do editor"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "No modo de foco (F11), o restante do texto fica esmaecido"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1241,7 +1243,7 @@ msgstr "Estatísticas do documento"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "Meta de palavras"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1301,7 +1303,7 @@ msgstr[1] "{count} palavras"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 significa sem meta"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1368,11 +1370,11 @@ msgid "Reopen With Encoding"
 msgstr "Reabrir com codificação"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} palavra"
-msgstr[1] "{count} palavras"
+msgstr[0] "{count} / {goal} palavra"
+msgstr[1] "{count} / {goal} palavras"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1380,23 +1382,21 @@ msgstr "Nenhum título"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "Sair"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "Visualização: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "Pesquisar comandos e arquivos recentes"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "Diferenciar maiúsculas e minúsculas"
+msgstr "Nenhum comando correspondente"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "Abrir"
+msgstr "Ativado"

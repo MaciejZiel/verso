@@ -279,41 +279,45 @@ msgstr "Výchozí zobrazení pro soubory HTML a SVG"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Klávesové zkratky Vim"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Upravovat pomocí modálních klávesových zkratek ve stylu Vim (normální, "
+"vkládací, vizuální a příkazový režim)."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "Synchronizované posouvání"
+msgstr "Posouvání jako u psacího stroje"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "Při psaní udržovat řádek s kurzorem uprostřed editoru."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "Text zvýrazněný v soustředěném režimu"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
 msgstr ""
+"V soustředěném režimu je text mimo aktuální větu nebo odstavec ztlumený."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "Doplňování slov"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"Při psaní navrhovat slova z otevřených dokumentů a v Markdownu také úryvky. "
+"Ctrl+Mezerník zobrazí návrhy kdykoli."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -362,7 +366,7 @@ msgstr "Zobrazení"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "Paleta příkazů"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -425,13 +429,12 @@ msgid "Redo"
 msgstr "Znovu"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "Prostý text"
+msgstr "Vložit jako prostý text"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "Zobrazit návrhy"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -459,11 +462,11 @@ msgstr "Formátovat tabulku"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "Kopírovat jako formátovaný text"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "Rozbalit úryvek"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -588,9 +591,9 @@ msgid "Could not paste the image: {error}"
 msgstr "Obrázek nelze vložit: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "Obrázek nelze vložit: {error}"
+msgstr "Obrázek nelze zkopírovat: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -629,31 +632,27 @@ msgstr "Nelze uchovat zálohu neuložených změn: {error}"
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "Soubor již existuje: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "Synchronizované posouvání"
+msgstr "Posouvání jako u psacího stroje"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "Nic"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "Věty"
+msgstr "Věta"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "Odstavce"
+msgstr "Odstavec"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "Zvýraznit aktuální řádek"
+msgstr "Zvýraznit aktuální část"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -749,15 +748,15 @@ msgstr "Soubor neobsahuje žádné řádky."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "Kopírovat cestu"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "Kopírovat hodnotu"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "Zkopírováno"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -765,43 +764,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"Text k vyhledání nebo cesta, např. $.items[*].name, pro zobrazení jen "
+"odpovídajících uzlů"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "Neplatná cesta"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "Kopírovat sloupec"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Kopírovat jako tabulku Markdown"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "Počet"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "Součet"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "Min."
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "Max."
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "Průměr"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "Kopírovat odkaz na oddíl"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -831,28 +832,28 @@ msgstr "Náhled nelze vytvořit: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "Poznámka"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "Tip"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "Důležité"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "Varování"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "Pozor"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "Soubor „{name}“ nebyl nalezen"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1105,20 +1106,20 @@ msgstr "Napsání ( [ { \" ' vloží uzavírací znak"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "Doplňování slov"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
-msgstr ""
+msgstr "Navrhovat slova a úryvky při psaní; Ctrl+Mezerník je zobrazí kdykoli"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Klávesové zkratky Vim"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "Modální úpravy s normálním, vkládacím a příkazovým režimem"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1189,17 +1190,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "Náhled sleduje editor a naopak"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "Úpravy"
+msgstr "Psaní"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "Řádek s kurzorem zůstává uprostřed editoru"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "V soustředěném režimu (F11) je zbytek textu ztlumený"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1229,7 +1229,7 @@ msgstr "Statistiky dokumentu"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "Cílový počet slov"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1292,7 +1292,7 @@ msgstr[2] "{count} slov"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 znamená bez cíle"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1359,12 +1359,12 @@ msgid "Reopen With Encoding"
 msgstr "Znovu otevřít s kódováním"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} slovo"
-msgstr[1] "{count} slova"
-msgstr[2] "{count} slov"
+msgstr[0] "{count} / {goal} slovo"
+msgstr[1] "{count} / {goal} slova"
+msgstr[2] "{count} / {goal} slov"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1372,23 +1372,21 @@ msgstr "Žádné nadpisy"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "Ukončit"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "Zobrazení: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "Hledat příkazy a nedávné soubory"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "Rozlišovat velikost písmen"
+msgstr "Žádné odpovídající příkazy"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "Otevřít"
+msgstr "Zapnuto"

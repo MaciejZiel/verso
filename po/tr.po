@@ -278,41 +278,46 @@ msgstr "HTML ve SVG dosyaları için öntanımlı görünüm"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim tuş atamaları"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Vim tarzı kipli tuş atamalarıyla düzenle (normal, ekleme, görsel ve komut "
+"kipleri)."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "Eşzamanlı kaydırma"
+msgstr "Daktilo kaydırması"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "Yazarken imlecin bulunduğu satırı düzenleyicinin ortasında tut."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "Odak kipinde vurgulanan metin"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
 msgstr ""
+"Odak kipinde geçerli cümlenin veya paragrafın dışındaki metin "
+"soluklaştırılır."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "Sözcük tamamlama"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"Yazarken açık belgelerdeki sözcükleri ve Markdown’da parçacıkları öner. "
+"Ctrl+Boşluk önerileri her zaman gösterir."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -362,7 +367,7 @@ msgstr "Görünüm"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "Komut Paleti"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -425,13 +430,12 @@ msgid "Redo"
 msgstr "Yinele"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "Düz Metin"
+msgstr "Düz Metin Olarak Yapıştır"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "Tamamlamayı Göster"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -459,11 +463,11 @@ msgstr "Tabloyu Biçimlendir"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "Zengin Metin Olarak Kopyala"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "Parçacığı Genişlet"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -591,9 +595,9 @@ msgid "Could not paste the image: {error}"
 msgstr "Görüntü yapıştırılamadı: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "Görüntü yapıştırılamadı: {error}"
+msgstr "Görüntü kopyalanamadı: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -631,31 +635,27 @@ msgstr "Kaydedilmemiş değişikliklerin yedeği tutulamadı: {error}"
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "Dosya zaten var: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "Eşzamanlı Kaydırma"
+msgstr "Daktilo Kaydırması"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "Hiçbiri"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "Cümleler"
+msgstr "Cümle"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "Paragraflar"
+msgstr "Paragraf"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "Geçerli Satırı Vurgula"
+msgstr "Geçerli Bölümü Vurgula"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -752,15 +752,15 @@ msgstr "Dosyada satır yok."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "Yolu Kopyala"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "Değeri Kopyala"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "Kopyalandı"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -768,43 +768,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"Bulunacak metin ya da yalnızca eşleşen düğümleri göstermek için "
+"$.items[*].name gibi bir yol"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "Geçersiz yol"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "Sütunu Kopyala"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Markdown Tablosu Olarak Kopyala"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "Sayı"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "Toplam"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "En az"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "En çok"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "Ortalama"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "Bölüm Bağlantısını Kopyala"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -834,28 +836,28 @@ msgstr "Ön izleme oluşturulamadı: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "Not"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "İpucu"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "Önemli"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "Uyarı"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "Dikkat"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "“{name}” dosyası bulunamadı"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1110,20 +1112,21 @@ msgstr "( [ { \" ' yazmak kapatma karakterini ekler"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "Sözcük Tamamlama"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr ""
+"Yazarken sözcük ve parçacık öner; Ctrl+Boşluk bunları her zaman gösterir"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim Tuş Atamaları"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "Normal, ekleme ve komut kipleriyle kipli düzenleme"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1194,17 +1197,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "Ön izleme düzenleyiciyi izler, düzenleyici de ön izlemeyi"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "Düzenleme"
+msgstr "Yazma"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "İmlecin bulunduğu satır düzenleyicinin ortasında kalır"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "Odak kipinde (F11) metnin geri kalanı soluklaştırılır"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1234,7 +1236,7 @@ msgstr "Belge İstatistikleri"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "Sözcük Hedefi"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1294,7 +1296,7 @@ msgstr[1] "{count} sözcük"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0, hedef yok demektir"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1361,11 +1363,11 @@ msgid "Reopen With Encoding"
 msgstr "Kodlamayla Yeniden Aç"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} sözcük"
-msgstr[1] "{count} sözcük"
+msgstr[0] "{count} / {goal} sözcük"
+msgstr[1] "{count} / {goal} sözcük"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1373,23 +1375,21 @@ msgstr "Başlık yok"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "Görünüm: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "Komutları ve Son Dosyaları Ara"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "Büyük/Küçük Harf Eşleştir"
+msgstr "Eşleşen Komut Yok"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "Aç"
+msgstr "Açık"

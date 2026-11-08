@@ -284,41 +284,45 @@ msgstr "HTML és SVG fájlok alapértelmezett nézete"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim-billentyűparancsok"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Szerkesztés Vim-stílusú, módalapú billentyűparancsokkal (normál, beszúró, "
+"vizuális és parancsmód)."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "Szinkronizált görgetés"
+msgstr "Írógépszerű görgetés"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "A kurzort tartalmazó sor a szerkesztő közepén tartása gépelés közben."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "Fókusz módban kiemelt szöveg"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
 msgstr ""
+"Fókusz módban az aktuális mondaton vagy bekezdésen kívüli szöveg elhalványul."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "Szókiegészítés"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"Szavak javaslása gépelés közben a megnyitott dokumentumokból, Markdownban "
+"pedig kódrészleteké is. A Ctrl+Szóköz bármikor megjeleníti a javaslatokat."
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -367,7 +371,7 @@ msgstr "Nézet"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "Parancspaletta"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -430,13 +434,12 @@ msgid "Redo"
 msgstr "Újra"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "Egyszerű szöveg"
+msgstr "Beillesztés egyszerű szövegként"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "Kiegészítés megjelenítése"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -464,11 +467,11 @@ msgstr "Táblázat formázása"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "Másolás formázott szövegként"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "Kódrészlet kibontása"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -599,9 +602,9 @@ msgid "Could not paste the image: {error}"
 msgstr "Nem sikerült beilleszteni a képet: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "Nem sikerült beilleszteni a képet: {error}"
+msgstr "Nem sikerült átmásolni a képet: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -641,31 +644,27 @@ msgstr ""
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "A fájl már létezik: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "Szinkronizált görgetés"
+msgstr "Írógépszerű görgetés"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "Semmi"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "Mondatok"
+msgstr "Mondat"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "Bekezdések"
+msgstr "Bekezdés"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "Aktuális sor kiemelése"
+msgstr "Aktuális rész kiemelése"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -763,15 +762,15 @@ msgstr "A fájl nem tartalmaz sorokat."
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "Útvonal másolása"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "Érték másolása"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "Másolva"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
@@ -779,43 +778,45 @@ msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr ""
+"Keresendő szöveg vagy egy útvonal, például $.items[*].name, hogy csak az "
+"egyező csomópontok jelenjenek meg"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "Érvénytelen útvonal"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "Oszlop másolása"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Másolás Markdown-táblázatként"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "Darab"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "Összeg"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "Min."
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "Max."
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "Átlag"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "Hivatkozás másolása a szakaszra"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -844,28 +845,28 @@ msgstr "Nem sikerült létrehozni az előnézetet: {error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "Megjegyzés"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "Tipp"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "Fontos"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "Figyelmeztetés"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "Vigyázat"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "Nem található „{name}” nevű fájl"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1118,20 +1119,22 @@ msgstr "A ( [ { \" ' begépelése beszúrja a záró karaktert"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "Szókiegészítés"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr ""
+"Szavak és kódrészletek javaslása gépelés közben; a Ctrl+Szóköz bármikor "
+"megjeleníti őket"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim-billentyűparancsok"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "Módalapú szerkesztés normál, beszúró és parancsmóddal"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1202,17 +1205,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "Az előnézet követi a szerkesztőt és fordítva"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "Szerkesztés"
+msgstr "Írás"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "A kurzort tartalmazó sor a szerkesztő közepén marad"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "Fókusz módban (F11) a szöveg többi része elhalványul"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1242,7 +1244,7 @@ msgstr "Dokumentumstatisztika"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "Szócél"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1302,7 +1304,7 @@ msgstr[1] "{count} szó"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "A 0 azt jelenti, hogy nincs cél"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1369,11 +1371,11 @@ msgid "Reopen With Encoding"
 msgstr "Újranyitás kódolással"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} szó"
-msgstr[1] "{count} szó"
+msgstr[0] "{count} / {goal} szó"
+msgstr[1] "{count} / {goal} szó"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1381,23 +1383,21 @@ msgstr "Nincsenek címsorok"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "Kilépés"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "Nézet: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "Parancsok és legutóbbi fájlok keresése"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "Kis- és nagybetűk megkülönböztetése"
+msgstr "Nincs egyező parancs"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "Megnyitás"
+msgstr "Be"

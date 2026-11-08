@@ -271,41 +271,43 @@ msgstr "HTML और SVG फ़ाइलों के लिए डिफ़ॉ�
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim कुंजी बाइंडिंग"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
 msgstr ""
+"Vim-शैली की मोडल कुंजी बाइंडिंग (नॉर्मल, इंसर्ट, विज़ुअल और कमांड मोड) से संपादित करें।"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "समकालिक स्क्रॉलिंग"
+msgstr "टाइपराइटर स्क्रॉलिंग"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "टाइप करते समय कर्सर वाली पंक्ति को संपादक के बीच में रखें।"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "फ़ोकस मोड में हाइलाइट किया जाने वाला पाठ"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
-msgstr ""
+msgstr "फ़ोकस मोड में वर्तमान वाक्य या अनुच्छेद के बाहर का पाठ धुंधला कर दिया जाता है।"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "शब्द पूर्णता"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"टाइप करते समय खुले दस्तावेज़ों से शब्द और Markdown में स्निपेट सुझाएँ। Ctrl+Space किसी भी "
+"समय सुझाव दिखाता है।"
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -354,7 +356,7 @@ msgstr "दृश्य"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "कमांड पैलेट"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -417,13 +419,12 @@ msgid "Redo"
 msgstr "फिर से करें"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "सादा पाठ"
+msgstr "सादे पाठ के रूप में चिपकाएँ"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "पूर्णता दिखाएँ"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -451,11 +452,11 @@ msgstr "तालिका फ़ॉर्मैट करें"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "रिच टेक्स्ट के रूप में कॉपी करें"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "स्निपेट विस्तारित करें"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -579,9 +580,9 @@ msgid "Could not paste the image: {error}"
 msgstr "छवि चिपकाई नहीं जा सकी: {error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "छवि चिपकाई नहीं जा सकी: {error}"
+msgstr "छवि कॉपी नहीं की जा सकी: {error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -619,31 +620,27 @@ msgstr "सहेजे न गए बदलावों का बैकअप 
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "फ़ाइल पहले से मौजूद है: {name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "समकालिक स्क्रॉलिंग"
+msgstr "टाइपराइटर स्क्रॉलिंग"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "कुछ नहीं"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
 msgstr "वाक्य"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
 msgstr "अनुच्छेद"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "वर्तमान पंक्ति हाइलाइट करें"
+msgstr "वर्तमान भाग हाइलाइट करें"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -737,59 +734,59 @@ msgstr "फ़ाइल में कोई पंक्ति नहीं ह�
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "पथ कॉपी करें"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "मान कॉपी करें"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "कॉपी किया गया"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
-msgstr ""
+msgstr "खोजने के लिए पाठ, या केवल मेल खाते नोड दिखाने के लिए $.items[*].name जैसा पथ"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "अमान्य पथ"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "स्तंभ कॉपी करें"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "Markdown तालिका के रूप में कॉपी करें"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "गणना"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "योग"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "न्यूनतम"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "अधिकतम"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "औसत"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "अनुभाग का लिंक कॉपी करें"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -817,28 +814,28 @@ msgstr "पूर्वावलोकन नहीं बनाया जा �
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "नोट"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "सुझाव"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "महत्वपूर्ण"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "चेतावनी"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "सावधानी"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "“{name}” नाम की कोई फ़ाइल नहीं मिली"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1091,20 +1088,20 @@ msgstr "( [ { \" ' टाइप करने पर समापन वर्ण
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "शब्द पूर्णता"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
-msgstr ""
+msgstr "टाइप करते समय शब्द और स्निपेट सुझाएँ; Ctrl+Space उन्हें किसी भी समय दिखाता है"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim कुंजी बाइंडिंग"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "नॉर्मल, इंसर्ट और कमांड मोड वाला मोडल संपादन"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1175,17 +1172,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "पूर्वावलोकन संपादक का अनुसरण करता है और संपादक पूर्वावलोकन का"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "संपादन"
+msgstr "लेखन"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "कर्सर वाली पंक्ति संपादक के बीच में रहती है"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "फ़ोकस मोड (F11) में बाकी पाठ धुंधला हो जाता है"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1215,7 +1211,7 @@ msgstr "दस्तावेज़ आँकड़े"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "शब्द लक्ष्य"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1275,7 +1271,7 @@ msgstr[1] "{count} शब्द"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 का अर्थ है कोई लक्ष्य नहीं"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1342,11 +1338,11 @@ msgid "Reopen With Encoding"
 msgstr "एन्कोडिंग के साथ फिर से खोलें"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} शब्द"
-msgstr[1] "{count} शब्द"
+msgstr[0] "{count} / {goal} शब्द"
+msgstr[1] "{count} / {goal} शब्द"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1354,23 +1350,21 @@ msgstr "कोई शीर्षक नहीं"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "बाहर निकलें"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "दृश्य: {mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "कमांड और हाल की फ़ाइलें खोजें"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "अक्षर का आकार मिलाएँ"
+msgstr "कोई मेल खाता कमांड नहीं"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "खोलें"
+msgstr "चालू"

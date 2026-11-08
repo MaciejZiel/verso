@@ -268,41 +268,42 @@ msgstr "HTML 和 SVG 文件的默认视图"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:132
 msgid "Vim keybindings"
-msgstr ""
+msgstr "Vim 键绑定"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:133
 msgid ""
 "Edit with Vim-style modal keybindings (normal, insert, visual and command "
 "modes)."
-msgstr ""
+msgstr "使用 Vim 风格的模式化键绑定进行编辑（普通、插入、可视和命令模式）。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:137
-#, fuzzy
 msgid "Typewriter scrolling"
-msgstr "同步滚动"
+msgstr "打字机式滚动"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr ""
+msgstr "输入时将光标所在行保持在编辑器中间。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
-msgstr ""
+msgstr "专注模式中高亮的文本"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:144
 msgid ""
 "In focus mode, text outside the current sentence or paragraph is dimmed."
-msgstr ""
+msgstr "在专注模式中，当前句子或段落之外的文本会变暗。"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:148
 msgid "Word completion"
-msgstr ""
+msgstr "单词补全"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:149
 msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
+"输入时提示已打开文档中的单词，在 Markdown 中还会提示代码片段。随时可按 "
+"Ctrl+空格 显示建议。"
 
 #: verso/app.py:58
 msgid "Open a new window"
@@ -351,7 +352,7 @@ msgstr "视图"
 
 #: verso/app.py:261 verso/window.py:109 verso/palette.py:173
 msgid "Command Palette"
-msgstr ""
+msgstr "命令面板"
 
 #: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
@@ -414,13 +415,12 @@ msgid "Redo"
 msgstr "重做"
 
 #: verso/app.py:267 verso/document.py:1032
-#, fuzzy
 msgid "Paste as Plain Text"
-msgstr "纯文本"
+msgstr "粘贴为纯文本"
 
 #: verso/app.py:267
 msgid "Show Completion"
-msgstr ""
+msgstr "显示补全"
 
 #: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
@@ -448,11 +448,11 @@ msgstr "格式化表格"
 
 #: verso/app.py:270 verso/document.py:1033 verso/window.py:100
 msgid "Copy as Rich Text"
-msgstr ""
+msgstr "复制为富文本"
 
 #: verso/app.py:270
 msgid "Expand Snippet"
-msgstr ""
+msgstr "展开片段"
 
 #: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
@@ -572,9 +572,9 @@ msgid "Could not paste the image: {error}"
 msgstr "无法粘贴图片：{error}"
 
 #: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Could not copy the image: {error}"
-msgstr "无法粘贴图片：{error}"
+msgstr "无法复制图片：{error}"
 
 #: verso/document.py:1285
 msgid "There is no table to format."
@@ -611,31 +611,27 @@ msgstr "无法保留未保存更改的备份：{error}"
 #: verso/document.py:2279
 #, python-brace-format
 msgid "The file already exists: {name}"
-msgstr ""
+msgstr "文件已存在：{name}"
 
 #: verso/document.py:2340 verso/preferences.py:204
-#, fuzzy
 msgid "Typewriter Scrolling"
-msgstr "同步滚动"
+msgstr "打字机式滚动"
 
 #: verso/document.py:2342 verso/preferences.py:206
 msgid "Nothing"
-msgstr ""
+msgstr "无"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Sentence"
-msgstr "句数"
+msgstr "句子"
 
 #: verso/document.py:2342 verso/preferences.py:206
-#, fuzzy
 msgid "Paragraph"
-msgstr "段落数"
+msgstr "段落"
 
 #: verso/document.py:2346 verso/preferences.py:205
-#, fuzzy
 msgid "Highlight Current"
-msgstr "高亮当前行"
+msgstr "高亮当前部分"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -729,59 +725,59 @@ msgstr "文件中没有行。"
 
 #: verso/render.py:520
 msgid "Copy Path"
-msgstr ""
+msgstr "复制路径"
 
 #: verso/render.py:521
 msgid "Copy Value"
-msgstr ""
+msgstr "复制值"
 
 #: verso/render.py:522
 msgid "Copied"
-msgstr ""
+msgstr "已复制"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
 #: verso/render.py:524
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
-msgstr ""
+msgstr "要查找的文本，或 $.items[*].name 这样的路径（仅显示匹配的节点）"
 
 #: verso/render.py:525
 msgid "Invalid path"
-msgstr ""
+msgstr "无效的路径"
 
 #: verso/render.py:526
 msgid "Copy Column"
-msgstr ""
+msgstr "复制列"
 
 #: verso/render.py:527
 msgid "Copy as Markdown Table"
-msgstr ""
+msgstr "复制为 Markdown 表格"
 
 #. Translators: statistics of a numeric column below the table preview.
 #: verso/render.py:529
 msgid "Count"
-msgstr ""
+msgstr "计数"
 
 #: verso/render.py:530
 msgid "Sum"
-msgstr ""
+msgstr "总和"
 
 #: verso/render.py:531
 msgid "Min"
-msgstr ""
+msgstr "最小值"
 
 #: verso/render.py:532
 msgid "Max"
-msgstr ""
+msgstr "最大值"
 
 #: verso/render.py:533
 msgid "Mean"
-msgstr ""
+msgstr "平均值"
 
 #: verso/render.py:534
 msgid "Copy Link to Section"
-msgstr ""
+msgstr "复制章节链接"
 
 #: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
@@ -809,28 +805,28 @@ msgstr "无法生成预览：{error}"
 
 #: verso/md.py:145
 msgid "Note"
-msgstr ""
+msgstr "备注"
 
 #: verso/md.py:145
 msgid "Tip"
-msgstr ""
+msgstr "提示"
 
 #: verso/md.py:145
 msgid "Important"
-msgstr ""
+msgstr "重要"
 
 #: verso/md.py:145
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #: verso/md.py:146
 msgid "Caution"
-msgstr ""
+msgstr "当心"
 
 #: verso/md.py:364
 #, python-brace-format
 msgid "No file “{name}” found"
-msgstr ""
+msgstr "未找到文件“{name}”"
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -1083,20 +1079,20 @@ msgstr "输入 ( [ { \" ' 时插入对应的闭合字符"
 
 #: verso/preferences.py:114
 msgid "Word Completion"
-msgstr ""
+msgstr "单词补全"
 
 #: verso/preferences.py:115
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
-msgstr ""
+msgstr "输入时提示单词和片段；随时可按 Ctrl+空格 显示"
 
 #: verso/preferences.py:118 verso/palette.py:104
 msgid "Vim Keybindings"
-msgstr ""
+msgstr "Vim 键绑定"
 
 #: verso/preferences.py:118
 msgid "Modal editing with normal, insert and command modes"
-msgstr ""
+msgstr "带有普通、插入和命令模式的模式化编辑"
 
 #: verso/preferences.py:123
 msgid "Session"
@@ -1167,17 +1163,16 @@ msgid "The preview follows the editor and the other way round"
 msgstr "预览跟随编辑器，反之亦然"
 
 #: verso/preferences.py:203
-#, fuzzy
 msgid "Writing"
-msgstr "编辑"
+msgstr "写作"
 
 #: verso/preferences.py:204
 msgid "Keep the line with the cursor in the middle of the editor"
-msgstr ""
+msgstr "将光标所在行保持在编辑器中间"
 
 #: verso/preferences.py:208
 msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr ""
+msgstr "在专注模式（F11）中，其余文本会变暗"
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1207,7 +1202,7 @@ msgstr "文档统计"
 
 #: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
 msgid "Word Goal"
-msgstr ""
+msgstr "字数目标"
 
 #: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
@@ -1264,7 +1259,7 @@ msgstr[0] "{count} 个词"
 
 #: verso/statusbar.py:231
 msgid "0 means no goal"
-msgstr ""
+msgstr "0 表示无目标"
 
 #: verso/statusbar.py:254
 msgid "Selection"
@@ -1331,10 +1326,10 @@ msgid "Reopen With Encoding"
 msgstr "以指定编码重新打开"
 
 #: verso/statusbar.py:453
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
-msgstr[0] "{count} 个词"
+msgstr[0] "{count} / {goal} 个词"
 
 #: verso/outline.py:34
 msgid "No headings"
@@ -1342,23 +1337,21 @@ msgstr "无标题"
 
 #: verso/palette.py:105
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 #: verso/palette.py:154
 #, python-brace-format
 msgid "View: {mode}"
-msgstr ""
+msgstr "视图：{mode}"
 
 #: verso/palette.py:172
 msgid "Search Commands and Recent Files"
-msgstr ""
+msgstr "搜索命令和最近的文件"
 
 #: verso/palette.py:183
-#, fuzzy
 msgid "No Matching Commands"
-msgstr "区分大小写"
+msgstr "没有匹配的命令"
 
 #: verso/palette.py:239
-#, fuzzy
 msgid "On"
-msgstr "打开"
+msgstr "已开启"
