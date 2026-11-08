@@ -17,7 +17,7 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings  # noqa: E402
+from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar  # noqa: E402
@@ -208,6 +208,7 @@ class Document(Gtk.Box):
         self.view.add_controller(pairs)
         self.view.connect("paste-clipboard", self._on_paste)
         self._install_clipboard_extras()
+        self._build_completion()
 
         self.buffer.connect("modified-changed", self._on_modified_changed)
         self.buffer.connect("changed", self._on_buffer_changed)
@@ -617,7 +618,7 @@ class Document(Gtk.Box):
     EDITOR_KEYS = {
         "show-line-numbers", "highlight-current-line", "show-map", "show-whitespace", "show-right-margin",
         "right-margin-position", "tab-width", "insert-spaces", "auto-indent", "wrap-lines", "spellcheck",
-        "show-statusbar",
+        "show-statusbar", "word-completion",
     }
 
     def _on_setting_changed(self, _settings, key):
@@ -669,6 +670,7 @@ class Document(Gtk.Box):
                 GtkSource.SpaceTypeFlags.SPACE | GtkSource.SpaceTypeFlags.TAB | GtkSource.SpaceTypeFlags.NBSP,
             )
         drawer.set_enable_matrix(prefs.get_boolean("show-whitespace"))
+        self._apply_completion()
         self._update_spelling()
         self._update_statusbar_visibility()
         self.statusbar.update()
@@ -749,6 +751,8 @@ class Document(Gtk.Box):
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
         if self._vim is not None or self._preedit:
             return False  # Vim keybindings: its modes decide what a key does (Enter, "(" in normal mode)
+        if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._completion_picks():
+            return False  # the list asked for with Ctrl+Space takes Enter to pick its suggestion
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
             return True
         if not settings.get().get_boolean("auto-pair"):
@@ -2124,6 +2128,7 @@ class Document(Gtk.Box):
             self._focus_handler = 0
         self._stop_writing()
         settings.get().disconnect(self._settings_handler)
+        completion.shared_words().unregister(self.buffer)
         self.statusbar.shutdown()
         Adw.StyleManager.get_default().disconnect(self._style_handler)
         if self._monitor is not None:
@@ -2138,6 +2143,72 @@ class Document(Gtk.Box):
         if self.webview is not None:
             self.webview.terminate_web_process()
             self.webview = None  # waiting prints and exports see the tab is gone
+
+    # ---------- completion and snippets ----------
+
+    def _build_completion(self):
+        """Words from all open documents and, in Markdown, Verso's snippets."""
+        completion.install_snippets()
+        completion.shared_words().register(self.buffer)
+        self.view.connect("push-snippet", completion.on_push_snippet)
+        # Ctrl+Space lists words even with interactive word completion off; they go again when the list closes.
+        self.view.connect("show-completion", self._on_show_completion)
+        self._completion_list = None  # GtkSourceView's list of suggestions, once it has been created
+        self._completion_watched = False
+        self._snippet_provider = GtkSource.CompletionSnippets()
+        self._providers = set()
+
+    def _on_show_completion(self, _view):
+        self._set_providers(True)
+        # A list asked for is a choice to make: Enter takes its first suggestion.
+        self.view.get_completion().set_property("select-on-show", True)
+        GLib.idle_add(self._watch_completion_list)
+
+    def _completion_shown(self):
+        """The list of suggestions is on screen (GtkSourceCompletion tells this only through its widget)."""
+        if self._completion_list is None:
+            child = self.view.get_first_child()
+            while child is not None and type(child).__name__ != "GtkSourceCompletionList":
+                child = child.get_next_sibling()
+            self._completion_list = child
+        return self._completion_list is not None and self._completion_list.get_visible()
+
+    def _completion_picks(self):
+        """Enter goes to the completion list: it is on screen with a suggestion selected from the start."""
+        return self._completion_shown() and self.view.get_completion().get_property("select-on-show")
+
+    def _watch_completion_list(self):
+        """Once the list exists, its closing puts the providers and the selection back to typing mode."""
+        self._completion_shown()
+        if self._completion_list is not None and not self._completion_watched:
+            self._completion_watched = True
+            self._completion_list.connect("notify::visible", self._on_completion_visible)
+        return False
+
+    def _on_completion_visible(self, completion_list, _pspec):
+        if not completion_list.get_visible():
+            self.view.get_completion().set_property("select-on-show", False)
+            self._set_providers(False)
+
+    def _apply_completion(self):
+        markdown = self.kind == "markdown"
+        self.view.set_enable_snippets(markdown)  # Tab after a snippet's name expands it
+        self._set_providers(False)
+
+    def _set_providers(self, on_demand):
+        """Attaches the completion providers this document wants now; words and snippets pop up while
+        typing only with the Word Completion preference, but always on Ctrl+Space (on_demand)."""
+        wanted = set()
+        if on_demand or settings.get().get_boolean("word-completion"):
+            wanted.add(completion.shared_words())
+            if self.kind == "markdown":
+                wanted.add(self._snippet_provider)
+        view_completion = self.view.get_completion()
+        for provider in self._providers - wanted:
+            view_completion.remove_provider(provider)
+        for provider in wanted - self._providers:
+            view_completion.add_provider(provider)
+        self._providers = wanted
 
     # ---------- pomocnicze ----------
 
