@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:58+0100\n"
+"POT-Creation-Date: 2026-11-08 23:15+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (traditional)\n"
@@ -36,8 +36,8 @@ msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr ""
 "text;editor;markdown;json;preview;csv;yaml;notes;文字;編輯器;預覽;筆記;"
 
-#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:258
-#: verso/window.py:88
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:260
+#: verso/window.py:92
 msgid "New Window"
 msgstr "新增視窗"
 
@@ -337,206 +337,206 @@ msgstr ""
 msgid "Open a new window"
 msgstr "開啟新視窗"
 
-#: verso/app.py:240
+#: verso/app.py:242
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "縮放：{percent}%"
 
-#: verso/app.py:250
+#: verso/app.py:252
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr "支援 Markdown、JSON 等格式即時預覽的文字編輯器"
 
-#: verso/app.py:258
+#: verso/app.py:260
 msgid "Files"
 msgstr "檔案"
 
-#: verso/app.py:258 verso/window.py:80 verso/palette.py:91
+#: verso/app.py:260 verso/window.py:84 verso/palette.py:91
 msgid "Open"
 msgstr "開啟"
 
-#: verso/app.py:258 verso/palette.py:92
+#: verso/app.py:260 verso/palette.py:92
 msgid "New Tab"
 msgstr "新增分頁"
 
-#: verso/app.py:259 verso/window.py:89
+#: verso/app.py:261 verso/window.py:93
 msgid "Save"
 msgstr "儲存"
 
-#: verso/app.py:259 verso/window.py:354
+#: verso/app.py:261 verso/window.py:370
 msgid "Save As"
 msgstr "另存新檔"
 
-#: verso/app.py:259
+#: verso/app.py:261
 msgid "Print"
 msgstr "列印"
 
-#: verso/app.py:260 verso/palette.py:93
+#: verso/app.py:262 verso/palette.py:93
 msgid "Close Tab"
 msgstr "關閉分頁"
 
-#: verso/app.py:261
+#: verso/app.py:263
 msgid "View"
 msgstr "檢視"
 
-#: verso/app.py:261 verso/window.py:109 verso/palette.py:173
+#: verso/app.py:263 verso/window.py:113 verso/palette.py:176
 msgid "Command Palette"
 msgstr "指令面板"
 
-#: verso/app.py:261 verso/palette.py:94
+#: verso/app.py:263 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
 msgstr "在編輯與預覽之間切換"
 
-#: verso/app.py:261 verso/window.py:106
+#: verso/app.py:263 verso/window.py:110
 msgid "Show Outline"
 msgstr "顯示大綱"
 
-#: verso/app.py:261 verso/window.py:103
+#: verso/app.py:263 verso/window.py:107
 msgid "Focus Mode"
 msgstr "專注模式"
 
-#: verso/app.py:262 verso/palette.py:99
+#: verso/app.py:264 verso/palette.py:99
 msgid "Zoom In"
 msgstr "放大"
 
-#: verso/app.py:263 verso/palette.py:100
+#: verso/app.py:265 verso/palette.py:100
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: verso/app.py:263 verso/palette.py:101
+#: verso/app.py:265 verso/palette.py:101
 msgid "Reset Zoom"
 msgstr "重設縮放"
 
-#: verso/app.py:264 verso/palette.py:102
+#: verso/app.py:266 verso/palette.py:102
 msgid "Next Tab"
 msgstr "下一個分頁"
 
-#: verso/app.py:264 verso/palette.py:103
+#: verso/app.py:266 verso/palette.py:103
 msgid "Previous Tab"
 msgstr "上一個分頁"
 
-#: verso/app.py:265 verso/preferences.py:112
+#: verso/app.py:267 verso/preferences.py:112
 msgid "Editing"
 msgstr "編輯"
 
-#: verso/app.py:265 verso/document.py:260
+#: verso/app.py:267 verso/document.py:268
 msgid "Find"
 msgstr "尋找"
 
-#: verso/app.py:265
+#: verso/app.py:267
 msgid "Find and Replace"
 msgstr "尋找與取代"
 
-#: verso/app.py:265
+#: verso/app.py:267
 msgid "Go to Line"
 msgstr "前往行"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Format JSON"
 msgstr "格式化 JSON"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Undo"
 msgstr "復原"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Redo"
 msgstr "重做"
 
-#: verso/app.py:267 verso/document.py:1032
+#: verso/app.py:269 verso/document.py:1049
 msgid "Paste as Plain Text"
 msgstr "以純文字貼上"
 
-#: verso/app.py:267
+#: verso/app.py:269
 msgid "Show Completion"
 msgstr "顯示補全"
 
-#: verso/app.py:268 verso/preferences.py:151
+#: verso/app.py:270 verso/preferences.py:151
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:268 verso/palette.py:95
+#: verso/app.py:270 verso/palette.py:95
 msgid "Bold"
 msgstr "粗體"
 
-#: verso/app.py:268 verso/palette.py:96
+#: verso/app.py:270 verso/palette.py:96
 msgid "Italic"
 msgstr "斜體"
 
-#: verso/app.py:268 verso/palette.py:97
+#: verso/app.py:270 verso/palette.py:97
 msgid "Code"
 msgstr "程式碼"
 
-#: verso/app.py:269 verso/palette.py:98
+#: verso/app.py:271 verso/palette.py:98
 msgid "Insert Link"
 msgstr "插入連結"
 
-#: verso/app.py:269
+#: verso/app.py:271
 msgid "Format Table"
 msgstr "格式化表格"
 
-#: verso/app.py:270 verso/document.py:1033 verso/window.py:100
+#: verso/app.py:272 verso/document.py:1050 verso/window.py:104
 msgid "Copy as Rich Text"
 msgstr "複製為格式化文字"
 
-#: verso/app.py:270
+#: verso/app.py:272
 msgid "Expand Snippet"
 msgstr "展開片段"
 
-#: verso/document.py:177 verso/document.py:433
+#: verso/document.py:181 verso/document.py:442
 msgid "The file has changed on disk."
 msgstr "檔案已在磁碟上變更。"
 
-#: verso/document.py:177
+#: verso/document.py:181
 msgid "_Reload"
 msgstr "重新載入(_R)"
 
-#: verso/document.py:269
+#: verso/document.py:277
 msgid "Previous Match (Shift+Enter)"
 msgstr "上一個符合項目（Shift+Enter）"
 
-#: verso/document.py:271
+#: verso/document.py:279
 msgid "Next Match (Enter)"
 msgstr "下一個符合項目（Enter）"
 
-#: verso/document.py:277
+#: verso/document.py:285
 msgid "Replace (Ctrl+H)"
 msgstr "取代（Ctrl+H）"
 
-#: verso/document.py:278 verso/document.py:279
+#: verso/document.py:286 verso/document.py:287
 msgid "Match Case"
 msgstr "區分大小寫"
 
-#: verso/document.py:281
+#: verso/document.py:289
 msgid "Close Search (Esc)"
 msgstr "關閉搜尋（Esc）"
 
-#: verso/document.py:288
+#: verso/document.py:296
 msgid "Replace with"
 msgstr "取代為"
 
-#: verso/document.py:290
+#: verso/document.py:298
 msgid "Replace"
 msgstr "取代"
 
-#: verso/document.py:292
+#: verso/document.py:300
 msgid "Replace All"
 msgstr "全部取代"
 
-#: verso/document.py:311
+#: verso/document.py:319
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "新文件 {number}"
 
-#: verso/document.py:311 verso/window.py:355
+#: verso/document.py:319 verso/window.py:371
 msgid "New Document"
 msgstr "新文件"
 
-#: verso/document.py:317
+#: verso/document.py:325
 msgid "Draft"
 msgstr "草稿"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:387
+#: verso/document.py:395
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -544,122 +544,168 @@ msgstr "部分字元無法正確讀取。請嘗試以其他編碼重新開啟檔
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document.py:401
+#: verso/document.py:409
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "無法開啟檔案：{error}"
 
-#: verso/document.py:429
+#: verso/document.py:438
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "只能讀取檔案的一部分，因此無法編輯：{error}"
 
-#: verso/document.py:492
+#: verso/document.py:501
 msgid "Discard Changes and Reopen?"
 msgstr "捨棄變更並重新開啟？"
 
-#: verso/document.py:493
+#: verso/document.py:502
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
 "the file on disk."
 msgstr "以其他編碼重新開啟「{title}」會以磁碟上的檔案取代您未儲存的變更。"
 
-#: verso/document.py:495 verso/window.py:468
+#: verso/document.py:504 verso/window.py:484
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: verso/document.py:496
+#: verso/document.py:505
 msgid "_Discard and Reopen"
 msgstr "捨棄並重新開啟(_D)"
 
-#: verso/document.py:529
+#: verso/document.py:539
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "檔案仍在載入中。載入完成後請再次儲存。"
 
-#: verso/document.py:531
+#: verso/document.py:541
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "只能讀取檔案的一部分。儲存前請重新載入。"
 
-#: verso/document.py:552
+#: verso/document.py:562
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "無法儲存檔案：{error}"
 
-#: verso/document.py:932 verso/document.py:1180
+#: verso/document.py:949 verso/document.py:1197
 msgid "Save the document first to paste images."
 msgstr "請先儲存文件再貼上圖片。"
 
-#: verso/document.py:946
+#: verso/document.py:963
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr "檔案仍在載入中。載入完成後請再次貼上。"
 
-#: verso/document.py:978 verso/document.py:995 verso/document.py:1010
+#: verso/document.py:995 verso/document.py:1012 verso/document.py:1027
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "無法貼上圖片：{error}"
 
-#: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
+#: verso/document.py:1218 verso/document.py:1226 verso/document.py:1232
 #, python-brace-format
 msgid "Could not copy the image: {error}"
 msgstr "無法複製圖片：{error}"
 
-#: verso/document.py:1285
+#: verso/document.py:1302
 msgid "There is no table to format."
 msgstr "沒有可格式化的表格。"
 
-#: verso/document.py:1316
+#: verso/document.py:1333
 msgid "Formatting is available only for JSON files."
 msgstr "格式化僅適用於 JSON 檔案。"
 
-#: verso/document.py:1589
+#: verso/document.py:1615
 msgid "Page %N of %Q"
 msgstr "第 %N 頁，共 %Q 頁"
 
-#: verso/document.py:1886 verso/document.py:1989
+#: verso/document.py:1936 verso/document.py:2039
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "第 {position} 個，共 {total} 個"
 
-#: verso/document.py:1886 verso/document.py:1986
+#: verso/document.py:1936 verso/document.py:2036
 msgid "No matches"
 msgstr "沒有符合項目"
 
-#: verso/document.py:1901
+#: verso/document.py:1951
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "已取代 {count} 個符合項目"
 
-#: verso/document.py:2060
+#: verso/document.py:2110
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "無法保留未儲存變更的備份：{error}"
 
-#: verso/document.py:2279
+#: verso/document.py:2348
 #, python-brace-format
 msgid "The file already exists: {name}"
 msgstr "檔案已存在：{name}"
 
-#: verso/document.py:2340 verso/preferences.py:204
+#. those that apply at the cursor
+#: verso/document.py:2409 verso/palette.py:157
+msgid "Table"
+msgstr ""
+
+#: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "打字機式捲動"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Nothing"
 msgstr "無"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Sentence"
 msgstr "句子"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Paragraph"
 msgstr "段落"
 
-#: verso/document.py:2346 verso/preferences.py:205
+#: verso/document.py:2418 verso/preferences.py:205
 msgid "Highlight Current"
 msgstr "突顯目前部分"
+
+#: verso/document.py:2594 verso/document.py:2632
+#, fuzzy
+msgid "Insert Table"
+msgstr "格式化表格"
+
+#: verso/document.py:2615
+msgid "Insert Row Above"
+msgstr ""
+
+#: verso/document.py:2616
+msgid "Insert Row Below"
+msgstr ""
+
+#: verso/document.py:2617
+msgid "Delete Row"
+msgstr ""
+
+#: verso/document.py:2618
+msgid "Insert Column Left"
+msgstr ""
+
+#: verso/document.py:2619
+msgid "Insert Column Right"
+msgstr ""
+
+#: verso/document.py:2620
+msgid "Delete Column"
+msgstr ""
+
+#: verso/document.py:2621
+msgid "Align Column Left"
+msgstr ""
+
+#: verso/document.py:2622
+msgid "Align Column Center"
+msgstr ""
+
+#: verso/document.py:2623
+msgid "Align Column Right"
+msgstr ""
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -831,177 +877,177 @@ msgstr "註解與結尾逗號只允許在 .jsonc 檔案中使用。"
 msgid "Could not make the preview: {error}"
 msgstr "無法產生預覽：{error}"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Note"
 msgstr "備註"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Tip"
 msgstr "提示"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Important"
 msgstr "重要"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Warning"
 msgstr "警告"
 
-#: verso/md.py:146
+#: verso/md.py:147
 msgid "Caution"
 msgstr "注意"
 
-#: verso/md.py:364
+#: verso/md.py:408
 #, python-brace-format
 msgid "No file “{name}” found"
 msgstr "找不到檔案「{name}」"
 
-#: verso/window.py:35
+#: verso/window.py:39
 msgid "New Tab (Ctrl+T)"
 msgstr "新增分頁（Ctrl+T）"
 
-#: verso/window.py:57
+#: verso/window.py:61
 msgid "Search Recent Documents"
 msgstr "搜尋最近的文件"
 
-#: verso/window.py:61
+#: verso/window.py:65
 msgid "No Recent Documents"
 msgstr "沒有最近的文件"
 
-#: verso/window.py:67
+#: verso/window.py:71
 msgid "Browse Files…"
 msgstr "瀏覽檔案…"
 
-#: verso/window.py:77
+#: verso/window.py:81
 msgid "Open a File (Ctrl+O)"
 msgstr "開啟檔案（Ctrl+O）"
 
-#: verso/window.py:90
+#: verso/window.py:94
 msgid "Save As…"
 msgstr "另存新檔…"
 
-#: verso/window.py:91
+#: verso/window.py:95
 msgid "Print…"
 msgstr "列印…"
 
-#: verso/window.py:92
+#: verso/window.py:96
 msgid "Export as PDF…"
 msgstr "匯出為 PDF…"
 
-#: verso/window.py:93
+#: verso/window.py:97
 msgid "Export as HTML…"
 msgstr "匯出為 HTML…"
 
-#: verso/window.py:96
+#: verso/window.py:100
 msgid "Find…"
 msgstr "尋找…"
 
-#: verso/window.py:97
+#: verso/window.py:101
 msgid "Find and Replace…"
 msgstr "尋找與取代…"
 
-#: verso/window.py:98
+#: verso/window.py:102
 msgid "Go to Line…"
 msgstr "前往行…"
 
-#: verso/window.py:99
+#: verso/window.py:103
 msgid "Format"
 msgstr "格式化"
 
-#: verso/window.py:104 verso/preferences.py:117
+#: verso/window.py:108 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "拼字檢查"
 
-#: verso/window.py:105 verso/preferences.py:116
+#: verso/window.py:109 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "自動換行"
 
-#: verso/window.py:110 verso/preferences.py:26
+#: verso/window.py:114 verso/preferences.py:26
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: verso/window.py:111
+#: verso/window.py:115
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快捷鍵"
 
-#: verso/window.py:112
+#: verso/window.py:116
 msgid "About Verso"
 msgstr "關於 Verso"
 
 #. the command palette lists its items
-#: verso/window.py:115
+#: verso/window.py:119
 msgid "Main Menu"
 msgstr "主選單"
 
-#: verso/window.py:120 verso/preferences.py:48 verso/palette.py:152
+#: verso/window.py:124 verso/preferences.py:48 verso/palette.py:152
 msgid "Edit"
 msgstr "編輯"
 
-#: verso/window.py:120
+#: verso/window.py:124
 msgid "Edit and Preview Side by Side"
 msgstr "編輯與預覽並排"
 
-#: verso/window.py:120 verso/preferences.py:48 verso/preferences.py:138
+#: verso/window.py:124 verso/preferences.py:48 verso/preferences.py:138
 #: verso/palette.py:152
 msgid "Preview"
 msgstr "預覽"
 
-#: verso/window.py:121
+#: verso/window.py:125
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode}（按 Ctrl+E 切換）"
 
-#: verso/window.py:209
+#: verso/window.py:213
 msgid "Focus mode. Press F11 to leave it."
 msgstr "專注模式。按 F11 離開。"
 
-#: verso/window.py:275
+#: verso/window.py:291
 msgid "Open File"
 msgstr "開啟檔案"
 
-#: verso/window.py:277
+#: verso/window.py:293
 msgid "Text Files"
 msgstr "文字檔案"
 
-#: verso/window.py:282
+#: verso/window.py:298
 msgid "All Files"
 msgstr "所有檔案"
 
-#: verso/window.py:304
+#: verso/window.py:320
 msgid "Export as PDF"
 msgstr "匯出為 PDF"
 
-#: verso/window.py:318 verso/window.py:339
+#: verso/window.py:334 verso/window.py:355
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "已另存為 {name}"
 
-#: verso/window.py:318
+#: verso/window.py:334
 msgid "Could not export the PDF"
 msgstr "無法匯出 PDF"
 
-#: verso/window.py:327
+#: verso/window.py:343
 msgid "Export as HTML"
 msgstr "匯出為 HTML"
 
-#: verso/window.py:339
+#: verso/window.py:355
 msgid "Could not export the HTML file"
 msgstr "無法匯出 HTML 檔案"
 
-#: verso/window.py:465
+#: verso/window.py:481
 msgid "Save Changes?"
 msgstr "儲存變更？"
 
-#: verso/window.py:466
+#: verso/window.py:482
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr "若不儲存，對「{title}」所做的變更將會遺失。"
 
-#: verso/window.py:469
+#: verso/window.py:485
 msgid "_Discard"
 msgstr "捨棄(_D)"
 
-#: verso/window.py:470
+#: verso/window.py:486
 msgid "_Save"
 msgstr "儲存(_S)"
 
@@ -1138,7 +1184,7 @@ msgstr "重新開啟上次的文件"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:141 verso/statusbar.py:254
+#: verso/preferences.py:141 verso/statusbar.py:260
 msgid "Document"
 msgstr "文件"
 
@@ -1224,11 +1270,11 @@ msgid "{minutes} min"
 msgstr "{minutes} 分鐘"
 
 #. the goal spin button is being set from the document
-#: verso/statusbar.py:89 verso/statusbar.py:225
+#: verso/statusbar.py:89 verso/statusbar.py:231
 msgid "Document Statistics"
 msgstr "文件統計"
 
-#: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
+#: verso/statusbar.py:97 verso/statusbar.py:238 verso/statusbar.py:241
 msgid "Word Goal"
 msgstr "字數目標"
 
@@ -1248,112 +1294,128 @@ msgstr "編碼"
 msgid "Line Endings"
 msgstr "行尾字元"
 
-#: verso/statusbar.py:132 verso/statusbar.py:345 verso/statusbar.py:347
+#. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+#: verso/statusbar.py:117 verso/statusbar.py:396
+#, fuzzy
+msgid "Spell Check Language"
+msgstr "搜尋語言"
+
+#: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
 msgstr "純文字"
 
-#: verso/statusbar.py:135
+#: verso/statusbar.py:140
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "空格：{width}"
 
-#: verso/statusbar.py:137
+#: verso/statusbar.py:142
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "定位寬度：{width}"
 
-#: verso/statusbar.py:154
+#: verso/statusbar.py:160
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "第 {line} 行，第 {column} 欄"
 
-#: verso/statusbar.py:193
+#: verso/statusbar.py:199
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "已選取 {count} 個字詞"
 
-#: verso/statusbar.py:194
+#: verso/statusbar.py:200
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} 個字元"
 
-#: verso/statusbar.py:199
+#: verso/statusbar.py:205
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} 個字詞"
 
-#: verso/statusbar.py:231
+#: verso/statusbar.py:237
 msgid "0 means no goal"
 msgstr "0 表示沒有目標"
 
-#: verso/statusbar.py:254
+#: verso/statusbar.py:260
 msgid "Selection"
 msgstr "選取範圍"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Words"
 msgstr "字詞數"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Characters"
 msgstr "字元數"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Characters without spaces"
 msgstr "字元數（不含空格）"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Lines"
 msgstr "行數"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Paragraphs"
 msgstr "段落數"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Sentences"
 msgstr "句數"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Reading time"
 msgstr "閱讀時間"
 
-#: verso/statusbar.py:293
+#: verso/statusbar.py:299
 msgid "Line or line:column"
 msgstr "行或行:欄"
 
-#: verso/statusbar.py:297
+#: verso/statusbar.py:303
 msgid "Go"
 msgstr "前往"
 
-#: verso/statusbar.py:338
+#: verso/statusbar.py:344
 msgid "Search Languages"
 msgstr "搜尋語言"
 
-#: verso/statusbar.py:378
+#: verso/statusbar.py:394
+#, fuzzy
+msgid "Search Dictionaries"
+msgstr "搜尋語言"
+
+#: verso/statusbar.py:400
+#, fuzzy
+msgid "Automatic"
+msgstr "自動縮排"
+
+#: verso/statusbar.py:452
 msgid "Spaces"
 msgstr "空格"
 
-#: verso/statusbar.py:379
+#: verso/statusbar.py:453
 msgid "Tabs"
 msgstr "定位字元"
 
-#: verso/statusbar.py:382
+#: verso/statusbar.py:456
 msgid "Width"
 msgstr "寬度"
 
-#: verso/statusbar.py:423
+#: verso/statusbar.py:497
 msgid "Save With Encoding"
 msgstr "以指定編碼儲存"
 
-#: verso/statusbar.py:423
+#: verso/statusbar.py:497
 msgid "Reopen With Encoding"
 msgstr "以指定編碼重新開啟"
 
-#: verso/statusbar.py:453
+#: verso/statusbar.py:527
 #, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
@@ -1372,14 +1434,14 @@ msgstr "結束"
 msgid "View: {mode}"
 msgstr "檢視：{mode}"
 
-#: verso/palette.py:172
+#: verso/palette.py:175
 msgid "Search Commands and Recent Files"
 msgstr "搜尋指令與最近的檔案"
 
-#: verso/palette.py:183
+#: verso/palette.py:186
 msgid "No Matching Commands"
 msgstr "沒有符合的指令"
 
-#: verso/palette.py:239
+#: verso/palette.py:243
 msgid "On"
 msgstr "已開啟"

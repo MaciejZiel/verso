@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:58+0100\n"
+"POT-Creation-Date: 2026-11-08 23:15+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -35,8 +35,8 @@ msgstr "Muokkaa ja esikatsele Markdown-, JSON- ja muita tekstitiedostoja"
 msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "teksti;muokkain;editori;markdown;json;esikatselu;csv;yaml;muistiinpanot;"
 
-#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:258
-#: verso/window.py:88
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:260
+#: verso/window.py:92
 msgid "New Window"
 msgstr "Uusi ikkuna"
 
@@ -359,208 +359,208 @@ msgstr ""
 msgid "Open a new window"
 msgstr "Avaa uusi ikkuna"
 
-#: verso/app.py:240
+#: verso/app.py:242
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "Lähennys: {percent} %"
 
-#: verso/app.py:250
+#: verso/app.py:252
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr ""
 "Tekstimuokkain reaaliaikaisella esikatselulla Markdownille, JSONille ja "
 "muille"
 
-#: verso/app.py:258
+#: verso/app.py:260
 msgid "Files"
 msgstr "Tiedostot"
 
-#: verso/app.py:258 verso/window.py:80 verso/palette.py:91
+#: verso/app.py:260 verso/window.py:84 verso/palette.py:91
 msgid "Open"
 msgstr "Avaa"
 
-#: verso/app.py:258 verso/palette.py:92
+#: verso/app.py:260 verso/palette.py:92
 msgid "New Tab"
 msgstr "Uusi välilehti"
 
-#: verso/app.py:259 verso/window.py:89
+#: verso/app.py:261 verso/window.py:93
 msgid "Save"
 msgstr "Tallenna"
 
-#: verso/app.py:259 verso/window.py:354
+#: verso/app.py:261 verso/window.py:370
 msgid "Save As"
 msgstr "Tallenna nimellä"
 
-#: verso/app.py:259
+#: verso/app.py:261
 msgid "Print"
 msgstr "Tulosta"
 
-#: verso/app.py:260 verso/palette.py:93
+#: verso/app.py:262 verso/palette.py:93
 msgid "Close Tab"
 msgstr "Sulje välilehti"
 
-#: verso/app.py:261
+#: verso/app.py:263
 msgid "View"
 msgstr "Näytä"
 
-#: verso/app.py:261 verso/window.py:109 verso/palette.py:173
+#: verso/app.py:263 verso/window.py:113 verso/palette.py:176
 msgid "Command Palette"
 msgstr "Komentopaletti"
 
-#: verso/app.py:261 verso/palette.py:94
+#: verso/app.py:263 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
 msgstr "Vaihda muokkauksen ja esikatselun välillä"
 
-#: verso/app.py:261 verso/window.py:106
+#: verso/app.py:263 verso/window.py:110
 msgid "Show Outline"
 msgstr "Näytä jäsennys"
 
-#: verso/app.py:261 verso/window.py:103
+#: verso/app.py:263 verso/window.py:107
 msgid "Focus Mode"
 msgstr "Keskittymistila"
 
-#: verso/app.py:262 verso/palette.py:99
+#: verso/app.py:264 verso/palette.py:99
 msgid "Zoom In"
 msgstr "Lähennä"
 
-#: verso/app.py:263 verso/palette.py:100
+#: verso/app.py:265 verso/palette.py:100
 msgid "Zoom Out"
 msgstr "Loitonna"
 
-#: verso/app.py:263 verso/palette.py:101
+#: verso/app.py:265 verso/palette.py:101
 msgid "Reset Zoom"
 msgstr "Palauta lähennys"
 
-#: verso/app.py:264 verso/palette.py:102
+#: verso/app.py:266 verso/palette.py:102
 msgid "Next Tab"
 msgstr "Seuraava välilehti"
 
-#: verso/app.py:264 verso/palette.py:103
+#: verso/app.py:266 verso/palette.py:103
 msgid "Previous Tab"
 msgstr "Edellinen välilehti"
 
-#: verso/app.py:265 verso/preferences.py:112
+#: verso/app.py:267 verso/preferences.py:112
 msgid "Editing"
 msgstr "Muokkaus"
 
-#: verso/app.py:265 verso/document.py:260
+#: verso/app.py:267 verso/document.py:268
 msgid "Find"
 msgstr "Etsi"
 
-#: verso/app.py:265
+#: verso/app.py:267
 msgid "Find and Replace"
 msgstr "Etsi ja korvaa"
 
-#: verso/app.py:265
+#: verso/app.py:267
 msgid "Go to Line"
 msgstr "Siirry riville"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Format JSON"
 msgstr "Muotoile JSON"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Undo"
 msgstr "Kumoa"
 
-#: verso/app.py:266
+#: verso/app.py:268
 msgid "Redo"
 msgstr "Tee uudelleen"
 
-#: verso/app.py:267 verso/document.py:1032
+#: verso/app.py:269 verso/document.py:1049
 msgid "Paste as Plain Text"
 msgstr "Liitä pelkkänä tekstinä"
 
-#: verso/app.py:267
+#: verso/app.py:269
 msgid "Show Completion"
 msgstr "Näytä täydennykset"
 
-#: verso/app.py:268 verso/preferences.py:151
+#: verso/app.py:270 verso/preferences.py:151
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:268 verso/palette.py:95
+#: verso/app.py:270 verso/palette.py:95
 msgid "Bold"
 msgstr "Lihavointi"
 
-#: verso/app.py:268 verso/palette.py:96
+#: verso/app.py:270 verso/palette.py:96
 msgid "Italic"
 msgstr "Kursiivi"
 
-#: verso/app.py:268 verso/palette.py:97
+#: verso/app.py:270 verso/palette.py:97
 msgid "Code"
 msgstr "Koodi"
 
-#: verso/app.py:269 verso/palette.py:98
+#: verso/app.py:271 verso/palette.py:98
 msgid "Insert Link"
 msgstr "Lisää linkki"
 
-#: verso/app.py:269
+#: verso/app.py:271
 msgid "Format Table"
 msgstr "Muotoile taulukko"
 
-#: verso/app.py:270 verso/document.py:1033 verso/window.py:100
+#: verso/app.py:272 verso/document.py:1050 verso/window.py:104
 msgid "Copy as Rich Text"
 msgstr "Kopioi muotoiltuna tekstinä"
 
-#: verso/app.py:270
+#: verso/app.py:272
 msgid "Expand Snippet"
 msgstr "Laajenna koodinpätkä"
 
-#: verso/document.py:177 verso/document.py:433
+#: verso/document.py:181 verso/document.py:442
 msgid "The file has changed on disk."
 msgstr "Tiedosto on muuttunut levyllä."
 
-#: verso/document.py:177
+#: verso/document.py:181
 msgid "_Reload"
 msgstr "_Lataa uudelleen"
 
-#: verso/document.py:269
+#: verso/document.py:277
 msgid "Previous Match (Shift+Enter)"
 msgstr "Edellinen osuma (Shift+Enter)"
 
-#: verso/document.py:271
+#: verso/document.py:279
 msgid "Next Match (Enter)"
 msgstr "Seuraava osuma (Enter)"
 
-#: verso/document.py:277
+#: verso/document.py:285
 msgid "Replace (Ctrl+H)"
 msgstr "Korvaa (Ctrl+H)"
 
-#: verso/document.py:278 verso/document.py:279
+#: verso/document.py:286 verso/document.py:287
 msgid "Match Case"
 msgstr "Huomioi kirjainkoko"
 
-#: verso/document.py:281
+#: verso/document.py:289
 msgid "Close Search (Esc)"
 msgstr "Sulje haku (Esc)"
 
-#: verso/document.py:288
+#: verso/document.py:296
 msgid "Replace with"
 msgstr "Korvaa tällä"
 
-#: verso/document.py:290
+#: verso/document.py:298
 msgid "Replace"
 msgstr "Korvaa"
 
-#: verso/document.py:292
+#: verso/document.py:300
 msgid "Replace All"
 msgstr "Korvaa kaikki"
 
-#: verso/document.py:311
+#: verso/document.py:319
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Uusi asiakirja {number}"
 
-#: verso/document.py:311 verso/window.py:355
+#: verso/document.py:319 verso/window.py:371
 msgid "New Document"
 msgstr "Uusi asiakirja"
 
-#: verso/document.py:317
+#: verso/document.py:325
 msgid "Draft"
 msgstr "Luonnos"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:387
+#: verso/document.py:395
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -570,21 +570,21 @@ msgstr ""
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document.py:401
+#: verso/document.py:409
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Tiedoston avaaminen epäonnistui: {error}"
 
-#: verso/document.py:429
+#: verso/document.py:438
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "Tiedostosta voitiin lukea vain osa, joten sitä ei voi muokata: {error}"
 
-#: verso/document.py:492
+#: verso/document.py:501
 msgid "Discard Changes and Reopen?"
 msgstr "Hylätäänkö muutokset ja avataan uudelleen?"
 
-#: verso/document.py:493
+#: verso/document.py:502
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -593,106 +593,152 @@ msgstr ""
 "Jos ”{title}” avataan uudelleen toisella merkistökoodauksella, "
 "tallentamattomat muutokset korvataan levyllä olevalla tiedostolla."
 
-#: verso/document.py:495 verso/window.py:468
+#: verso/document.py:504 verso/window.py:484
 msgid "_Cancel"
 msgstr "_Peru"
 
-#: verso/document.py:496
+#: verso/document.py:505
 msgid "_Discard and Reopen"
 msgstr "_Hylkää ja avaa uudelleen"
 
-#: verso/document.py:529
+#: verso/document.py:539
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Tiedostoa ladataan vielä. Yritä tallentaa uudelleen, kun se on latautunut."
 
-#: verso/document.py:531
+#: verso/document.py:541
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "Tiedostosta voitiin lukea vain osa. Lataa se uudelleen ennen tallentamista."
 
-#: verso/document.py:552
+#: verso/document.py:562
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Tiedoston tallentaminen epäonnistui: {error}"
 
-#: verso/document.py:932 verso/document.py:1180
+#: verso/document.py:949 verso/document.py:1197
 msgid "Save the document first to paste images."
 msgstr "Tallenna asiakirja ensin, jotta voit liittää kuvia."
 
-#: verso/document.py:946
+#: verso/document.py:963
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr ""
 "Tiedostoa ladataan vielä. Yritä liittää uudelleen, kun se on latautunut."
 
-#: verso/document.py:978 verso/document.py:995 verso/document.py:1010
+#: verso/document.py:995 verso/document.py:1012 verso/document.py:1027
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "Kuvan liittäminen epäonnistui: {error}"
 
-#: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
+#: verso/document.py:1218 verso/document.py:1226 verso/document.py:1232
 #, python-brace-format
 msgid "Could not copy the image: {error}"
 msgstr "Kuvan kopioiminen epäonnistui: {error}"
 
-#: verso/document.py:1285
+#: verso/document.py:1302
 msgid "There is no table to format."
 msgstr "Muotoiltavaa taulukkoa ei ole."
 
-#: verso/document.py:1316
+#: verso/document.py:1333
 msgid "Formatting is available only for JSON files."
 msgstr "Muotoilu on käytettävissä vain JSON-tiedostoille."
 
-#: verso/document.py:1589
+#: verso/document.py:1615
 msgid "Page %N of %Q"
 msgstr "Sivu %N/%Q"
 
-#: verso/document.py:1886 verso/document.py:1989
+#: verso/document.py:1936 verso/document.py:2039
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position}/{total}"
 
-#: verso/document.py:1886 verso/document.py:1986
+#: verso/document.py:1936 verso/document.py:2036
 msgid "No matches"
 msgstr "Ei osumia"
 
-#: verso/document.py:1901
+#: verso/document.py:1951
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "Korvattiin {count} osuma"
 msgstr[1] "Korvattiin {count} osumaa"
 
-#: verso/document.py:2060
+#: verso/document.py:2110
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
 "Tallentamattomien muutosten varmuuskopion säilyttäminen epäonnistui: {error}"
 
-#: verso/document.py:2279
+#: verso/document.py:2348
 #, python-brace-format
 msgid "The file already exists: {name}"
 msgstr "Tiedosto on jo olemassa: {name}"
 
-#: verso/document.py:2340 verso/preferences.py:204
+#. those that apply at the cursor
+#: verso/document.py:2409 verso/palette.py:157
+msgid "Table"
+msgstr ""
+
+#: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Kirjoituskonevieritys"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Nothing"
 msgstr "Ei mitään"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Sentence"
 msgstr "Virke"
 
-#: verso/document.py:2342 verso/preferences.py:206
+#: verso/document.py:2414 verso/preferences.py:206
 msgid "Paragraph"
 msgstr "Kappale"
 
-#: verso/document.py:2346 verso/preferences.py:205
+#: verso/document.py:2418 verso/preferences.py:205
 msgid "Highlight Current"
 msgstr "Korosta nykyinen osa"
+
+#: verso/document.py:2594 verso/document.py:2632
+#, fuzzy
+msgid "Insert Table"
+msgstr "Muotoile taulukko"
+
+#: verso/document.py:2615
+msgid "Insert Row Above"
+msgstr ""
+
+#: verso/document.py:2616
+msgid "Insert Row Below"
+msgstr ""
+
+#: verso/document.py:2617
+msgid "Delete Row"
+msgstr ""
+
+#: verso/document.py:2618
+msgid "Insert Column Left"
+msgstr ""
+
+#: verso/document.py:2619
+msgid "Insert Column Right"
+msgstr ""
+
+#: verso/document.py:2620
+msgid "Delete Column"
+msgstr ""
+
+#: verso/document.py:2621
+msgid "Align Column Left"
+msgstr ""
+
+#: verso/document.py:2622
+msgid "Align Column Center"
+msgstr ""
+
+#: verso/document.py:2623
+msgid "Align Column Right"
+msgstr ""
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -870,179 +916,179 @@ msgstr "Kommentit ja loppupilkut ovat sallittuja vain .jsonc-tiedostoissa."
 msgid "Could not make the preview: {error}"
 msgstr "Esikatselun luominen epäonnistui: {error}"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Note"
 msgstr "Huomautus"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Tip"
 msgstr "Vinkki"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Important"
 msgstr "Tärkeää"
 
-#: verso/md.py:145
+#: verso/md.py:146
 msgid "Warning"
 msgstr "Varoitus"
 
-#: verso/md.py:146
+#: verso/md.py:147
 msgid "Caution"
 msgstr "Varo"
 
-#: verso/md.py:364
+#: verso/md.py:408
 #, python-brace-format
 msgid "No file “{name}” found"
 msgstr "Tiedostoa ”{name}” ei löytynyt"
 
-#: verso/window.py:35
+#: verso/window.py:39
 msgid "New Tab (Ctrl+T)"
 msgstr "Uusi välilehti (Ctrl+T)"
 
-#: verso/window.py:57
+#: verso/window.py:61
 msgid "Search Recent Documents"
 msgstr "Etsi viimeisimmistä asiakirjoista"
 
-#: verso/window.py:61
+#: verso/window.py:65
 msgid "No Recent Documents"
 msgstr "Ei viimeisimpiä asiakirjoja"
 
-#: verso/window.py:67
+#: verso/window.py:71
 msgid "Browse Files…"
 msgstr "Selaa tiedostoja…"
 
-#: verso/window.py:77
+#: verso/window.py:81
 msgid "Open a File (Ctrl+O)"
 msgstr "Avaa tiedosto (Ctrl+O)"
 
-#: verso/window.py:90
+#: verso/window.py:94
 msgid "Save As…"
 msgstr "Tallenna nimellä…"
 
-#: verso/window.py:91
+#: verso/window.py:95
 msgid "Print…"
 msgstr "Tulosta…"
 
-#: verso/window.py:92
+#: verso/window.py:96
 msgid "Export as PDF…"
 msgstr "Vie PDF-muotoon…"
 
-#: verso/window.py:93
+#: verso/window.py:97
 msgid "Export as HTML…"
 msgstr "Vie HTML-muotoon…"
 
-#: verso/window.py:96
+#: verso/window.py:100
 msgid "Find…"
 msgstr "Etsi…"
 
-#: verso/window.py:97
+#: verso/window.py:101
 msgid "Find and Replace…"
 msgstr "Etsi ja korvaa…"
 
-#: verso/window.py:98
+#: verso/window.py:102
 msgid "Go to Line…"
 msgstr "Siirry riville…"
 
-#: verso/window.py:99
+#: verso/window.py:103
 msgid "Format"
 msgstr "Muotoile"
 
-#: verso/window.py:104 verso/preferences.py:117
+#: verso/window.py:108 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "Tarkista oikeinkirjoitus"
 
-#: verso/window.py:105 verso/preferences.py:116
+#: verso/window.py:109 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "Rivitä rivit"
 
-#: verso/window.py:110 verso/preferences.py:26
+#: verso/window.py:114 verso/preferences.py:26
 msgid "Preferences"
 msgstr "Asetukset"
 
-#: verso/window.py:111
+#: verso/window.py:115
 msgid "Keyboard Shortcuts"
 msgstr "Pikanäppäimet"
 
-#: verso/window.py:112
+#: verso/window.py:116
 msgid "About Verso"
 msgstr "Tietoja – Verso"
 
 #. the command palette lists its items
-#: verso/window.py:115
+#: verso/window.py:119
 msgid "Main Menu"
 msgstr "Päävalikko"
 
-#: verso/window.py:120 verso/preferences.py:48 verso/palette.py:152
+#: verso/window.py:124 verso/preferences.py:48 verso/palette.py:152
 msgid "Edit"
 msgstr "Muokkaa"
 
-#: verso/window.py:120
+#: verso/window.py:124
 msgid "Edit and Preview Side by Side"
 msgstr "Muokkaus ja esikatselu rinnakkain"
 
-#: verso/window.py:120 verso/preferences.py:48 verso/preferences.py:138
+#: verso/window.py:124 verso/preferences.py:48 verso/preferences.py:138
 #: verso/palette.py:152
 msgid "Preview"
 msgstr "Esikatselu"
 
-#: verso/window.py:121
+#: verso/window.py:125
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (vaihda Ctrl+E:llä)"
 
-#: verso/window.py:209
+#: verso/window.py:213
 msgid "Focus mode. Press F11 to leave it."
 msgstr "Keskittymistila. Poistu painamalla F11."
 
-#: verso/window.py:275
+#: verso/window.py:291
 msgid "Open File"
 msgstr "Avaa tiedosto"
 
-#: verso/window.py:277
+#: verso/window.py:293
 msgid "Text Files"
 msgstr "Tekstitiedostot"
 
-#: verso/window.py:282
+#: verso/window.py:298
 msgid "All Files"
 msgstr "Kaikki tiedostot"
 
-#: verso/window.py:304
+#: verso/window.py:320
 msgid "Export as PDF"
 msgstr "Vie PDF-muotoon"
 
-#: verso/window.py:318 verso/window.py:339
+#: verso/window.py:334 verso/window.py:355
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "Tallennettu nimellä {name}"
 
-#: verso/window.py:318
+#: verso/window.py:334
 msgid "Could not export the PDF"
 msgstr "PDF:n vieminen epäonnistui"
 
-#: verso/window.py:327
+#: verso/window.py:343
 msgid "Export as HTML"
 msgstr "Vie HTML-muotoon"
 
-#: verso/window.py:339
+#: verso/window.py:355
 msgid "Could not export the HTML file"
 msgstr "HTML-tiedoston vieminen epäonnistui"
 
-#: verso/window.py:465
+#: verso/window.py:481
 msgid "Save Changes?"
 msgstr "Tallennetaanko muutokset?"
 
-#: verso/window.py:466
+#: verso/window.py:482
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr ""
 "Tallentamattomat muutokset kohteessa ”{title}” menetetään, jos et tallenna "
 "niitä."
 
-#: verso/window.py:469
+#: verso/window.py:485
 msgid "_Discard"
 msgstr "_Hylkää"
 
-#: verso/window.py:470
+#: verso/window.py:486
 msgid "_Save"
 msgstr "_Tallenna"
 
@@ -1181,7 +1227,7 @@ msgstr "Avaa edellisen kerran asiakirjat uudelleen"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:141 verso/statusbar.py:254
+#: verso/preferences.py:141 verso/statusbar.py:260
 msgid "Document"
 msgstr "Asiakirja"
 
@@ -1267,11 +1313,11 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 #. the goal spin button is being set from the document
-#: verso/statusbar.py:89 verso/statusbar.py:225
+#: verso/statusbar.py:89 verso/statusbar.py:231
 msgid "Document Statistics"
 msgstr "Asiakirjan tilastot"
 
-#: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
+#: verso/statusbar.py:97 verso/statusbar.py:238 verso/statusbar.py:241
 msgid "Word Goal"
 msgstr "Sanatavoite"
 
@@ -1291,115 +1337,131 @@ msgstr "Merkistökoodaus"
 msgid "Line Endings"
 msgstr "Rivinvaihdot"
 
-#: verso/statusbar.py:132 verso/statusbar.py:345 verso/statusbar.py:347
+#. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+#: verso/statusbar.py:117 verso/statusbar.py:396
+#, fuzzy
+msgid "Spell Check Language"
+msgstr "Etsi kieliä"
+
+#: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
 msgstr "Pelkkä teksti"
 
-#: verso/statusbar.py:135
+#: verso/statusbar.py:140
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "Välilyönnit: {width}"
 
-#: verso/statusbar.py:137
+#: verso/statusbar.py:142
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "Sarkaimen leveys: {width}"
 
-#: verso/statusbar.py:154
+#: verso/statusbar.py:160
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Rivi {line}, sarake {column}"
 
-#: verso/statusbar.py:193
+#: verso/statusbar.py:199
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "{count} sana valittu"
 msgstr[1] "{count} sanaa valittu"
 
-#: verso/statusbar.py:194
+#: verso/statusbar.py:200
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} merkki"
 msgstr[1] "{count} merkkiä"
 
-#: verso/statusbar.py:199
+#: verso/statusbar.py:205
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} sana"
 msgstr[1] "{count} sanaa"
 
-#: verso/statusbar.py:231
+#: verso/statusbar.py:237
 msgid "0 means no goal"
 msgstr "0 tarkoittaa, ettei tavoitetta ole"
 
-#: verso/statusbar.py:254
+#: verso/statusbar.py:260
 msgid "Selection"
 msgstr "Valinta"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Words"
 msgstr "Sanat"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Characters"
 msgstr "Merkit"
 
-#: verso/statusbar.py:272
+#: verso/statusbar.py:278
 msgid "Characters without spaces"
 msgstr "Merkit ilman välilyöntejä"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Lines"
 msgstr "Rivit"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Paragraphs"
 msgstr "Kappaleet"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Sentences"
 msgstr "Virkkeet"
 
-#: verso/statusbar.py:273
+#: verso/statusbar.py:279
 msgid "Reading time"
 msgstr "Lukuaika"
 
-#: verso/statusbar.py:293
+#: verso/statusbar.py:299
 msgid "Line or line:column"
 msgstr "Rivi tai rivi:sarake"
 
-#: verso/statusbar.py:297
+#: verso/statusbar.py:303
 msgid "Go"
 msgstr "Siirry"
 
-#: verso/statusbar.py:338
+#: verso/statusbar.py:344
 msgid "Search Languages"
 msgstr "Etsi kieliä"
 
-#: verso/statusbar.py:378
+#: verso/statusbar.py:394
+#, fuzzy
+msgid "Search Dictionaries"
+msgstr "Etsi kieliä"
+
+#: verso/statusbar.py:400
+#, fuzzy
+msgid "Automatic"
+msgstr "Automaattinen sisennys"
+
+#: verso/statusbar.py:452
 msgid "Spaces"
 msgstr "Välilyönnit"
 
-#: verso/statusbar.py:379
+#: verso/statusbar.py:453
 msgid "Tabs"
 msgstr "Sarkaimet"
 
-#: verso/statusbar.py:382
+#: verso/statusbar.py:456
 msgid "Width"
 msgstr "Leveys"
 
-#: verso/statusbar.py:423
+#: verso/statusbar.py:497
 msgid "Save With Encoding"
 msgstr "Tallenna merkistökoodauksella"
 
-#: verso/statusbar.py:423
+#: verso/statusbar.py:497
 msgid "Reopen With Encoding"
 msgstr "Avaa uudelleen merkistökoodauksella"
 
-#: verso/statusbar.py:453
+#: verso/statusbar.py:527
 #, python-brace-format
 msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
@@ -1419,14 +1481,14 @@ msgstr "Lopeta"
 msgid "View: {mode}"
 msgstr "Näkymä: {mode}"
 
-#: verso/palette.py:172
+#: verso/palette.py:175
 msgid "Search Commands and Recent Files"
 msgstr "Etsi komentoja ja viimeisimpiä tiedostoja"
 
-#: verso/palette.py:183
+#: verso/palette.py:186
 msgid "No Matching Commands"
 msgstr "Ei vastaavia komentoja"
 
-#: verso/palette.py:239
+#: verso/palette.py:243
 msgid "On"
 msgstr "Käytössä"
