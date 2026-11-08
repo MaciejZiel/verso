@@ -1787,6 +1787,8 @@ class Document(Gtk.Box):
         return True
 
     def _focus_main(self):
+        if getattr(self.get_root(), "current", self) is not self:
+            return  # a document loading in the other pane of a split view must not take the focus
         (self.webview if self.mode == "preview" and self.webview is not None else self.view).grab_focus()
 
     def go_to_heading(self, line):
@@ -2359,9 +2361,9 @@ class Document(Gtk.Box):
             return False
 
         def close(ok=True):
-            page = window.tab_view.get_page(self)
-            if ok and page is not None:
-                window.tab_view.close_page(page)
+            view = window.view_of(self)
+            if ok and view is not None:
+                view.close_page(view.get_page(self))
 
         if name.endswith("!"):
             self.buffer.set_modified(False)  # ":q!" drops the changes instead of asking about them

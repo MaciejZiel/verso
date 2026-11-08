@@ -41,7 +41,7 @@ class Window(Adw.ApplicationWindow):
         self.mode_group = self._build_mode_group()
         header.pack_end(self.mode_group)
 
-        self.toasts = Adw.ToastOverlay(child=self.tab_view)
+        self.toasts = Adw.ToastOverlay(child=self._build_panes())
         self.toolbar = Adw.ToolbarView(content=self.toasts)
         self.toolbar.add_top_bar(header)
         self.toolbar.add_top_bar(self.tab_bar)
@@ -105,6 +105,7 @@ class Window(Adw.ApplicationWindow):
         menu.append_section(None, section)
         section = Gio.Menu()
         section.append(_("Focus Mode"), "win.focus-mode")
+        section.append(_("Split View"), "win.split-view")
         section.append(_("Check Spelling"), "win.spellcheck")
         section.append(_("Wrap Lines"), "win.wrap")
         section.append(_("Show Outline"), "win.outline")
@@ -160,13 +161,14 @@ class Window(Adw.ApplicationWindow):
         add("zoom-in", lambda: self.get_application().change_zoom(+1))
         add("zoom-out", lambda: self.get_application().change_zoom(-1))
         add("zoom-reset", lambda: self.get_application().change_zoom(0))
-        add("next-tab", lambda: self.tab_view.select_next_page() or self._wrap_tabs(True))
-        add("prev-tab", lambda: self.tab_view.select_previous_page() or self._wrap_tabs(False))
+        add("next-tab", lambda: self.active_view.select_next_page() or self._wrap_tabs(True))
+        add("prev-tab", lambda: self.active_view.select_previous_page() or self._wrap_tabs(False))
         self.spell_action = add("spellcheck", self._on_spellcheck, state=settings.get().get_boolean("spellcheck"))
         self.wrap_action = add("wrap", self._on_wrap, state=settings.get().get_boolean("wrap-lines"))
         self.outline_action = add("outline", self._on_outline, state=settings.get().get_boolean("show-outline"))
         self.focus_action = add("focus-mode", self._on_focus_mode, state=False)
         self.connect("notify::fullscreened", self._on_fullscreened)
+        self._install_split_actions()
         self._install_palette()
         # Keep the menu checkmarks in sync when the Preferences dialog changes the same settings.
         self._settings_handlers = [
@@ -176,9 +178,9 @@ class Window(Adw.ApplicationWindow):
         ]
 
     def _wrap_tabs(self, forward):
-        n = self.tab_view.get_n_pages()
+        n = self.active_view.get_n_pages()
         if n > 1:
-            self.tab_view.set_selected_page(self.tab_view.get_nth_page(0 if forward else n - 1))
+            self.active_view.set_selected_page(self.active_view.get_nth_page(0 if forward else n - 1))
 
     def _on_spellcheck(self, action, value):
         # Global setting: every document applies it (JSON stays without spell checking).
@@ -206,6 +208,7 @@ class Window(Adw.ApplicationWindow):
         active = value.get_boolean()
         action.set_state(value)
         self.toolbar.set_reveal_top_bars(not active)
+        self._sync_pane_bars()
         for doc in self.documents:
             doc.set_focus_mode(active)
         if active:
@@ -230,16 +233,16 @@ class Window(Adw.ApplicationWindow):
 
     @property
     def current(self):
-        page = self.tab_view.get_selected_page()
+        page = self.active_view.get_selected_page()
         return page.get_child() if page else None
 
     @property
     def documents(self):
-        return [self.tab_view.get_nth_page(i).get_child() for i in range(self.tab_view.get_n_pages())]
+        return [view.get_nth_page(i).get_child() for view in (self.tab_view, self.split_view) for i in range(view.get_n_pages())]
 
     def _add_document(self, doc):
-        page = self.tab_view.append(doc)  # _on_page_attached connects it to this window
-        self.tab_view.set_selected_page(page)
+        page = self.active_view.append(doc)  # _on_page_attached connects it to this window
+        self.active_view.set_selected_page(page)
         self._on_doc_state(doc)
         return doc
 
@@ -272,11 +275,9 @@ class Window(Adw.ApplicationWindow):
         return doc
 
     def open_file(self, file):
-        for i in range(self.tab_view.get_n_pages()):
-            page = self.tab_view.get_nth_page(i)
-            doc = page.get_child()
+        for doc in self.documents:
             if doc.file is not None and doc.file.equal(file):
-                self.tab_view.set_selected_page(page)
+                self.select_document(doc)
                 return doc
         current = self.current
         if current is not None and current.is_blank:
@@ -386,9 +387,9 @@ class Window(Adw.ApplicationWindow):
     # ---------- zamykanie ----------
 
     def _close_current_tab(self):
-        page = self.tab_view.get_selected_page()
+        page = self.active_view.get_selected_page()
         if page:
-            self.tab_view.close_page(page)
+            self.active_view.close_page(page)
 
     def _on_close_page(self, view, page):
         doc = page.get_child()
@@ -397,7 +398,9 @@ class Window(Adw.ApplicationWindow):
             if ok:
                 doc.discard_draft()  # closing the tab on purpose: its unsaved text is gone
                 doc.shutdown()
+            self._quiet_select = True  # the neighbour tab it selects does not take the focus from the other pane
             view.close_page_finish(page, ok)
+            self._quiet_select = False
             if ok and self.get_application() is not None:
                 self.get_application().schedule_session_save()
 
@@ -408,6 +411,11 @@ class Window(Adw.ApplicationWindow):
         return True
 
     def _on_pages_changed(self, *_):
+        if self.split_active:
+            self._schedule_pane_check()  # a tab dragged between the panes is in neither for a moment
+            return
+        if self._moving:
+            return
         if self.tab_view.get_n_pages() == 0 and not self._closing:
             self.close()
 
@@ -431,7 +439,7 @@ class Window(Adw.ApplicationWindow):
                 return
             if pending:
                 doc = pending.pop(0)
-                self.tab_view.set_selected_page(self.tab_view.get_page(doc))
+                self.select_document(doc)
                 self._confirm_save(doc, lambda ok, doc=doc: (ok and doc.discard_draft(), step(ok)))
             else:
                 self._finish_close()
@@ -500,14 +508,20 @@ class Window(Adw.ApplicationWindow):
 
     # ---------- stan ----------
 
-    def _on_page_selected(self, *_):
+    def _on_page_selected(self, view, *_):
+        if view is not self.active_view:
+            # A tab chosen in the other pane (a click on its tab bar) makes that pane the active one.
+            if self.split_active and not self._quiet_select and view.get_selected_page() is not None:
+                self._set_active_view(view, focus=True)
+            return
         doc = self.current
         if doc is None:
             return
         self._on_doc_state(doc)
 
     def _on_doc_state(self, doc):
-        page = self.tab_view.get_page(doc)
+        view = self.view_of(doc)
+        page = view.get_page(doc) if view is not None else None
         if page is None:
             return
         title = ("• " if doc.modified else "") + doc.title
@@ -608,3 +622,230 @@ class Window(Adw.ApplicationWindow):
             self.toolbar.connect("destroy", lambda *_: self.palette.unparent())
         # Not inside the key event of Ctrl+Shift+P: a popover popped up there stays unmapped (no focus, no keys).
         GLib.idle_add(lambda: self.palette.open() and False)
+
+    # ---------- split view ----------
+
+    def _build_panes(self):
+        """Two tab panes side by side; the second one stays hidden until the split view is turned on."""
+        self.split_view = Adw.TabView(vexpand=True)
+        self.split_view.connect("notify::selected-page", self._on_page_selected)
+        self.split_view.connect("close-page", self._on_close_page)
+        self.split_view.connect("notify::n-pages", self._on_pages_changed)
+        # Documents moved into this pane keep their signals to the window (see _on_page_attached).
+        self.split_view.connect("page-attached", self._on_page_attached)
+        self.split_view.connect("page-detached", self._on_page_detached)
+        self.split_bar = Adw.TabBar(view=self.split_view, autohide=False)
+        self.tab_view.set_vexpand(True)
+        self.active_view = self.tab_view  # the pane with keyboard focus: window.current comes from it
+        self._moving = False  # set_split moves pages: an empty first pane in between must not close the window
+        self._quiet_select = False  # pages selected by our own moves and closes do not switch the active pane
+        self._pane_check = 0
+        self._menu_page = None  # the tab whose context menu is open
+        self._focus_on_map = None
+        self.connect("map", self._on_map_focus)
+        self.left_pane = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.left_pane.append(self.tab_view)
+        self.right_pane = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=False)
+        self.right_pane.append(self.split_bar)
+        self.right_pane.append(self.split_view)
+        menu = Gio.Menu()
+        menu.append(_("Move to Other Pane"), "win.move-to-other-pane")
+        for view, pane in ((self.tab_view, self.left_pane), (self.split_view, self.right_pane)):
+            focus = Gtk.EventControllerFocus()
+            focus.connect("enter", lambda _c, view=view: self._set_active_view(view))
+            pane.add_controller(focus)
+            view.set_menu_model(menu)
+            view.connect("setup-menu", self._on_setup_menu)
+        self.panes = Gtk.Paned(start_child=self.left_pane, end_child=self.right_pane,
+                               shrink_start_child=False, shrink_end_child=False)
+        return self.panes
+
+    def _install_split_actions(self):
+        self.split_action = Gio.SimpleAction.new_stateful("split-view", None, GLib.Variant.new_boolean(False))
+        self.split_action.connect("change-state", lambda _a, value: self._on_split_toggled(value.get_boolean()))
+        move = Gio.SimpleAction.new("move-to-other-pane", None)
+        move.connect("activate", lambda *_: self._move_menu_page())
+        self.focus_pane_action = Gio.SimpleAction.new("focus-other-pane", None)
+        self.focus_pane_action.set_enabled(False)
+        self.focus_pane_action.connect("activate", lambda *_: self.focus_other_pane())
+        for action in (self.split_action, move, self.focus_pane_action):
+            self.add_action(action)
+
+    @property
+    def split_active(self):
+        return self.right_pane.get_visible()
+
+    @property
+    def other_view(self):
+        return self.split_view if self.active_view is self.tab_view else self.tab_view
+
+    def view_of(self, doc):
+        """The pane (tab view) holding doc, or None (the document is elsewhere or closed)."""
+        view = doc.get_ancestor(Adw.TabView)
+        return view if view is self.tab_view or view is self.split_view else None
+
+    def pane_of(self, doc):
+        """0 for the first pane, 1 for the second one (for the session)."""
+        return 1 if self.view_of(doc) is self.split_view else 0
+
+    @property
+    def other_current(self):
+        """The document shown in the pane without focus, None without the split view."""
+        page = self.other_view.get_selected_page() if self.split_active else None
+        return page.get_child() if page else None
+
+    def select_document(self, doc):
+        """Shows doc in its pane and makes that pane the active one, with the keyboard focus."""
+        view = self.view_of(doc)
+        if view is not None:
+            view.set_selected_page(view.get_page(doc))
+            self._set_active_view(view)
+            focus = self.get_focus()
+            if not self.split_active or (focus is not None and focus.is_ancestor(view)):
+                return
+            if self.get_mapped():
+                doc.focus_text()
+            else:  # session restore: the window is not shown yet, so the focus cannot move there
+                self._focus_on_map = doc
+
+    def _on_map_focus(self, *_):
+        doc, self._focus_on_map = self._focus_on_map, None
+        if doc is not None:
+            # After GTK has put the focus on its first choice, which may be in the other pane.
+            GLib.idle_add(lambda: self.view_of(doc) is not None and self.select_document(doc) and False)
+
+    def _set_active_view(self, view, focus=False):
+        if view is self.active_view:
+            return
+        self.active_view = view
+        doc = self.current
+        if doc is None:
+            return
+        self._on_doc_state(doc)
+        if focus and not (self.get_focus() is not None and self.get_focus().is_ancestor(view)):
+            doc.focus_text()
+
+    def _on_split_toggled(self, on):
+        if not on:
+            self.set_split(False)
+        elif self.current is not None:
+            self.move_to_other_pane(self.current)
+        else:
+            self.set_split(True)
+
+    def set_split(self, on):
+        """Shows or hides the second pane; hiding it moves its documents to the first pane."""
+        if on != self.split_active:
+            self._moving = self._quiet_select = True
+            try:
+                if on:
+                    self.toolbar.remove(self.tab_bar)
+                    self.left_pane.prepend(self.tab_bar)
+                    self.tab_bar.set_autohide(False)  # each pane shows its tabs, even a single one
+                    self.right_pane.set_visible(True)
+                    self._center_split()
+                else:
+                    keep = self.current or self.other_current  # the document being edited stays in front
+                    self.right_pane.set_visible(False)
+                    self._set_active_view(self.tab_view)
+                    while self.split_view.get_n_pages():
+                        self.split_view.transfer_page(self.split_view.get_nth_page(0), self.tab_view, self.tab_view.get_n_pages())
+                    if keep is not None:
+                        self.select_document(keep)
+                        keep.focus_text()  # its pane is gone: keep typing in it
+                    self.left_pane.remove(self.tab_bar)
+                    self.toolbar.add_top_bar(self.tab_bar)
+                    self.tab_bar.set_autohide(True)
+            finally:
+                self._moving = self._quiet_select = False
+            self._sync_pane_bars()
+        self.split_action.set_state(GLib.Variant.new_boolean(self.split_active))
+        self.focus_pane_action.set_enabled(self.split_active)
+        if self.get_application() is not None:
+            self.get_application().schedule_session_save()
+
+    def _center_split(self):
+        """Puts the divider in the middle, once the panes have their width (not yet during session restore)."""
+        if self.panes.get_width() > 0:
+            self.panes.set_position(self.panes.get_width() // 2)
+            return
+
+        def tick(paned, _clock):
+            if paned.get_width() <= 0:
+                return GLib.SOURCE_CONTINUE
+            paned.set_position(paned.get_width() // 2)
+            return GLib.SOURCE_REMOVE
+
+        self.panes.add_tick_callback(tick)
+
+    def _sync_pane_bars(self):
+        """In focus mode the tab bars inside the panes hide with the header bar."""
+        for bar in (self.tab_bar, self.split_bar):
+            bar.set_visible(not (self.split_active and self.focus_mode))
+
+    def move_to_other_pane(self, doc):
+        """Moves doc to the other pane, turning the split view on; a lone document gets a new empty one beside it."""
+        source = self.view_of(doc)
+        if source is None:
+            return
+        if not self.split_active:
+            self.set_split(True)
+            if self.tab_view.get_n_pages() == 1:
+                self._set_active_view(self.split_view)
+                self.new_document()
+                return
+        target = self.split_view if source is self.tab_view else self.tab_view
+        self.move_document(doc, target)
+        self.select_document(doc)
+        doc.focus_text()
+
+    def move_document(self, doc, target):
+        source = self.view_of(doc)
+        if source is None or source is target:
+            return
+        self._quiet_select = True
+        try:
+            source.transfer_page(source.get_page(doc), target, target.get_n_pages())
+        finally:
+            self._quiet_select = False
+        self._schedule_pane_check()
+        if self.get_application() is not None:
+            self.get_application().schedule_session_save()
+
+    def restore_split(self, docs):
+        """Session restore: shows docs in the second pane."""
+        self.set_split(True)
+        for doc in docs:
+            self.move_document(doc, self.split_view)
+
+    def focus_other_pane(self):
+        if self.split_active and self.other_view.get_n_pages():
+            self._set_active_view(self.other_view, focus=True)
+
+    def _on_setup_menu(self, _view, page):
+        if page is not None:
+            self._menu_page = page
+        else:  # the menu closes before its item runs: forget the tab a moment later
+            GLib.idle_add(lambda: setattr(self, "_menu_page", None) or False)
+
+    def _move_menu_page(self):
+        page, self._menu_page = self._menu_page, None
+        doc = page.get_child() if page is not None else self.current
+        if doc is not None:
+            self.move_to_other_pane(doc)
+
+    def _schedule_pane_check(self):
+        if not self._pane_check:
+            self._pane_check = GLib.idle_add(self._check_panes)
+
+    def _check_panes(self):
+        """An empty pane closes the split view; no documents at all close the window."""
+        self._pane_check = 0
+        if self._closing or not self.split_active:
+            return GLib.SOURCE_REMOVE
+        if not self.tab_view.get_n_pages() or not self.split_view.get_n_pages():
+            empty = not self.documents
+            self.set_split(False)
+            if empty:
+                self.close()
+        return GLib.SOURCE_REMOVE
