@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -58,11 +58,11 @@ msgstr "Fitur:"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
 "Pratinjau Markdown langsung dengan tabel, daftar tugas, catatan kaki, "
-"matematika, diagram, dan kode yang disorot"
+"matematika, diagram, kotak peringatan, dan kode yang disorot"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -77,72 +77,105 @@ msgstr "Kerangka judul untuk berpindah di dalam dokumen yang panjang"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
 "Bantuan menulis: daftar berlanjut saat Enter, pintasan untuk tebal, miring, "
-"kode, dan tautan, gambar yang ditempel disimpan di samping dokumen, tabel "
-"yang diratakan"
+"kode, dan tautan, tabel yang diratakan, cuplikan, dan pelengkapan kata"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"JSON, JSON dengan komentar, JSON Lines, YAML, TOML, XML, INI, dan "
-"berkas .env sebagai pohon yang dapat diciutkan dan dicari"
+"Teks yang ditempel dari halaman web dan dokumen perkantoran menjadi "
+"Markdown, dan Salin sebagai Teks Berformat bekerja dengan aplikasi surel dan "
+"perkantoran"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "CSV dan TSV sebagai tabel yang dapat diurutkan dan disaring"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Palet perintah dengan semua perintah dan berkas terkini, serta pintasan "
+"tombol Vim opsional"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, JSON dengan komentar, JSON Lines, YAML, TOML, XML, INI, dan "
+"berkas .env sebagai pohon yang dapat diciutkan dan dicari, dengan jalur "
+"simpul dan penyaringan"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr ""
+"CSV dan TSV sebagai tabel yang dapat diurutkan dan disaring, dengan "
+"statistik kolom"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr ""
 "Penyorotan sintaksis untuk banyak bahasa dan semua skema gaya GtkSourceView"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "Mode fokus yang menyembunyikan segalanya kecuali teks"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Mode fokus yang menyembunyikan segalanya kecuali teks, dengan pengguliran "
+"mesin tik dan target kata"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "Indentasi dari .editorconfig proyek"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr ""
 "Perubahan yang belum disimpan tetap ada setelah aplikasi ditutup dan "
 "komputer dinyalakan ulang"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
 msgstr ""
-"Tab, cari dan ganti, pemeriksaan ejaan, pencetakan, serta ekspor ke PDF atau "
-"HTML"
+"Tab, cari dan ganti (juga di pratinjau), pemeriksaan ejaan, pencetakan, "
+"serta ekspor ke PDF atau HTML"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown dengan pratinjau langsung berdampingan"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "Pratinjau dengan kerangka judul, dalam mode gelap"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "JSON sebagai pohon yang dapat diciutkan dan dicari"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "CSV sebagai tabel yang dapat diurutkan dan disaring"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "Mode fokus: hanya teks, layar penuh"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Kotak peringatan, matematika, dan diagram di pratinjau, dalam mode gelap"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Palet perintah dengan semua perintah dan pintasannya"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "Rilis pertama."
 
