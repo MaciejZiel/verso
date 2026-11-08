@@ -817,6 +817,56 @@ def steps(win):
     yield 200
     check("find in a data preview focuses its search box", active.get("id") == "json-search"
           and not data.search_revealer.get_reveal_child() and new_win.get_focus() is data.webview)
+    # --- folded callouts across edits, TOC and PDF ---
+    Path(f"{S}/e2e/zwijane.md").write_text("# Zwijane\n\n## Pierwsza\n\n> [!tip]- Ukryte\n> tajna treść\n>\n"
+                                           "> ### Wewnątrz\n\n## Druga\n\nkoniec\n")
+    fold = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/zwijane.md"))
+    yield 1500
+    fold.set_mode("split")
+    yield 400
+    folded = {}
+    details_js = "(() => { const d = document.querySelector('#content details'); %s; return String(d.open); })()"
+    js_value(fold.webview, details_js % "d.querySelector('summary').click()", folded, "clicked")
+    yield 200
+    fold.buffer.insert(fold.buffer.get_end_iter(), "\nwięcej tekstu\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "after_edit")
+    fold.buffer.insert(fold.buffer.get_start_iter(), "Wstęp\n\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "after_shift")
+    yield 200
+    check("opened folded callout stays open while typing", folded.get("clicked") == "true"
+          and folded.get("after_edit") == "true" and folded.get("after_shift") == "true")
+    js_value(fold.webview, details_js % "d.open = false", folded, "closed")
+    yield 200
+    fold.buffer.insert(fold.buffer.get_end_iter(), "jeszcze\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "closed_after_edit")
+    js_value(fold.webview, details_js % "Array.from(document.querySelectorAll('#toc a'))"
+             ".find((a) => a.textContent === 'Wewnątrz').click()", folded, "toc")
+    yield 400
+    check("closed callout stays closed, TOC link to a heading inside opens it",
+          folded.get("closed_after_edit") == "false" and folded.get("toc") == "true")
+    js_value(fold.webview, details_js % "d.open = false", folded, "closed_again")
+    yield 200
+    fold_pdf = {}
+    fold.print_document(export_file=Gio.File.new_for_path(f"{S}/e2e/zwijane.pdf"), on_done=lambda ok: fold_pdf.setdefault("ok", ok))
+    yield 3000
+    for dialog_window in [w for w in Gtk.Window.list_toplevels() if w is not new_win and isinstance(w, Gtk.Window)
+                          and w.get_visible() and w.get_transient_for() is new_win]:
+        dialog_window.close()
+    js_value(fold.webview, details_js % "", folded, "after_print")
+    yield 200
+    if fold_pdf.get("ok"):  # a "Print to File" printer wrote it directly (otherwise the print dialog opened)
+        import subprocess
+        pdf_text = subprocess.run(["pdftotext", f"{S}/e2e/zwijane.pdf", "-"], capture_output=True, text=True).stdout
+        check("pdf shows folded callouts open, preview folds them back", "tajna treść" in pdf_text
+              and folded.get("after_print") == "false")
+    else:
+        print("NOTE folded callout pdf not checked: no direct file printer")
+    fold.buffer.set_modified(False)
+    new_win.tab_view.close_page(new_win.tab_view.get_page(fold))
+    yield 300
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)
