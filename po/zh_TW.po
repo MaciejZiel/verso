@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:29+0100\n"
+"POT-Creation-Date: 2026-11-08 21:58+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (traditional)\n"
@@ -57,10 +57,11 @@ msgstr "功能："
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:15
 msgid ""
-"Live Markdown preview with tables, task lists, footnotes, math, diagrams and "
-"highlighted code"
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
 msgstr ""
-"即時預覽 Markdown，支援表格、工作清單、註腳、數學公式、圖表與程式碼突顯"
+"即時預覽 Markdown，支援表格、工作清單、註腳、數學公式、圖表、提示區塊與程式碼"
+"突顯"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:16
 msgid "Edit, preview or both side by side, with synchronized scrolling"
@@ -73,66 +74,92 @@ msgstr "標題大綱，方便在長文件中移動"
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:18
 msgid ""
 "Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
-"and links, pasted images saved next to the document, aligned tables"
+"and links, aligned tables, snippets and word completion"
 msgstr ""
-"寫作輔助：按 Enter 自動延續清單，粗體、斜體、程式碼與連結的快捷鍵，貼上的圖片"
-"儲存在文件旁，表格對齊"
+"寫作輔助：按 Enter 自動延續清單，粗體、斜體、程式碼與連結的快捷鍵，表格對齊，"
+"片段與字詞補全"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:19
 msgid ""
-"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
-"a collapsible, searchable tree"
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
 msgstr ""
-"將 JSON、含註解的 JSON、JSON Lines、YAML、TOML、XML、INI 與 .env 檔案顯示為可"
-"折疊、可搜尋的樹狀結構"
+"從網頁與辦公文件貼上的文字會轉為 Markdown，「複製為格式化文字」可用於郵件與辦"
+"公應用程式"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
-msgid "CSV and TSV as a table you can sort and filter"
-msgstr "將 CSV 與 TSV 顯示為可排序、可篩選的表格"
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr "指令面板，包含所有指令與最近的檔案，可選用 Vim 按鍵綁定"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"將 JSON、含註解的 JSON、JSON Lines、YAML、TOML、XML、INI 與 .env 檔案顯示為可"
+"折疊、可搜尋的樹狀結構，支援節點路徑與篩選"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr "將 CSV 與 TSV 顯示為可排序、可篩選的表格，並提供欄位統計"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
 msgid ""
 "Syntax highlighting for many languages and all GtkSourceView style schemes"
 msgstr "支援多種語言的語法突顯，以及所有 GtkSourceView 色彩配置"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
-msgid "Focus mode that hides everything but the text"
-msgstr "專注模式，隱藏文字以外的一切"
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr "專注模式，隱藏文字以外的一切，支援打字機式捲動與字數目標"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
 msgid "Indentation from the project's .editorconfig"
 msgstr "使用專案 .editorconfig 中的縮排設定"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
 msgid "Unsaved changes survive closing the app and restarting the computer"
 msgstr "關閉應用程式或重新啟動電腦後，未儲存的變更依然保留"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
 msgid ""
-"Tabs, find and replace, spell checking, printing and export to PDF or HTML"
-msgstr "分頁、尋找與取代、拼字檢查、列印，以及匯出為 PDF 或 HTML"
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
+msgstr ""
+"分頁、尋找與取代（也可在預覽中使用）、拼字檢查、列印，以及匯出為 PDF 或 HTML"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:32
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
 msgid "Markdown with a live preview side by side"
 msgstr "Markdown 與即時預覽並排顯示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:36
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
 msgid "Preview with the outline of headings, in dark mode"
 msgstr "含標題大綱的預覽，深色模式"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:40
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
 msgid "JSON as a collapsible, searchable tree"
 msgstr "將 JSON 顯示為可折疊、可搜尋的樹狀結構"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:44
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
 msgid "CSV as a table you can sort and filter"
 msgstr "將 CSV 顯示為可排序、可篩選的表格"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:48
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
 msgid "Focus mode: only the text, full screen"
 msgstr "專注模式：只有文字，全螢幕顯示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:73
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr "預覽中的提示區塊、數學公式與圖表，深色模式"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "指令面板，列出所有指令及其快捷鍵"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
 msgid "First release."
 msgstr "首次發布。"
 

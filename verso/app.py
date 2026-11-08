@@ -8,7 +8,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango  # noqa: E402
 
 from . import fonts, session, settings  # noqa: E402
 from .window import Window  # noqa: E402
@@ -295,7 +295,7 @@ class Application(Adw.Application):
             if found is None:
                 print(f"VERSO_ACTION: no action {action!r}", file=sys.stderr)
             else:
-                GLib.timeout_add(900, lambda: found.activate(None) and False)
+                GLib.timeout_add(int(os.environ.get("VERSO_ACTION_DELAY", "900")), lambda: found.activate(None) and False)
         dark = os.environ.get("VERSO_DARK")  # 1: dark, 0: light, unset: follow the system
         if dark:
             scheme = Adw.ColorScheme.FORCE_LIGHT if dark == "0" else Adw.ColorScheme.FORCE_DARK
@@ -306,6 +306,7 @@ class Application(Adw.Application):
             paintable = Gtk.WidgetPaintable.new(window)
             snapshot = Gtk.Snapshot()
             paintable.snapshot(snapshot, width, height)
+            _paint_popovers(snapshot, window)
             node = snapshot.to_node()
             if node is not None:
                 texture = window.get_renderer().render_texture(node, None)
@@ -314,6 +315,25 @@ class Application(Adw.Application):
             return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(int(os.environ.get("VERSO_DELAY", "2500")), shoot)
+
+
+def _paint_popovers(snapshot, window):
+    """Screenshots: open popovers (the command palette) are surfaces of their own, so the window's
+    paintable misses them; paint each one where it appears over the window."""
+    stack = [window]
+    while stack:
+        widget = stack.pop()
+        child = widget.get_first_child()
+        while child is not None:
+            stack.append(child)
+            child = child.get_next_sibling()
+        if widget is window or not isinstance(widget, Gtk.Popover) or not widget.get_mapped():
+            continue
+        surface, (wx, wy), (px, py) = widget.get_surface(), window.get_surface_transform(), widget.get_surface_transform()
+        snapshot.save()
+        snapshot.translate(Graphene.Point().init(surface.get_position_x() + px - wx, surface.get_position_y() + py - wy))
+        Gtk.WidgetPaintable.new(widget).snapshot(snapshot, widget.get_width(), widget.get_height())
+        snapshot.restore()
 
 
 def main():
