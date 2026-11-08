@@ -1378,6 +1378,120 @@ def steps(win):
     tbuf.set_modified(False)
     tb_win.tab_view.close_page(tb_win.tab_view.get_page(tb))
     yield 300
+    # --- core audit: feature interactions ---
+    ca_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def ca_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return ca_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    ca_rd = ca_remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    ca_remote(ca_rd, "Start")
+    def ca_keys(*keys):
+        for key in keys:
+            chord = key if isinstance(key, tuple) else (key,)
+            for keyval in chord:
+                ca_remote(ca_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+            for keyval in reversed(chord):
+                ca_remote(ca_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+            yield 60
+    ca_errors = len(callback_errors)
+    Path(f"{S}/e2e/audit").mkdir(exist_ok=True)
+    Path(f"{S}/e2e/audit/a.md").write_text("Audyt\n")
+    ca_win = last_win
+    ca = ca_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audit/a.md"))
+    ca_win.present()
+    yield 800
+    ca.set_mode("edit")
+    ca.view.grab_focus()
+    abuf = ca.buffer
+    yield from ca_keys(Gdk.KEY_Shift_L)
+    yield 200
+    # Ctrl+Space where no word matches: the list never shows, yet typing must go back to normal.
+    _settings.get().set_boolean("word-completion", False)
+    abuf.set_text("qqxzv")
+    abuf.place_cursor(abuf.get_end_iter())
+    yield from ca_keys((Gdk.KEY_Control_L, Gdk.KEY_space))
+    yield 800
+    yield from ca_keys(Gdk.KEY_a)
+    yield 200
+    check("ctrl+space without suggestions: typing goes back to normal (no popup, Enter is a new line)",
+          not ca._completion_shown() and not ca.view.get_completion().get_property("select-on-show")
+          and not ca._providers and abuf.get_property("text") == "qqxzva")
+    # A buffer that holds only part of the file: snippets and completion must not edit it either.
+    abuf.set_text("table")
+    abuf.place_cursor(abuf.get_end_iter())
+    ca._incomplete = True
+    ca.view.set_editable(False)
+    yield from ca_keys(Gdk.KEY_Tab)
+    yield 200
+    check("locked text: Tab does not expand a snippet", abuf.get_property("text") == "table")
+    ca._incomplete = False
+    ca.view.set_editable(True)
+    abuf.set_modified(False)
+    # A tab dragged to another window (AdwTabView.transfer_page) follows its new window.
+    ca_other = app._new_window()
+    ca_other.present()
+    yield 300
+    moved = ca_win.new_document()
+    yield 100
+    ca_win.tab_view.transfer_page(ca_win.tab_view.get_page(moved), ca_other.tab_view, 0)
+    yield 200
+    moved.buffer.set_text("przeniesiony")
+    yield 200
+    moved_page = ca_other.tab_view.get_page(moved)
+    check("moved tab: its new window shows its state", moved_page is not None and moved_page.get_title().startswith("•"))
+    ca_other.lookup_action("focus-mode").activate(None)
+    yield 300
+    check("moved tab: follows focus mode of its new window", moved._focus_mode)
+    ca_other.lookup_action("focus-mode").activate(None)
+    yield 300
+    moved.buffer.set_modified(False)
+    ca_other.close()
+    yield 300
+    check("moved tab: closed with its new window", moved._closed)
+    # Printing a plain text file in focus mode: the dimmed text must not come out grey on paper.
+    Path(f"{S}/e2e/audit/druk.txt").write_text("Pierwszy akapit.\n\nDrugi akapit.\n\nTrzeci akapit.\n")
+    pr = ca_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audit/druk.txt"))
+    yield 600
+    _settings.get().set_string("focus-highlight", "paragraph")
+    ca_win.lookup_action("focus-mode").activate(None)
+    pr.view.grab_focus()
+    yield 600
+    def has_dim(doc):
+        return doc.buffer.get_start_iter().forward_to_tag_toggle(doc._dim_tag)
+    dim_before = has_dim(pr)
+    drawn = []
+    real_draw = GtkSource.PrintCompositor.draw_page
+    def recording_draw(compositor, context, page):
+        drawn.append(has_dim(pr))
+        return real_draw(compositor, context, page)
+    GtkSource.PrintCompositor.draw_page = recording_draw
+    printed = {}
+    pr.print_document(export_file=Gio.File.new_for_path(f"{S}/e2e/audit/druk.pdf"), on_done=lambda ok: printed.setdefault("ok", ok))
+    for _ in range(100):
+        if "ok" in printed:
+            break
+        yield 50
+    GtkSource.PrintCompositor.draw_page = real_draw
+    yield 300
+    check("focus mode: printed source has no dimmed text, the editor dims again after",
+          dim_before and printed.get("ok") and drawn and not any(drawn) and has_dim(pr))
+    # Zooming in focus mode: the text column keeps its width in characters.
+    margin_before = pr.view.get_left_margin()
+    app.change_zoom(+1)
+    yield 600
+    margin_zoomed = pr.view.get_left_margin()
+    app.change_zoom(0)
+    yield 600
+    check("focus mode: zooming recomputes the centred column", margin_zoomed < margin_before
+          and pr.view.get_left_margin() == margin_before)
+    ca_win.lookup_action("focus-mode").activate(None)
+    _settings.get().reset("focus-highlight")
+    yield 300
+    check("core audit: no errors in callbacks", len(callback_errors) == ca_errors)
+    _settings.get().reset("word-completion")
+    ca_remote(ca_rd, "Stop")
+    ca_win.present()
+    for doc in ca_win.documents:
+        doc.buffer.set_modified(False)
     # --- focus writing: typewriter scrolling, dimmed text, word goal ---
     Path(f"{S}/e2e/skupienie.md").write_text(
         "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")

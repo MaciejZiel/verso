@@ -27,6 +27,10 @@ class Window(Adw.ApplicationWindow):
         self.tab_view.connect("notify::selected-page", self._on_page_selected)
         self.tab_view.connect("close-page", self._on_close_page)
         self.tab_view.connect("notify::n-pages", self._on_pages_changed)
+        # A tab can also come from (and go to) another window by dragging it between the tab bars.
+        self._doc_handlers = {}  # document → its signal handlers that point at this window
+        self.tab_view.connect("page-attached", self._on_page_attached)
+        self.tab_view.connect("page-detached", self._on_page_detached)
         self.tab_bar = Adw.TabBar(view=self.tab_view, autohide=True)
 
         self.window_title = Adw.WindowTitle(title="Verso")
@@ -234,15 +238,27 @@ class Window(Adw.ApplicationWindow):
         return [self.tab_view.get_nth_page(i).get_child() for i in range(self.tab_view.get_n_pages())]
 
     def _add_document(self, doc):
-        doc.connect("state-changed", self._on_doc_state)
-        doc.connect("state-changed", lambda *_: self.get_application() and self.get_application().schedule_session_save())
-        doc.connect("open-file", lambda _d, f: self.open_file(f))
-        doc.set_zoom(self.get_application().zoom)
-        doc.set_focus_mode(self.focus_mode)
-        page = self.tab_view.append(doc)
+        page = self.tab_view.append(doc)  # _on_page_attached connects it to this window
         self.tab_view.set_selected_page(page)
         self._on_doc_state(doc)
         return doc
+
+    def _on_page_attached(self, _view, page, _position):
+        doc = page.get_child()
+        app = self.get_application()
+        self._doc_handlers[doc] = [
+            doc.connect("state-changed", self._on_doc_state),
+            doc.connect("state-changed", lambda *_: self.get_application() and self.get_application().schedule_session_save()),
+            doc.connect("open-file", lambda _d, f: self.open_file(f)),
+        ]
+        doc.set_zoom(app.zoom)
+        doc.set_focus_mode(self.focus_mode)
+        app.schedule_session_save()  # a tab dragged in from another window changes the session too
+
+    def _on_page_detached(self, _view, page, _position):
+        doc = page.get_child()
+        for handler in self._doc_handlers.pop(doc, []):
+            doc.disconnect(handler)
 
     def restore_draft(self, file, text, draft_id, encoding=None, newline=None, etag=None):
         current = self.current
