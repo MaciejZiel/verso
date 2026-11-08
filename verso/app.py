@@ -131,6 +131,8 @@ class Application(Adw.Application):
                 doc = window.open_file(file)
             if doc is not None and entry.get("goal"):
                 doc.set_word_goal(entry["goal"])
+            if doc is not None and entry.get("spell"):
+                doc.set_spell_language(entry["spell"])
             restored.append(doc)
         session.prune_drafts(keep)
         selected = data["selected"]
