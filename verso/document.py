@@ -1592,20 +1592,42 @@ class Document(Gtk.Box):
         operation = Gtk.PrintOperation(allow_async=True)
         operation.set_print_settings(self._print_settings(export_file))
 
+        state = {"begun": False, "done": False}
+
         def begin(op, context):
+            # The compositor prints the buffer's tags too: focus mode's dimmed text must not come out grey.
+            state["begun"] = True
+            self._printing += 1
+            if self._dim_timer:
+                GLib.source_remove(self._dim_timer)
+                self._dim_timer = 0
+            self._update_dim()
             while not compositor.paginate(context):
                 pass
             op.set_n_pages(compositor.get_n_pages())
 
         operation.connect("begin-print", begin)
         operation.connect("draw-page", lambda _op, context, page: compositor.draw_page(context, page))
-        if on_done is not None:
-            operation.connect("done", lambda _op, result: on_done(result == Gtk.PrintOperationResult.APPLY))
-        if export_file is not None:
-            operation.set_export_filename(export_file.get_path())
-            operation.run(Gtk.PrintOperationAction.EXPORT, window)
-        else:
-            operation.run(Gtk.PrintOperationAction.PRINT_DIALOG, window)
+
+        def done(_op, result):
+            if state["done"]:
+                return
+            state["done"] = True
+            if state["begun"]:
+                self._printing -= 1
+                self._schedule_dim()
+            if on_done is not None:
+                on_done(result == Gtk.PrintOperationResult.APPLY)
+
+        operation.connect("done", done)
+        try:
+            if export_file is not None:
+                operation.set_export_filename(export_file.get_path())
+                operation.run(Gtk.PrintOperationAction.EXPORT, window)
+            else:
+                operation.run(Gtk.PrintOperationAction.PRINT_DIALOG, window)
+        except GLib.Error:
+            done(operation, Gtk.PrintOperationResult.ERROR)  # no "done" comes after a failed run
 
     # ---------- synchronized scrolling (split view, Markdown) ----------
 
@@ -2333,6 +2355,7 @@ class Document(Gtk.Box):
         self._typewriter_from = self._typewriter_to = self._typewriter_start = 0
         self._dim_timer = 0
         self._dimmed = False  # the dim tag is on some text
+        self._printing = 0  # source prints running: no dimmed text meanwhile
         self._dim_tag = self.buffer.create_tag(None)
         self.buffer.connect("notify::cursor-position", lambda *_: self._on_cursor_moved())
         vadjustment = self.source_scroller.get_vadjustment()
@@ -2452,7 +2475,7 @@ class Document(Gtk.Box):
 
     def _dim_unit(self):
         unit = settings.get().get_string("focus-highlight")
-        return unit if self._focus_mode and unit in ("sentence", "paragraph") else None
+        return unit if self._focus_mode and not self._printing and unit in ("sentence", "paragraph") else None
 
     def _schedule_dim(self):
         if not self._dim_timer and not self._closed and (self._dimmed or self._dim_unit()):
