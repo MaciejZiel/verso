@@ -6,17 +6,19 @@ A text editor for GNOME that shows what your files look like while you write the
 
 ## Features
 
-- **Markdown** rendered like on GitHub: tables, task lists, highlighted code, footnotes, definition lists, front matter, KaTeX math and Mermaid diagrams
+- **Markdown** rendered like on GitHub: tables, task lists, highlighted code, footnotes, definition lists, front matter, KaTeX math, Mermaid diagrams, alerts (`> [!NOTE]`, also Obsidian callouts), `:emoji:` shortcodes, `[[wiki links]]` between notes and `==highlights==`
 - **Edit, Preview, or both Side by Side** (Ctrl+E switches), with synchronized scrolling
-- **Outline** of the headings (F9) to move around long documents, and a **focus mode** (F11) with only the text
-- **Writing helpers**: lists and quotes continue on Enter, Ctrl+B / Ctrl+I / Ctrl+K for bold, italic and links, Ctrl+Shift+I aligns tables, a URL pasted over text becomes a link, a pasted image is saved next to the file
-- **JSON, YAML, TOML and XML** as a collapsible, searchable tree that keeps the order of the file; also JSON with comments (`tsconfig.json`, `.jsonc`), JSON Lines (`.jsonl`) and INI-style files (`.ini`, `.env`, `.editorconfig`, systemd units)
-- **CSV and TSV** as a table you can sort and filter
+- **Outline** of the headings (F9) to move around long documents, and a **focus mode** (F11) with only the text: the rest of the text dimmed around the current sentence or paragraph, optional typewriter scrolling and a word goal
+- **Writing helpers**: lists and quotes continue on Enter, Ctrl+B / Ctrl+I / Ctrl+K for bold, italic and links, Ctrl+Shift+I aligns tables, a URL pasted over text becomes a link, a pasted image is saved next to the file, text copied from a web page or an office document is pasted as Markdown, dropped images and files become links, and Copy as Rich Text puts formatted text on the clipboard for mail and office apps
+- **Snippets** (type `table`, `code`, `callout`… and press Tab) and word completion (Ctrl+Space)
+- **Command palette** (Ctrl+Shift+P) with every command and recent file, and optional **Vim keybindings**
+- **JSON, YAML, TOML and XML** as a collapsible, searchable tree that keeps the order of the file, with node paths to copy, filtering by path (`$.items[*].name`, XPath for XML) and a click that jumps to the line in the editor; also JSON with comments (`tsconfig.json`, `.jsonc`), JSON Lines (`.jsonl`) and INI-style files (`.ini`, `.env`, `.editorconfig`, systemd units)
+- **CSV and TSV** as a table you can sort and filter, with column statistics and copying as a Markdown table
 - **HTML and SVG** previews; HTML runs without scripts
 - Preview themes (GitHub, Document, Reader), print, export to PDF or to a standalone HTML file
 - Unsaved changes are kept as drafts: they survive closing Verso, a crash or a restart
 - Encodings, line endings and indentation per document, indentation from the project's `.editorconfig`; files changed on disk are noticed
-- Tabs, find and replace, go to line, spell checking, overview map, dark mode, session restore
+- Tabs, find and replace (also in the preview), go to line, spell checking, overview map, dark mode, session restore
 - **Document statistics** in the status bar: words, characters, lines, paragraphs, sentences and reading time, for the whole document and the selection
 - Works offline: KaTeX and Mermaid ship with the app, the preview never loads anything from the network
 
@@ -35,7 +37,10 @@ A text editor for GNOME that shows what your files look like while you write the
 | Ctrl+B / Ctrl+I / Ctrl+` | Bold / italic / code (Markdown) |
 | Ctrl+K | Insert a link (Markdown) |
 | Ctrl+Shift+I | Format JSON, or align the Markdown table at the cursor |
+| Ctrl+Shift+P | Command palette |
 | Ctrl+F / Ctrl+H | Find / find and replace |
+| Ctrl+Space | Show completion; Tab expands a snippet (Markdown) |
+| Ctrl+Shift+V / Ctrl+Shift+C | Paste as plain text / copy as rich text (Markdown) |
 | Ctrl+L | Go to line |
 | Ctrl+P | Print |
 | Ctrl+T, Ctrl+W | New tab, close tab |
