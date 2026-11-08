@@ -60,8 +60,10 @@ def insert_row(lines, row, cell, below=True):
 
 def delete_row(lines, row, cell):
     """Without the row (deleting the header makes the first body row the header); no lines at all
-    when the table had no other row."""
+    when the table had no other row. The delimiter row stays."""
     rows = _rows(lines)
+    if row == 1:
+        return _build(lines, rows), (row, cell)
     data = [rows[0]] + rows[2:]
     at = _data_index(row)
     if len(data) == 1:

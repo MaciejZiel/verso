@@ -2544,6 +2544,7 @@ class Document(Gtk.Box):
             section.append_item(item)
         self.view.insert_action_group("table", self._table_actions)
         self.buffer.connect("notify::cursor-position", lambda *_: self._schedule_table_actions())
+        self.view.connect("notify::editable", lambda *_: self._schedule_table_actions())  # after loading
         # A right click acts on the cell under the pointer: the cursor goes there first.
         click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY, propagation_phase=Gtk.PropagationPhase.CAPTURE)
         click.connect("pressed", self._on_secondary_click)
@@ -2569,7 +2570,7 @@ class Document(Gtk.Box):
         if not self._tables_editable() or self.mode == "preview":
             return []
         if self._table_at_cursor() is None:
-            return [(_("Insert Table"), self.insert_table)]
+            return [] if self._in_literal_block() else [(_("Insert Table"), self.insert_table)]
         return [(label, partial(self._edit_table, edit)) for _name, label, edit in self._table_commands()]
 
     def _tables_editable(self):
@@ -2631,7 +2632,9 @@ class Document(Gtk.Box):
                 bound.set_line_offset(start)
                 buffer.select_range(it, bound)
             else:
-                same = (row_to, cell_to) == (row, cell) and offset  # aligning a column keeps the cursor in place
+                # Still in the same cell (aligning a column): the cursor keeps its place in the text.
+                same = (row_to, cell_to) == (row, cell) and offset and mdedit.split_row(text)[cell_to:cell_to + 1] \
+                    == mdedit.split_row(lines[row])[cell:cell + 1]
                 it.set_line_offset(mdedit.column_of(text, cell_to, offset) if same else start)
                 buffer.place_cursor(it)
         else:
@@ -2689,7 +2692,7 @@ class Document(Gtk.Box):
 
     def insert_table(self):
         """An empty table of three columns and two rows on the cursor's line, the cursor in its first cell."""
-        if not self._tables_editable() or self._table_at_cursor() is not None:
+        if not self._tables_editable() or self._table_at_cursor() is not None or self._in_literal_block():
             return
         buffer = self.buffer
         line = buffer.get_iter_at_mark(buffer.get_insert()).get_line()
@@ -2708,15 +2711,24 @@ class Document(Gtk.Box):
         if self.kind == "markdown" and not self._table_idle:
             self._table_idle = GLib.idle_add(self._update_table_actions)
 
-    def _update_table_actions(self):
-        """The Table submenu shows the row and column commands in a table and Insert Table elsewhere."""
+    def _update_table_actions(self, literal=False):
+        """The Table submenu shows the row and column commands in a table and Insert Table elsewhere;
+        literal: also hide Insert Table in code blocks (a whole-document scan, so only for a right click)."""
         self._table_idle = 0
         editable = self._tables_editable()
         inside = editable and self._table_at_cursor() is not None
         for name in self._table_actions.list_actions():
             action = self._table_actions.lookup_action(name)
-            action.set_enabled(editable and inside != (name == "insert-table"))
+            if name == "insert-table":
+                action.set_enabled(editable and not inside and not (literal and self._in_literal_block()))
+            else:
+                action.set_enabled(inside)
         return False
+
+    def _in_literal_block(self):
+        """The cursor's line is in a fenced code block or the front matter."""
+        line = self.buffer.get_iter_at_mark(self.buffer.get_insert()).get_line()
+        return mdedit.literal_lines(buffer_lines(self.buffer))[line]
 
     def _on_secondary_click(self, _gesture, _presses, x, y):
         """A right click outside the selection puts the cursor where it is, so the Table submenu acts on that cell."""
@@ -2730,4 +2742,4 @@ class Document(Gtk.Box):
             if it.in_range(start, end):
                 return  # Copy and Cut act on the selection
         buffer.place_cursor(it)
-        self._update_table_actions()
+        self._update_table_actions(literal=True)

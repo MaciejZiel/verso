@@ -1363,6 +1363,16 @@ def steps(win):
           and tb_cursor() == (2, 2))
     yield from tb_keys((Gdk.KEY_Control_L, Gdk.KEY_z))
     check("table: one Ctrl+Z removes the inserted table", tbuf.get_property("text") == "Intro\nOutro")
+    tb_set("```\ncode\n```", 1, 2)
+    tb._update_table_actions(literal=True)  # as a right click does
+    hidden = not tb_actions.lookup_action("insert-table").get_enabled()
+    tb.insert_table()
+    check("table: no Insert Table in a code block", hidden and tbuf.get_property("text") == "```\ncode\n```")
+    tb_set("| abc | longtext |\n| --- | --- |", 0, 5)
+    yield 200  # the Table commands are enabled once the cursor is in a table
+    tb.view.activate_action("table.delete-column", None)
+    check("table: after Delete Column the cursor is at the start of the next cell",
+          tbuf.get_property("text") == "| longtext |\n| -------- |" and tb_cursor() == (0, 2))
     tb_remote(tb_rd, "Stop")
     check("table: no errors in callbacks", len(callback_errors) == tb_errors)
     tbuf.set_modified(False)
