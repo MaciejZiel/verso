@@ -19,6 +19,7 @@ install_data(
   'app.py',
   'document.py',
   'editorconfig.py',
+  'emoji.py',
   'fonts.py',
   'md.py',
   'mdedit.py',
