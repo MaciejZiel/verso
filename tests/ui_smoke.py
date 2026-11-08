@@ -383,7 +383,10 @@ def steps(win):
     big_path.write_text("".join(f"Wiersz {i:07d}: lorem ipsum dolor sit amet, consectetur adipiscing elit\n" for i in range(110_000)))
     original = big_path.read_bytes()  # about 8 MB
     big = win.open_file(Gio.File.new_for_path(str(big_path)))
-    yield 20
+    for _ in range(200):  # until the loader has written its first part (before that the buffer is not modified)
+        if big.buffer.get_char_count():
+            break
+        yield 5
     check("large file is still loading", big.loading and big.buffer.get_char_count() < len(original))
     check("loading view is read-only", not big.view.get_editable())
     bar = big.statusbar
@@ -1108,6 +1111,130 @@ def steps(win):
     texts = {d.buffer.get_property("text") for d in last_win.documents}
     check("ctrl+q session restores every window", {"notatka z pierwszego okna", "szkic z drugiego okna"} <= texts)
     for doc in last_win.documents:
+        doc.buffer.set_modified(False)
+    # --- Command palette and Vim keybindings ---
+    # Real key presses through the headless shell's remote desktop API, so they pass every key controller.
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    rd_session = remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    remote(rd_session, "Start")
+    def press(*keyvals):
+        """One chord: the modifiers before it are held while the last key is pressed."""
+        for keyval in keyvals:
+            remote(rd_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+        for keyval in reversed(keyvals):
+            remote(rd_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+    def type_keys(*keys):
+        for key in keys:
+            press(*key) if isinstance(key, tuple) else press(key)
+            yield 60
+    def focus_in(widget):
+        """The keyboard focus is in this widget or inside it (an entry focuses its inner text)."""
+        focus = widget.get_root().get_focus() if widget.get_root() else None
+        return focus is not None and (focus is widget or focus.is_ancestor(widget))
+    pal_win = last_win
+    pal_doc = pal_win.new_document()
+    pal_win.present()
+    yield 500
+    yield from type_keys(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 400
+    palette = pal_win.palette
+    check("ctrl+shift+p opens the command palette", palette is not None and palette.get_visible() and focus_in(palette.search))
+    shown = {row.entry.action: row.entry for row in palette._rows() if row.entry.action}
+    check("palette lists menu and shortcut-only actions with their shortcuts", {"win.save", "win.wrap", "win.zoom-in", "app.quit", "app.preferences"} <= set(shown)
+          and shown["win.save"].accel == "<Control>s" and shown["win.wrap"].state == _settings.get().get_boolean("wrap-lines"))
+    check("palette hides actions that do not apply to plain text", not {"win.format-json", "win.export-html", "win.bold"} & set(shown)
+          and not any(row.entry.title.startswith("View:") for row in palette._rows()))
+    wrap_before = _settings.get().get_boolean("wrap-lines")
+    yield from type_keys(*[getattr(Gdk, "KEY_" + c) if c != " " else Gdk.KEY_space for c in "wrap lin"])
+    yield 400
+    rows = palette._rows()
+    check("typing filters the palette", rows and rows[0].entry.action == "win.wrap" and len(rows) < len(shown)
+          and palette.list.get_selected_row() is rows[0])
+    yield from type_keys(Gdk.KEY_Return)
+    yield 400
+    check("enter runs the selected command and closes the palette", not palette.get_visible()
+          and _settings.get().get_boolean("wrap-lines") != wrap_before and pal_doc.view.has_focus())
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 400
+    first = palette.list.get_selected_row()
+    yield from type_keys(Gdk.KEY_Down)
+    second = palette.list.get_selected_row()
+    check("arrow keys move the selection, the search keeps the focus", palette.get_visible() and first is not None
+          and second is not None and second.get_index() == 1 and focus_in(palette.search))
+    yield from type_keys(Gdk.KEY_Escape)
+    yield 300
+    check("escape closes the palette", not palette.get_visible() and _settings.get().get_boolean("wrap-lines") != wrap_before)
+    _settings.get().set_boolean("wrap-lines", wrap_before)
+    pal_md = pal_win.open_file(Gio.File.new_for_path(f"{S}/e2e/test.md"))
+    yield from wait_loaded(pal_md)
+    pal_win.show_palette()
+    yield 300
+    modes = [row.entry for row in palette._rows() if row.entry.title.startswith("View:")]
+    check("palette offers the view modes of a markdown file", len(modes) == 3
+          and [m.state for m in modes] == [pal_md.mode == m for m in ("edit", "split", "preview")]
+          and any(row.entry.action == "win.bold" for row in palette._rows()))
+    palette.popdown()
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
+    yield 200
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
+    check("typing ( with real keys pairs the bracket", pal_doc.buffer.get_property("text") == "()")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_md))
+    pal_md.set_mode("edit")
+    pal_md.buffer.set_text("- pierwszy")
+    pal_md.buffer.place_cursor(pal_md.buffer.get_end_iter())
+    yield 200
+    pal_md.view.grab_focus()
+    yield 100
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys continues a markdown list", pal_md.buffer.get_property("text") == "- pierwszy\n- ")
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys on an empty item ends the list", pal_md.buffer.get_property("text") == "- pierwszy\n")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
+    yield 200
+    pal_doc.view.grab_focus()
+    yield 100
+    # Vim keybindings: off by default, then live in every open document
+    check("vim keybindings are off by default", pal_doc._vim is None and not _settings.get().get_boolean("vim-mode"))
+    _settings.get().set_boolean("vim-mode", True)
+    yield 200
+    check("vim keybindings apply to every open document", all(d._vim is not None for d in pal_win.documents))
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys(Gdk.KEY_i, Gdk.KEY_h, Gdk.KEY_e, Gdk.KEY_l, Gdk.KEY_l, Gdk.KEY_o)
+    insert_bar = pal_doc._vim[2].get_label()
+    yield from type_keys(Gdk.KEY_Escape)
+    check("vim: i inserts text, escape leaves insert mode", pal_doc.buffer.get_property("text") == "hello"
+          and "INSERT" in insert_bar and "INSERT" not in pal_doc._vim[2].get_label() and pal_doc._vim[2].get_parent() is pal_doc.statusbar)
+    yield from type_keys(Gdk.KEY_0, Gdk.KEY_x)
+    check("vim: x deletes a character in normal mode", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = True  # as after a reload that failed partway: the buffer is only part of the file
+    yield from type_keys(Gdk.KEY_x)
+    check("vim: normal mode cannot edit a partly read file", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = False
+    yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft), (Gdk.KEY_Shift_L, Gdk.KEY_quotedbl), Gdk.KEY_Return)
+    check("vim: normal mode keys do not pair brackets or insert text", pal_doc.buffer.get_property("text") == "ello")
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 300
+    check("vim: application shortcuts still work", palette.get_visible())
+    yield from type_keys(Gdk.KEY_Escape)
+    yield 200
+    _settings.get().set_boolean("vim-mode", False)
+    yield 200
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys(Gdk.KEY_i, Gdk.KEY_x, (Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
+    check("vim off: plain typing with bracket pairing again", pal_doc.buffer.get_property("text") == "ix()"
+          and pal_doc._vim is None and not pal_doc.view.get_overwrite() and pal_doc.statusbar.get_first_child() is pal_doc.statusbar.words)
+    remote(rd_session, "Stop")
+    for doc in pal_win.documents:
         doc.buffer.set_modified(False)
     app.release()
     app.quit()
