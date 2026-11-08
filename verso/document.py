@@ -688,7 +688,8 @@ class Document(Gtk.Box):
             # The horizontal adjustment changes when the view is resized or its font re-wraps the text:
             # the only moments the column needs recomputing (GTK 4 has no resize signal).
             self._focus_layout = None
-            self._focus_handler = adjustment.connect("changed", lambda *_: self._center_text())
+            # Later, not while the view is validating its layout: new margins then abort GTK.
+            self._focus_handler = adjustment.connect("changed", lambda *_: GLib.idle_add(lambda: self._center_text() and False))
             GLib.idle_add(lambda: self._center_text() and False)
         else:
             if self._focus_handler:
@@ -1894,18 +1895,15 @@ class Document(Gtk.Box):
         outside the current sentence or paragraph drawn dimmed."""
         self._typewriter_height = 0  # page height the typewriter margins were computed for
         self._typewriter_idle = 0
+        self._margins_idle = 0
         self._typewriter_tick = 0
         self._typewriter_from = self._typewriter_to = self._typewriter_start = 0
-        self._pointer_down = False
         self._dim_timer = 0
+        self._dimmed = False  # the dim tag is on some text
         self._dim_tag = self.buffer.create_tag(None)
-        # A click or a drag only moves the cursor where the pointer is: scrolling under it would select the wrong text.
-        pointer = Gtk.EventControllerLegacy()
-        pointer.connect("event", self._on_pointer_event)
-        self.view.add_controller(pointer)
         self.buffer.connect("notify::cursor-position", lambda *_: self._on_cursor_moved())
         vadjustment = self.source_scroller.get_vadjustment()
-        vadjustment.connect("changed", lambda *_: self._update_typewriter_margins())
+        vadjustment.connect("changed", lambda *_: self._schedule_typewriter_margins())
         vadjustment.connect("value-changed", lambda *_: self._schedule_dim())
         actions = Gio.SimpleActionGroup()
         for key in ("typewriter-scrolling", "focus-highlight"):
@@ -1930,17 +1928,19 @@ class Document(Gtk.Box):
             menu.append_section(None, section)
         self.view.set_extra_menu(menu)
 
-    def _on_pointer_event(self, _controller, event):
-        kind = event.get_event_type()
-        if kind in (Gdk.EventType.BUTTON_PRESS, Gdk.EventType.TOUCH_BEGIN):
-            self._pointer_down = True
-        elif kind in (Gdk.EventType.BUTTON_RELEASE, Gdk.EventType.TOUCH_END, Gdk.EventType.TOUCH_CANCEL):
-            self._pointer_down = False
-        return False
+    def _pointer_pressed(self):
+        """A mouse button is down: a click or a drag moves the cursor, and scrolling under the
+        pointer would select the wrong text."""
+        native, seat = self.view.get_native(), self.view.get_display().get_default_seat()
+        pointer = seat.get_pointer() if seat is not None else None
+        if native is None or pointer is None or native.get_surface() is None:
+            return False
+        mask = native.get_surface().get_device_position(pointer)[3]
+        return bool(mask & (Gdk.ModifierType.BUTTON1_MASK | Gdk.ModifierType.BUTTON2_MASK | Gdk.ModifierType.BUTTON3_MASK))
 
     def _on_cursor_moved(self):
         self._schedule_dim()
-        if self._typewriter_height and not self._pointer_down and not self._loading and not self._typewriter_idle:
+        if self._typewriter_height and not self._loading and not self._typewriter_idle and not self._pointer_pressed():
             # After GtkTextView has laid out the new text (its validation runs at a higher priority).
             self._typewriter_idle = GLib.idle_add(self._center_cursor)
 
@@ -1949,13 +1949,19 @@ class Document(Gtk.Box):
         self._update_typewriter_margins()
         self._on_cursor_moved()
 
+    def _schedule_typewriter_margins(self):
+        # "changed" comes while the view is being allocated; new margins then would break its layout.
+        if not self._margins_idle and not self._closed:
+            self._margins_idle = GLib.idle_add(self._update_typewriter_margins)
+
     def _update_typewriter_margins(self):
         """With typewriter scrolling, half a page above the first line and below the last one,
         so either can reach the middle of the view."""
+        self._margins_idle = 0
         page = int(self.source_scroller.get_vadjustment().get_page_size())
         height = page if settings.get().get_boolean("typewriter-scrolling") else 0
         if height == self._typewriter_height:
-            return
+            return GLib.SOURCE_REMOVE
         self._typewriter_height = height
         if height:
             metrics = self.view.get_pango_context().get_metrics(None, None)
@@ -1967,6 +1973,7 @@ class Document(Gtk.Box):
         else:
             self.view.set_top_margin(10)
             self.view.set_bottom_margin(120)
+        return GLib.SOURCE_REMOVE
 
     def _center_cursor(self):
         self._typewriter_idle = 0
@@ -2032,10 +2039,13 @@ class Document(Gtk.Box):
         text, the modified flag nor the undo history; only the visible lines are tagged."""
         self._dim_timer = 0
         buffer = self.buffer
-        buffer.remove_tag(self._dim_tag, *buffer.get_bounds())
+        if self._dimmed:
+            buffer.remove_tag(self._dim_tag, *buffer.get_bounds())
+            self._dimmed = False
         unit = self._dim_unit()
         if unit is None or self._loading:
             return GLib.SOURCE_REMOVE
+        self._dimmed = True
         visible = self.view.get_visible_rect()
         top = self.view.get_iter_at_location(visible.x, visible.y)[1]
         bottom = self.view.get_iter_at_location(visible.x, visible.y + visible.height)[1]
@@ -2057,7 +2067,7 @@ class Document(Gtk.Box):
         return GLib.SOURCE_REMOVE
 
     def _stop_writing(self):
-        for name in ("_typewriter_idle", "_dim_timer"):
+        for name in ("_typewriter_idle", "_margins_idle", "_dim_timer"):
             if getattr(self, name):
                 GLib.source_remove(getattr(self, name))
                 setattr(self, name, 0)

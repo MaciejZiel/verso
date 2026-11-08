@@ -84,6 +84,7 @@ class StatusBar(Gtk.Box):
         super().__init__(css_classes=["verso-statusbar"], spacing=2)
         self.doc = document
         self._count_timer = 0
+        self._syncing_goal = False  # the goal spin button is being set from the document
 
         self.words = _flat_button(_("Document Statistics"))
         self.words.set_popover(self._stats_popover())
@@ -236,7 +237,7 @@ class StatusBar(Gtk.Box):
         return popover
 
     def _on_goal_changed(self, spin):
-        if not getattr(self, "_syncing_goal", False):
+        if not self._syncing_goal:
             self.doc.set_word_goal(int(spin.get_value()))
 
     def _fill_stats(self):

@@ -702,81 +702,6 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
-    # --- focus writing: typewriter scrolling and dimmed text ---
-    notes.set_mode("edit")
-    view, vadj = notes.view, notes.source_scroller.get_vadjustment()
-    buf.set_text("\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)))
-    buf.place_cursor(buf.get_start_iter())
-    buf.set_modified(False)
-    buf.set_enable_undo(False)
-    buf.set_enable_undo(True)  # empties the undo history
-    _settings.get().set_boolean("typewriter-scrolling", True)
-    _settings.get().set_string("focus-highlight", "paragraph")
-    new_win.lookup_action("focus-mode").activate(None)
-    yield 800
-    changes = []
-    changed_handler = buf.connect("changed", lambda *_: changes.append(1))
-
-    def cursor_offset_from_centre():
-        rect = view.get_iter_location(buf.get_iter_at_mark(buf.get_insert()))
-        _x, y = view.buffer_to_window_coords(Gtk.TextWindowType.TEXT, rect.x, rect.y)
-        return abs(y + rect.height / 2 - vadj.get_page_size() / 2), rect.height
-
-    view.grab_focus()
-    buf.place_cursor(buf.get_iter_at_line(80)[1])
-    yield 600
-    distance, line_height = cursor_offset_from_centre()
-    check("typewriter scrolling centres the cursor line", vadj.get_value() > 0 and distance < line_height)
-    buf.place_cursor(buf.get_end_iter())
-    yield 600
-    distance, line_height = cursor_offset_from_centre()
-    check("typewriter scrolling centres the last line too", distance < line_height and view.get_bottom_margin() > 100)
-    buf.place_cursor(buf.get_iter_at_line(80)[1])
-    yield 600
-
-    def dimmed(line, offset=0):
-        it = buf.get_iter_at_line(line)[1]
-        it.forward_chars(offset)
-        return it.has_tag(notes._dim_tag)
-
-    check("focus mode dims the text outside the current paragraph",
-          dimmed(78) and dimmed(82) and dimmed(78, 40) and not dimmed(80) and not dimmed(80, 100))
-    _settings.get().set_string("focus-highlight", "sentence")
-    yield 300
-    check("sentence highlight dims the other sentences", not dimmed(80, 3) and dimmed(80, 30) and dimmed(78))
-    menu = view.get_extra_menu()
-    actions = set()
-    for i in range(menu.get_n_items()):
-        section = menu.get_item_link(i, Gio.MENU_LINK_SECTION)
-        for j in range(section.get_n_items() if section else 0):
-            action = section.get_item_attribute_value(j, "action", None)
-            actions.add(action.get_string() if action else None)
-    check("focus mode context menu offers the writing options", "writing.typewriter-scrolling" in actions)
-    view.activate_action("writing.typewriter-scrolling", None)
-    yield 200
-    check("context menu toggles typewriter scrolling", not _settings.get().get_boolean("typewriter-scrolling")
-          and view.get_top_margin() == 10 and view.get_bottom_margin() == 120)
-    check("dimming and scrolling leave the text alone", not changes and not buf.get_modified() and not buf.get_can_undo())
-    buf.disconnect(changed_handler)
-    notes.statusbar.words.popup()  # the statistics popover sets the word goal
-    yield 300
-    notes.statusbar.goal_spin.set_value(1000)
-    notes.statusbar.words.popdown()
-    yield 500
-    words = len(buf.get_property("text").split())
-    check("word goal shows in focus mode", notes.word_goal == 1000 and notes.statusbar.goal_badge.get_visible()
-          and notes.statusbar.goal_badge.get_text() == f"{words} / 1000 words")
-    new_win.lookup_action("focus-mode").activate(None)
-    yield 400
-    check("leaving focus mode removes the dimming", not dimmed(78) and not dimmed(82))
-    check("word goal in the status bar", not notes.statusbar.goal_badge.get_visible() and notes.statusbar.goal_bar.get_visible()
-          and notes.statusbar.words.get_child().get_text() == f"{words} / 1000 words"
-          and notes.session_entry()["goal"] == 1000)
-    notes.set_word_goal(0)
-    yield 400
-    check("word goal can be removed", not notes.statusbar.goal_bar.get_visible() and "/" not in notes.statusbar.words.get_child().get_text())
-    _settings.get().reset("focus-highlight")
-    _settings.get().reset("typewriter-scrolling")
     # --- Markdown extras: alerts, wiki links, heading anchors ---
     Path(f"{S}/e2e/wiki/sub").mkdir(parents=True, exist_ok=True)
     Path(f"{S}/e2e/wiki/sub/Cel notatki.md").write_text("# Cel\n")
@@ -922,6 +847,110 @@ def steps(win):
     check("ctrl+q session restores every window", {"notatka z pierwszego okna", "szkic z drugiego okna"} <= texts)
     for doc in last_win.documents:
         doc.buffer.set_modified(False)
+    # --- focus writing: typewriter scrolling, dimmed text, word goal ---
+    Path(f"{S}/e2e/skupienie.md").write_text(
+        "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")
+    fw_win = last_win
+    fw = fw_win.open_file(Gio.File.new_for_path(f"{S}/e2e/skupienie.md"))
+    fw_win.present()
+    yield 1200
+    fw.set_mode("edit")
+    fbuf, fview, fvadj = fw.buffer, fw.view, fw.source_scroller.get_vadjustment()
+    _settings.get().set_boolean("typewriter-scrolling", True)
+    _settings.get().set_string("focus-highlight", "paragraph")
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 800
+    changes = []
+    changed_handler = fbuf.connect("changed", lambda *_: changes.append(1))
+
+    def off_centre():
+        """How far the cursor line is from the middle of the editor, and the line height."""
+        rect = fview.get_iter_location(fbuf.get_iter_at_mark(fbuf.get_insert()))
+        _x, y = fview.buffer_to_window_coords(Gtk.TextWindowType.TEXT, rect.x, rect.y)
+        return abs(y + rect.height / 2 - fvadj.get_page_size() / 2), rect.height
+
+    fview.grab_focus()
+    fbuf.place_cursor(fbuf.get_iter_at_line(80)[1])
+    yield 600
+    distance, line_height = off_centre()
+    check("typewriter scrolling centres the cursor line", fvadj.get_value() > 0 and distance < line_height)
+    fbuf.place_cursor(fbuf.get_end_iter())
+    yield 600
+    distance, line_height = off_centre()
+    check("typewriter scrolling centres the last line too", distance < line_height and fview.get_bottom_margin() > 100)
+    fbuf.place_cursor(fbuf.get_iter_at_line(80)[1])
+    yield 600
+
+    def dimmed(line, offset=0):
+        it = fbuf.get_iter_at_line(line)[1]
+        it.forward_chars(offset)
+        return it.has_tag(fw._dim_tag)
+
+    check("focus mode dims the text outside the current paragraph",
+          dimmed(78) and dimmed(82) and dimmed(78, 40) and not dimmed(80) and not dimmed(80, 100))
+    _settings.get().set_string("focus-highlight", "sentence")
+    yield 300
+    check("sentence highlight dims the other sentences", not dimmed(80, 3) and dimmed(80, 30) and dimmed(78))
+    check("dimming and scrolling leave the text alone", not changes and not fbuf.get_modified() and not fbuf.get_can_undo())
+    fbuf.disconnect(changed_handler)
+    # Real key presses at the end of the text: the new lines keep the cursor in the middle.
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    fw_rd = remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    remote(fw_rd, "Start")
+    def fw_keys(*keyvals):
+        for keyval in keyvals:
+            for down in (True, False):
+                remote(fw_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, down)))
+            yield 60
+    yield from fw_keys(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    fbuf.place_cursor(fbuf.get_end_iter())
+    yield 400
+    top_before = fvadj.get_value()
+    yield from fw_keys(*[Gdk.KEY_Return, Gdk.KEY_k, Gdk.KEY_o, Gdk.KEY_t] * 4)
+    yield 500
+    distance, line_height = off_centre()
+    check("typing new lines at the end keeps the cursor centred", fbuf.get_property("text").endswith("\nkot\nkot\nkot\nkot")
+          and distance < line_height and fvadj.get_value() > top_before + 3 * line_height)
+    check("the line being typed stays bright", not dimmed(fbuf.get_line_count() - 1) and dimmed(fbuf.get_line_count() - 5, 0))
+    menu = fview.get_extra_menu()
+    actions = set()
+    for i in range(menu.get_n_items()):
+        section = menu.get_item_link(i, Gio.MENU_LINK_SECTION)
+        for j in range(section.get_n_items() if section else 0):
+            action = section.get_item_attribute_value(j, "action", None)
+            actions.add(action.get_string() if action else None)
+    check("focus mode context menu offers the writing options", "writing.typewriter-scrolling" in actions)
+    fview.activate_action("writing.typewriter-scrolling", None)
+    yield 200
+    check("context menu toggles typewriter scrolling", not _settings.get().get_boolean("typewriter-scrolling")
+          and fview.get_top_margin() == 10 and fview.get_bottom_margin() == 120)
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("leaving focus mode removes the dimming", not dimmed(78) and not dimmed(82))
+    fw.statusbar.words.popup()  # the statistics popover sets the word goal
+    yield 300
+    fw.statusbar.goal_spin.set_value(1000)
+    fw.statusbar.words.popdown()
+    yield 500
+    words = len(fbuf.get_property("text").split())
+    check("word goal in the status bar", fw.word_goal == 1000 and not fw.statusbar.goal_badge.get_visible()
+          and fw.statusbar.goal_bar.get_visible() and fw.statusbar.words.get_child().get_text() == f"{words} / 1000 words"
+          and fw.session_entry()["goal"] == 1000)
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("word goal shows in focus mode", fw.statusbar.goal_badge.get_visible()
+          and fw.statusbar.goal_badge.get_text() == f"{words} / 1000 words")
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 400
+    fw.set_word_goal(0)
+    yield 400
+    check("word goal can be removed", not fw.statusbar.goal_bar.get_visible() and "/" not in fw.statusbar.words.get_child().get_text())
+    _settings.get().reset("focus-highlight")
+    _settings.get().reset("typewriter-scrolling")
+    fbuf.set_modified(False)
+    remote(fw_rd, "Stop")
     app.release()
     app.quit()
 
