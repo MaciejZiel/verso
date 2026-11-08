@@ -1246,7 +1246,7 @@ def steps(win):
                 ca_remote(ca_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
             yield 60
     ca_errors = len(callback_errors)
-    Path(f"{S}/e2e/audit").mkdir()
+    Path(f"{S}/e2e/audit").mkdir(exist_ok=True)
     Path(f"{S}/e2e/audit/a.md").write_text("Audyt\n")
     ca_win = last_win
     ca = ca_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audit/a.md"))
@@ -1300,7 +1300,47 @@ def steps(win):
     ca_other.close()
     yield 300
     check("moved tab: closed with its new window", moved._closed)
+    # Printing a plain text file in focus mode: the dimmed text must not come out grey on paper.
+    Path(f"{S}/e2e/audit/druk.txt").write_text("Pierwszy akapit.\n\nDrugi akapit.\n\nTrzeci akapit.\n")
+    pr = ca_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audit/druk.txt"))
+    yield 600
+    _settings.get().set_string("focus-highlight", "paragraph")
+    ca_win.lookup_action("focus-mode").activate(None)
+    pr.view.grab_focus()
+    yield 600
+    def has_dim(doc):
+        return doc.buffer.get_start_iter().forward_to_tag_toggle(doc._dim_tag)
+    dim_before = has_dim(pr)
+    drawn = []
+    real_draw = GtkSource.PrintCompositor.draw_page
+    def recording_draw(compositor, context, page):
+        drawn.append(has_dim(pr))
+        return real_draw(compositor, context, page)
+    GtkSource.PrintCompositor.draw_page = recording_draw
+    printed = {}
+    pr.print_document(export_file=Gio.File.new_for_path(f"{S}/e2e/audit/druk.pdf"), on_done=lambda ok: printed.setdefault("ok", ok))
+    for _ in range(100):
+        if "ok" in printed:
+            break
+        yield 50
+    GtkSource.PrintCompositor.draw_page = real_draw
+    yield 300
+    check("focus mode: printed source has no dimmed text, the editor dims again after",
+          dim_before and printed.get("ok") and drawn and not any(drawn) and has_dim(pr))
+    # Zooming in focus mode: the text column keeps its width in characters.
+    margin_before = pr.view.get_left_margin()
+    app.change_zoom(+1)
+    yield 600
+    margin_zoomed = pr.view.get_left_margin()
+    app.change_zoom(0)
+    yield 600
+    check("focus mode: zooming recomputes the centred column", margin_zoomed < margin_before
+          and pr.view.get_left_margin() == margin_before)
+    ca_win.lookup_action("focus-mode").activate(None)
+    _settings.get().reset("focus-highlight")
+    yield 300
     check("core audit: no errors in callbacks", len(callback_errors) == ca_errors)
+    _settings.get().reset("word-completion")
     ca_remote(ca_rd, "Stop")
     ca_win.present()
     for doc in ca_win.documents:
