@@ -1650,6 +1650,151 @@ def steps(win):
         sp_session_file.write_text(sp_saved_session)
     sp_win.present()
     yield 300
+    # --- split editor: two panes, moving tabs, pane focus, closing, session ---
+    sp_win = last_win
+    for doc in sp_win.documents:
+        doc.buffer.set_modified(False)
+    for name in ("lewy", "prawy", "trzeci"):
+        Path(f"{S}/e2e/{name}.md").write_text(f"# {name}\n")
+    sp_left, sp_right, sp_third = (sp_win.open_file(Gio.File.new_for_path(f"{S}/e2e/{name}.md")) for name in ("lewy", "prawy", "trzeci"))
+    sp_win.select_document(sp_right)
+    sp_win.present()
+    yield 800
+    check("split: off by default, tabs in the header area", not sp_win.split_active and sp_win.tab_bar.get_parent() is not sp_win.left_pane
+          and not sp_win.split_view.get_n_pages())
+    sp_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def sp_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return sp_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    sp_rd = sp_remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    sp_remote(sp_rd, "Start")
+    def sp_keys(*keys):
+        for key in keys:
+            chord = key if isinstance(key, tuple) else (key,)
+            for keyval in chord:
+                sp_remote(sp_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+            for keyval in reversed(chord):
+                sp_remote(sp_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+            yield 80
+    def sp_focus_in(view):
+        focus = sp_win.get_focus()
+        return focus is not None and focus.is_ancestor(view)
+    yield from sp_keys(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    sp_right.view.grab_focus()
+    yield 200
+    yield from sp_keys((Gdk.KEY_Control_L, Gdk.KEY_Alt_L, Gdk.KEY_backslash))
+    yield 500
+    check("split: Ctrl+Alt+\\ moves the current document to a second pane", sp_win.split_active
+          and sp_win.view_of(sp_right) is sp_win.split_view and sp_win.view_of(sp_left) is sp_win.tab_view
+          and sp_win.view_of(sp_third) is sp_win.tab_view and sp_win.lookup_action("split-view").get_state().get_boolean())
+    check("split: the moved document has the focus and is current", sp_win.current is sp_right and sp_focus_in(sp_win.split_view)
+          and sp_win.window_title.get_title() == "prawy.md")
+    check("split: each pane has its own tab bar", sp_win.tab_bar.get_parent() is sp_win.left_pane and sp_win.split_bar.get_mapped()
+          and sp_win.tab_bar.get_mapped() and sp_win.panes.get_position() > 200)
+    yield from sp_keys(Gdk.KEY_F6)
+    yield 300
+    sp_other = sp_win.current
+    check("split: F6 moves the focus to the other pane", sp_other is not None and sp_win.view_of(sp_other) is sp_win.tab_view
+          and sp_focus_in(sp_win.tab_view) and sp_win.window_title.get_title() == sp_other.title and sp_win.other_current is sp_right)
+    yield from sp_keys(Gdk.KEY_F6)
+    yield 300
+    check("split: F6 again comes back", sp_win.current is sp_right and sp_focus_in(sp_win.split_view))
+    sp_win.tab_view.set_selected_page(sp_win.tab_view.get_page(sp_left))  # a click on a tab of the other pane
+    yield 300
+    check("split: choosing a tab in the other pane activates that pane", sp_win.current is sp_left and sp_focus_in(sp_win.tab_view))
+    sp_right.view.grab_focus()  # a click into the text of the other pane
+    yield 300
+    check("split: focus follows the pane", sp_win.current is sp_right and sp_win.active_view is sp_win.split_view)
+    sp_left.view.grab_focus()
+    yield 300
+    sp_win.lookup_action("move-to-other-pane").activate(None)
+    yield 300
+    check("split: move to other pane", sp_win.view_of(sp_left) is sp_win.split_view and sp_win.current is sp_left
+          and sp_focus_in(sp_win.split_view) and sp_win.split_view.get_n_pages() == 2)
+    page = sp_win.split_view.get_page(sp_right)
+    sp_win.split_view.emit("setup-menu", page)  # the tab's context menu, opened on the other tab
+    sp_win.lookup_action("move-to-other-pane").activate(None)
+    sp_win.split_view.emit("setup-menu", None)
+    yield 300
+    check("split: the tab menu moves its own tab", sp_win.view_of(sp_right) is sp_win.tab_view and sp_win.view_of(sp_left) is sp_win.split_view)
+    sp_win.lookup_action("move-to-other-pane").activate(None)  # back to the second pane
+    yield 300
+    # Saving in the second pane
+    sp_win.select_document(sp_right)
+    yield 200
+    sp_right.buffer.insert(sp_right.buffer.get_end_iter(), "z prawej\n")
+    yield from sp_keys((Gdk.KEY_Control_L, Gdk.KEY_s))
+    yield 600
+    check("split: Ctrl+S saves the document of the active pane", sp_win.current is sp_right and not sp_right.modified
+          and "z prawej" in Path(f"{S}/e2e/prawy.md").read_text())
+    sp_extra = sp_win.new_document()
+    sp_win.select_document(sp_third)
+    yield 300
+    sp_win.split_view.close_page(sp_win.split_view.get_page(sp_extra))  # the close button of a tab in the other pane
+    yield 300
+    check("split: closing a tab in the other pane leaves the focus alone", sp_win.current is sp_third and sp_focus_in(sp_win.tab_view)
+          and sp_win.other_current is sp_right)
+    # Session: which documents are in the second pane, and what each pane shows
+    sp_left.buffer.insert(sp_left.buffer.get_end_iter(), "szkic w drugim panelu\n")
+    sp_win.select_document(sp_third)
+    sp_win.select_document(sp_left)
+    app.save_session_now()
+    data = _json.loads((_session.data_dir() / "session.json").read_text())
+    by_name = {Path(e["uri"]).name: e for e in data["documents"] if e["uri"]}
+    check("split: session remembers the panes", by_name["lewy.md"].get("pane") == 1 and by_name["prawy.md"].get("pane") == 1
+          and "pane" not in by_name["trzeci.md"] and by_name["lewy.md"]["draft"]
+          and data["documents"][data["selected"]] is by_name["lewy.md"] and data["documents"][data["other_selected"]] is by_name["trzeci.md"])
+    sp_restored = app._new_window()
+    app._restore_session(sp_restored)
+    sp_restored.present()
+    yield 800
+    names = lambda view: [view.get_nth_page(i).get_child().title for i in range(view.get_n_pages())]
+    check("split: session restores both panes", sp_restored.split_active and names(sp_restored.split_view) == ["lewy.md", "prawy.md"]
+          and "trzeci.md" in names(sp_restored.tab_view) and sp_restored.current.title == "lewy.md"
+          and sp_restored.other_current.title == "trzeci.md" and sp_restored.current.buffer.get_property("text").endswith("szkic w drugim panelu\n"))
+    for doc in sp_restored.documents:
+        doc.buffer.set_modified(False)
+    sp_restored.close()
+    yield 400
+    # Closing: the second pane asks about unsaved changes; its last tab closes the split view
+    sp_win.present()
+    sp_win.select_document(sp_left)
+    yield 300
+    sp_win.lookup_action("close-tab").activate(None)
+    yield 300
+    dialog = sp_win.get_visible_dialog()
+    check("split: closing a modified tab in the second pane asks", dialog is not None and sp_win.view_of(sp_left) is sp_win.split_view)
+    yield from sp_keys((Gdk.KEY_Alt_L, Gdk.KEY_d))  # Discard
+    yield 400
+    check("split: the second pane keeps its other tab", sp_win.split_active and sp_win.view_of(sp_left) is None
+          and sp_win.current is sp_right)
+    sp_win.lookup_action("close-tab").activate(None)
+    yield 400
+    check("split: closing the last tab of the second pane closes the split view", not sp_win.split_active
+          and sp_win.tab_bar.get_parent() is not sp_win.left_pane and sp_win.view_of(sp_third) is sp_win.tab_view
+          and sp_win.current is not None and sp_win.active_view is sp_win.tab_view
+          and not sp_win.lookup_action("split-view").get_state().get_boolean())
+    # Turning it off brings every document back to the first pane
+    sp_win.select_document(sp_third)
+    sp_win.lookup_action("split-view").change_state(GLib.Variant.new_boolean(True))
+    yield 300
+    sp_fourth = sp_win.new_document()
+    yield 200
+    check("split: a new tab opens in the active pane", sp_win.view_of(sp_fourth) is sp_win.split_view and sp_win.current is sp_fourth)
+    sp_keep = sp_win.other_current
+    sp_win.select_document(sp_keep)  # the first pane is active
+    yield 300
+    sp_win.lookup_action("split-view").change_state(GLib.Variant.new_boolean(False))
+    yield 300
+    check("split: turning it off keeps every document", not sp_win.split_active and sp_win.view_of(sp_third) is sp_win.tab_view
+          and sp_win.view_of(sp_fourth) is sp_win.tab_view and not sp_win.split_view.get_n_pages())
+    check("split: turning it off keeps the document being edited", sp_keep is not None and sp_win.current is sp_keep
+          and sp_focus_in(sp_win.tab_view))
+    sp_win.tab_view.close_page(sp_win.tab_view.get_page(sp_fourth))
+    yield 200
+    sp_remote(sp_rd, "Stop")
+    for doc in sp_win.documents:
+        doc.buffer.set_modified(False)
+    last_win = sp_win
     # --- focus writing: typewriter scrolling, dimmed text, word goal ---
     Path(f"{S}/e2e/skupienie.md").write_text(
         "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")
