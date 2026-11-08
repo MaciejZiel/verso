@@ -873,16 +873,11 @@ def steps(win):
           and found.search_label.get_text() == "" and found._preview_matches == 0)
     found.set_mode("edit")
     new_win.lookup_action("find").activate(None)
-    print("DBG0", found.buffer.get_has_selection(), found.search_context.get_occurrences_count(), found.search_settings.get_search_text())
     it = found.buffer.get_iter_at_mark(found.buffer.get_insert())
     r = found.search_context.forward(it)
-    print("DBGF", it.get_offset(), r[0], r[1].get_offset() if r[0] else None, found.view.get_mapped(), found.view.get_width())
     found.buffer.select_range(r[1], r[2])
-    print("DBGS", found.buffer.get_has_selection())
     yield 50
-    print("DBG1", found.buffer.get_has_selection())
     yield 350
-    print("DBG", found._search_surface, found.replace_toggle.get_visible(), found.buffer.get_has_selection(), repr(found.search_label.get_text()))
     check("edit mode still searches the text", found._search_surface == "buffer" and found.replace_toggle.get_visible()
           and found.buffer.get_has_selection() and found.search_label.get_text().endswith("of 3"))
     found.set_mode("preview")
