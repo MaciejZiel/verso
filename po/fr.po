@@ -687,7 +687,7 @@ msgstr "Le fichier existe déjà : {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Tableau"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -710,45 +710,44 @@ msgid "Highlight Current"
 msgstr "Mettre en évidence"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Formater le tableau"
+msgstr "Insérer un tableau"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Insérer une ligne au-dessus"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Insérer une ligne en dessous"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Supprimer la ligne"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Insérer une colonne à gauche"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Insérer une colonne à droite"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Supprimer la colonne"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Aligner la colonne à gauche"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Centrer la colonne"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Aligner la colonne à droite"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1352,9 +1351,8 @@ msgstr "Fins de ligne"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Rechercher des langages"
+msgstr "Langue de la vérification orthographique"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1445,14 +1443,12 @@ msgid "Search Languages"
 msgstr "Rechercher des langages"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Rechercher des langages"
+msgstr "Rechercher des dictionnaires"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Indentation automatique"
+msgstr "Automatique"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

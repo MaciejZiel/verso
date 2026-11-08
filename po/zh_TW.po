@@ -644,7 +644,7 @@ msgstr "檔案已存在：{name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "表格"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -667,45 +667,44 @@ msgid "Highlight Current"
 msgstr "突顯目前部分"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "格式化表格"
+msgstr "插入表格"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "在上方插入列"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "在下方插入列"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "刪除列"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "在左側插入欄"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "在右側插入欄"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "刪除欄"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "欄靠左對齊"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "欄置中對齊"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "欄靠右對齊"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1296,9 +1295,8 @@ msgstr "行尾字元"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "搜尋語言"
+msgstr "拼字檢查語言"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1386,14 +1384,12 @@ msgid "Search Languages"
 msgstr "搜尋語言"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "搜尋語言"
+msgstr "搜尋字典"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "自動縮排"
+msgstr "自動"
 
 #: verso/statusbar.py:452
 msgid "Spaces"

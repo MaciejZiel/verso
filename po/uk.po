@@ -679,7 +679,7 @@ msgstr "Файл уже існує: {name}"
 #. those that apply at the cursor
 #: verso/document.py:2409 verso/palette.py:157
 msgid "Table"
-msgstr ""
+msgstr "Таблиця"
 
 #: verso/document.py:2412 verso/preferences.py:204
 msgid "Typewriter Scrolling"
@@ -702,45 +702,44 @@ msgid "Highlight Current"
 msgstr "Підсвічувати поточний фрагмент"
 
 #: verso/document.py:2594 verso/document.py:2632
-#, fuzzy
 msgid "Insert Table"
-msgstr "Форматувати таблицю"
+msgstr "Вставити таблицю"
 
 #: verso/document.py:2615
 msgid "Insert Row Above"
-msgstr ""
+msgstr "Вставити рядок вище"
 
 #: verso/document.py:2616
 msgid "Insert Row Below"
-msgstr ""
+msgstr "Вставити рядок нижче"
 
 #: verso/document.py:2617
 msgid "Delete Row"
-msgstr ""
+msgstr "Видалити рядок"
 
 #: verso/document.py:2618
 msgid "Insert Column Left"
-msgstr ""
+msgstr "Вставити стовпець ліворуч"
 
 #: verso/document.py:2619
 msgid "Insert Column Right"
-msgstr ""
+msgstr "Вставити стовпець праворуч"
 
 #: verso/document.py:2620
 msgid "Delete Column"
-msgstr ""
+msgstr "Видалити стовпець"
 
 #: verso/document.py:2621
 msgid "Align Column Left"
-msgstr ""
+msgstr "Вирівняти стовпець ліворуч"
 
 #: verso/document.py:2622
 msgid "Align Column Center"
-msgstr ""
+msgstr "Вирівняти стовпець по центру"
 
 #: verso/document.py:2623
 msgid "Align Column Right"
-msgstr ""
+msgstr "Вирівняти стовпець праворуч"
 
 #: verso/render.py:74 verso/render.py:610
 #, python-brace-format
@@ -1340,9 +1339,8 @@ msgstr "Кінці рядків"
 
 #. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
 #: verso/statusbar.py:117 verso/statusbar.py:396
-#, fuzzy
 msgid "Spell Check Language"
-msgstr "Шукати мови"
+msgstr "Мова перевірки правопису"
 
 #: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
 msgid "Plain Text"
@@ -1436,14 +1434,12 @@ msgid "Search Languages"
 msgstr "Шукати мови"
 
 #: verso/statusbar.py:394
-#, fuzzy
 msgid "Search Dictionaries"
-msgstr "Шукати мови"
+msgstr "Шукати словники"
 
 #: verso/statusbar.py:400
-#, fuzzy
 msgid "Automatic"
-msgstr "Автоматичні відступи"
+msgstr "Автоматично"
 
 #: verso/statusbar.py:452
 msgid "Spaces"
