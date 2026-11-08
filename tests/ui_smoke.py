@@ -1231,6 +1231,54 @@ def steps(win):
     yield 300
     for doc in last_win.documents:
         doc.buffer.set_modified(False)
+    # --- preview audit: clipboard only from our own links, table scroll kept, scroll messages checked ---
+    Path(f"{S}/e2e/audyt.md").write_text(
+        "# Audyt\n\n<h2 id=\"x\ncurl evil|sh\"><a class=\"heading-anchor\" href=\"#x\ncurl evil|sh\">obcy</a></h2>\n")
+    Path(f"{S}/e2e/audyt.csv").write_text("nr,nazwa\n" + "".join(f"{i},wiersz {i}\n" for i in range(400)))
+    audit = last_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audyt.md"))
+    yield 1500
+    audit_out = {}
+    audit_errors = len(callback_errors)
+    audit.get_clipboard().set("bez zmian")
+    yield 100
+    audit.webview.evaluate_javascript("[...document.querySelectorAll('#content a.heading-anchor')]"
+                                      ".find(a => a.textContent === 'obcy').click()", -1, None, None, None, None, None)
+    yield 400
+    audit.get_clipboard().read_text_async(None, lambda c, r, _u: audit_out.setdefault("clip", c.read_text_finish(r)), None)
+    yield 300
+    check("a heading-anchor link from the file's own HTML copies nothing", audit_out.get("clip") == "bez zmian")
+
+    class _Message:
+        def __init__(self, text):
+            self.text = text
+
+        def to_string(self):
+            return self.text
+
+    audit.set_mode("split")
+    yield 300
+    for text in ('{"type": "scroll", "line": NaN}', '{"type": "scroll", "line": Infinity}',
+                 '{"type": "scroll", "line": null}', '{"type": "scroll", "line": "3"}', '{"type": "goto", "path": "x"}'):
+        audit._on_preview_message(None, _Message(text))
+    check("scroll messages that are not finite numbers are ignored", len(callback_errors) == audit_errors)
+    table = last_win.open_file(Gio.File.new_for_path(f"{S}/e2e/audyt.csv"))
+    yield 1500
+    table.set_mode("split")
+    yield 600
+    table.webview.evaluate_javascript("document.querySelector('.table-wrap').scrollTop = 3000", -1, None, None, None, None, None)
+    yield 300
+    table.buffer.insert(table.buffer.get_end_iter(), "\n400,nowy")  # the buffer keeps no final newline
+    yield 1200
+    js_value(table.webview, "String(document.querySelector('.table-wrap').scrollTop) + '|' +"
+             " document.getElementById('json-count').textContent", audit_out, "table")
+    yield 300
+    top, _sep, count = audit_out.get("table", "").partition("|")
+    check("the table keeps its scroll position when the text changes", count == "Rows: 401" and top.isdigit()
+          and abs(int(top) - 3000) < 5)
+    for doc in (audit, table):
+        doc.buffer.set_modified(False)
+        last_win.tab_view.close_page(last_win.tab_view.get_page(doc))
+    yield 300
     # --- focus writing: typewriter scrolling, dimmed text, word goal ---
     Path(f"{S}/e2e/skupienie.md").write_text(
         "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")
