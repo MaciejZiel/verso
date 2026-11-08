@@ -2,7 +2,9 @@
 
 import gettext
 import json
+import os
 import re
+import threading
 from gettext import gettext as _
 from gettext import ngettext
 
@@ -15,7 +17,7 @@ gi.require_version("WebKit", "6.0")
 gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
-from . import completion, editorconfig, fonts, md, mdedit, render, session, settings  # noqa: E402
+from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar  # noqa: E402
@@ -23,6 +25,9 @@ from .statusbar import StatusBar  # noqa: E402
 PREVIEW_DELAY_MS = 250
 OUTLINE_DELAY_MS = 300
 AUTOSAVE_DELAY_MS = 1500
+DIM_DELAY_MS = 40  # the dimmed text follows the cursor and the scrolling this much later
+TYPEWRITER_MS = 120  # length of the typewriter scroll animation
+DIM_ALPHA = 0.3  # opacity of the text outside the current sentence or paragraph
 PREVIEW_FIND_MAX = 1000  # matches WebKit counts in the preview; more show as "1000+"
 
 # Windows code pages first: they are supersets of the ISO ones for printable text, and files from
@@ -120,6 +125,7 @@ class Document(Gtk.Box):
         self._focus_mode = False
         self._focus_handler = 0
         self._focus_layout = None  # (width, character width) the margins were computed for
+        self.word_goal = 0  # words the writer aims for in this document; 0: none (kept in the session)
         self._search_surface = "buffer"  # where the find bar searches: "buffer" or "preview"
         self._preview_matches = 0  # matches of the find bar's text in the preview (WebKit find)
         self._preview_match = 0  # which of them is selected, 1-based; 0 = none
@@ -154,6 +160,9 @@ class Document(Gtk.Box):
         self.append(self.split_view)
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
+        self._vim = None  # (key controller, Vim input method, status labels, lock controller) while Vim keybindings are on
+        self._apply_vim()
+        self.editor_overlay.add_overlay(self.statusbar.goal_badge)
 
         style = Adw.StyleManager.get_default()
         self._style_handler = style.connect("notify::dark", lambda *_: self._apply_theme())
@@ -188,12 +197,17 @@ class Document(Gtk.Box):
         # clears the editor's selection shortly after it is made (breaks find next/previous).
         self.map = None
         self.editor_box = Gtk.Box(hexpand=True, vexpand=True)
-        self.editor_box.append(self.source_scroller)
+        self.editor_overlay = Gtk.Overlay(child=self.source_scroller, hexpand=True, vexpand=True)
+        self.editor_box.append(self.editor_overlay)
 
-        pairs = Gtk.EventControllerKey()
+        # Capture phase: the view's input method would otherwise take "(" and Enter before this sees them.
+        pairs = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         pairs.connect("key-pressed", self._on_editor_key)
+        self._preedit = ""  # text an input method is still composing: its keys (Enter picks a candidate) are its own
+        self.view.connect("preedit-changed", lambda _view, text: setattr(self, "_preedit", text))
         self.view.add_controller(pairs)
         self.view.connect("paste-clipboard", self._on_paste)
+        self._install_clipboard_extras()
         self._build_completion()
 
         self.buffer.connect("modified-changed", self._on_modified_changed)
@@ -209,6 +223,7 @@ class Document(Gtk.Box):
         self.search_settings = GtkSource.SearchSettings(wrap_around=True)
         self.search_context = GtkSource.SearchContext(buffer=self.buffer, settings=self.search_settings)
         self.search_context.connect("notify::occurrences-count", lambda *_: self._update_search_label())
+        self._build_writing()
 
     def _on_map(self, *_):
         if self.mode != "edit" and self.webview is None:
@@ -424,6 +439,7 @@ class Document(Gtk.Box):
         self._incomplete = False
         self._load_cancellable = None
         self.view.set_editable(True)
+        self._on_cursor_moved()  # typewriter scrolling centres the restored cursor
         pending, self._next_load = self._next_load, None
         return pending
 
@@ -612,8 +628,14 @@ class Document(Gtk.Box):
             self._apply_preview_options()
         elif key == "show-outline":
             self._update_outline()
+        elif key == "vim-mode":
+            self._apply_vim()
         elif key in self.EDITOR_KEYS:
             self._apply_editor_settings()
+        elif key == "typewriter-scrolling":
+            self._apply_typewriter()
+        elif key == "focus-highlight":
+            self._schedule_dim()
 
     def _apply_editor_settings(self):
         prefs = settings.get()
@@ -679,16 +701,25 @@ class Document(Gtk.Box):
             # The horizontal adjustment changes when the view is resized or its font re-wraps the text:
             # the only moments the column needs recomputing (GTK 4 has no resize signal).
             self._focus_layout = None
-            self._focus_handler = adjustment.connect("changed", lambda *_: self._center_text())
-            GLib.idle_add(lambda: self._center_text() and False)
+            # Later, not while the view is validating its layout: new margins then abort GTK.
+            self._focus_handler = adjustment.connect("changed", lambda *_: self._schedule_center_text())
+            self._schedule_center_text()
         else:
             if self._focus_handler:
                 adjustment.disconnect(self._focus_handler)
                 self._focus_handler = 0
             self.view.set_left_margin(6)
             self.view.set_right_margin(12)
+        self._update_extra_menu()
+        self._schedule_dim()
+        self.statusbar.update()  # the word goal shows in the corner in focus mode
+
+    def _schedule_center_text(self):
+        if not self._center_idle and not self._closed:
+            self._center_idle = GLib.idle_add(self._center_text)
 
     def _center_text(self):
+        self._center_idle = 0
         if not self._focus_mode:
             return
         view = self.view
@@ -718,6 +749,8 @@ class Document(Gtk.Box):
     def _on_editor_key(self, _controller, keyval, _code, state):
         if self._text_locked:
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
+        if self._vim is not None or self._preedit:
+            return False  # Vim keybindings: its modes decide what a key does (Enter, "(" in normal mode)
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._completion_picks():
             return False  # the list asked for with Ctrl+Space takes Enter to pick its suggestion
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
@@ -888,15 +921,20 @@ class Document(Gtk.Box):
         gtypes = formats.get_gtypes() or []
         has_text = formats.contain_gtype(GObject.TYPE_STRING) or any(m.startswith("text/plain") for m in mimes)
         has_image = any(m.startswith("image/") for m in mimes) or any(t.is_a(Gdk.Texture) for t in gtypes)
+        has_html = any(m.startswith("text/html") for m in mimes) and self._rich_paste_wanted(clipboard)
         if self.buffer.get_has_selection() and has_text:
             view.stop_emission_by_name("paste-clipboard")
-            clipboard.read_text_async(None, self._paste_text, self._loads)
+            loads = self._loads
+            clipboard.read_text_async(None, lambda c, r: self._paste_text(c, r, loads, rich=has_html))
         elif has_image and not has_text:
             view.stop_emission_by_name("paste-clipboard")
             if self.file is None or self.file.get_parent() is None:
                 self._toast(_("Save the document first to paste images."))
                 return
             clipboard.read_texture_async(None, self._paste_image, self._loads)
+        elif has_html:
+            view.stop_emission_by_name("paste-clipboard")
+            self._read_html(clipboard, self._loads)
 
     def _can_paste(self, loads):
         """The clipboard is read asynchronously: by the time it answers, a reload (e.g. the file changed
@@ -911,12 +949,15 @@ class Document(Gtk.Box):
             return False
         return loads == self._loads  # the selection the paste was meant for is gone with the old text
 
-    def _paste_text(self, clipboard, result, loads):
+    def _paste_text(self, clipboard, result, loads, rich=False):
         try:
             text = clipboard.read_text_finish(result)
         except GLib.Error:
             return
         if not text or not self._can_paste(loads):
+            return
+        if rich and not mdedit.is_url(text):
+            self._read_html(clipboard, loads)  # a URL over a selection still makes a link below
             return
         buffer = self.buffer
         buffer.begin_user_action()
@@ -972,6 +1013,212 @@ class Document(Gtk.Box):
             texture.save_to_png_bytes(), None, False, Gio.FileCreateFlags.NONE, None, written
         )
 
+    # ---------- schowek: tekst sformatowany i upuszczone pliki ----------
+
+    _rich_copy = None  # the content Copy as Rich Text put on the clipboard last
+
+    def _install_clipboard_extras(self):
+        """Ctrl+Shift+V and the context menu items; dropping files onto Markdown text inserts links."""
+        actions = Gio.SimpleActionGroup()
+        paste_plain = Gio.SimpleAction.new("paste-plain", None)
+        paste_plain.connect("activate", lambda *_: self.paste_plain())
+        actions.add_action(paste_plain)
+        self.view.insert_action_group("clipboard-extra", actions)
+        keys = Gtk.ShortcutController()
+        keys.add_shortcut(Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string("<Control><Shift>v"),
+                                           Gtk.CallbackAction.new(lambda *_: self.paste_plain() or True)))
+        self.view.add_controller(keys)
+        self._clipboard_menu = Gio.Menu()
+        self._clipboard_menu.append(_("Paste as Plain Text"), "clipboard-extra.paste-plain")
+        item = Gio.MenuItem.new(_("Copy as Rich Text"), "win.copy-rich")
+        item.set_attribute_value("hidden-when", GLib.Variant.new_string("action-disabled"))
+        self._clipboard_menu.append_item(item)
+        self._update_extra_menu()
+
+        # In the capture phase: the text view's own target would take a browser link as plain text.
+        drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        drop.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        drop.connect("accept", self._accept_drop)
+        drop.connect("drop", self._on_drop)
+        self.view.add_controller(drop)
+
+    def _rich_paste_wanted(self, clipboard):
+        """Pasted HTML becomes Markdown, except inside a code block or the front matter (where text stays
+        as it is) and for Verso's own Copy as Rich Text, whose plain text already is the Markdown."""
+        content = clipboard.get_content()
+        if content is not None and content is Document._rich_copy:
+            return False
+        buffer = self.buffer
+        bounds = buffer.get_selection_bounds()
+        start = bounds[0] if bounds else buffer.get_iter_at_mark(buffer.get_insert())
+        start.set_line_offset(0)
+        before = buffer.get_text(buffer.get_start_iter(), start, True).split("\n")[:-1]
+        following = []
+        if mdedit.front_matter_open(before):
+            end = start.copy()
+            end.forward_to_line_end()
+            following = buffer.get_text(end, buffer.get_end_iter(), True).split("\n")[1:]
+        return not mdedit.in_literal_block(before, following)
+
+    def _read_html(self, clipboard, loads):
+        clipboard.read_async(["text/html"], GLib.PRIORITY_DEFAULT, None, self._on_html_stream, loads)
+
+    def _on_html_stream(self, clipboard, result, loads):
+        try:
+            stream, _mime = clipboard.read_finish(result)
+        except GLib.Error:
+            clipboard.read_text_async(None, self._paste_text, loads)
+            return
+        target = Gio.MemoryOutputStream.new_resizable()
+        flags = Gio.OutputStreamSpliceFlags.CLOSE_SOURCE | Gio.OutputStreamSpliceFlags.CLOSE_TARGET
+        target.splice_async(stream, flags, GLib.PRIORITY_DEFAULT, None, self._on_html_read, (clipboard, loads))
+
+    def _on_html_read(self, target, result, data):
+        clipboard, loads = data
+        try:
+            target.splice_finish(result)
+            raw = target.steal_as_bytes().get_data() or b""
+        except GLib.Error:
+            raw = b""
+        formats = clipboard.get_formats()
+        has_text = formats.contain_gtype(GObject.TYPE_STRING) or any(
+            m.startswith("text/plain") for m in formats.get_mime_types() or [])
+        if not raw or len(raw) > html2md.LIMIT:
+            self._on_html_converted(clipboard, loads, "")
+            return
+
+        def convert():  # a copied web page can take a second or two: not on the main thread
+            markdown = html2md.for_paste(html2md.decode(raw), has_text)
+            GLib.idle_add(lambda: self._on_html_converted(clipboard, loads, markdown) and False)
+
+        threading.Thread(target=convert, name="verso-html2md", daemon=True).start()
+
+    def _on_html_converted(self, clipboard, loads, markdown):
+        if not markdown:
+            # Plain spans and breaks: the plain text keeps its own spacing and line breaks.
+            clipboard.read_text_async(None, self._paste_text, loads)
+        elif self._can_paste(loads):
+            self._insert_pasted(markdown)
+
+    def _insert_pasted(self, text):
+        buffer = self.buffer
+        buffer.begin_user_action()
+        if buffer.get_has_selection():
+            buffer.delete_selection(True, True)
+        buffer.insert_at_cursor(text)
+        buffer.end_user_action()
+        self.view.scroll_mark_onscreen(buffer.get_insert())
+
+    def paste_plain(self):
+        """Ctrl+Shift+V: the clipboard's text as it is, without Markdown made from HTML or a link from a URL."""
+        if self._text_locked or not self.view.get_editable():
+            return
+        self.view.get_clipboard().read_text_async(None, self._paste_plain_text, self._loads)
+
+    def _paste_plain_text(self, clipboard, result, loads):
+        try:
+            text = clipboard.read_text_finish(result)
+        except GLib.Error:
+            return
+        if text and self._can_paste(loads):
+            self._insert_pasted(text)
+
+    def copy_rich_text(self):
+        """Copies the selection, or the whole Markdown document, as formatted text (HTML) for mail and
+        office documents, with the Markdown itself as the plain text."""
+        if self.kind != "markdown":
+            return
+        buffer = self.buffer
+        bounds = buffer.get_selection_bounds() or (buffer.get_start_iter(), buffer.get_end_iter())
+        text = buffer.get_text(*bounds, True)
+        folder = self.file.get_parent() if self.file is not None else None
+        base = folder.get_uri().rstrip("/") + "/" if folder is not None else None
+        page = md.rich_html(text, base, folder.get_path() if folder is not None else None)
+        provider = Gdk.ContentProvider.new_union([
+            Gdk.ContentProvider.new_for_bytes("text/html", GLib.Bytes.new(page.encode())),
+            Gdk.ContentProvider.new_for_value(text),
+        ])
+        Document._rich_copy = provider
+        self.view.get_clipboard().set_content(provider)
+
+    def _accept_drop(self, _target, drop):
+        """Files dropped onto Markdown text become links; elsewhere the window opens them."""
+        if self.kind != "markdown" or self._text_locked or not self.view.get_editable():
+            return False
+        return drop.get_formats().union_deserialize_gtypes().contain_gtype(Gdk.FileList)
+
+    def _on_drop(self, _target, value, x, y):
+        files = value.get_files() if value is not None else []
+        if not files:
+            return False
+        bx, by = self.view.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
+        _found, where = self.view.get_iter_at_location(bx, by)
+        reserved = set()  # names of images copied in this drop, before their files exist
+        links = [link for link in (self._dropped_link(file, reserved) for file in files) if link]
+        if links:
+            self.insert_links_at(where.get_offset(), links)
+        return True
+
+    def insert_links_at(self, offset, links):
+        buffer = self.buffer
+        buffer.begin_user_action()
+        buffer.place_cursor(buffer.get_iter_at_offset(offset))
+        buffer.insert_at_cursor("\n".join(links))
+        buffer.end_user_action()
+        self.view.grab_focus()
+
+    def _dropped_link(self, file, reserved):
+        """The Markdown for one dropped file or web link; None when nothing goes in (the reason is shown)."""
+        uri = file.get_uri()
+        if file.get_uri_scheme() in ("http", "https", "ftp"):
+            return f"<{uri}>"  # a link dragged from a browser
+        name = file.get_basename() or uri
+        folder = self.file.get_parent() if self.file is not None else None
+        image = mdedit.is_image_name(name)
+        if folder is None:
+            if image:
+                self._toast(_("Save the document first to paste images."))
+                return None
+            return mdedit.file_link(name, uri)
+        if folder.get_path() and file.get_path():
+            if not image or mdedit.is_inside(file.get_path(), folder.get_path()):
+                return mdedit.file_link(name, mdedit.path_url(mdedit.relative_path(file.get_path(), folder.get_path())))
+        elif folder.get_relative_path(file):
+            return mdedit.file_link(name, mdedit.path_url(folder.get_relative_path(file)))
+        elif not image:
+            return mdedit.file_link(name, uri)
+        return self._copy_dropped_image(file, folder, name, reserved)
+
+    def _copy_dropped_image(self, file, folder, name, reserved):
+        """An image from outside the document's folder is copied into images/, as pasted images are."""
+        images = folder.get_child("images")
+        name = mdedit.unique_name(name, lambda candidate: candidate in reserved or images.get_child(candidate).query_exists(None))
+        reserved.add(name)
+        try:
+            images.make_directory_with_parents(None)
+        except GLib.Error as error:
+            if not error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.EXISTS):
+                self._toast(_("Could not copy the image: {error}").format(error=error.message))
+                return None
+        target = images.get_child(name)
+
+        def written(dest, res):
+            try:
+                dest.replace_contents_finish(res)
+            except GLib.Error as error:
+                self._toast(_("Could not copy the image: {error}").format(error=error.message))
+
+        def loaded(source, res):
+            try:
+                data, _etag = source.load_bytes_finish(res)
+            except GLib.Error as error:
+                self._toast(_("Could not copy the image: {error}").format(error=error.message))
+                return
+            target.replace_contents_bytes_async(data, None, False, Gio.FileCreateFlags.NONE, None, written)
+
+        file.load_bytes_async(None, loaded)
+        return mdedit.file_link(name, mdedit.path_url(f"images/{name}"))
+
     # ---------- widok ----------
 
     def set_mode(self, mode):
@@ -1018,6 +1265,7 @@ class Document(Gtk.Box):
             self.webview.set_background_color(_rgba("#1e1e1e" if dark else "#ffffff"))
         if self._preview_ready:
             self._run_js(f"window.verso.setDark({json.dumps(dark)})")
+        self._schedule_dim()
 
     def format_document(self):
         """Ctrl+Shift+I: formats JSON, or in Markdown the table at the cursor (all tables when the
@@ -1161,7 +1409,7 @@ class Document(Gtk.Box):
     def _create_spelling(self):
         self._spelling_idle = 0
         self.spelling = Spelling.TextBufferAdapter.new(self.buffer, Spelling.Checker.get_default())
-        self.view.set_extra_menu(self.spelling.get_menu_model())
+        self._update_extra_menu()
         self.view.insert_action_group("spelling", self.spelling)
         self._update_spelling()
         return GLib.SOURCE_REMOVE
@@ -1217,7 +1465,8 @@ class Document(Gtk.Box):
             self._print_source(window, export_file, on_done)
             return
         # Ctrl+P pressed twice while the preview loads gives one print, not two.
-        self._with_settled_preview(lambda: self._print_preview(window, export_file, on_done), key="print")
+        print_preview = lambda: self._print_preview(window, export_file, on_done)  # noqa: E731
+        self._with_settled_preview(lambda: self._before_print(print_preview), key="print")
 
     def export_html(self, target, on_done):
         """Writes the rendered Markdown preview as a standalone HTML file; on_done(True/False)."""
@@ -1382,8 +1631,8 @@ class Document(Gtk.Box):
             message = json.loads(value.to_string())  # the page posts a JSON string
         except (TypeError, ValueError):
             return
-        if isinstance(message, dict) and message.get("type") == "copy" and isinstance(message.get("text"), str):
-            self.webview.get_clipboard().set(message["text"])  # the # next to a heading in the preview
+        if isinstance(message, dict) and message.get("type") in ("copy", "goto"):
+            self._on_data_tool_message(message)
             return
         if not isinstance(message, dict) or message.get("type") != "scroll":
             return
@@ -1406,6 +1655,31 @@ class Document(Gtk.Box):
             target = line_y + (line - whole) * height
         self._lock_scroll()
         adjustment.set_value(max(0, target))
+
+    def _on_data_tool_message(self, message):
+        """Data previews: "copy" puts text on the clipboard; "goto" (a click on a tree node in Side by
+        Side mode) moves the editor to the node's source line."""
+        if message["type"] == "copy":
+            text = message.get("text")
+            if isinstance(text, str):
+                self.get_clipboard().set(text)
+            return
+        if self.mode != "split" or self.kind not in render.TREE_KINDS:
+            return
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        name = self.file.get_basename() if self.file else ""
+        line = render.source_line(self.kind, text, name, message.get("path"))
+        if line is None:
+            return
+        _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
+        self.buffer.place_cursor(it)
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
+
+    def _before_print(self, callback):
+        """Lets the page get ready for printing (a long table draws all of its rows), then runs callback."""
+        self.webview.evaluate_javascript(
+            "window.versoBeforePrint && window.versoBeforePrint(); 0", -1, None, None, None, lambda *_args: callback(), None
+        )
 
     # ---------- outline sidebar (Markdown) ----------
 
@@ -1833,6 +2107,7 @@ class Document(Gtk.Box):
             "encoding": self.encoding.get_charset(),
             "newline": newline,
             "etag": self._etag if self.file else None,
+            "goal": self.word_goal or None,
         }
 
     def shutdown(self):
@@ -1851,6 +2126,7 @@ class Document(Gtk.Box):
         if self._focus_handler:
             self.source_scroller.get_hadjustment().disconnect(self._focus_handler)
             self._focus_handler = 0
+        self._stop_writing()
         settings.get().disconnect(self._settings_handler)
         completion.shared_words().unregister(self.buffer)
         self.statusbar.shutdown()
@@ -1940,3 +2216,294 @@ class Document(Gtk.Box):
         window = self.get_root()
         if hasattr(window, "toast"):
             window.toast(message)
+
+    # ---------- Vim keybindings ----------
+
+    VIM_QUIT = {"q", "quit", "q!", "quit!", "close"}
+    VIM_SAVE_QUIT = {"wq", "x", "xit", "exit"}
+
+    def _apply_vim(self):
+        """Vim keybindings as in GNOME Text Editor: GtkSourceView's Vim input method on a key controller
+        that sees the keys before the view (and before the bracket pairing and list continuation)."""
+        on = settings.get().get_boolean("vim-mode")
+        if on == (self._vim is not None):
+            return
+        if on:
+            im = GtkSource.VimIMContext()
+            im.set_client_widget(self.view)
+            controller = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+            controller.set_im_context(im)
+            self.view.add_controller(controller)
+            # Left: the mode or the command being typed (":w"); next to it the pending keys ("d2").
+            bar = Gtk.Label(css_classes=["caption", "monospace"], margin_start=6, xalign=0)
+            keys = Gtk.Label(css_classes=["caption", "monospace", "dim-label"], margin_start=6, margin_end=6)
+            im.bind_property("command-bar-text", bar, "label", GObject.BindingFlags.SYNC_CREATE)
+            im.bind_property("command-text", keys, "label", GObject.BindingFlags.SYNC_CREATE)
+            self.statusbar.prepend(keys)
+            self.statusbar.prepend(bar)
+            im.connect("execute-command", self._on_vim_command)
+            im.connect("write", lambda _im, _view, path: self._vim_write(path))
+            im.connect("edit", lambda _im, _view, path: path and self.emit("open-file", self._vim_file(path)))
+            if self.view.has_focus():
+                im.focus_in()
+            # Vim's normal mode edits the buffer itself ("x", "dd"), past the read-only view: while the buffer
+            # holds only part of the file its keys stop at the scroller, before the view (Ctrl and Alt pass).
+            lock = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+            lock.connect("key-pressed", lambda _c, _k, _code, state: self._text_locked
+                         and not state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK))
+            self.source_scroller.add_controller(lock)
+            self._vim = (controller, im, bar, keys, lock)
+        else:
+            controller, im, bar, keys, lock = self._vim
+            self.source_scroller.remove_controller(lock)
+            self._vim = None
+            im.reset()
+            im.set_client_widget(None)
+            self.view.remove_controller(controller)
+            self.statusbar.remove(bar)
+            self.statusbar.remove(keys)
+            self.view.set_overwrite(False)  # normal mode draws a block cursor through overwrite mode
+
+    def _vim_file(self, path):
+        """The file a path typed after ":w" or ":e" names: relative to this document's folder, as in Vim."""
+        path = os.path.expanduser(path)
+        if not os.path.isabs(path) and self.file is not None and self.file.get_parent() is not None:
+            return self.file.get_parent().resolve_relative_path(path)
+        return Gio.File.new_for_path(path)
+
+    def _vim_write(self, path):
+        window = self.get_root()
+        if path:
+            target = self._vim_file(path)
+            if target.query_exists(None) and not (self.file is not None and self.file.equal(target)):
+                self._toast(_("The file already exists: {name}").format(name=target.get_basename()))
+                return
+            self.save(target)
+        elif hasattr(window, "save_document"):
+            window.save_document(self)
+
+    def _on_vim_command(self, _im, command):
+        """Commands that close the tab; everything else (":w", ":e", ":s/…/…/", ":42") is GtkSourceView's."""
+        name = command.lstrip(":").strip()
+        window = self.get_root()
+        if not hasattr(window, "tab_view") or name not in self.VIM_QUIT | self.VIM_SAVE_QUIT:
+            return False
+
+        def close(ok=True):
+            page = window.tab_view.get_page(self)
+            if ok and page is not None:
+                window.tab_view.close_page(page)
+
+        if name.endswith("!"):
+            self.buffer.set_modified(False)  # ":q!" drops the changes instead of asking about them
+            close()
+        elif name in self.VIM_SAVE_QUIT and (self.modified or (name == "wq" and self.file is None)):
+            window.save_document(self, close)
+        else:
+            close()  # a modified document asks first, as when its tab is closed
+        return True
+
+    # ---------- typewriter scrolling and dimmed text ----------
+
+    def _build_writing(self):
+        """Typewriter scrolling (the cursor line stays in the middle) and, in focus mode, the text
+        outside the current sentence or paragraph drawn dimmed."""
+        self._typewriter_height = 0  # page height the typewriter margins were computed for
+        self._typewriter_idle = 0
+        self._margins_idle = 0
+        self._center_idle = 0  # focus mode's side margins, recomputed after a resize
+        self._typewriter_tick = 0
+        self._typewriter_layout = None  # (page height, line height) the margins were computed for
+        self._typewriter_from = self._typewriter_to = self._typewriter_start = 0
+        self._dim_timer = 0
+        self._dimmed = False  # the dim tag is on some text
+        self._dim_tag = self.buffer.create_tag(None)
+        self.buffer.connect("notify::cursor-position", lambda *_: self._on_cursor_moved())
+        vadjustment = self.source_scroller.get_vadjustment()
+        vadjustment.connect("changed", lambda *_: self._schedule_typewriter_margins())
+        vadjustment.connect("value-changed", lambda *_: self._schedule_dim())
+        actions = Gio.SimpleActionGroup()
+        for key in ("typewriter-scrolling", "focus-highlight"):
+            actions.add_action(settings.get().create_action(key))
+        self.insert_action_group("writing", actions)
+        self._apply_typewriter()
+
+    def _update_extra_menu(self):
+        """The editor's context menu: spelling suggestions, and in focus mode the writing options."""
+        menu = Gio.Menu()
+        if getattr(self, "spelling", None) is not None:  # made after the first page is shown
+            menu.append_section(None, self.spelling.get_menu_model())
+        if getattr(self, "_clipboard_menu", None) is not None:
+            menu.append_section(None, self._clipboard_menu)
+        if getattr(self, "_focus_mode", False):
+            section = Gio.Menu()
+            section.append(_("Typewriter Scrolling"), "writing.typewriter-scrolling")
+            highlight = Gio.Menu()
+            for value, label in (("none", _("Nothing")), ("sentence", _("Sentence")), ("paragraph", _("Paragraph"))):
+                item = Gio.MenuItem.new(label, None)
+                item.set_action_and_target_value("writing.focus-highlight", GLib.Variant.new_string(value))
+                highlight.append_item(item)
+            section.append_submenu(_("Highlight Current"), highlight)
+            menu.append_section(None, section)
+        self.view.set_extra_menu(menu)
+
+    def _pointer_pressed(self):
+        """A mouse button is down: a click or a drag moves the cursor, and scrolling under the
+        pointer would select the wrong text."""
+        native, seat = self.view.get_native(), self.view.get_display().get_default_seat()
+        pointer = seat.get_pointer() if seat is not None else None
+        if native is None or pointer is None or native.get_surface() is None:
+            return False
+        mask = native.get_surface().get_device_position(pointer)[3]
+        return bool(mask & (Gdk.ModifierType.BUTTON1_MASK | Gdk.ModifierType.BUTTON2_MASK | Gdk.ModifierType.BUTTON3_MASK))
+
+    def _on_cursor_moved(self):
+        self._schedule_dim()
+        if self._typewriter_height and not self._loading and not self._typewriter_idle and not self._pointer_pressed():
+            # After GtkTextView has laid out the new text (its validation runs at a higher priority).
+            self._typewriter_idle = GLib.idle_add(self._center_cursor)
+
+    def _apply_typewriter(self):
+        self._typewriter_layout = None  # recompute the margins
+        self._update_typewriter_margins()
+        self._on_cursor_moved()
+
+    def _schedule_typewriter_margins(self):
+        # "changed" comes while the view is being allocated; new margins then would break its layout.
+        if not self._margins_idle and not self._closed:
+            self._margins_idle = GLib.idle_add(self._update_typewriter_margins)
+
+    def _update_typewriter_margins(self):
+        """With typewriter scrolling, half a page above the first line and below the last one,
+        so either can reach the middle of the view."""
+        self._margins_idle = 0
+        page = int(self.source_scroller.get_vadjustment().get_page_size())
+        height = page if settings.get().get_boolean("typewriter-scrolling") else 0
+        metrics = self.view.get_pango_context().get_metrics(None, None)
+        line = (metrics.get_ascent() + metrics.get_descent()) / Pango.SCALE
+        if (height, line) == self._typewriter_layout:  # also changes with the font and the zoom
+            return GLib.SOURCE_REMOVE
+        self._typewriter_layout = (height, line)
+        self._typewriter_height = height
+        if height:
+            margin = max(10, int((height - line) / 2))
+            self.view.set_top_margin(margin)
+            self.view.set_bottom_margin(margin)
+            self._on_cursor_moved()  # the window was resized or went full screen
+        else:
+            self.view.set_top_margin(10)
+            self.view.set_bottom_margin(120)
+        return GLib.SOURCE_REMOVE
+
+    def _center_cursor(self):
+        self._typewriter_idle = 0
+        view = self.view
+        if not self._typewriter_height or not view.get_mapped():
+            return GLib.SOURCE_REMOVE
+        adjustment = self.source_scroller.get_vadjustment()
+        rect = view.get_iter_location(self.buffer.get_iter_at_mark(self.buffer.get_insert()))
+        _x, y = view.buffer_to_window_coords(Gtk.TextWindowType.TEXT, rect.x, rect.y)
+        # Where the cursor line is now on screen, relative to an animation that may still be running.
+        current = adjustment.get_value()
+        target = current + y + rect.height / 2 - adjustment.get_page_size() / 2
+        target = max(adjustment.get_lower(), min(target, adjustment.get_upper() - adjustment.get_page_size()))
+        if self._typewriter_tick:
+            target_now = self._typewriter_to
+            if abs(target - target_now) < 1:
+                return GLib.SOURCE_REMOVE
+        elif abs(target - current) < 1:
+            return GLib.SOURCE_REMOVE
+        clock = view.get_frame_clock()
+        if clock is None or not view.get_settings().get_property("gtk-enable-animations"):
+            adjustment.set_value(target)
+            return GLib.SOURCE_REMOVE
+        self._typewriter_from, self._typewriter_to = current, target
+        self._typewriter_start = clock.get_frame_time()
+        if not self._typewriter_tick:
+            self._typewriter_tick = view.add_tick_callback(self._typewriter_step)
+        return GLib.SOURCE_REMOVE
+
+    def _typewriter_step(self, _view, clock):
+        progress = min(1.0, (clock.get_frame_time() - self._typewriter_start) / (TYPEWRITER_MS * 1000))
+        eased = 1 - (1 - progress) ** 3
+        self.source_scroller.get_vadjustment().set_value(
+            self._typewriter_from + (self._typewriter_to - self._typewriter_from) * eased
+        )
+        if progress >= 1:
+            self._typewriter_tick = 0
+            return GLib.SOURCE_REMOVE
+        return GLib.SOURCE_CONTINUE
+
+    def _dim_unit(self):
+        unit = settings.get().get_string("focus-highlight")
+        return unit if self._focus_mode and unit in ("sentence", "paragraph") else None
+
+    def _schedule_dim(self):
+        if not self._dim_timer and not self._closed and (self._dimmed or self._dim_unit()):
+            self._dim_timer = GLib.timeout_add(DIM_DELAY_MS, self._update_dim)
+
+    def _dim_color(self):
+        """The scheme's text colour (or the view's), faded: readable as text in light and dark schemes alike."""
+        scheme = self.buffer.get_style_scheme()
+        style = scheme.get_style("text") if scheme is not None else None
+        color = None
+        if style is not None and style.props.foreground_set:
+            color = _rgba(style.props.foreground)
+        if color is None:
+            color = self.view.get_color()
+        color.alpha *= DIM_ALPHA
+        return color
+
+    def _update_dim(self):
+        """Dims the visible text outside the current sentence or paragraph. Tags change neither the
+        text, the modified flag nor the undo history; only the visible lines are tagged."""
+        self._dim_timer = 0
+        buffer = self.buffer
+        if self._dimmed:
+            buffer.remove_tag(self._dim_tag, *buffer.get_bounds())
+            self._dimmed = False
+        unit = self._dim_unit()
+        if unit is None or self._loading:
+            return GLib.SOURCE_REMOVE
+        self._dimmed = True
+        visible = self.view.get_visible_rect()
+        top = self.view.get_iter_at_location(visible.x, visible.y)[1]
+        bottom = self.view.get_iter_at_location(visible.x, visible.y + visible.height)[1]
+        top.set_line_offset(0)
+        if not bottom.ends_line():
+            bottom.forward_to_line_end()
+        color = self._dim_color()
+        if not color.equal(self._dim_tag.props.foreground_rgba or Gdk.RGBA()):
+            self._dim_tag.props.foreground_rgba = color
+        # Above the highlighting tags of the language, which are made later and would win.
+        top_priority = buffer.get_tag_table().get_size() - 1
+        if self._dim_tag.get_priority() != top_priority:
+            self._dim_tag.set_priority(top_priority)
+        cursor = buffer.get_iter_at_mark(buffer.get_insert())
+        if not top.compare(cursor) <= 0 <= bottom.compare(cursor):
+            buffer.apply_tag(self._dim_tag, top, bottom)  # the cursor is off screen: nothing visible is current
+            return GLib.SOURCE_REMOVE
+        base = top.get_offset()
+        # get_slice keeps one character per embedded object, so offsets match the buffer's.
+        start, end = focus.current_range(buffer.get_slice(top, bottom, True), cursor.get_offset() - base, unit)
+        buffer.apply_tag(self._dim_tag, top, buffer.get_iter_at_offset(base + start))
+        buffer.apply_tag(self._dim_tag, buffer.get_iter_at_offset(base + end), bottom)
+        return GLib.SOURCE_REMOVE
+
+    def _stop_writing(self):
+        for name in ("_typewriter_idle", "_margins_idle", "_center_idle", "_dim_timer"):
+            if getattr(self, name):
+                GLib.source_remove(getattr(self, name))
+                setattr(self, name, 0)
+        if self._typewriter_tick:
+            self.view.remove_tick_callback(self._typewriter_tick)
+            self._typewriter_tick = 0
+
+    def set_word_goal(self, goal):
+        """Word goal of this document (0: none); shown in the status bar and in focus mode."""
+        goal = max(0, int(goal or 0))
+        if goal == self.word_goal:
+            return
+        self.word_goal = goal
+        self.statusbar.update()
+        self.emit("state-changed")  # saved with the session

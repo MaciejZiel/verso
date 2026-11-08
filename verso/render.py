@@ -29,7 +29,8 @@ KINDS = {
 }
 TREE_KINDS = {"json", "jsonl", "yaml", "toml", "xml", "ini"}  # shown with the collapsible tree
 DATA_KINDS = TREE_KINDS | {"csv"}  # no spell checking or word count
-TABLE_ROW_LIMIT = 5000
+TABLE_ROW_LIMIT = 20_000  # the whole payload goes to the page on every edit; it draws only the rows in view
+TABLE_CELL_LIMIT = 300_000  # wide tables show fewer rows
 
 
 
@@ -324,6 +325,181 @@ def to_tree(value):
     return {"v": value}
 
 
+# A key (a string and its colon), an opening bracket, a closing bracket or another value; commas
+# and colons never match on their own.
+_JSON_TOKEN = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"(\s*:)?|([{\[])|([}\]])|[^\s{}\[\]:,"]+')
+
+
+def source_line(kind, text, name, path):
+    """0-based source line of a tree node, or None. path: child positions from the root as in the
+    tree payload (for XML: element positions among element children). For a member of a mapping
+    it is the line of its key."""
+    if not isinstance(path, list) or len(path) > 1000 or not all(type(i) is int and i >= 0 for i in path):
+        return None
+    try:
+        if kind == "json":
+            if json_allows_comments(name) and "/" in text:
+                text = strip_jsonc(text)  # comments may hold brackets and quotes
+            return json_line(text, path)
+        if kind == "jsonl":
+            lines = [number for number, line in enumerate(text.split("\n")) if line.strip()]
+            return lines[path[0]] if path and path[0] < len(lines) else None
+        if kind == "yaml":
+            return yaml_line(text, path)
+        if kind == "xml":
+            return xml_line(text, path)
+    except Exception:  # noqa: BLE001 — the text changed into something unparsable: no jump
+        return None
+    return None
+
+
+def json_line(text, path):
+    """Line of the value at path in JSON (see source_line). Like the parsed data, a repeated key keeps
+    the place of its first appearance and the value (and line) of its last."""
+    root = None
+    stack = []  # open containers: [children (dict or list), key, key line]
+    line = position = 0
+
+    def add(entry):
+        if not stack:
+            return entry
+        frame = stack[-1]
+        if isinstance(frame[0], list):
+            frame[0].append(entry)
+        elif frame[1] is not None:
+            frame[0][frame[1]] = (frame[2], entry[1])  # a member is found at the line of its key
+            frame[1] = None
+        return root
+
+    for match in _JSON_TOKEN.finditer(text):
+        start = match.start()
+        line += text.count("\n", position, start)
+        position = start
+        group = match.lastindex
+        if group == 3:
+            if stack:
+                stack.pop()
+        elif group == 1 and stack and isinstance(stack[-1][0], dict):
+            raw = match.group(0)[:match.start(1) - start]
+            try:
+                stack[-1][1] = json.loads(raw)
+            except ValueError:
+                stack[-1][1] = raw
+            stack[-1][2] = line
+        elif group == 2:
+            children = {} if text[start] == "{" else []
+            root = add((line, children))
+            stack.append([children, None, 0])
+        else:
+            root = add((line, None))
+    node = root
+    for index in path:
+        children = None if node is None else node[1]
+        if children is None:
+            return None
+        values = list(children.values()) if isinstance(children, dict) else children
+        if index >= len(values):
+            return None
+        node = values[index]
+    return None if node is None else node[0]
+
+
+def yaml_line(text, path):
+    """Line of the node at path in YAML (several documents are a list of documents). Follows the
+    loaded data, so merge keys (<<) and repeated keys land where the preview shows them."""
+    import yaml
+
+    lines = {}  # id of a loaded dict or list -> {key: line} or [line, ...]
+    keep = []  # the loaded containers stay alive, so their ids stay unique
+
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node):
+        data = {}
+        yield data
+        data.update(loader.construct_mapping(node))  # flattens merge keys into node.value
+        where = {}
+        for key_node, _value in node.value:
+            key = loader.construct_object(key_node)
+            where[key] = key_node.start_mark.line
+        lines[id(data)] = where
+        keep.append(data)
+
+    def sequence(loader, node):
+        data = []
+        yield data
+        data.extend(loader.construct_sequence(node))
+        lines[id(data)] = [child.start_mark.line for child in node.value]
+        keep.append(data)
+
+    Loader.add_constructor("tag:yaml.org,2002:map", mapping)
+    Loader.add_constructor("tag:yaml.org,2002:seq", sequence)
+    loader = Loader(text)
+    documents, starts = [], []
+    try:
+        while loader.check_node():
+            node = loader.get_node()
+            starts.append(node.start_mark.line)
+            documents.append(loader.construct_document(node))
+    finally:
+        loader.dispose()
+    if not documents:
+        return None
+    if len(documents) == 1:
+        value, line = documents[0], starts[0]
+    else:
+        value, line = documents, starts[0]
+        lines[id(documents)] = starts
+    for index in path:
+        where = lines.get(id(value))
+        if isinstance(value, dict) and isinstance(where, dict):
+            keys = list(dict.fromkeys(str(key) for key in value))  # the preview's keys are text
+            if index >= len(keys):
+                return None
+            key = [key for key in value if str(key) == keys[index]][-1]
+            value, line = value[key], where.get(key)
+        elif isinstance(value, list) and isinstance(where, list) and index < len(value):
+            value, line = value[index], where[index]
+        else:
+            return None
+    return line
+
+
+class _Found(Exception):
+    pass
+
+
+def xml_line(text, path):
+    """Line of the element at path (positions among element children, from the document)."""
+    from xml.parsers import expat
+
+    parser = expat.ParserCreate()
+    counts = [0]  # children seen in each open element; the first entry is the document
+    on_path = [0]
+
+    def start(_name, _attributes):
+        depth = len(counts) - 1
+        here = on_path[0] == depth and depth < len(path) and path[depth] == counts[-1]
+        counts[-1] += 1
+        if here and depth == len(path) - 1:
+            raise _Found(parser.CurrentLineNumber - 1)
+        counts.append(0)
+        on_path[0] += here
+
+    def end(_name):
+        counts.pop()
+        if on_path[0] > len(counts) - 1:
+            raise _Found(None)  # an element on the path closed without the child
+
+    parser.StartElementHandler, parser.EndElementHandler = start, end
+    try:
+        parser.Parse(text, True)
+    except _Found as found:
+        return found.args[0]
+    return None
+
+
 def preview_strings():
     """Translated strings for preview.js."""
     return {
@@ -341,6 +517,20 @@ def preview_strings():
         # Translators: the table preview shows only the start of very long files.
         "truncated": _("Showing the first {shown} of {total} rows"),
         "emptyTable": _("The file has no rows."),
+        "copyPath": _("Copy Path"),
+        "copyValue": _("Copy Value"),
+        "copied": _("Copied"),
+        # Translators: tooltip of the search box above a JSON/YAML/XML tree.
+        "pathHint": _("Text to find, or a path such as $.items[*].name to show only the matching nodes"),
+        "badPath": _("Invalid path"),
+        "copyColumn": _("Copy Column"),
+        "copyMarkdown": _("Copy as Markdown Table"),
+        # Translators: statistics of a numeric column below the table preview.
+        "statCount": _("Count"),
+        "statSum": _("Sum"),
+        "statMin": _("Min"),
+        "statMax": _("Max"),
+        "statMean": _("Mean"),
         "copyLink": _("Copy Link to Section"),
     }
 
@@ -460,7 +650,7 @@ def table_payload(text, name=""):
     return {
         "kind": "table",
         "header": header,
-        "rows": body[:TABLE_ROW_LIMIT],
+        "rows": body[:min(TABLE_ROW_LIMIT, max(1000, TABLE_CELL_LIMIT // len(header)))],
         "total": len(body),
         "delimiter": {",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe"}.get(dialect.delimiter, dialect.delimiter),
     }
@@ -551,6 +741,9 @@ _EXPORT_CSP = ("default-src 'none'; img-src file: data: https: http:; media-src 
                "style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'")
 
 
+_ANCHOR_TITLE = re.compile(r'(<a class="heading-anchor" href="[^"]*") title="[^"]*"')
+
+
 def export_page(title, classes, content, toc, math=False):
     """A standalone HTML file of a rendered Markdown preview: our styles inline, math and diagrams as
     the preview rendered them (KaTeX fonts embedded when there is math), no scripts."""
@@ -558,6 +751,8 @@ def export_page(title, classes, content, toc, math=False):
     styles = f"{css}\n{_pygments_css()}" + (f"\n{_katex_css_inline()}" if math else "")
     kept = " ".join(c for c in classes.split() if c not in ("dark", "outline-shown"))  # light, with its own contents
     toc = toc.replace(' class="active"', "")
+    # The "#" before headings stays a link to the section, but nothing copies it there: no "Copy Link" tooltip.
+    content = _ANCHOR_TITLE.sub(r"\1", content)
     return (
         f"<!doctype html>\n<html class=\"{html_lib.escape(kept)}\"><head><meta charset=\"utf-8\">"
         # Raw HTML from the Markdown (<script>, onclick=…) stays in the content; this keeps it inert.

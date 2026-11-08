@@ -97,6 +97,7 @@ class Window(Adw.ApplicationWindow):
         section.append(_("Find and Replace…"), "win.replace")
         section.append(_("Go to Line…"), "win.goto-line")
         section.append(_("Format"), "win.format-json")
+        section.append(_("Copy as Rich Text"), "win.copy-rich")
         menu.append_section(None, section)
         section = Gio.Menu()
         section.append(_("Focus Mode"), "win.focus-mode")
@@ -105,10 +106,12 @@ class Window(Adw.ApplicationWindow):
         section.append(_("Show Outline"), "win.outline")
         menu.append_section(None, section)
         section = Gio.Menu()
+        section.append(_("Command Palette"), "win.command-palette")
         section.append(_("Preferences"), "app.preferences")
         section.append(_("Keyboard Shortcuts"), "app.shortcuts")
         section.append(_("About Verso"), "app.about")
         menu.append_section(None, section)
+        self.main_menu = menu  # the command palette lists its items
         return Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text=_("Main Menu"), primary=True)
 
     def _build_mode_group(self):
@@ -149,6 +152,7 @@ class Window(Adw.ApplicationWindow):
         add("italic", lambda: self.current and self.current.wrap_selection("*"))
         add("code", lambda: self.current and self.current.wrap_selection("`"))
         add("link", lambda: self.current and self.current.insert_link())
+        add("copy-rich", lambda: self.current and self.current.copy_rich_text())
         add("zoom-in", lambda: self.get_application().change_zoom(+1))
         add("zoom-out", lambda: self.get_application().change_zoom(-1))
         add("zoom-reset", lambda: self.get_application().change_zoom(0))
@@ -159,6 +163,7 @@ class Window(Adw.ApplicationWindow):
         self.outline_action = add("outline", self._on_outline, state=settings.get().get_boolean("show-outline"))
         self.focus_action = add("focus-mode", self._on_focus_mode, state=False)
         self.connect("notify::fullscreened", self._on_fullscreened)
+        self._install_palette()
         # Keep the menu checkmarks in sync when the Preferences dialog changes the same settings.
         self._settings_handlers = [
             settings.get().connect("changed::wrap-lines", lambda s, k: self.wrap_action.set_state(GLib.Variant.new_boolean(s.get_boolean(k)))),
@@ -506,6 +511,7 @@ class Window(Adw.ApplicationWindow):
         jsonc = doc.file is not None and render.json_allows_comments(doc.file.get_basename())
         self.lookup_action("format-json").set_enabled((doc.kind == "json" and not jsonc) or doc.kind == "markdown")
         self.lookup_action("export-html").set_enabled(doc.kind == "markdown")
+        self.lookup_action("copy-rich").set_enabled(doc.kind == "markdown")
 
     def _on_mode_toggled(self, group, _pspec):
         if getattr(self, "_syncing_mode", False):
@@ -523,22 +529,12 @@ class Window(Adw.ApplicationWindow):
     def _fill_recent(self):
         self.recent_list.remove_all()
         self.recent_search.set_text("")
-        items = [i for i in Gtk.RecentManager.get_default().get_items() if i.get_uri().startswith("file://") and i.exists()]
-        items.sort(key=lambda i: i.get_modified().to_unix(), reverse=True)
-        shown = 0
-        for item in items:
-            path = Path(GLib.filename_from_uri(item.get_uri())[0])
-            mime = item.get_mime_type() or ""
-            if not (mime.startswith("text/") or mime == "application/json" or render.kind_of(path.name)):
-                continue
+        for path in self.recent_paths():
             row = Adw.ActionRow(title=GLib.markup_escape_text(path.name), activatable=True)
             row.set_subtitle(GLib.markup_escape_text(render.shorten_home(str(path.parent))))
-            row.uri = item.get_uri()
+            row.uri = path.as_uri()
             row.search_text = str(path).lower()
             self.recent_list.append(row)
-            shown += 1
-            if shown >= 50:
-                break
         GLib.idle_add(lambda: self.recent_search.grab_focus() and False)
 
     def _filter_recent(self, row):
@@ -560,3 +556,39 @@ class Window(Adw.ApplicationWindow):
     def _on_recent_activated(self, _list, row):
         self.open_popover.popdown()
         self.open_file(Gio.File.new_for_uri(row.uri))
+
+    @staticmethod
+    def recent_paths(limit=50):
+        """Recently used local text files that still exist, newest first."""
+        items = [i for i in Gtk.RecentManager.get_default().get_items() if i.get_uri().startswith("file://") and i.exists()]
+        items.sort(key=lambda i: i.get_modified().to_unix(), reverse=True)
+        paths = []
+        for item in items:
+            path = Path(GLib.filename_from_uri(item.get_uri())[0])
+            mime = item.get_mime_type() or ""
+            if mime.startswith("text/") or mime == "application/json" or render.kind_of(path.name):
+                paths.append(path)
+                if len(paths) >= limit:
+                    break
+        return paths
+
+    # ---------- command palette ----------
+
+    def _install_palette(self):
+        self.palette = None  # made on first use
+        action = Gio.SimpleAction.new("command-palette", None)
+        action.connect("activate", lambda *_: self.show_palette())
+        self.add_action(action)
+        # Bound to the setting: the palette and the preferences switch stay in step by themselves.
+        self.add_action(settings.get().create_action("vim-mode"))
+
+    def show_palette(self):
+        if self.palette is None:
+            from .palette import Palette
+
+            self.palette = Palette(self)
+            self.palette.set_parent(self.toolbar)
+            # The toolbar does not know about the popover: unparent it before the toolbar is finalized.
+            self.toolbar.connect("destroy", lambda *_: self.palette.unparent())
+        # Not inside the key event of Ctrl+Shift+P: a popover popped up there stays unmapped (no focus, no keys).
+        GLib.idle_add(lambda: self.palette.open() and False)

@@ -20,7 +20,7 @@ def test_github_alert_kinds(kind):
     html = html_of(f"> [!{kind}]\n> Body text\n")
     name = kind.lower()
     assert f'<div class="markdown-alert markdown-alert-{name}" data-line="0" dir="auto">' in html
-    assert f'<p class="markdown-alert-title"><svg class="markdown-alert-icon"' in html
+    assert f'<p class="markdown-alert-title" dir="auto"><svg class="markdown-alert-icon"' in html
     assert f"</svg>{kind.capitalize()}</p>" in html
     assert '<p data-line="1">Body text</p>' in html
     assert "[!" not in html and "<blockquote" not in html
@@ -31,6 +31,14 @@ def test_alert_lowercase_and_marker_alone_in_its_paragraph():
     assert "markdown-alert-note" in html
     assert '<p data-line="2">First</p>' in html and '<p data-line="4">Second</p>' in html
     assert len(re.findall(r"<p[ >]", html)) == 3  # title + two paragraphs, no empty one for the marker
+
+
+def test_alert_title_has_its_own_direction():
+    # "Note" must not make a Hebrew alert left to right: the title takes its direction from itself.
+    for text in ("> [!NOTE]\n> שלום\n", "> [!tip]- Title\n> שלום\n"):
+        html = html_of(text)
+        assert re.search(r'class="markdown-alert-title" dir="auto"', html), html
+        assert re.search(r'<(div|details) class="markdown-alert[^"]*" data-line="0" dir="auto"', html), html
 
 
 def test_alert_with_only_the_marker():
@@ -65,7 +73,7 @@ def test_obsidian_aliases_map_to_github_kinds():
 def test_foldable_alerts_are_details():
     folded = html_of("> [!warning]- Spoiler\n> hidden\n")
     assert folded.startswith('<details class="markdown-alert markdown-alert-warning" data-line="0" dir="auto">')
-    assert '<summary class="markdown-alert-title">' in folded and "</svg>Spoiler</summary>" in folded
+    assert '<summary class="markdown-alert-title" dir="auto">' in folded and "</svg>Spoiler</summary>" in folded
     assert folded.rstrip().endswith("</details>")
     opened = html_of("> [!tip]+\n> shown\n")
     assert '<details class="markdown-alert markdown-alert-tip" data-line="0" dir="auto" open>' in opened
@@ -139,6 +147,7 @@ def test_emoji_table():
 @pytest.fixture
 def notes(tmp_path):
     md._wiki_index.clear()
+    md._wiki_answers.clear()
     (tmp_path / "Other note.md").write_text("x")
     (tmp_path / "sub" / "deep").mkdir(parents=True)
     (tmp_path / "sub" / "Nested.md").write_text("x")
@@ -148,6 +157,7 @@ def notes(tmp_path):
     (tmp_path / ".hidden" / "Secret.md").write_text("x")
     yield tmp_path
     md._wiki_index.clear()
+    md._wiki_answers.clear()
 
 
 def test_wikilink_same_folder(notes):
@@ -200,8 +210,36 @@ def test_wikilink_href_cannot_leave_relative_paths(notes):
 def test_wikilink_not_in_code_and_never_nested_in_a_link(notes):
     html = html_of("`[[Other note]]`\n\n[a [[Other note]] b](#y)\n", str(notes))
     assert "<code>[[Other note]]</code>" in html
-    # As with [a [b](c) d](e) in CommonMark, the inner link wins and the outer one stays text.
-    assert '[a <a href="Other%20note.md" class="wikilink">Other note</a> b](#y)' in html
+    # The outer link stays a link; inside it the brackets are text (links never nest).
+    assert '<a href="#y">a [[Other note]] b</a>' in html
+
+
+def test_wikilink_leaves_link_syntax_and_footnotes_alone(notes):
+    html = html_of("[[1]](https://example.com/paper) and [[2]][ref]\n\n[ref]: https://example.org\n", str(notes))
+    assert '<a href="https://example.com/paper">[1]</a>' in html
+    assert '<a href="https://example.org">[2]</a>' in html and "wikilink" not in html
+    assert "wikilink" not in html_of("Cited [[^1]].\n\n[^1]: Note.\n", str(notes))
+    # Next to other text, links, other wiki links or an undefined [label] it stays a wiki link.
+    html = html_of("[[Other note]] (see) [[Other note]] [x](y) [[Other note]][[Other note]] [[Other note]][nope]\n",
+                   str(notes))
+    assert html.count('class="wikilink"') == 5 and "[nope]" in html
+
+
+def test_wikilink_next_to_the_document_needs_no_folder_scan(notes, monkeypatch):
+    monkeypatch.setattr(md, "_scan_notes", lambda base: pytest.fail("scanned"))
+    assert 'href="Other%20note.md"' in html_of("[[Other note]]\n", str(notes))
+
+
+def test_wikilink_unreadable_or_too_long_name_is_missing(notes, monkeypatch):
+    # Path.is_file raises on these on Python 3.12+: the preview must not turn into an error.
+    html = html_of("[[" + "x" * 5000 + "]]\n", str(notes))
+    assert "wikilink-missing" in html
+
+    def denied(path):
+        raise PermissionError(13, "Permission denied", path)
+
+    monkeypatch.setattr(md.os, "stat", denied)
+    assert "wikilink-missing" in html_of("[[Elsewhere]]\n", str(notes))
 
 
 def test_wikilink_unclosed_or_empty_stays_text():
@@ -220,6 +258,44 @@ def test_wikilink_index_is_cached(notes, monkeypatch):
     monkeypatch.setattr(md.os, "scandir", lambda *a: calls.append(a) or [])
     assert 'href="sub/Nested.md"' in html_of("[[Nested]]\n", str(notes))
     assert not calls
+
+
+def test_wikilink_answers_are_cached(notes, monkeypatch):
+    html_of("[[Nope]] [[Other note]]\n", str(notes))
+    calls = []
+    monkeypatch.setattr(md.os.path, "isfile", lambda path: calls.append(path) or False)
+    html = html_of("[[Nope]] [[Other note]] [[nope]]\n", str(notes))
+    assert 'href="Other%20note.md"' in html and html.count("wikilink-missing") == 2
+    assert calls == [str(notes / "nope.md")]  # only the new spelling is looked up
+
+
+def test_wikilink_index_reads_few_folders(tmp_path, monkeypatch):
+    md._wiki_index.clear()
+    md._wiki_answers.clear()
+    for a in range(30):
+        for b in range(30):
+            (tmp_path / f"a{a}" / f"b{b}").mkdir(parents=True)
+    read = []
+    real = md.os.scandir
+    monkeypatch.setattr(md.os, "scandir", lambda path: read.append(path) or real(path))
+    assert "wikilink-missing" in html_of("[[Nope]]\n", str(tmp_path))
+    assert len(read) == md.WIKI_DIR_LIMIT
+    md._wiki_index.clear()
+    md._wiki_answers.clear()
+
+
+def test_wikilink_shallowest_match_and_path_endings(tmp_path):
+    md._wiki_index.clear()
+    md._wiki_answers.clear()
+    for folder in ("a/b/c", "z"):
+        (tmp_path / folder).mkdir(parents=True)
+    for path in ("a/b/c/Note.md", "z/note.md", "a/b/Other.md"):
+        (tmp_path / path).write_text("x")
+    html = html_of("[[NOTE]] [[c/note]] [[b/c/note]] [[a/b/other]] [[b/note]]\n", str(tmp_path))
+    assert html.count('href="z/note.md"') == 1 and html.count('href="a/b/c/Note.md"') == 2
+    assert 'href="a/b/Other.md"' in html and html.count("wikilink-missing") == 1
+    md._wiki_index.clear()
+    md._wiki_answers.clear()
 
 
 def test_preview_payload_passes_folder(notes):
@@ -245,6 +321,21 @@ def test_mark_skips_code_spans_and_code_blocks():
     assert "<mark>" not in html
 
 
+def test_mark_and_emoji_leave_bare_urls_alone():
+    for text in ("see https://a.com/?q=:tada: :tada:\n", "https://a.com/?q=:tada: :tada:\n",
+                 "see www.a.com/:tada: :tada:\n"):
+        html = html_of(text)
+        assert html.count("🎉") == 1 and ":tada:</a>" in html, html
+    html = html_of("see http://a.com/x==y==z and ==this==\n")
+    assert '<a href="http://a.com/x==y==z">http://a.com/x==y==z</a>' in html
+    assert html.count("<mark>") == 1 and "<mark>this</mark>" in html
+    assert "<mark>a</mark>" in html_of("ratio:==a== https://b.com\n")
+
+
+def test_mark_steps_over_wiki_links():
+    assert "<mark>x " in html_of("==x [[a==b]] y==\n") and "y</mark>" in html_of("==x [[a==b]] y==\n")
+
+
 def test_mark_escapes_content_and_setext_heading_unaffected():
     assert "<mark>a &lt; b &amp; c</mark>" in html_of("==a < b & c==\n")
     assert "<mark>" not in html_of("Title\n==\n") and "<h1" in html_of("Title\n==\n")
@@ -256,5 +347,5 @@ def test_combined_keeps_data_lines_and_dir():
     text = "# T :smile:\n\n> [!NOTE]\n> ==hi== [[x]]\n\npara\n"
     html = html_of(text)
     assert re.findall(r'<(\w+)[^>]*data-line="(\d+)"', html) == [("h1", "0"), ("div", "2"), ("p", "3"), ("p", "5")]
-    assert html.count('dir="auto"') == 3
+    assert html.count('dir="auto"') == 4  # h1, the alert and its title, the paragraph
     assert md.outline(text)[0][2] == "T 😄"

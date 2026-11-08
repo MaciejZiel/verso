@@ -34,6 +34,7 @@ SHORTCUTS = {
     "win.italic": ["<Control>i"],
     "win.code": ["<Control>grave"],
     "win.link": ["<Control>k"],
+    "win.copy-rich": ["<Control><Shift>c"],
     "win.outline": ["F9"],
     "win.print": ["<Control>p"],
     "win.zoom-in": ["<Control>plus", "<Control>equal", "<Control>KP_Add"],
@@ -44,6 +45,7 @@ SHORTCUTS = {
     "app.quit": ["<Control>q"],
     "app.shortcuts": ["<Control>question"],
     "app.preferences": ["<Control>comma"],
+    "win.command-palette": ["<Control><Shift>p"],
 }
 
 
@@ -127,6 +129,8 @@ class Application(Adw.Application):
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
                 doc = window.open_file(file)
+            if doc is not None and entry.get("goal"):
+                doc.set_word_goal(entry["goal"])
             restored.append(doc)
         session.prune_drafts(keep)
         selected = data["selected"]
@@ -254,16 +258,16 @@ class Application(Adw.Application):
             (_("Files"), ((_("Open"), "<Control>o"), (_("New Tab"), "<Control>t"), (_("New Window"), "<Control><Shift>n"),
                           (_("Save"), "<Control>s"), (_("Save As"), "<Control><Shift>s"), (_("Print"), "<Control>p"),
                           (_("Close Tab"), "<Control>w"))),
-            (_("View"), ((_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
+            (_("View"), ((_("Command Palette"), "<Control><Shift>p"), (_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
                          (_("Zoom In"), "<Control>plus"),
                          (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
                          (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"))),
             (_("Editing"), ((_("Find"), "<Control>f"), (_("Find and Replace"), "<Control>h"), (_("Go to Line"), "<Control>l"),
                             (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"),
-                            (_("Show Completion"), "<Control>space"))),
+                            (_("Paste as Plain Text"), "<Control><Shift>v"), (_("Show Completion"), "<Control>space"))),
             (_("Markdown"), ((_("Bold"), "<Control>b"), (_("Italic"), "<Control>i"), (_("Code"), "<Control>grave"),
                              (_("Insert Link"), "<Control>k"), (_("Format Table"), "<Control><Shift>i"),
-                             (_("Expand Snippet"), "Tab"))),
+                             (_("Copy as Rich Text"), "<Control><Shift>c"), (_("Expand Snippet"), "Tab"))),
         )
         for title, items in groups:
             section = Adw.ShortcutsSection(title=title)

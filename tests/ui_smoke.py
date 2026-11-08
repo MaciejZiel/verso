@@ -247,7 +247,7 @@ def steps(win):
     js_value(opened["mieszane.csv"].webview,
              "[...document.querySelectorAll('.data-table th, .data-table td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "mixed")
     js_value(opened["liczby.csv"].webview,
-             "[...document.querySelectorAll('.data-table th, .data-table td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "numcol")
+             "[...document.querySelectorAll('.data-table th, .data-table tbody td')].map(c => c.classList.contains('num') ? 'n' : '-').join('')", out, "numcol")
     js_value(opened["tsconfig.json"].webview, "[...document.querySelectorAll('.jkey')].map(e => e.textContent).join(',') + (document.querySelector('.error') ? ' ERR' : '')", out, "jsonc")
     js_value(opened["zdarzenia.jsonl"].webview, "[...document.querySelectorAll('.jkey')].filter(e => e.textContent === '\"id\"').length + ':' + !document.querySelector('.error')", out, "jsonl")
     js_value(opened[".env"].webview, "[...document.querySelectorAll('.jkey')].map(e => e.textContent).join(',')", out, "env")
@@ -383,7 +383,10 @@ def steps(win):
     big_path.write_text("".join(f"Wiersz {i:07d}: lorem ipsum dolor sit amet, consectetur adipiscing elit\n" for i in range(110_000)))
     original = big_path.read_bytes()  # about 8 MB
     big = win.open_file(Gio.File.new_for_path(str(big_path)))
-    yield 20
+    for _ in range(200):  # until the loader has written its first part (before that the buffer is not modified)
+        if big.buffer.get_char_count():
+            break
+        yield 5
     check("large file is still loading", big.loading and big.buffer.get_char_count() < len(original))
     check("loading view is read-only", not big.view.get_editable())
     bar = big.statusbar
@@ -702,6 +705,114 @@ def steps(win):
     pasted = buf.get_property("text")
     image = Path(f"{S}/e2e") / pasted[len("![]("):-1] if pasted.startswith("![](images/notatki-") else None
     check("pasted image saved next to the file", image is not None and image.read_bytes()[:4] == b"\x89PNG")
+    # --- clipboard: rich text paste, plain paste, copy as rich text, dropped files ---
+    def html_content(html, text=None):
+        html_provider = Gdk.ContentProvider.new_for_bytes("text/html", GLib.Bytes.new(html.encode()))
+        if text is None:
+            return html_provider
+        return Gdk.ContentProvider.new_union([html_provider, Gdk.ContentProvider.new_for_value(text)])
+    clipboard = notes.view.get_clipboard()
+    notes.set_mode("edit")
+    # Real key presses through the headless shell's remote desktop API, so they pass every key controller.
+    clip_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def clip_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return clip_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    clip_session = clip_remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    clip_remote(clip_session, "Start")
+    def clip_press(*keyvals):
+        for keyval in keyvals:
+            clip_remote(clip_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+        for keyval in reversed(keyvals):
+            clip_remote(clip_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+    new_win.present()
+    notes.view.grab_focus()
+    yield 300
+    clip_press(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    yield 200
+    buf.set_text("")
+    clipboard.set_content(html_content("<meta charset='utf-8'><h2>Plan</h2><p><b>Bold</b> and "
+                                       "<a href='https://gnome.org'>link</a></p><ul><li>one<ul><li>two</li></ul></li></ul>"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasted html becomes markdown", buf.get_property("text") == "## Plan\n\n**Bold** and [link](https://gnome.org)\n\n- one\n  - two")
+    buf.set_text("```\n\n```")
+    buf.place_cursor(buf.get_iter_at_line(1)[1])
+    clipboard.set_content(html_content("<p><b>x</b></p><p>y</p>", "x\ny"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasted html stays plain text in a code block", buf.get_property("text") == "```\nx\ny\n```")
+    buf.set_text("")
+    clipboard.set_content(html_content("<p><b>x</b></p>", "plain *x*"))
+    notes.view.grab_focus()
+    clip_press(Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_v)
+    yield 400
+    check("ctrl+shift+v pastes the plain text", buf.get_property("text") == "plain *x*")
+    buf.set_text("GNOME")
+    buf.select_range(buf.get_start_iter(), buf.get_end_iter())
+    clipboard.set_content(html_content("<a href='https://gnome.org'>https://gnome.org</a>", "https://gnome.org"))
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("pasting a url with html over text makes a link", buf.get_property("text") == "[GNOME](https://gnome.org)")
+    buf.set_text("# T\n\n**b** `c`")
+    clip_press(Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_c)
+    yield 200
+    formats = clipboard.get_formats()
+    copied = {}
+    def html_read(c, result):
+        stream, _mime = c.read_finish(result)
+        copied["html"] = stream.read_bytes(65536, None).get_data().decode()
+    clipboard.read_async(["text/html"], GLib.PRIORITY_DEFAULT, None, html_read)
+    clipboard.read_text_async(None, lambda c, r: copied.setdefault("text", c.read_text_finish(r)))
+    yield 300
+    check("copy as rich text offers html and markdown", formats.contain_mime_type("text/html")
+          and "<strong>b</strong>" in copied.get("html", "") and 'style="' in copied.get("html", "")
+          and "<script" not in copied.get("html", "") and copied.get("text") == "# T\n\n**b** `c`")
+    buf.set_text("")
+    notes.view.emit("paste-clipboard")
+    yield 400
+    check("own rich copy pastes back as markdown", buf.get_property("text") == "# T\n\n**b** `c`")
+    outside = Path(S) / "outside"
+    outside.mkdir()
+    (outside / "photo shot.png").write_bytes(texture.save_to_png_bytes().get_data())
+    Path(f"{S}/e2e/sub").mkdir()
+    Path(f"{S}/e2e/sub/inside.jpg").write_bytes(b"jpg")
+    buf.set_text("")
+    dropped = Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png")),
+                                          Gio.File.new_for_path(f"{S}/e2e/sub/inside.jpg"),
+                                          Gio.File.new_for_path(str(outside.parent / "report.pdf")),
+                                          Gio.File.new_for_uri("https://gnome.org/a")])
+    notes._on_drop(None, dropped, 0, 0)
+    yield 400
+    check("dropped files become relative links", buf.get_property("text") == (
+        "![photo shot](<images/photo shot.png>)\n![inside](sub/inside.jpg)\n[report.pdf](../report.pdf)\n<https://gnome.org/a>"))
+    check("dropped image from outside is copied into images", Path(f"{S}/e2e/images/photo shot.png").read_bytes()[:4] == b"\x89PNG")
+    other = Path(S) / "outside2"
+    other.mkdir()
+    (other / "photo shot.png").write_bytes(texture.save_to_png_bytes().get_data())
+    buf.set_text("")
+    notes._on_drop(None, Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png")),
+                                                     Gio.File.new_for_path(str(other / "photo shot.png"))]), 0, 0)
+    yield 400
+    check("images with the same name dropped together get their own copies", buf.get_property("text") == (
+        "![photo shot-2](<images/photo shot-2.png>)\n![photo shot-3](<images/photo shot-3.png>)")
+          and Path(f"{S}/e2e/images/photo shot-3.png").exists())
+    unsaved = new_win.new_document()
+    unsaved._on_drop(None, Gdk.FileList.new_from_list([Gio.File.new_for_path(str(outside / "photo shot.png"))]), 0, 0)
+    yield 200
+    check("dropping an image on an unsaved document asks to save first", unsaved.buffer.get_property("text") == "")
+    new_win.tab_view.close_page(new_win.tab_view.get_page(unsaved))
+    buf.set_text("")
+    clipboard.set_content(html_content("<p>" + "<b>bulk</b> " * 200000 + "</p>"))
+    notes.view.emit("paste-clipboard")
+    yield 100
+    check("a large html paste is converted off the main thread", buf.get_property("text") == "")
+    for _ in range(100):
+        if buf.get_property("text"):
+            break
+        yield 100
+    check("a large html paste arrives", buf.get_property("text").startswith("**bulk** **bulk**"))
+    buf.set_text("")
+    clip_remote(clip_session, "Stop")
     # --- Markdown extras: alerts, wiki links, heading anchors ---
     Path(f"{S}/e2e/wiki/sub").mkdir(parents=True, exist_ok=True)
     Path(f"{S}/e2e/wiki/sub/Cel notatki.md").write_text("# Cel\n")
@@ -765,16 +876,11 @@ def steps(win):
           and found.search_label.get_text() == "" and found._preview_matches == 0)
     found.set_mode("edit")
     new_win.lookup_action("find").activate(None)
-    print("DBG0", found.buffer.get_has_selection(), found.search_context.get_occurrences_count(), found.search_settings.get_search_text())
     it = found.buffer.get_iter_at_mark(found.buffer.get_insert())
     r = found.search_context.forward(it)
-    print("DBGF", it.get_offset(), r[0], r[1].get_offset() if r[0] else None, found.view.get_mapped(), found.view.get_width())
     found.buffer.select_range(r[1], r[2])
-    print("DBGS", found.buffer.get_has_selection())
     yield 50
-    print("DBG1", found.buffer.get_has_selection())
     yield 350
-    print("DBG", found._search_surface, found.replace_toggle.get_visible(), found.buffer.get_has_selection(), repr(found.search_label.get_text()))
     check("edit mode still searches the text", found._search_surface == "buffer" and found.replace_toggle.get_visible()
           and found.buffer.get_has_selection() and found.search_label.get_text().endswith("of 3"))
     found.set_mode("preview")
@@ -817,6 +923,165 @@ def steps(win):
     yield 200
     check("find in a data preview focuses its search box", active.get("id") == "json-search"
           and not data.search_revealer.get_reveal_child() and new_win.get_focus() is data.webview)
+    # --- folded callouts across edits, TOC and PDF ---
+    Path(f"{S}/e2e/zwijane.md").write_text("# Zwijane\n\n## Pierwsza\n\n> [!tip]- Ukryte\n> tajna treść\n>\n"
+                                           "> ### Wewnątrz\n\n## Druga\n\nkoniec\n")
+    fold = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/zwijane.md"))
+    yield 1500
+    fold.set_mode("split")
+    yield 400
+    folded = {}
+    details_js = "(() => { const d = document.querySelector('#content details'); %s; return String(d.open); })()"
+    js_value(fold.webview, details_js % "d.querySelector('summary').click()", folded, "clicked")
+    yield 200
+    fold.buffer.insert(fold.buffer.get_end_iter(), "\nwięcej tekstu\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "after_edit")
+    fold.buffer.insert(fold.buffer.get_start_iter(), "Wstęp\n\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "after_shift")
+    yield 200
+    check("opened folded callout stays open while typing", folded.get("clicked") == "true"
+          and folded.get("after_edit") == "true" and folded.get("after_shift") == "true")
+    js_value(fold.webview, details_js % "d.open = false", folded, "closed")
+    yield 200
+    fold.buffer.insert(fold.buffer.get_end_iter(), "jeszcze\n")
+    yield 700
+    js_value(fold.webview, details_js % "", folded, "closed_after_edit")
+    js_value(fold.webview, details_js % "Array.from(document.querySelectorAll('#toc a'))"
+             ".find((a) => a.textContent === 'Wewnątrz').click()", folded, "toc")
+    yield 400
+    check("closed callout stays closed, TOC link to a heading inside opens it",
+          folded.get("closed_after_edit") == "false" and folded.get("toc") == "true")
+    js_value(fold.webview, details_js % "d.open = false", folded, "closed_again")
+    yield 200
+    fold_pdf = {}
+    fold.print_document(export_file=Gio.File.new_for_path(f"{S}/e2e/zwijane.pdf"), on_done=lambda ok: fold_pdf.setdefault("ok", ok))
+    yield 3000
+    for dialog_window in [w for w in Gtk.Window.list_toplevels() if w is not new_win and isinstance(w, Gtk.Window)
+                          and w.get_visible() and w.get_transient_for() is new_win]:
+        dialog_window.close()
+    js_value(fold.webview, details_js % "", folded, "after_print")
+    yield 200
+    if fold_pdf.get("ok"):  # a "Print to File" printer wrote it directly (otherwise the print dialog opened)
+        import subprocess
+        pdf_text = subprocess.run(["pdftotext", f"{S}/e2e/zwijane.pdf", "-"], capture_output=True, text=True).stdout
+        check("pdf shows folded callouts open, preview folds them back", "tajna treść" in pdf_text
+              and folded.get("after_print") == "false")
+    else:
+        print("NOTE folded callout pdf not checked: no direct file printer")
+    fold.buffer.set_modified(False)
+    new_win.tab_view.close_page(new_win.tab_view.get_page(fold))
+    # --- data tools: node paths, $ filter, copying, CSV stats and Markdown ---
+    def read_clipboard(widget, store):
+        store.pop("clip", None)
+        widget.get_clipboard().read_text_async(None, lambda c, r, _u: store.__setitem__("clip", c.read_text_finish(r)), None)
+    Path(f"{S}/e2e/tools.json").write_text('{\n  "servers": [\n    {"host": "a", "port": 1},\n    {"host": "b", "port": 2}\n  ],\n  "name": "x",\n  "$ref": "#/a"\n}\n')
+    tools = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/tools.json"))
+    yield 600
+    tools.set_mode("split")
+    yield 1200
+    dt = {}
+    host_row = "[...document.querySelectorAll('.jkey')].filter(k => k.textContent === '\"host\"')[1].parentElement"
+    js_value(tools.webview, "document.querySelectorAll('#json-bar button')[0].click();"  # Expand All
+             f"{host_row}.dispatchEvent(new MouseEvent('mouseover', {{bubbles: true}}));"
+             "document.getElementById('json-path').textContent", dt, "hover")
+    yield 300
+    check("data tree shows the path of a node", dt.get("hover") == "$.servers[1].host")
+    js_value(tools.webview, f"{host_row}.click(); document.querySelector('.jactions button').click(); 'x'", dt, "click")
+    yield 400
+    cursor = tools.buffer.get_iter_at_mark(tools.buffer.get_insert())
+    check("clicking a node moves the editor to its line", cursor.get_line() == 3)
+    read_clipboard(tools, dt)
+    yield 300
+    check("copy path puts the path on the clipboard", dt.get("clip") == "$.servers[1].host")
+    js_value(tools.webview, "[...document.querySelectorAll('.jkey')].filter(k => k.textContent === '1')[0].parentElement.click();"
+             "document.querySelectorAll('.jactions button')[1].click(); 'x'", dt, "value")
+    yield 400
+    read_clipboard(tools, dt)
+    yield 300
+    check("copy value gives the node as JSON", dt.get("clip") == '{\n  "host": "b",\n  "port": 2\n}')
+    js_value(tools.webview, "const s = document.getElementById('json-search'); s.value = '$.servers[*].host';"
+             "s.dispatchEvent(new Event('input')); 'x'", dt, "filter")
+    yield 500
+    js_value(tools.webview, "JSON.stringify([document.querySelectorAll('.jrow.jhit').length,"
+             "[...document.querySelectorAll('.jkey')].map(k => k.textContent).join(' ')])", dt, "filtered")
+    yield 300
+    check("$ path filters the tree", dt.get("filtered") == '[2,"\\"servers\\" 0 \\"host\\" 1 \\"host\\""]')
+    find_in_tree = "(v => { s.value = v; s.dispatchEvent(new Event('input')); return 'x'; })"
+    js_value(tools.webview, f"{find_in_tree}('$ref')", dt, "ref_typed")
+    yield 500
+    js_value(tools.webview, "JSON.stringify([document.querySelectorAll('#json-tree mark').length,"
+             "document.getElementById('json-count').textContent, document.querySelectorAll('.jkey').length])", dt, "ref")
+    yield 300
+    check("$ref is a plain search, not a path", dt.get("ref") == '[1,"Matches: 1",9]')
+    js_value(tools.webview, f"{find_in_tree}('')", dt, "clear")
+    yield 500
+    js_value(tools.webview, "const r = document.querySelector('.jrow.jsel');"
+             "JSON.stringify([r.lastElementChild.className, document.querySelectorAll('.jnode.jopen').length])", dt, "sel")
+    yield 300
+    check("selection survives a redraw with its buttons at the end", dt.get("sel") == '["jactions",4]')
+    tools.buffer.place_cursor(tools.buffer.get_start_iter())
+    js_value(tools.webview, "document.querySelector('.jrow.jsel').click(); 'x'", dt, "again")
+    yield 400
+    cursor = tools.buffer.get_iter_at_mark(tools.buffer.get_insert())
+    check("clicking the selected node jumps again", cursor.get_line() == 3)
+    js_value(tools.webview, "document.querySelectorAll('#json-bar button')[1].click();"  # Collapse All
+             f"{find_in_tree}('$..port')", dt, "port_typed")
+    yield 500
+    js_value(tools.webview, f"String(document.querySelectorAll('.jrow.jhit').length) + {find_in_tree}('')", dt, "port")
+    yield 500
+    js_value(tools.webview, "String(document.querySelectorAll('.jnode.jopen').length)", dt, "reopen")
+    yield 300
+    check("clearing a path filter restores the folded tree", dt.get("port") == "2x" and dt.get("reopen") == "0")
+    Path(f"{S}/e2e/kwoty.csv").write_text("name;amount\na;1,500\nb;20\nc;2.5\n")
+    sheet = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/kwoty.csv"))
+    yield 1500
+    stats_js = "JSON.stringify(Object.assign({}, document.querySelectorAll('tfoot td')[1].dataset))"
+    js_value(sheet.webview, stats_js, dt, "stats")
+    yield 300
+    check("csv footer has stats of numeric columns", dt.get("stats") == '{"count":"3","sum":"1522.5","min":"2.5","max":"1500","mean":"507.5"}')
+    js_value(sheet.webview, "document.getElementById('copy-markdown').click(); 'x'", dt, "md")
+    yield 400
+    read_clipboard(sheet, dt)
+    yield 300
+    check("copy as markdown table", dt.get("clip") == "| name | amount |\n| ---- | -----: |\n| a    |  1,500 |\n"
+          "| b    |     20 |\n| c    |    2.5 |\n")
+    js_value(sheet.webview, "const t = document.getElementById('json-search'); t.value = 'b';"
+             "t.dispatchEvent(new Event('input')); 'x'", dt, "csvfilter")
+    yield 500
+    dt.pop("stats")
+    js_value(sheet.webview, stats_js, dt, "stats")
+    yield 300
+    check("csv stats follow the filter", dt.get("stats") == '{"count":"1","sum":"20","min":"20","max":"20","mean":"20"}')
+    js_value(sheet.webview, "document.querySelectorAll('thead .th-copy')[1].click(); 'x'", dt, "col")
+    yield 400
+    read_clipboard(sheet, dt)
+    yield 300
+    check("copy column copies the visible values", dt.get("clip") == "20\n")
+    Path(f"{S}/e2e/duza.csv").write_text("id,value\n" + "".join(f"{i},{i % 10}\n" for i in range(15000)))
+    big = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/duza.csv"))
+    yield 3000
+    js_value(big.webview, "const w = document.querySelector('.table-wrap'); w.scrollTop = 225000;"
+             "w.dispatchEvent(new Event('scroll')); 'x'", dt, "scroll")
+    yield 500
+    js_value(big.webview, "JSON.stringify([document.querySelectorAll('tbody tr:not(.spacer)').length,"
+             "Number(document.querySelector('tbody tr:not(.spacer) td').textContent),"
+             "document.querySelectorAll('tfoot td')[1].dataset.count])", dt, "big")
+    yield 300
+    big_state = _json.loads(dt.get("big") or "[0, 0, 0]")
+    check("15k-row csv draws only the rows in view", 0 < big_state[0] < 400 and 4000 < big_state[1] < 11000
+          and big_state[2] == "15000")
+    js_value(big.webview, "window.versoBeforePrint(); String(document.querySelectorAll('tbody tr:not(.spacer)').length)", dt, "print")
+    for _wait in range(20):  # drawing 15 000 rows takes a while on a busy machine
+        if "print" in dt:
+            break
+        yield 250
+    check("printing a long table draws every row", dt.get("print") == "15000")
+    for doc in (tools, sheet, big):
+        doc.buffer.set_modified(False)
+        new_win.tab_view.close_page(new_win.tab_view.get_page(doc))
+    yield 300
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:
         doc.buffer.set_modified(False)
@@ -901,10 +1166,9 @@ def steps(win):
     yield 200
     check("snippet: task + Tab gives a task item", cbuf.get_property("text") == "Lista\n\n- [ ] task")
     # With the snippet still active, Verso's own editing keys (they run before the view's) still work.
-    yield from comp_type("mleko ")
-    comp._on_editor_key(None, Gdk.KEY_parenleft, 0, 0)
+    yield from comp_type("mleko (")
     paired = cbuf.get_property("text")
-    comp._on_editor_key(None, Gdk.KEY_Return, 0, 0)
+    yield from comp_keys(Gdk.KEY_Return)
     check("snippet: bracket pairing and list continuation inside an active snippet",
           paired == "Lista\n\n- [ ] mleko ()" and cbuf.get_property("text") == "Lista\n\n- [ ] mleko (\n- [ ] )")
     cbuf.set_text("")
@@ -966,6 +1230,234 @@ def steps(win):
     yield 300
     for doc in last_win.documents:
         doc.buffer.set_modified(False)
+    # --- focus writing: typewriter scrolling, dimmed text, word goal ---
+    Path(f"{S}/e2e/skupienie.md").write_text(
+        "\n\n".join(f"Akapit {i}. " + "Zdanie o pisaniu w skupieniu. " * 6 for i in range(60)) + "\n")
+    fw_win = last_win
+    fw = fw_win.open_file(Gio.File.new_for_path(f"{S}/e2e/skupienie.md"))
+    fw_win.present()
+    yield 1200
+    fw.set_mode("edit")
+    fbuf, fview, fvadj = fw.buffer, fw.view, fw.source_scroller.get_vadjustment()
+    _settings.get().set_boolean("typewriter-scrolling", True)
+    _settings.get().set_string("focus-highlight", "paragraph")
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 800
+    changes = []
+    changed_handler = fbuf.connect("changed", lambda *_: changes.append(1))
+
+    def off_centre():
+        """How far the cursor line is from the middle of the editor, and the line height."""
+        rect = fview.get_iter_location(fbuf.get_iter_at_mark(fbuf.get_insert()))
+        _x, y = fview.buffer_to_window_coords(Gtk.TextWindowType.TEXT, rect.x, rect.y)
+        return abs(y + rect.height / 2 - fvadj.get_page_size() / 2), rect.height
+
+    fview.grab_focus()
+    fbuf.place_cursor(fbuf.get_iter_at_line(80)[1])
+    yield 600
+    distance, line_height = off_centre()
+    check("typewriter scrolling centres the cursor line", fvadj.get_value() > 0 and distance < line_height)
+    fbuf.place_cursor(fbuf.get_end_iter())
+    yield 600
+    distance, line_height = off_centre()
+    check("typewriter scrolling centres the last line too", distance < line_height and fview.get_bottom_margin() > 100)
+    fbuf.place_cursor(fbuf.get_iter_at_line(80)[1])
+    yield 600
+
+    def dimmed(line, offset=0):
+        it = fbuf.get_iter_at_line(line)[1]
+        it.forward_chars(offset)
+        return it.has_tag(fw._dim_tag)
+
+    check("focus mode dims the text outside the current paragraph",
+          dimmed(78) and dimmed(82) and dimmed(78, 40) and not dimmed(80) and not dimmed(80, 100))
+    _settings.get().set_string("focus-highlight", "sentence")
+    yield 300
+    check("sentence highlight dims the other sentences", not dimmed(80, 3) and dimmed(80, 30) and dimmed(78))
+    check("dimming and scrolling leave the text alone", not changes and not fbuf.get_modified() and not fbuf.get_can_undo())
+    fbuf.disconnect(changed_handler)
+    # Real key presses at the end of the text: the new lines keep the cursor in the middle.
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    fw_rd = remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    remote(fw_rd, "Start")
+    def fw_keys(*keyvals):
+        for keyval in keyvals:
+            for down in (True, False):
+                remote(fw_rd, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, down)))
+            yield 60
+    yield from fw_keys(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    fbuf.place_cursor(fbuf.get_end_iter())
+    yield 400
+    top_before = fvadj.get_value()
+    yield from fw_keys(*[Gdk.KEY_Return, Gdk.KEY_k, Gdk.KEY_o, Gdk.KEY_t] * 4)
+    yield 500
+    distance, line_height = off_centre()
+    check("typing new lines at the end keeps the cursor centred", fbuf.get_property("text").endswith("\nkot\nkot\nkot\nkot")
+          and distance < line_height and fvadj.get_value() > top_before + 3 * line_height)
+    check("the line being typed stays bright", not dimmed(fbuf.get_line_count() - 1) and dimmed(fbuf.get_line_count() - 5, 0))
+    menu = fview.get_extra_menu()
+    actions = set()
+    for i in range(menu.get_n_items()):
+        section = menu.get_item_link(i, Gio.MENU_LINK_SECTION)
+        for j in range(section.get_n_items() if section else 0):
+            action = section.get_item_attribute_value(j, "action", None)
+            actions.add(action.get_string() if action else None)
+    check("focus mode context menu offers the writing options", "writing.typewriter-scrolling" in actions)
+    fview.activate_action("writing.typewriter-scrolling", None)
+    yield 200
+    check("context menu toggles typewriter scrolling", not _settings.get().get_boolean("typewriter-scrolling")
+          and fview.get_top_margin() == 10 and fview.get_bottom_margin() == 120)
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("leaving focus mode removes the dimming", not dimmed(78) and not dimmed(82))
+    fw.statusbar.words.popup()  # the statistics popover sets the word goal
+    yield 300
+    fw.statusbar.goal_spin.set_value(1000)
+    fw.statusbar.words.popdown()
+    yield 500
+    words = len(fbuf.get_property("text").split())
+    check("word goal in the status bar", fw.word_goal == 1000 and not fw.statusbar.goal_badge.get_visible()
+          and fw.statusbar.goal_bar.get_visible() and fw.statusbar.words.get_child().get_text() == f"{words} / 1000 words"
+          and fw.session_entry()["goal"] == 1000)
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("word goal shows in focus mode", fw.statusbar.goal_badge.get_visible()
+          and fw.statusbar.goal_badge.get_text() == f"{words} / 1000 words")
+    fw_win.lookup_action("focus-mode").activate(None)
+    yield 400
+    fw.set_word_goal(0)
+    yield 400
+    check("word goal can be removed", not fw.statusbar.goal_bar.get_visible() and "/" not in fw.statusbar.words.get_child().get_text())
+    _settings.get().reset("focus-highlight")
+    _settings.get().reset("typewriter-scrolling")
+    fbuf.set_modified(False)
+    remote(fw_rd, "Stop")
+    # --- Command palette and Vim keybindings ---
+    # Real key presses through the headless shell's remote desktop API, so they pass every key controller.
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    def remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
+        return bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
+    rd_session = remote("/org/gnome/Mutter/RemoteDesktop", "CreateSession", iface="org.gnome.Mutter.RemoteDesktop").unpack()[0]
+    remote(rd_session, "Start")
+    def press(*keyvals):
+        """One chord: the modifiers before it are held while the last key is pressed."""
+        for keyval in keyvals:
+            remote(rd_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, True)))
+        for keyval in reversed(keyvals):
+            remote(rd_session, "NotifyKeyboardKeysym", GLib.Variant("(ub)", (keyval, False)))
+    def type_keys(*keys):
+        for key in keys:
+            press(*key) if isinstance(key, tuple) else press(key)
+            yield 60
+    def focus_in(widget):
+        """The keyboard focus is in this widget or inside it (an entry focuses its inner text)."""
+        focus = widget.get_root().get_focus() if widget.get_root() else None
+        return focus is not None and (focus is widget or focus.is_ancestor(widget))
+    pal_win = last_win
+    pal_doc = pal_win.new_document()
+    pal_win.present()
+    yield 500
+    yield from type_keys(Gdk.KEY_Shift_L)  # the first key after the session starts only sets up the keyboard
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 400
+    palette = pal_win.palette
+    check("ctrl+shift+p opens the command palette", palette is not None and palette.get_visible() and focus_in(palette.search))
+    shown = {row.entry.action: row.entry for row in palette._rows() if row.entry.action}
+    check("palette lists menu and shortcut-only actions with their shortcuts", {"win.save", "win.wrap", "win.zoom-in", "app.quit", "app.preferences"} <= set(shown)
+          and shown["win.save"].accel == "<Control>s" and shown["win.wrap"].state == _settings.get().get_boolean("wrap-lines"))
+    check("palette hides actions that do not apply to plain text", not {"win.format-json", "win.export-html", "win.bold"} & set(shown)
+          and not any(row.entry.title.startswith("View:") for row in palette._rows()))
+    wrap_before = _settings.get().get_boolean("wrap-lines")
+    yield from type_keys(*[getattr(Gdk, "KEY_" + c) if c != " " else Gdk.KEY_space for c in "wrap lin"])
+    yield 400
+    rows = palette._rows()
+    check("typing filters the palette", rows and rows[0].entry.action == "win.wrap" and len(rows) < len(shown)
+          and palette.list.get_selected_row() is rows[0])
+    yield from type_keys(Gdk.KEY_Return)
+    yield 400
+    check("enter runs the selected command and closes the palette", not palette.get_visible()
+          and _settings.get().get_boolean("wrap-lines") != wrap_before and pal_doc.view.has_focus())
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 400
+    first = palette.list.get_selected_row()
+    yield from type_keys(Gdk.KEY_Down)
+    second = palette.list.get_selected_row()
+    check("arrow keys move the selection, the search keeps the focus", palette.get_visible() and first is not None
+          and second is not None and second.get_index() == 1 and focus_in(palette.search))
+    yield from type_keys(Gdk.KEY_Escape)
+    yield 300
+    check("escape closes the palette", not palette.get_visible() and _settings.get().get_boolean("wrap-lines") != wrap_before)
+    _settings.get().set_boolean("wrap-lines", wrap_before)
+    pal_md = pal_win.open_file(Gio.File.new_for_path(f"{S}/e2e/test.md"))
+    yield from wait_loaded(pal_md)
+    pal_win.show_palette()
+    yield 300
+    modes = [row.entry for row in palette._rows() if row.entry.title.startswith("View:")]
+    check("palette offers the view modes of a markdown file", len(modes) == 3
+          and [m.state for m in modes] == [pal_md.mode == m for m in ("edit", "split", "preview")]
+          and any(row.entry.action == "win.bold" for row in palette._rows()))
+    palette.popdown()
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
+    yield 200
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
+    check("typing ( with real keys pairs the bracket", pal_doc.buffer.get_property("text") == "()")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_md))
+    pal_md.set_mode("edit")
+    pal_md.buffer.set_text("- pierwszy")
+    pal_md.buffer.place_cursor(pal_md.buffer.get_end_iter())
+    yield 200
+    pal_md.view.grab_focus()
+    yield 100
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys continues a markdown list", pal_md.buffer.get_property("text") == "- pierwszy\n- ")
+    yield from type_keys(Gdk.KEY_Return)
+    check("enter with real keys on an empty item ends the list", pal_md.buffer.get_property("text") == "- pierwszy\n")
+    pal_win.tab_view.set_selected_page(pal_win.tab_view.get_page(pal_doc))
+    yield 200
+    pal_doc.view.grab_focus()
+    yield 100
+    # Vim keybindings: off by default, then live in every open document
+    check("vim keybindings are off by default", pal_doc._vim is None and not _settings.get().get_boolean("vim-mode"))
+    _settings.get().set_boolean("vim-mode", True)
+    yield 200
+    check("vim keybindings apply to every open document", all(d._vim is not None for d in pal_win.documents))
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys(Gdk.KEY_i, Gdk.KEY_h, Gdk.KEY_e, Gdk.KEY_l, Gdk.KEY_l, Gdk.KEY_o)
+    insert_bar = pal_doc._vim[2].get_label()
+    yield from type_keys(Gdk.KEY_Escape)
+    check("vim: i inserts text, escape leaves insert mode", pal_doc.buffer.get_property("text") == "hello"
+          and "INSERT" in insert_bar and "INSERT" not in pal_doc._vim[2].get_label() and pal_doc._vim[2].get_parent() is pal_doc.statusbar)
+    yield from type_keys(Gdk.KEY_0, Gdk.KEY_x)
+    check("vim: x deletes a character in normal mode", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = True  # as after a reload that failed partway: the buffer is only part of the file
+    yield from type_keys(Gdk.KEY_x)
+    check("vim: normal mode cannot edit a partly read file", pal_doc.buffer.get_property("text") == "ello")
+    pal_doc._incomplete = False
+    yield from type_keys((Gdk.KEY_Shift_L, Gdk.KEY_parenleft), (Gdk.KEY_Shift_L, Gdk.KEY_quotedbl), Gdk.KEY_Return)
+    check("vim: normal mode keys do not pair brackets or insert text", pal_doc.buffer.get_property("text") == "ello")
+    yield from type_keys((Gdk.KEY_Control_L, Gdk.KEY_Shift_L, Gdk.KEY_p))
+    yield 300
+    check("vim: application shortcuts still work", palette.get_visible())
+    yield from type_keys(Gdk.KEY_Escape)
+    yield 200
+    _settings.get().set_boolean("vim-mode", False)
+    yield 200
+    pal_doc.buffer.set_text("")
+    pal_doc.view.grab_focus()
+    yield 200
+    yield from type_keys(Gdk.KEY_i, Gdk.KEY_x, (Gdk.KEY_Shift_L, Gdk.KEY_parenleft))
+    check("vim off: plain typing with bracket pairing again", pal_doc.buffer.get_property("text") == "ix()"
+          and pal_doc._vim is None and not pal_doc.view.get_overwrite() and pal_doc.statusbar.get_first_child() is pal_doc.statusbar.words)
+    remote(rd_session, "Stop")
+    for doc in pal_win.documents:
+        doc.buffer.set_modified(False)
     app.release()
     app.quit()
 
@@ -987,7 +1479,12 @@ def on_activate(app):
     GLib.timeout_add(500, tick)
 
 app.connect("activate", on_activate)
-GLib.timeout_add_seconds(120, lambda: app.quit() or False)
+def watchdog():
+    """A run that hangs or outgrows the limit fails instead of passing with the checks it reached."""
+    check("ui smoke finished within the time limit", False)
+    app.quit()
+    return False
+GLib.timeout_add_seconds(300, watchdog)
 app.run([])
 for name, ok in results:
     print(("OK  " if ok else "FAIL"), name)
