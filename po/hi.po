@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 20:42+0100\n"
+"POT-Creation-Date: 2026-11-08 21:29+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -35,7 +35,7 @@ msgstr "Markdown, JSON और अन्य पाठ फ़ाइलें स�
 msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "पाठ;संपादक;text;editor;markdown;json;पूर्वावलोकन;csv;yaml;नोट्स;"
 
-#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:254
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:258
 #: verso/window.py:88
 msgid "New Window"
 msgstr "नई विंडो"
@@ -269,190 +269,249 @@ msgstr "JSON और अन्य डेटा फ़ाइलों के ल�
 msgid "Default view for HTML and SVG files"
 msgstr "HTML और SVG फ़ाइलों के लिए डिफ़ॉल्ट दृश्य"
 
-#: verso/app.py:56
+#: data/io.github.maciejziel.Verso.gschema.xml:132
+msgid "Vim keybindings"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:133
+msgid ""
+"Edit with Vim-style modal keybindings (normal, insert, visual and command "
+"modes)."
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:137
+#, fuzzy
+msgid "Typewriter scrolling"
+msgstr "समकालिक स्क्रॉलिंग"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:138
+msgid "Keep the line with the cursor in the middle of the editor while typing."
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:143
+msgid "Text highlighted in focus mode"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:144
+msgid ""
+"In focus mode, text outside the current sentence or paragraph is dimmed."
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:148
+msgid "Word completion"
+msgstr ""
+
+#: data/io.github.maciejziel.Verso.gschema.xml:149
+msgid ""
+"Suggest words from the open documents, and snippets in Markdown, while "
+"typing. Ctrl+Space shows the suggestions at any time."
+msgstr ""
+
+#: verso/app.py:58
 msgid "Open a new window"
 msgstr "नई विंडो खोलें"
 
-#: verso/app.py:236
+#: verso/app.py:240
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "ज़ूम: {percent}%"
 
-#: verso/app.py:246
+#: verso/app.py:250
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr "Markdown, JSON और अन्य के लिए सजीव पूर्वावलोकन वाला पाठ संपादक"
 
-#: verso/app.py:254
+#: verso/app.py:258
 msgid "Files"
 msgstr "फ़ाइलें"
 
-#: verso/app.py:254 verso/window.py:80
+#: verso/app.py:258 verso/window.py:80 verso/palette.py:91
 msgid "Open"
 msgstr "खोलें"
 
-#: verso/app.py:254
+#: verso/app.py:258 verso/palette.py:92
 msgid "New Tab"
 msgstr "नया टैब"
 
-#: verso/app.py:255 verso/window.py:89
+#: verso/app.py:259 verso/window.py:89
 msgid "Save"
 msgstr "सहेजें"
 
-#: verso/app.py:255 verso/window.py:349
+#: verso/app.py:259 verso/window.py:354
 msgid "Save As"
 msgstr "इस रूप में सहेजें"
 
-#: verso/app.py:255
+#: verso/app.py:259
 msgid "Print"
 msgstr "छापें"
 
-#: verso/app.py:256
+#: verso/app.py:260 verso/palette.py:93
 msgid "Close Tab"
 msgstr "टैब बंद करें"
 
-#: verso/app.py:257
+#: verso/app.py:261
 msgid "View"
 msgstr "दृश्य"
 
-#: verso/app.py:257
+#: verso/app.py:261 verso/window.py:109 verso/palette.py:173
+msgid "Command Palette"
+msgstr ""
+
+#: verso/app.py:261 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
 msgstr "संपादन और पूर्वावलोकन के बीच स्विच करें"
 
-#: verso/app.py:257 verso/window.py:105
+#: verso/app.py:261 verso/window.py:106
 msgid "Show Outline"
 msgstr "रूपरेखा दिखाएँ"
 
-#: verso/app.py:257 verso/window.py:102
+#: verso/app.py:261 verso/window.py:103
 msgid "Focus Mode"
 msgstr "फ़ोकस मोड"
 
-#: verso/app.py:258
+#: verso/app.py:262 verso/palette.py:99
 msgid "Zoom In"
 msgstr "ज़ूम इन"
 
-#: verso/app.py:259
+#: verso/app.py:263 verso/palette.py:100
 msgid "Zoom Out"
 msgstr "ज़ूम आउट"
 
-#: verso/app.py:259
+#: verso/app.py:263 verso/palette.py:101
 msgid "Reset Zoom"
 msgstr "ज़ूम रीसेट करें"
 
-#: verso/app.py:260
+#: verso/app.py:264 verso/palette.py:102
 msgid "Next Tab"
 msgstr "अगला टैब"
 
-#: verso/app.py:260
+#: verso/app.py:264 verso/palette.py:103
 msgid "Previous Tab"
 msgstr "पिछला टैब"
 
-#: verso/app.py:261 verso/preferences.py:112
+#: verso/app.py:265 verso/preferences.py:112
 msgid "Editing"
 msgstr "संपादन"
 
-#: verso/app.py:261 verso/document.py:240
+#: verso/app.py:265 verso/document.py:260
 msgid "Find"
 msgstr "ढूँढें"
 
-#: verso/app.py:261
+#: verso/app.py:265
 msgid "Find and Replace"
 msgstr "ढूँढें और बदलें"
 
-#: verso/app.py:261
+#: verso/app.py:265
 msgid "Go to Line"
 msgstr "पंक्ति पर जाएँ"
 
-#: verso/app.py:262
+#: verso/app.py:266
 msgid "Format JSON"
 msgstr "JSON फ़ॉर्मैट करें"
 
-#: verso/app.py:262
+#: verso/app.py:266
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
-#: verso/app.py:262
+#: verso/app.py:266
 msgid "Redo"
 msgstr "फिर से करें"
 
-#: verso/app.py:263 verso/preferences.py:146
+#: verso/app.py:267 verso/document.py:1032
+#, fuzzy
+msgid "Paste as Plain Text"
+msgstr "सादा पाठ"
+
+#: verso/app.py:267
+msgid "Show Completion"
+msgstr ""
+
+#: verso/app.py:268 verso/preferences.py:151
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:263
+#: verso/app.py:268 verso/palette.py:95
 msgid "Bold"
 msgstr "बोल्ड"
 
-#: verso/app.py:263
+#: verso/app.py:268 verso/palette.py:96
 msgid "Italic"
 msgstr "इटैलिक"
 
-#: verso/app.py:263
+#: verso/app.py:268 verso/palette.py:97
 msgid "Code"
 msgstr "कोड"
 
-#: verso/app.py:264
+#: verso/app.py:269 verso/palette.py:98
 msgid "Insert Link"
 msgstr "लिंक डालें"
 
-#: verso/app.py:264
+#: verso/app.py:269
 msgid "Format Table"
 msgstr "तालिका फ़ॉर्मैट करें"
 
-#: verso/document.py:168 verso/document.py:413
+#: verso/app.py:270 verso/document.py:1033 verso/window.py:100
+msgid "Copy as Rich Text"
+msgstr ""
+
+#: verso/app.py:270
+msgid "Expand Snippet"
+msgstr ""
+
+#: verso/document.py:177 verso/document.py:433
 msgid "The file has changed on disk."
 msgstr "डिस्क पर फ़ाइल बदल गई है।"
 
-#: verso/document.py:168
+#: verso/document.py:177
 msgid "_Reload"
 msgstr "फिर से लोड करें (_R)"
 
-#: verso/document.py:249
+#: verso/document.py:269
 msgid "Previous Match (Shift+Enter)"
 msgstr "पिछला मिलान (Shift+Enter)"
 
-#: verso/document.py:251
+#: verso/document.py:271
 msgid "Next Match (Enter)"
 msgstr "अगला मिलान (Enter)"
 
-#: verso/document.py:257
+#: verso/document.py:277
 msgid "Replace (Ctrl+H)"
 msgstr "बदलें (Ctrl+H)"
 
-#: verso/document.py:258 verso/document.py:259
+#: verso/document.py:278 verso/document.py:279
 msgid "Match Case"
 msgstr "अक्षर का आकार मिलाएँ"
 
-#: verso/document.py:261
+#: verso/document.py:281
 msgid "Close Search (Esc)"
 msgstr "खोज बंद करें (Esc)"
 
-#: verso/document.py:268
+#: verso/document.py:288
 msgid "Replace with"
 msgstr "इससे बदलें"
 
-#: verso/document.py:270
+#: verso/document.py:290
 msgid "Replace"
 msgstr "बदलें"
 
-#: verso/document.py:272
+#: verso/document.py:292
 msgid "Replace All"
 msgstr "सभी बदलें"
 
-#: verso/document.py:291
+#: verso/document.py:311
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "नया दस्तावेज़ {number}"
 
-#: verso/document.py:291 verso/window.py:350
+#: verso/document.py:311 verso/window.py:355
 msgid "New Document"
 msgstr "नया दस्तावेज़"
 
-#: verso/document.py:297
+#: verso/document.py:317
 msgid "Draft"
 msgstr "मसौदा"
 
 #. Loaded, but some bytes did not fit the encoding and were replaced.
-#: verso/document.py:367
+#: verso/document.py:387
 msgid ""
 "Some characters could not be read correctly. Try reopening the file with "
 "another encoding."
@@ -461,22 +520,22 @@ msgstr ""
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document.py:381
+#: verso/document.py:401
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
 
-#: verso/document.py:409
+#: verso/document.py:429
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका, इसलिए उसे संपादित नहीं किया जा सकता: {error}"
 
-#: verso/document.py:471
+#: verso/document.py:492
 msgid "Discard Changes and Reopen?"
 msgstr "बदलाव त्यागकर फिर से खोलें?"
 
-#: verso/document.py:472
+#: verso/document.py:493
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -485,186 +544,301 @@ msgstr ""
 "“{title}” को किसी अन्य एन्कोडिंग के साथ फिर से खोलने पर आपके सहेजे न गए बदलाव डिस्क पर "
 "मौजूद फ़ाइल से बदल जाएँगे।"
 
-#: verso/document.py:474 verso/window.py:463
+#: verso/document.py:495 verso/window.py:468
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: verso/document.py:475
+#: verso/document.py:496
 msgid "_Discard and Reopen"
 msgstr "त्यागें और फिर से खोलें (_D)"
 
-#: verso/document.py:508
+#: verso/document.py:529
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से सहेजकर देखें।"
 
-#: verso/document.py:510
+#: verso/document.py:531
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका। सहेजने से पहले उसे फिर से लोड करें।"
 
-#: verso/document.py:531
+#: verso/document.py:552
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
 
-#: verso/document.py:889
+#: verso/document.py:932 verso/document.py:1180
 msgid "Save the document first to paste images."
 msgstr "छवियाँ चिपकाने के लिए पहले दस्तावेज़ सहेजें।"
 
-#: verso/document.py:900
+#: verso/document.py:946
 msgid "The file is still loading. Try pasting again when it has loaded."
 msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से चिपकाकर देखें।"
 
-#: verso/document.py:929 verso/document.py:946 verso/document.py:961
+#: verso/document.py:978 verso/document.py:995 verso/document.py:1010
 #, python-brace-format
 msgid "Could not paste the image: {error}"
 msgstr "छवि चिपकाई नहीं जा सकी: {error}"
 
-#: verso/document.py:1028
+#: verso/document.py:1201 verso/document.py:1209 verso/document.py:1215
+#, fuzzy, python-brace-format
+msgid "Could not copy the image: {error}"
+msgstr "छवि चिपकाई नहीं जा सकी: {error}"
+
+#: verso/document.py:1285
 msgid "There is no table to format."
 msgstr "फ़ॉर्मैट करने के लिए कोई तालिका नहीं है।"
 
-#: verso/document.py:1059
+#: verso/document.py:1316
 msgid "Formatting is available only for JSON files."
 msgstr "फ़ॉर्मैटिंग केवल JSON फ़ाइलों के लिए उपलब्ध है।"
 
-#: verso/document.py:1328
+#: verso/document.py:1589
 msgid "Page %N of %Q"
 msgstr "पृष्ठ %N / %Q"
 
-#: verso/document.py:1581
+#: verso/document.py:1886 verso/document.py:1989
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{total} में से {position}"
 
-#: verso/document.py:1581
+#: verso/document.py:1886 verso/document.py:1986
 msgid "No matches"
 msgstr "कोई मिलान नहीं"
 
-#: verso/document.py:1596
+#: verso/document.py:1901
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
 msgstr[0] "{count} मिलान बदला गया"
 msgstr[1] "{count} मिलान बदले गए"
 
-#: verso/document.py:1634
+#: verso/document.py:2060
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "सहेजे न गए बदलावों का बैकअप नहीं रखा जा सका: {error}"
 
-#: verso/render.py:73 verso/render.py:419
+#: verso/document.py:2279
+#, python-brace-format
+msgid "The file already exists: {name}"
+msgstr ""
+
+#: verso/document.py:2340 verso/preferences.py:204
+#, fuzzy
+msgid "Typewriter Scrolling"
+msgstr "समकालिक स्क्रॉलिंग"
+
+#: verso/document.py:2342 verso/preferences.py:206
+msgid "Nothing"
+msgstr ""
+
+#: verso/document.py:2342 verso/preferences.py:206
+#, fuzzy
+msgid "Sentence"
+msgstr "वाक्य"
+
+#: verso/document.py:2342 verso/preferences.py:206
+#, fuzzy
+msgid "Paragraph"
+msgstr "अनुच्छेद"
+
+#: verso/document.py:2346 verso/preferences.py:205
+#, fuzzy
+msgid "Highlight Current"
+msgstr "वर्तमान पंक्ति हाइलाइट करें"
+
+#: verso/render.py:74 verso/render.py:610
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "पंक्ति {line}, स्तंभ {column}: {message}"
 
-#: verso/render.py:77
+#: verso/render.py:78
 msgid "The data is nested too deeply."
 msgstr "डेटा बहुत गहराई तक नेस्टेड है।"
 
-#: verso/render.py:134
+#: verso/render.py:135
 msgid "NaN and Infinity are not valid JSON"
 msgstr "NaN और Infinity मान्य JSON नहीं हैं"
 
-#: verso/render.py:214 verso/render.py:256
+#: verso/render.py:215 verso/render.py:257
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "पंक्ति {line}: {text}"
 
-#: verso/render.py:218 verso/render.py:514
+#: verso/render.py:219 verso/render.py:705
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "अमान्य {format}। {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:221 verso/render.py:342
+#: verso/render.py:222 verso/render.py:518
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "{total} में से पहली {shown} पंक्तियाँ दिखाई जा रही हैं"
 
-#: verso/render.py:251
+#: verso/render.py:252
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr "पंक्ति {line}: अनुभाग [{name}] का नाम ऊपर दी गई किसी कुंजी के नाम जैसा है।"
 
-#: verso/render.py:286
+#: verso/render.py:287
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
 "last value."
 msgstr "कुंजी {key} एक ही ऑब्जेक्ट में दो बार आती है; फ़ॉर्मैट करने पर केवल अंतिम मान बचेगा।"
 
-#: verso/render.py:289
+#: verso/render.py:290
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "अमान्य JSON। {error}"
 
-#: verso/render.py:330
+#: verso/render.py:506
 msgid "Contents"
 msgstr "विषय-सूची"
 
-#: verso/render.py:331
+#: verso/render.py:507
 msgid "Search keys and values…"
 msgstr "कुंजियाँ और मान खोजें…"
 
-#: verso/render.py:332
+#: verso/render.py:508
 msgid "Expand All"
 msgstr "सभी विस्तारित करें"
 
-#: verso/render.py:333
+#: verso/render.py:509
 msgid "Collapse All"
 msgstr "सभी संक्षिप्त करें"
 
-#: verso/render.py:334
+#: verso/render.py:510
 msgid "Raw"
 msgstr "कच्चा"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:336
+#: verso/render.py:512
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "मिलान: {count}"
 
-#: verso/render.py:337
+#: verso/render.py:513
 msgid "No preview for this file type."
 msgstr "इस फ़ाइल प्रकार के लिए कोई पूर्वावलोकन नहीं।"
 
-#: verso/render.py:338
+#: verso/render.py:514
 msgid "Filter rows…"
 msgstr "पंक्तियाँ फ़िल्टर करें…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:340
+#: verso/render.py:516
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "पंक्तियाँ: {count}"
 
-#: verso/render.py:343
+#: verso/render.py:519
 msgid "The file has no rows."
 msgstr "फ़ाइल में कोई पंक्ति नहीं है।"
 
-#: verso/render.py:363
+#: verso/render.py:520
+msgid "Copy Path"
+msgstr ""
+
+#: verso/render.py:521
+msgid "Copy Value"
+msgstr ""
+
+#: verso/render.py:522
+msgid "Copied"
+msgstr ""
+
+#. Translators: tooltip of the search box above a JSON/YAML/XML tree.
+#: verso/render.py:524
+msgid ""
+"Text to find, or a path such as $.items[*].name to show only the matching "
+"nodes"
+msgstr ""
+
+#: verso/render.py:525
+msgid "Invalid path"
+msgstr ""
+
+#: verso/render.py:526
+msgid "Copy Column"
+msgstr ""
+
+#: verso/render.py:527
+msgid "Copy as Markdown Table"
+msgstr ""
+
+#. Translators: statistics of a numeric column below the table preview.
+#: verso/render.py:529
+msgid "Count"
+msgstr ""
+
+#: verso/render.py:530
+msgid "Sum"
+msgstr ""
+
+#: verso/render.py:531
+msgid "Min"
+msgstr ""
+
+#: verso/render.py:532
+msgid "Max"
+msgstr ""
+
+#: verso/render.py:533
+msgid "Mean"
+msgstr ""
+
+#: verso/render.py:534
+msgid "Copy Link to Section"
+msgstr ""
+
+#: verso/render.py:554
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr "दस्तावेज़ पूर्वावलोकन के लिए बहुत बड़ा है या उसमें बहुत अधिक दोहराए गए उपनाम हैं।"
 
-#: verso/render.py:389
+#: verso/render.py:580
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "पंक्ति {line}, स्तंभ {column}: "
 
-#: verso/render.py:454
+#: verso/render.py:645
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "तालिका नहीं पढ़ी जा सकी: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:474
+#: verso/render.py:665
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "टिप्पणियों और अंत के अल्पविरामों की अनुमति केवल .jsonc फ़ाइलों में है।"
 
-#: verso/render.py:487
+#: verso/render.py:678
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "पूर्वावलोकन नहीं बनाया जा सका: {error}"
+
+#: verso/md.py:145
+msgid "Note"
+msgstr ""
+
+#: verso/md.py:145
+msgid "Tip"
+msgstr ""
+
+#: verso/md.py:145
+msgid "Important"
+msgstr ""
+
+#: verso/md.py:145
+msgid "Warning"
+msgstr ""
+
+#: verso/md.py:146
+msgid "Caution"
+msgstr ""
+
+#: verso/md.py:364
+#, python-brace-format
+msgid "No file “{name}” found"
+msgstr ""
 
 #: verso/window.py:35
 msgid "New Tab (Ctrl+T)"
@@ -718,110 +892,112 @@ msgstr "पंक्ति पर जाएँ…"
 msgid "Format"
 msgstr "फ़ॉर्मैट करें"
 
-#: verso/window.py:103 verso/preferences.py:115
+#: verso/window.py:104 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "वर्तनी जाँचें"
 
-#: verso/window.py:104 verso/preferences.py:114
+#: verso/window.py:105 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "पंक्तियाँ लपेटें"
 
-#: verso/window.py:108 verso/preferences.py:26
+#: verso/window.py:110 verso/preferences.py:26
 msgid "Preferences"
 msgstr "वरीयताएँ"
 
-#: verso/window.py:109
+#: verso/window.py:111
 msgid "Keyboard Shortcuts"
 msgstr "कुंजीपटल शॉर्टकट"
 
-#: verso/window.py:110
+#: verso/window.py:112
 msgid "About Verso"
 msgstr "Verso के बारे में"
 
-#: verso/window.py:112
+#. the command palette lists its items
+#: verso/window.py:115
 msgid "Main Menu"
 msgstr "मुख्य मेन्यू"
 
-#: verso/window.py:117 verso/preferences.py:48
+#: verso/window.py:120 verso/preferences.py:48 verso/palette.py:152
 msgid "Edit"
 msgstr "संपादन"
 
-#: verso/window.py:117
+#: verso/window.py:120
 msgid "Edit and Preview Side by Side"
 msgstr "संपादन और पूर्वावलोकन साथ-साथ"
 
-#: verso/window.py:117 verso/preferences.py:48 verso/preferences.py:133
+#: verso/window.py:120 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:152
 msgid "Preview"
 msgstr "पूर्वावलोकन"
 
-#: verso/window.py:118
+#: verso/window.py:121
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (स्विच करने के लिए Ctrl+E)"
 
-#: verso/window.py:204
+#: verso/window.py:209
 msgid "Focus mode. Press F11 to leave it."
 msgstr "फ़ोकस मोड। बाहर निकलने के लिए F11 दबाएँ।"
 
-#: verso/window.py:270
+#: verso/window.py:275
 msgid "Open File"
 msgstr "फ़ाइल खोलें"
 
-#: verso/window.py:272
+#: verso/window.py:277
 msgid "Text Files"
 msgstr "पाठ फ़ाइलें"
 
-#: verso/window.py:277
+#: verso/window.py:282
 msgid "All Files"
 msgstr "सभी फ़ाइलें"
 
-#: verso/window.py:299
+#: verso/window.py:304
 msgid "Export as PDF"
 msgstr "PDF के रूप में निर्यात करें"
 
-#: verso/window.py:313 verso/window.py:334
+#: verso/window.py:318 verso/window.py:339
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "{name} के रूप में सहेजा गया"
 
-#: verso/window.py:313
+#: verso/window.py:318
 msgid "Could not export the PDF"
 msgstr "PDF निर्यात नहीं किया जा सका"
 
-#: verso/window.py:322
+#: verso/window.py:327
 msgid "Export as HTML"
 msgstr "HTML के रूप में निर्यात करें"
 
-#: verso/window.py:334
+#: verso/window.py:339
 msgid "Could not export the HTML file"
 msgstr "HTML फ़ाइल निर्यात नहीं की जा सकी"
 
-#: verso/window.py:460
+#: verso/window.py:465
 msgid "Save Changes?"
 msgstr "बदलाव सहेजें?"
 
-#: verso/window.py:461
+#: verso/window.py:466
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr "यदि आप “{title}” के सहेजे न गए बदलाव नहीं सहेजते, तो वे खो जाएँगे।"
 
-#: verso/window.py:464
+#: verso/window.py:469
 msgid "_Discard"
 msgstr "त्यागें (_D)"
 
-#: verso/window.py:465
+#: verso/window.py:470
 msgid "_Save"
 msgstr "सहेजें (_S)"
 
-#: verso/preferences.py:48 verso/preferences.py:150
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:152
 msgid "Side by Side"
 msgstr "साथ-साथ"
 
-#: verso/preferences.py:54 verso/preferences.py:134
+#: verso/preferences.py:54 verso/preferences.py:139
 msgid "Appearance"
 msgstr "रूप-रंग"
 
-#: verso/preferences.py:56 verso/preferences.py:135
+#: verso/preferences.py:56 verso/preferences.py:140
 msgid "Style"
 msgstr "शैली"
 
@@ -889,7 +1065,7 @@ msgstr "हाशिये की स्थिति"
 msgid "Behavior"
 msgstr "व्यवहार"
 
-#: verso/preferences.py:106 verso/statusbar.py:101
+#: verso/preferences.py:106 verso/statusbar.py:108
 msgid "Indentation"
 msgstr "इंडेंटेशन"
 
@@ -913,73 +1089,103 @@ msgstr "कोष्ठक और उद्धरण चिह्न बंद �
 msgid "Typing ( [ { \" ' inserts the closing character"
 msgstr "( [ { \" ' टाइप करने पर समापन वर्ण डाला जाता है"
 
+#: verso/preferences.py:114
+msgid "Word Completion"
+msgstr ""
+
+#: verso/preferences.py:115
+msgid ""
+"Suggest words and snippets while typing; Ctrl+Space shows them at any time"
+msgstr ""
+
+#: verso/preferences.py:118 verso/palette.py:104
+msgid "Vim Keybindings"
+msgstr ""
+
 #: verso/preferences.py:118
+msgid "Modal editing with normal, insert and command modes"
+msgstr ""
+
+#: verso/preferences.py:123
 msgid "Session"
 msgstr "सत्र"
 
-#: verso/preferences.py:119
+#: verso/preferences.py:124
 msgid "Restore Session"
 msgstr "सत्र पुनर्स्थापित करें"
 
-#: verso/preferences.py:119
+#: verso/preferences.py:124
 msgid "Reopen the documents from last time"
 msgstr "पिछली बार के दस्तावेज़ फिर से खोलें"
 
-#: verso/preferences.py:136
+#: verso/preferences.py:141
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:136 verso/statusbar.py:217
+#: verso/preferences.py:141 verso/statusbar.py:254
 msgid "Document"
 msgstr "दस्तावेज़"
 
-#: verso/preferences.py:136
+#: verso/preferences.py:141
 msgid "Reader"
 msgstr "रीडर"
 
-#: verso/preferences.py:138
+#: verso/preferences.py:143
 msgid "Text Width"
 msgstr "पाठ की चौड़ाई"
 
-#: verso/preferences.py:139
+#: verso/preferences.py:144
 msgid "Narrow"
 msgstr "संकरा"
 
-#: verso/preferences.py:139
+#: verso/preferences.py:144
 msgid "Normal"
 msgstr "सामान्य"
 
-#: verso/preferences.py:139
+#: verso/preferences.py:144
 msgid "Wide"
 msgstr "चौड़ा"
 
-#: verso/preferences.py:139
+#: verso/preferences.py:144
 msgid "Full Width"
 msgstr "पूरी चौड़ाई"
 
-#: verso/preferences.py:143
+#: verso/preferences.py:148
 msgid "Default View"
 msgstr "डिफ़ॉल्ट दृश्य"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:149
 msgid "How files open; Ctrl+E switches at any time"
 msgstr "फ़ाइलें कैसे खुलती हैं; Ctrl+E कभी भी स्विच करता है"
 
-#: verso/preferences.py:147
+#: verso/preferences.py:152
 msgid "JSON and Data Files"
 msgstr "JSON और डेटा फ़ाइलें"
 
-#: verso/preferences.py:148
+#: verso/preferences.py:153
 msgid "HTML and SVG"
 msgstr "HTML और SVG"
 
-#: verso/preferences.py:151
+#: verso/preferences.py:156
 msgid "Synchronized Scrolling"
 msgstr "समकालिक स्क्रॉलिंग"
 
-#: verso/preferences.py:151
+#: verso/preferences.py:156
 msgid "The preview follows the editor and the other way round"
 msgstr "पूर्वावलोकन संपादक का अनुसरण करता है और संपादक पूर्वावलोकन का"
+
+#: verso/preferences.py:203
+#, fuzzy
+msgid "Writing"
+msgstr "संपादन"
+
+#: verso/preferences.py:204
+msgid "Keep the line with the cursor in the middle of the editor"
+msgstr ""
+
+#: verso/preferences.py:208
+msgid "In focus mode (F11) the rest of the text is dimmed"
+msgstr ""
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1002,130 +1208,169 @@ msgstr "< 1 मिनट"
 msgid "{minutes} min"
 msgstr "{minutes} मिनट"
 
-#: verso/statusbar.py:88 verso/statusbar.py:203
+#. the goal spin button is being set from the document
+#: verso/statusbar.py:89 verso/statusbar.py:225
 msgid "Document Statistics"
 msgstr "दस्तावेज़ आँकड़े"
 
-#: verso/statusbar.py:96
+#: verso/statusbar.py:97 verso/statusbar.py:232 verso/statusbar.py:235
+msgid "Word Goal"
+msgstr ""
+
+#: verso/statusbar.py:103
 msgid "Go to Line (Ctrl+L)"
 msgstr "पंक्ति पर जाएँ (Ctrl+L)"
 
-#: verso/statusbar.py:98
+#: verso/statusbar.py:105
 msgid "Syntax Highlighting"
 msgstr "सिंटैक्स हाइलाइटिंग"
 
-#: verso/statusbar.py:103
+#: verso/statusbar.py:110
 msgid "Encoding"
 msgstr "एन्कोडिंग"
 
-#: verso/statusbar.py:105
+#: verso/statusbar.py:112
 msgid "Line Endings"
 msgstr "पंक्ति अंत"
 
-#: verso/statusbar.py:125 verso/statusbar.py:308 verso/statusbar.py:310
+#: verso/statusbar.py:132 verso/statusbar.py:345 verso/statusbar.py:347
 msgid "Plain Text"
 msgstr "सादा पाठ"
 
-#: verso/statusbar.py:128
+#: verso/statusbar.py:135
 #, python-brace-format
 msgid "Spaces: {width}"
 msgstr "रिक्त स्थान: {width}"
 
-#: verso/statusbar.py:130
+#: verso/statusbar.py:137
 #, python-brace-format
 msgid "Tab Width: {width}"
 msgstr "टैब की चौड़ाई: {width}"
 
-#: verso/statusbar.py:147
+#: verso/statusbar.py:154
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "पं {line}, स्तं {column}"
 
-#: verso/statusbar.py:184
+#: verso/statusbar.py:193
 #, python-brace-format
 msgid "{count} word selected"
 msgid_plural "{count} words selected"
 msgstr[0] "{count} शब्द चयनित"
 msgstr[1] "{count} शब्द चयनित"
 
-#: verso/statusbar.py:185
+#: verso/statusbar.py:194
 #, python-brace-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} वर्ण"
 msgstr[1] "{count} वर्ण"
 
-#: verso/statusbar.py:189
+#: verso/statusbar.py:199
 #, python-brace-format
 msgid "{count} word"
 msgid_plural "{count} words"
 msgstr[0] "{count} शब्द"
 msgstr[1] "{count} शब्द"
 
-#: verso/statusbar.py:217
+#: verso/statusbar.py:231
+msgid "0 means no goal"
+msgstr ""
+
+#: verso/statusbar.py:254
 msgid "Selection"
 msgstr "चयन"
 
-#: verso/statusbar.py:235
+#: verso/statusbar.py:272
 msgid "Words"
 msgstr "शब्द"
 
-#: verso/statusbar.py:235
+#: verso/statusbar.py:272
 msgid "Characters"
 msgstr "वर्ण"
 
-#: verso/statusbar.py:235
+#: verso/statusbar.py:272
 msgid "Characters without spaces"
 msgstr "रिक्त स्थान के बिना वर्ण"
 
-#: verso/statusbar.py:236
+#: verso/statusbar.py:273
 msgid "Lines"
 msgstr "पंक्तियाँ"
 
-#: verso/statusbar.py:236
+#: verso/statusbar.py:273
 msgid "Paragraphs"
 msgstr "अनुच्छेद"
 
-#: verso/statusbar.py:236
+#: verso/statusbar.py:273
 msgid "Sentences"
 msgstr "वाक्य"
 
-#: verso/statusbar.py:236
+#: verso/statusbar.py:273
 msgid "Reading time"
 msgstr "पढ़ने का समय"
 
-#: verso/statusbar.py:256
+#: verso/statusbar.py:293
 msgid "Line or line:column"
 msgstr "पंक्ति या पंक्ति:स्तंभ"
 
-#: verso/statusbar.py:260
+#: verso/statusbar.py:297
 msgid "Go"
 msgstr "जाएँ"
 
-#: verso/statusbar.py:301
+#: verso/statusbar.py:338
 msgid "Search Languages"
 msgstr "भाषाएँ खोजें"
 
-#: verso/statusbar.py:341
+#: verso/statusbar.py:378
 msgid "Spaces"
 msgstr "रिक्त स्थान"
 
-#: verso/statusbar.py:342
+#: verso/statusbar.py:379
 msgid "Tabs"
 msgstr "टैब"
 
-#: verso/statusbar.py:345
+#: verso/statusbar.py:382
 msgid "Width"
 msgstr "चौड़ाई"
 
-#: verso/statusbar.py:386
+#: verso/statusbar.py:423
 msgid "Save With Encoding"
 msgstr "एन्कोडिंग के साथ सहेजें"
 
-#: verso/statusbar.py:386
+#: verso/statusbar.py:423
 msgid "Reopen With Encoding"
 msgstr "एन्कोडिंग के साथ फिर से खोलें"
+
+#: verso/statusbar.py:453
+#, fuzzy, python-brace-format
+msgid "{count} / {goal} word"
+msgid_plural "{count} / {goal} words"
+msgstr[0] "{count} शब्द"
+msgstr[1] "{count} शब्द"
 
 #: verso/outline.py:34
 msgid "No headings"
 msgstr "कोई शीर्षक नहीं"
+
+#: verso/palette.py:105
+msgid "Quit"
+msgstr ""
+
+#: verso/palette.py:154
+#, python-brace-format
+msgid "View: {mode}"
+msgstr ""
+
+#: verso/palette.py:172
+msgid "Search Commands and Recent Files"
+msgstr ""
+
+#: verso/palette.py:183
+#, fuzzy
+msgid "No Matching Commands"
+msgstr "अक्षर का आकार मिलाएँ"
+
+#: verso/palette.py:239
+#, fuzzy
+msgid "On"
+msgstr "खोलें"
