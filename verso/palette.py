@@ -181,7 +181,8 @@ class Palette(Gtk.Popover):
         self.list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.BROWSE, css_classes=["navigation-sidebar"])
         self.list.connect("row-activated", lambda _l, row: self._run(row))
         self.list.set_placeholder(Gtk.Label(label=_("No Matching Commands"), css_classes=["dim-label"], margin_top=24, margin_bottom=24))
-        self.scroller = Gtk.ScrolledWindow(propagate_natural_height=True, max_content_height=420, min_content_width=460)
+        # width_request, not min_content_width: with no horizontal scrollbar GTK ignores the latter and the rows wrap.
+        self.scroller = Gtk.ScrolledWindow(propagate_natural_height=True, max_content_height=420, width_request=460)
         self.scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         self.scroller.set_child(self.list)
 
