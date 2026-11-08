@@ -838,9 +838,9 @@ def steps(win):
     real_run_js = big._run_js
     big._run_js = lambda script: (updates.append(script) if script.startswith("window.verso.update(") else None, real_run_js(script))
     big.buffer.insert(big.buffer.get_end_iter(), "\n## First edit\n")
-    big._push_preview()
+    big._schedule_preview(immediate=True)  # also drops the typing timer, which would render once more
     big.buffer.insert(big.buffer.get_end_iter(), "\n## Second edit\n")
-    big._push_preview()
+    big._schedule_preview(immediate=True)
     pushed_at_once = bool(updates)
     for _ in range(100):
         if not big._preview_work.busy:
@@ -850,14 +850,68 @@ def steps(win):
     check("big file: render runs off the main thread", not pushed_at_once and render_threads
           and _threading.main_thread().name not in render_threads)
     check("big file: the stale render is dropped, the newest shown once", len(updates) == 1 and "Second edit" in updates[0])
+    # With the outline shown, Side by Side takes the headings from the preview's render, without a second parse.
+    from verso import md as _md, settings as _perf_settings
+    outline_parses = []
+    real_outline = _md.outline
+    _md.outline = lambda text: outline_parses.append(1) or real_outline(text)
+    _perf_settings.get().set_boolean("show-outline", True)
+    for _ in range(100):
+        if not big._preview_work.busy and not big._outline_work.busy:
+            break
+        yield 50
+    outline_parses.clear()
+    big.buffer.insert(big.buffer.get_end_iter(), "\n## Outline edit\n")
+    for _ in range(100):
+        yield 100
+        if big._preview_work.busy or big._preview_timer:
+            continue
+        if any(entry[2] == "Outline edit" for entry in big.outline._entries):
+            break
+    check("big file: outline follows the preview's render", not outline_parses and not big._outline_timer
+          and any(entry[2] == "Outline edit" for entry in big.outline._entries))
+    _perf_settings.get().set_boolean("show-outline", False)
+    _md.outline = real_outline
     big.set_mode("edit")
     big.buffer.set_text("# Small\n")
     updates.clear()
     big._push_preview(force=True)
     check("small file: preview still renders at once", len(updates) == 1 and "Small" in updates[0])
     _document._preview_update = real_update
+    # An export waiting for a big render must not fail when its tab is closed meanwhile.
+    big.buffer.set_text("# Big again\n\n" + "Some words in a paragraph.\n\n" * 2000)
+    errors_before, exported = len(callback_errors), []
+    big.export_html(Gio.File.new_for_path(f"{S}/e2e/big-export.html"), exported.append)
+    check("big file: export waits for the worker's render", big._preview_work.busy and not exported)
     big.buffer.set_modified(False)
     new_win.tab_view.close_page(new_win.tab_view.get_page(big))
+    yield 1500
+    check("big file: closing the tab during the render is quiet", len(callback_errors) == errors_before
+          and not exported and not Path(f"{S}/e2e/big-export.html").exists())
+    # A big JSON array shows its items in pages of 1000, with "… N" for the rest.
+    Path(f"{S}/e2e/many.json").write_text("[" + ", ".join(f"{{\"id\": {i}}}" for i in range(2500)) + "]")
+    many = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/many.json"))
+    yield from wait_loaded(many)
+    many.set_mode("preview")
+    paged = {}
+    page_js = ("(() => { const kids = document.querySelector('#json-tree > .jnode > .jkids');"
+               " const more = kids && kids.querySelector(':scope > .jmore');"
+               " return kids ? kids.querySelectorAll(':scope > .jnode').length + '|' + (more ? more.textContent : '') : ''; })()")
+    for _ in range(50):
+        yield 200
+        paged.pop("first", None)
+        js_value(many.webview, page_js, paged, "first")
+        yield 100
+        if paged.get("first"):
+            break
+    js_value(many.webview, "document.querySelector('.jmore').click()", paged, "click")
+    yield 300
+    js_value(many.webview, page_js, paged, "second")
+    yield 300
+    check("big JSON array: first page of items, the rest behind … N", paged.get("first") == "1000|…1500"
+          and paged.get("second") == "2000|…500")
+    many.buffer.set_modified(False)
+    new_win.tab_view.close_page(new_win.tab_view.get_page(many))
     yield 200
     # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
     for doc in new_win.documents:

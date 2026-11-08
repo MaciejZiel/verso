@@ -289,13 +289,29 @@
     wrapper.append(kids, closing);
 
     let built = false;
+    let shown = 0;
+    function more(until) {
+      for (; shown < until; shown++) {
+        const [childKey, child] = entries[shown];
+        // Paths use positions, not keys: XML repeats tags (<item>…<item>), and each must open on its own.
+        kids.append(buildNode(childKey, child, path + "/" + shown, shown === entries.length - 1, query, counter));
+      }
+      if (shown < entries.length) {
+        // A big container shows its children in pages: 150,000 rows at once cost the page gigabytes.
+        const rest = el("div", "jrow jsum jmore");
+        rest.append(el("span", "jellipsis", "…"), el("span", "jcount", String(entries.length - shown)));
+        rest.addEventListener("click", () => {
+          rest.remove();
+          more(Math.min(entries.length, shown + CHILDREN_PAGE));
+        });
+        kids.append(rest);
+      }
+    }
     function build() {
       if (built) return;
       built = true;
-      entries.forEach(([childKey, child], i) => {
-        // Paths use positions, not keys: XML repeats tags (<item>…<item>), and each must open on its own.
-        kids.append(buildNode(childKey, child, path + "/" + i, i === entries.length - 1, query, counter));
-      });
+      // While searching, every child is there, so that each match can be shown and counted.
+      more(query ? entries.length : Math.min(entries.length, CHILDREN_PAGE));
     }
     function setOpen(state) {
       if (state) build();
@@ -326,6 +342,8 @@
       pending.forEach((n) => n._setOpen(true));
     } while (pending.length);
   }
+
+  const CHILDREN_PAGE = 1000; // children of a node built at once; more come with a click on "… N"
 
   function renderTree(payload) {
     root.innerHTML = "";
