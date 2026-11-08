@@ -50,7 +50,7 @@ install_subdir(
   install_dir: moduledir / 'data',
 )
 
-# Every module in verso/ has to be in the list above; a missing one breaks only the installed app.
+# Every module in verso/ and every file in verso/data/ (outside vendor/) has to be in the lists above; a missing one breaks only the installed app.
 test(
   'install-list-complete',
   py,

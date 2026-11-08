@@ -718,6 +718,8 @@ class Document(Gtk.Box):
     def _on_editor_key(self, _controller, keyval, _code, state):
         if self._text_locked:
             return False  # the view is read-only meanwhile; these shortcuts edit the buffer directly
+        if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._completion_picks():
+            return False  # the list asked for with Ctrl+Space takes Enter to pick its suggestion
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self._continue_markdown(state):
             return True
         if not settings.get().get_boolean("auto-pair"):
@@ -1869,20 +1871,48 @@ class Document(Gtk.Box):
     # ---------- completion and snippets ----------
 
     def _build_completion(self):
-        """Words from all open documents, Verso's snippets and, in Markdown links, the files next to the document."""
+        """Words from all open documents and, in Markdown, Verso's snippets."""
         completion.install_snippets()
         completion.shared_words().register(self.buffer)
         self.view.connect("push-snippet", completion.on_push_snippet)
         # Ctrl+Space lists words even with interactive word completion off; they go again when the list closes.
-        self.view.connect("show-completion", lambda *_: self._set_providers(True))
-        self.view.get_completion().connect("hide", lambda *_: self._set_providers(False))
+        self.view.connect("show-completion", self._on_show_completion)
+        self._completion_list = None  # GtkSourceView's list of suggestions, once it has been created
+        self._completion_watched = False
         self._snippet_provider = GtkSource.CompletionSnippets()
-        self._path_provider = completion.PathProvider(self._folder)
         self._providers = set()
 
-    def _folder(self):
-        parent = self.file.get_parent() if self.file is not None else None
-        return parent.get_path() if parent is not None else None
+    def _on_show_completion(self, _view):
+        self._set_providers(True)
+        # A list asked for is a choice to make: Enter takes its first suggestion.
+        self.view.get_completion().set_property("select-on-show", True)
+        GLib.idle_add(self._watch_completion_list)
+
+    def _completion_shown(self):
+        """The list of suggestions is on screen (GtkSourceCompletion tells this only through its widget)."""
+        if self._completion_list is None:
+            child = self.view.get_first_child()
+            while child is not None and type(child).__name__ != "GtkSourceCompletionList":
+                child = child.get_next_sibling()
+            self._completion_list = child
+        return self._completion_list is not None and self._completion_list.get_visible()
+
+    def _completion_picks(self):
+        """Enter goes to the completion list: it is on screen with a suggestion selected from the start."""
+        return self._completion_shown() and self.view.get_completion().get_property("select-on-show")
+
+    def _watch_completion_list(self):
+        """Once the list exists, its closing puts the providers and the selection back to typing mode."""
+        self._completion_shown()
+        if self._completion_list is not None and not self._completion_watched:
+            self._completion_watched = True
+            self._completion_list.connect("notify::visible", self._on_completion_visible)
+        return False
+
+    def _on_completion_visible(self, completion_list, _pspec):
+        if not completion_list.get_visible():
+            self.view.get_completion().set_property("select-on-show", False)
+            self._set_providers(False)
 
     def _apply_completion(self):
         markdown = self.kind == "markdown"
@@ -1892,15 +1922,11 @@ class Document(Gtk.Box):
     def _set_providers(self, on_demand):
         """Attaches the completion providers this document wants now; words and snippets pop up while
         typing only with the Word Completion preference, but always on Ctrl+Space (on_demand)."""
-        markdown = self.kind == "markdown"
-        words = on_demand or settings.get().get_boolean("word-completion")
         wanted = set()
-        if words:
+        if on_demand or settings.get().get_boolean("word-completion"):
             wanted.add(completion.shared_words())
-            if markdown:
+            if self.kind == "markdown":
                 wanted.add(self._snippet_provider)
-        if markdown:
-            wanted.add(self._path_provider)
         view_completion = self.view.get_completion()
         for provider in self._providers - wanted:
             view_completion.remove_provider(provider)
