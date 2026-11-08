@@ -29,8 +29,8 @@ KINDS = {
 }
 TREE_KINDS = {"json", "jsonl", "yaml", "toml", "xml", "ini"}  # shown with the collapsible tree
 DATA_KINDS = TREE_KINDS | {"csv"}  # no spell checking or word count
-TABLE_ROW_LIMIT = 200_000  # the page draws only the rows in view
-TABLE_CELL_LIMIT = 3_000_000  # wide tables show fewer rows
+TABLE_ROW_LIMIT = 20_000  # the whole payload goes to the page on every edit; it draws only the rows in view
+TABLE_CELL_LIMIT = 300_000  # wide tables show fewer rows
 
 
 
@@ -354,55 +354,115 @@ def source_line(kind, text, name, path):
 
 
 def json_line(text, path):
-    """Line of the value at path in valid JSON (see source_line)."""
-    counts, objects = [], []  # per open container: children seen so far, whether it is an object
-    on_path = 0  # open containers that lie on the path
-    line = position = key_line = 0
+    """Line of the value at path in JSON (see source_line). Like the parsed data, a repeated key keeps
+    the place of its first appearance and the value (and line) of its last."""
+    root = None
+    stack = []  # open containers: [children (dict or list), key, key line]
+    line = position = 0
+
+    def add(entry):
+        if not stack:
+            return entry
+        frame = stack[-1]
+        if isinstance(frame[0], list):
+            frame[0].append(entry)
+        elif frame[1] is not None:
+            frame[0][frame[1]] = (frame[2], entry[1])  # a member is found at the line of its key
+            frame[1] = None
+        return root
+
     for match in _JSON_TOKEN.finditer(text):
-        group = match.lastindex
-        if group == 3:
-            if len(counts) == on_path:
-                return None  # the innermost container on the path ended: no such child
-            counts.pop()
-            objects.pop()
-            continue
         start = match.start()
         line += text.count("\n", position, start)
         position = start
-        if group == 1:
-            key_line = line
-            continue
-        depth = len(counts)
-        here = on_path == depth
-        if depth:
-            here = here and path[depth - 1] == counts[-1]
-            counts[-1] += 1
-        if here and depth == len(path):
-            return key_line if depth and objects[-1] else line
-        if group == 2:
-            counts.append(0)
-            objects.append(text[start] == "{")
-            on_path += here
-    return None
+        group = match.lastindex
+        if group == 3:
+            if stack:
+                stack.pop()
+        elif group == 1 and stack and isinstance(stack[-1][0], dict):
+            raw = match.group(0)[:match.start(1) - start]
+            try:
+                stack[-1][1] = json.loads(raw)
+            except ValueError:
+                stack[-1][1] = raw
+            stack[-1][2] = line
+        elif group == 2:
+            children = {} if text[start] == "{" else []
+            root = add((line, children))
+            stack.append([children, None, 0])
+        else:
+            root = add((line, None))
+    node = root
+    for index in path:
+        children = None if node is None else node[1]
+        if children is None:
+            return None
+        values = list(children.values()) if isinstance(children, dict) else children
+        if index >= len(values):
+            return None
+        node = values[index]
+    return None if node is None else node[0]
 
 
 def yaml_line(text, path):
-    """Line of the node at path in YAML (several documents are a list of documents)."""
+    """Line of the node at path in YAML (several documents are a list of documents). Follows the
+    loaded data, so merge keys (<<) and repeated keys land where the preview shows them."""
     import yaml
 
-    documents = list(yaml.compose_all(text, Loader=yaml.SafeLoader))
-    node, line = (documents[0], None) if len(documents) == 1 else (yaml.SequenceNode("", documents), None)
+    lines = {}  # id of a loaded dict or list -> {key: line} or [line, ...]
+    keep = []  # the loaded containers stay alive, so their ids stay unique
+
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node):
+        data = {}
+        yield data
+        data.update(loader.construct_mapping(node))  # flattens merge keys into node.value
+        where = {}
+        for key_node, _value in node.value:
+            key = loader.construct_object(key_node)
+            where[key] = key_node.start_mark.line
+        lines[id(data)] = where
+        keep.append(data)
+
+    def sequence(loader, node):
+        data = []
+        yield data
+        data.extend(loader.construct_sequence(node))
+        lines[id(data)] = [child.start_mark.line for child in node.value]
+        keep.append(data)
+
+    Loader.add_constructor("tag:yaml.org,2002:map", mapping)
+    Loader.add_constructor("tag:yaml.org,2002:seq", sequence)
+    loader = Loader(text)
+    documents, starts = [], []
+    try:
+        while loader.check_node():
+            node = loader.get_node()
+            starts.append(node.start_mark.line)
+            documents.append(loader.construct_document(node))
+    finally:
+        loader.dispose()
+    if not documents:
+        return None
+    if len(documents) == 1:
+        value, line = documents[0], starts[0]
+    else:
+        value, line = documents, starts[0]
+        lines[id(documents)] = starts
     for index in path:
-        if node is None or not isinstance(node.value, list) or index >= len(node.value):
-            return None
-        child = node.value[index]
-        if isinstance(child, tuple):  # a mapping entry: (key, value)
-            line, node = child[0].start_mark.line, child[1]
+        where = lines.get(id(value))
+        if isinstance(value, dict) and isinstance(where, dict):
+            keys = list(dict.fromkeys(str(key) for key in value))  # the preview's keys are text
+            if index >= len(keys):
+                return None
+            key = [key for key in value if str(key) == keys[index]][-1]
+            value, line = value[key], where.get(key)
+        elif isinstance(value, list) and isinstance(where, list) and index < len(value):
+            value, line = value[index], where[index]
         else:
-            node = child
-            line = None if node is None else node.start_mark.line
-    if not path and node is not None:
-        line = node.start_mark.line
+            return None
     return line
 
 

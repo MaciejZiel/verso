@@ -821,7 +821,7 @@ def steps(win):
     def read_clipboard(widget, store):
         store.pop("clip", None)
         widget.get_clipboard().read_text_async(None, lambda c, r, _u: store.__setitem__("clip", c.read_text_finish(r)), None)
-    Path(f"{S}/e2e/tools.json").write_text('{\n  "servers": [\n    {"host": "a", "port": 1},\n    {"host": "b", "port": 2}\n  ],\n  "name": "x"\n}\n')
+    Path(f"{S}/e2e/tools.json").write_text('{\n  "servers": [\n    {"host": "a", "port": 1},\n    {"host": "b", "port": 2}\n  ],\n  "name": "x",\n  "$ref": "#/a"\n}\n')
     tools = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/tools.json"))
     yield 600
     tools.set_mode("split")
@@ -853,6 +853,32 @@ def steps(win):
              "[...document.querySelectorAll('.jkey')].map(k => k.textContent).join(' ')])", dt, "filtered")
     yield 300
     check("$ path filters the tree", dt.get("filtered") == '[2,"\\"servers\\" 0 \\"host\\" 1 \\"host\\""]')
+    find_in_tree = "(v => { s.value = v; s.dispatchEvent(new Event('input')); return 'x'; })"
+    js_value(tools.webview, f"{find_in_tree}('$ref')", dt, "ref_typed")
+    yield 500
+    js_value(tools.webview, "JSON.stringify([document.querySelectorAll('#json-tree mark').length,"
+             "document.getElementById('json-count').textContent, document.querySelectorAll('.jkey').length])", dt, "ref")
+    yield 300
+    check("$ref is a plain search, not a path", dt.get("ref") == '[1,"Matches: 1",9]')
+    js_value(tools.webview, f"{find_in_tree}('')", dt, "clear")
+    yield 500
+    js_value(tools.webview, "const r = document.querySelector('.jrow.jsel');"
+             "JSON.stringify([r.lastElementChild.className, document.querySelectorAll('.jnode.jopen').length])", dt, "sel")
+    yield 300
+    check("selection survives a redraw with its buttons at the end", dt.get("sel") == '["jactions",4]')
+    tools.buffer.place_cursor(tools.buffer.get_start_iter())
+    js_value(tools.webview, "document.querySelector('.jrow.jsel').click(); 'x'", dt, "again")
+    yield 400
+    cursor = tools.buffer.get_iter_at_mark(tools.buffer.get_insert())
+    check("clicking the selected node jumps again", cursor.get_line() == 3)
+    js_value(tools.webview, "document.querySelectorAll('#json-bar button')[1].click();"  # Collapse All
+             f"{find_in_tree}('$..port')", dt, "port_typed")
+    yield 500
+    js_value(tools.webview, f"String(document.querySelectorAll('.jrow.jhit').length) + {find_in_tree}('')", dt, "port")
+    yield 500
+    js_value(tools.webview, "String(document.querySelectorAll('.jnode.jopen').length)", dt, "reopen")
+    yield 300
+    check("clearing a path filter restores the folded tree", dt.get("port") == "2x" and dt.get("reopen") == "0")
     Path(f"{S}/e2e/kwoty.csv").write_text("name;amount\na;1,500\nb;20\nc;2.5\n")
     sheet = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/kwoty.csv"))
     yield 1500
@@ -878,10 +904,10 @@ def steps(win):
     read_clipboard(sheet, dt)
     yield 300
     check("copy column copies the visible values", dt.get("clip") == "20\n")
-    Path(f"{S}/e2e/duza.csv").write_text("id,value\n" + "".join(f"{i},{i % 10}\n" for i in range(100000)))
+    Path(f"{S}/e2e/duza.csv").write_text("id,value\n" + "".join(f"{i},{i % 10}\n" for i in range(15000)))
     big = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/duza.csv"))
     yield 3000
-    js_value(big.webview, "const w = document.querySelector('.table-wrap'); w.scrollTop = 1500000;"
+    js_value(big.webview, "const w = document.querySelector('.table-wrap'); w.scrollTop = 225000;"
              "w.dispatchEvent(new Event('scroll')); 'x'", dt, "scroll")
     yield 500
     js_value(big.webview, "JSON.stringify([document.querySelectorAll('tbody tr:not(.spacer)').length,"
@@ -889,8 +915,11 @@ def steps(win):
              "document.querySelectorAll('tfoot td')[1].dataset.count])", dt, "big")
     yield 300
     big_state = _json.loads(dt.get("big") or "[0, 0, 0]")
-    check("100k-row csv draws only the rows in view", 0 < big_state[0] < 400 and 30000 < big_state[1] < 60000
-          and big_state[2] == "100000")
+    check("15k-row csv draws only the rows in view", 0 < big_state[0] < 400 and 4000 < big_state[1] < 11000
+          and big_state[2] == "15000")
+    js_value(big.webview, "window.versoBeforePrint(); String(document.querySelectorAll('tbody tr:not(.spacer)').length)", dt, "print")
+    yield 300
+    check("printing a long table draws every row", dt.get("print") == "15000")
     for doc in (tools, sheet, big):
         doc.buffer.set_modified(False)
         new_win.tab_view.close_page(new_win.tab_view.get_page(doc))

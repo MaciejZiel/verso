@@ -1213,7 +1213,8 @@ class Document(Gtk.Box):
             self._print_source(window, export_file, on_done)
             return
         # Ctrl+P pressed twice while the preview loads gives one print, not two.
-        self._with_settled_preview(lambda: self._print_preview(window, export_file, on_done), key="print")
+        print_preview = lambda: self._print_preview(window, export_file, on_done)  # noqa: E731
+        self._with_settled_preview(lambda: self._before_print(print_preview), key="print")
 
     def export_html(self, target, on_done):
         """Writes the rendered Markdown preview as a standalone HTML file; on_done(True/False)."""
@@ -1421,6 +1422,12 @@ class Document(Gtk.Box):
         _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
         self.buffer.place_cursor(it)
         self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
+
+    def _before_print(self, callback):
+        """Lets the page get ready for printing (a long table draws all of its rows), then runs callback."""
+        self.webview.evaluate_javascript(
+            "window.versoBeforePrint && window.versoBeforePrint(); 0", -1, None, None, None, lambda *_args: callback(), None
+        )
 
     # ---------- outline sidebar (Markdown) ----------
 
