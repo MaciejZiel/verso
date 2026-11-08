@@ -259,3 +259,57 @@ def column_of(line, cell, offset):
     text_start = start + len(span) - len(span.lstrip())
     text_end = start + len(span.rstrip())
     return min(text_start + offset, max(text_start, text_end))
+
+
+# ---------- dropped files ----------
+
+IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif", ".ico")
+
+
+def is_image_name(name):
+    return name.lower().endswith(IMAGE_SUFFIXES)
+
+
+def destination(url):
+    """A link destination: in angle brackets when it has spaces or parentheses (my file.png → <my file.png>)."""
+    url = re.sub(r"[ \t\n\r\f]+", lambda m: " " if m.group(0) == " " else "%20", url.strip())
+    if re.search(r"[ <>()]", url) or not url:
+        url = "<" + url.replace("<", "%3C").replace(">", "%3E") + ">"
+    return url
+
+
+def relative_path(target, folder):
+    """The POSIX path of target as seen from folder, with "../" when it is outside."""
+    import posixpath
+
+    return posixpath.relpath(target, folder)
+
+
+def path_url(path):
+    """A file path as a link target: % # ? would otherwise be read as an escape, fragment or query."""
+    return path.replace("%", "%25").replace("#", "%23").replace("?", "%3F")
+
+
+def is_inside(target, folder):
+    path = relative_path(target, folder)
+    return path != ".." and not path.startswith("../")
+
+
+def file_link(name, path):
+    """![photo](images/photo.png) for an image, [report.pdf](../report.pdf) for any other file."""
+    if is_image_name(name):
+        alt = name.rsplit(".", 1)[0]
+        return f"![{escape_label(alt)}]({destination(path)})"
+    return f"[{escape_label(name)}]({destination(path)})"
+
+
+def unique_name(name, taken):
+    """name, or name-2, name-3 … before the extension, the first one that taken(name) says is free."""
+    stem, dot, suffix = name.rpartition(".")
+    if not dot or not stem:
+        stem, suffix = name, ""
+    candidate, number = name, 1
+    while taken(candidate):
+        number += 1
+        candidate = f"{stem}-{number}{dot}{suffix}" if suffix else f"{stem}-{number}"
+    return candidate
