@@ -11,6 +11,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 from gi.repository import GLib
 
+# Results come back after input and drawing (GDK_PRIORITY_REDRAW is HIGH_IDLE + 20), but before
+# GtkSourceView's highlighting and text validation (HIGH_IDLE + 25): at the default idle priority
+# they waited for the highlighting of a big file, 20 s and more for 20 MB of JSON.
+RESULT_PRIORITY = GLib.PRIORITY_HIGH_IDLE + 22
 BACKGROUND_CHARS = 20_000  # above this, rendering or counting takes more than a frame (~16 ms)
 BASE_DELAY_MS = 250
 MAX_DELAY_MS = 1500
@@ -103,9 +107,7 @@ class Latest:
 
     def __init__(self, on_result, post=None, submit=None):
         self._on_result = on_result
-        # Default priority, not idle: GtkSourceView highlights a big file in idle callbacks for many
-        # seconds, and a result waiting behind them would leave the preview (and print) waiting too.
-        self._post = post or (lambda fn, *args: GLib.idle_add(lambda: fn(*args) and False, priority=GLib.PRIORITY_DEFAULT))
+        self._post = post or (lambda fn, *args: GLib.idle_add(lambda: fn(*args) and False, priority=RESULT_PRIORITY))
         self._submit = submit or (lambda job: _executor().submit(job))
         self._serial = 0
         self._running = False
