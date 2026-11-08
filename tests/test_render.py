@@ -323,11 +323,11 @@ def test_markdown_front_matter_alias_bomb_is_not_expanded():
 
 def test_markdown_front_matter_table():
     html, _, _ = render_markdown("---\ntitle: Notatki\ndate: 2024-01-02\ntags: [a, b]\n---\n# T\n")
-    assert "<th>title</th><td>Notatki</td>" in html
-    assert "<th>date</th><td>2024-01-02</td>" in html
-    assert "<th>tags</th><td>[&#x27;a&#x27;, &#x27;b&#x27;]</td>" in html
+    assert '<th dir="auto">title</th><td dir="auto">Notatki</td>' in html
+    assert '<th dir="auto">date</th><td dir="auto">2024-01-02</td>' in html
+    assert '<th dir="auto">tags</th><td dir="auto">[&#x27;a&#x27;, &#x27;b&#x27;]</td>' in html
     html, _, _ = render_markdown("---\nwhen: 2024-01-02 10:00:00\n---\n")
-    assert "<td>2024-01-02 10:00:00</td>" in html  # as written, not ISO with a T
+    assert '<td dir="auto">2024-01-02 10:00:00</td>' in html  # as written, not ISO with a T
 
 
 def test_format_json_matches_json_dumps():
@@ -419,7 +419,7 @@ def test_markdown_front_matter_with_crlf():
 
     text = "---\r\ntitle: x\r\n---\r\n# Hi\r\n"
     html, toc, _ = render_markdown(text)
-    assert "<th>title</th><td>x</td>" in html and "<hr" not in html
+    assert '<th dir="auto">title</th><td dir="auto">x</td>' in html and "<hr" not in html
     assert toc == md.outline(text) == [(1, "hi", "Hi", 3)]
 
 
