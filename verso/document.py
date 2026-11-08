@@ -430,6 +430,7 @@ class Document(Gtk.Box):
         self._incomplete = False
         self._load_cancellable = None
         self.view.set_editable(True)
+        self._on_cursor_moved()  # typewriter scrolling centres the restored cursor
         pending, self._next_load = self._next_load, None
         return pending
 
@@ -689,8 +690,8 @@ class Document(Gtk.Box):
             # the only moments the column needs recomputing (GTK 4 has no resize signal).
             self._focus_layout = None
             # Later, not while the view is validating its layout: new margins then abort GTK.
-            self._focus_handler = adjustment.connect("changed", lambda *_: GLib.idle_add(lambda: self._center_text() and False))
-            GLib.idle_add(lambda: self._center_text() and False)
+            self._focus_handler = adjustment.connect("changed", lambda *_: self._schedule_center_text())
+            self._schedule_center_text()
         else:
             if self._focus_handler:
                 adjustment.disconnect(self._focus_handler)
@@ -701,7 +702,12 @@ class Document(Gtk.Box):
         self._schedule_dim()
         self.statusbar.update()  # the word goal shows in the corner in focus mode
 
+    def _schedule_center_text(self):
+        if not self._center_idle and not self._closed:
+            self._center_idle = GLib.idle_add(self._center_text)
+
     def _center_text(self):
+        self._center_idle = 0
         if not self._focus_mode:
             return
         view = self.view
@@ -1896,7 +1902,9 @@ class Document(Gtk.Box):
         self._typewriter_height = 0  # page height the typewriter margins were computed for
         self._typewriter_idle = 0
         self._margins_idle = 0
+        self._center_idle = 0  # focus mode's side margins, recomputed after a resize
         self._typewriter_tick = 0
+        self._typewriter_layout = None  # (page height, line height) the margins were computed for
         self._typewriter_from = self._typewriter_to = self._typewriter_start = 0
         self._dim_timer = 0
         self._dimmed = False  # the dim tag is on some text
@@ -1945,7 +1953,7 @@ class Document(Gtk.Box):
             self._typewriter_idle = GLib.idle_add(self._center_cursor)
 
     def _apply_typewriter(self):
-        self._typewriter_height = -1  # recompute the margins
+        self._typewriter_layout = None  # recompute the margins
         self._update_typewriter_margins()
         self._on_cursor_moved()
 
@@ -1960,12 +1968,13 @@ class Document(Gtk.Box):
         self._margins_idle = 0
         page = int(self.source_scroller.get_vadjustment().get_page_size())
         height = page if settings.get().get_boolean("typewriter-scrolling") else 0
-        if height == self._typewriter_height:
+        metrics = self.view.get_pango_context().get_metrics(None, None)
+        line = (metrics.get_ascent() + metrics.get_descent()) / Pango.SCALE
+        if (height, line) == self._typewriter_layout:  # also changes with the font and the zoom
             return GLib.SOURCE_REMOVE
+        self._typewriter_layout = (height, line)
         self._typewriter_height = height
         if height:
-            metrics = self.view.get_pango_context().get_metrics(None, None)
-            line = (metrics.get_ascent() + metrics.get_descent()) / Pango.SCALE
             margin = max(10, int((height - line) / 2))
             self.view.set_top_margin(margin)
             self.view.set_bottom_margin(margin)
@@ -2019,7 +2028,7 @@ class Document(Gtk.Box):
         return unit if self._focus_mode and unit in ("sentence", "paragraph") else None
 
     def _schedule_dim(self):
-        if not self._dim_timer and not self._closed:
+        if not self._dim_timer and not self._closed and (self._dimmed or self._dim_unit()):
             self._dim_timer = GLib.timeout_add(DIM_DELAY_MS, self._update_dim)
 
     def _dim_color(self):
@@ -2052,9 +2061,13 @@ class Document(Gtk.Box):
         top.set_line_offset(0)
         if not bottom.ends_line():
             bottom.forward_to_line_end()
-        self._dim_tag.props.foreground_rgba = self._dim_color()
+        color = self._dim_color()
+        if not color.equal(self._dim_tag.props.foreground_rgba or Gdk.RGBA()):
+            self._dim_tag.props.foreground_rgba = color
         # Above the highlighting tags of the language, which are made later and would win.
-        self._dim_tag.set_priority(buffer.get_tag_table().get_size() - 1)
+        top_priority = buffer.get_tag_table().get_size() - 1
+        if self._dim_tag.get_priority() != top_priority:
+            self._dim_tag.set_priority(top_priority)
         cursor = buffer.get_iter_at_mark(buffer.get_insert())
         if not top.compare(cursor) <= 0 <= bottom.compare(cursor):
             buffer.apply_tag(self._dim_tag, top, bottom)  # the cursor is off screen: nothing visible is current
@@ -2067,7 +2080,7 @@ class Document(Gtk.Box):
         return GLib.SOURCE_REMOVE
 
     def _stop_writing(self):
-        for name in ("_typewriter_idle", "_margins_idle", "_dim_timer"):
+        for name in ("_typewriter_idle", "_margins_idle", "_center_idle", "_dim_timer"):
             if getattr(self, name):
                 GLib.source_remove(getattr(self, name))
                 setattr(self, name, 0)
