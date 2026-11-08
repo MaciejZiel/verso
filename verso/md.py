@@ -9,13 +9,13 @@ Every block element carries data-line (its first source line) for synchronized s
 from gettext import gettext as _
 import html
 import os
-from pathlib import Path
 import re
 import time
 import unicodedata
 from urllib.parse import quote
 
 from markdown_it import MarkdownIt
+from markdown_it.common.utils import normalizeReference
 from markdown_it.token import Token
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -182,8 +182,9 @@ def _render_alert_open(self, tokens, idx, options, env):
     title = _ALERT_ICONS[token.meta["kind"]] + html.escape(token.meta["title"])
     if token.meta["fold"]:
         opened = " open" if token.meta["fold"] == "+" else ""
-        return f'<details{self.renderAttrs(token)}{opened}><summary class="markdown-alert-title">{title}</summary>\n'
-    return f'<div{self.renderAttrs(token)}><p class="markdown-alert-title">{title}</p>\n'
+        return f'<details{self.renderAttrs(token)}{opened}><summary class="markdown-alert-title" dir="auto">{title}</summary>\n'
+    # The title has its own direction, so the alert's dir="auto" follows its body ("Note" over Hebrew text).
+    return f'<div{self.renderAttrs(token)}><p class="markdown-alert-title" dir="auto">{title}</p>\n'
 
 
 def _render_alert_close(self, tokens, idx, options, env):
@@ -191,6 +192,24 @@ def _render_alert_close(self, tokens, idx, options, env):
 
 
 _EMOJI = re.compile(r":([a-z0-9_+\-]+):")
+_LAST_SPACE = re.compile(r".*\s", re.S)  # greedy: one pass, no backtracking per start
+_RUN_AFTER = re.compile(r"\S{0,2000}")
+
+
+def _in_bare_url(state, pos):
+    """Whether pos lies in a bare URL that linkify will turn into a link (markdown-it's inline linkify
+    only catches URLs at the start of the pending text, the core rule the rest after inline parsing)."""
+    linkify = getattr(state.md, "linkify", None) if state.md.options.get("linkify") else None
+    if linkify is None:
+        return False
+    src = state.src
+    window = max(0, pos - 2000)
+    space = _LAST_SPACE.match(src, window, pos)
+    start = space.end() if space else window
+    run = src[start : _RUN_AFTER.match(src, pos).end()]
+    if not linkify.pretest(run):
+        return False
+    return any(m.index <= pos - start < m.last_index for m in linkify.match(run) or ())
 
 
 def _emoji(state, silent):
@@ -199,7 +218,7 @@ def _emoji(state, silent):
     if state.src[pos] != ":" or (pos > 0 and state.src[pos - 1].isalnum()):
         return False
     match = _EMOJI.match(state.src, pos, state.posMax)
-    if not match or match.group(1) not in EMOJI:
+    if not match or match.group(1) not in EMOJI or _in_bare_url(state, pos):
         return False
     if not silent:
         state.push("text", "", 0).content = EMOJI[match.group(1)]
@@ -210,23 +229,26 @@ def _emoji(state, silent):
 _WIKI = re.compile(r"\[\[([^\[\]|\n]+)(?:\|([^\[\]\n]+))?\]\]")
 _WIKI_SKIP = {"node_modules", "__pycache__"}
 WIKI_INDEX_LIMIT = 5000  # files remembered per folder tree
+WIKI_DIR_LIMIT = 500  # folders read per folder tree (empty ones count too)
 WIKI_DEPTH = 3  # folders below the document's own searched for [[Note]]
 WIKI_INDEX_TTL = 3.0  # seconds: the preview re-renders on every keystroke, new files show up soon after
-_wiki_index = {}
+_WIKI_BASES = 16  # folder trees kept in the cache
+_wiki_index = {}  # base → (time, {lowercase path or path ending: path})
+_wiki_answers = {}  # base → (time, {page: answer})
 
 
-def _note_index(base):
-    """Paths of the files under base (relative, "/"-separated), shallow ones first; cached a few seconds."""
-    cached = _wiki_index.get(base)
-    now = time.monotonic()
-    if cached and now - cached[0] < WIKI_INDEX_TTL:
-        return cached[1]
-    found, level = [], [""]
+def _scan_notes(base):
+    """Paths of the files under base (relative, "/"-separated), shallow ones first, in name order."""
+    found, level, scanned = [], [""], 0
     for _depth in range(WIKI_DEPTH + 1):
         deeper = []
         for folder in level:
+            if scanned >= WIKI_DIR_LIMIT or len(found) >= WIKI_INDEX_LIMIT:
+                return found
+            scanned += 1
             try:
-                entries = sorted(os.scandir(os.path.join(base, folder)), key=lambda e: e.name.lower())
+                with os.scandir(os.path.join(base, folder)) as it:
+                    entries = sorted(it, key=lambda e: e.name.lower())
             except OSError:
                 continue
             for entry in entries:
@@ -241,56 +263,107 @@ def _note_index(base):
                 except OSError:
                     continue
         level = deeper
-    _wiki_index[base] = (now, found)
     return found
+
+
+def _cached(cache, base, make):
+    """cache[base] made again by make() after a few seconds; at most _WIKI_BASES folders kept."""
+    now = time.monotonic()
+    entry = cache.get(base)
+    if entry and now - entry[0] < WIKI_INDEX_TTL:
+        return entry[1]
+    if base not in cache and len(cache) >= _WIKI_BASES:
+        cache.pop(min(cache, key=lambda b: cache[b][0]))
+    cache[base] = (now, make())
+    return cache[base][1]
+
+
+def _note_index(base):
+    """Maps each lowercase path under base and each of its endings ("b/c.md", "c.md" of "a/b/c.md")
+    to the shallowest such file; made again after a few seconds."""
+    def make():
+        lookup = {}
+        for path in _scan_notes(base):
+            parts = path.lower().split("/")
+            for i in range(len(parts)):
+                lookup.setdefault("/".join(parts[i:]), path)
+        return lookup
+
+    return _cached(_wiki_index, base, make)
 
 
 def resolve_wikilink(base_dir, page):
     """The file [[page]] points at, relative to base_dir ("/"-separated), or None: page or page.md in the
-    document's folder, else the shallowest file of that name (any case) in the folders below."""
+    document's folder, else the shallowest file of that name (any case) in the folders below.
+    Answers are cached for a few seconds (the preview asks on every keystroke)."""
     page = page.replace("\\", "/").strip().lstrip("/")
     if not base_dir or not page:
         return None
-    names = ([page] if Path(page).suffix else []) + [page + ".md"]
+    answers = _cached(_wiki_answers, base_dir, dict)
+    if page not in answers:
+        answers[page] = _find_note(base_dir, page)
+    return answers[page]
+
+
+def _find_note(base_dir, page):
+    names = ([page] if os.path.splitext(page)[1] else []) + [page + ".md"]
     for name in names:
-        if (Path(base_dir) / name).is_file():
+        # os.path.isfile is False on any OSError; Path.is_file raises EACCES, ENAMETOOLONG… on Python 3.12+.
+        if os.path.isfile(os.path.join(base_dir, name)):
             return name
-    index = _note_index(base_dir)
+    lookup = _note_index(base_dir)  # only on a miss: notes next to the document need no folder scan
     for name in names:
-        wanted = name.lower()
-        for path in index:
-            lower = path.lower()
-            if lower == wanted or lower.endswith("/" + wanted):
-                return path
+        if name.lower() in lookup:
+            return lookup[name.lower()]
     return None
 
 
+_REF_LABEL = re.compile(r"\[([^\[\]]*)\]")
+
+
+def _link_follows(state, match):
+    """Whether "[[x]]" is the label of a link: "[[x]](url)", or "[[x]][ref]" / "[[x]][]" with ref defined."""
+    end = match.end()
+    if state.src.startswith("(", end):
+        return True
+    label = _REF_LABEL.match(state.src, end, state.posMax)
+    if not label:
+        return False
+    key = normalizeReference(label.group(1) or match.group(0)[1:-1])
+    return key in state.env.get("references", {})
+
+
 def _wikilink(state, silent):
-    """[[Note]], [[Note|label]], [[Note#Heading]] and [[#Heading]]."""
-    if not state.src.startswith("[[", state.pos) or getattr(state, "linkLevel", 0) > 0:
+    """[[Note]], [[Note|label]], [[Note#Heading]] and [[#Heading]].
+
+    Not in silent mode: the link rule scans its label with silent rules and gives up on any bracketed
+    piece they take as a whole, so "[a [[Note]] b](url)" stays a link (with the brackets as text).
+    Not as a link label ("[[1]](url)" is a link labelled "[1]", so is "[[1]][ref]" with [ref] defined)
+    nor for "[[^1]]" (a footnote in brackets)."""
+    if silent or not state.src.startswith("[[", state.pos) or getattr(state, "linkLevel", 0) > 0:
         return False
     match = _WIKI.match(state.src, state.pos, state.posMax)
-    if not match or not match.group(1).strip():
+    if (not match or not match.group(1).strip() or match.group(1).lstrip().startswith("^")
+            or _link_follows(state, match)):
         return False
-    if not silent:
-        target = match.group(1).strip()
-        page, _hash, heading = target.partition("#")
-        fragment = "#" + _slug(heading.strip(), set()) if heading.strip() else ""
-        href = None
-        if not page.strip():
-            href = fragment or None
-        else:
-            path = resolve_wikilink(state.env.get("base_dir"), page)
-            if path is not None:
-                href = quote(path) + fragment
-        link = state.push("link_open", "a", 1)
-        if href:
-            link.attrs = {"href": href, "class": "wikilink"}
-        else:
-            link.attrs = {"class": "wikilink wikilink-missing",
-                          "title": _("No file “{name}” found").format(name=page.strip() + ".md")}
-        state.push("text", "", 0).content = (match.group(2) or "").strip() or target
-        state.push("link_close", "a", -1)
+    target = match.group(1).strip()
+    page, _hash, heading = target.partition("#")
+    fragment = "#" + _slug(heading.strip(), set()) if heading.strip() else ""
+    href = None
+    if not page.strip():
+        href = fragment or None
+    else:
+        path = resolve_wikilink(state.env.get("base_dir"), page)
+        if path is not None:
+            href = quote(path) + fragment
+    link = state.push("link_open", "a", 1)
+    if href:
+        link.attrs = {"href": href, "class": "wikilink"}
+    else:
+        link.attrs = {"class": "wikilink wikilink-missing",
+                      "title": _("No file “{name}” found").format(name=page.strip() + ".md")}
+    state.push("text", "", 0).content = (match.group(2) or "").strip() or target
+    state.push("link_close", "a", -1)
     state.pos = match.end()
     return True
 
@@ -299,7 +372,7 @@ def _mark(state, silent):
     """==highlighted== → <mark>; like **: no space just inside, other inline syntax nested."""
     src, start = state.src, state.pos
     if (not src.startswith("==", start) or start + 2 >= state.posMax or src[start + 2] in " \t\n="
-            or (start > 0 and src[start - 1] == "=")):
+            or (start > 0 and src[start - 1] == "=") or _in_bare_url(state, start)):
         return False
     end = -1
     state.pos = start + 2
@@ -309,6 +382,10 @@ def _mark(state, silent):
                 and (pos + 2 >= state.posMax or src[pos + 2] != "=")):
             end = pos
             break
+        wiki = _WIKI.match(src, pos, state.posMax) if src.startswith("[[", pos) else None
+        if wiki:  # the wiki link rule takes no part in silent scans (see _wikilink)
+            state.pos = wiki.end()
+            continue
         state.md.inline.skipToken(state)  # steps over code spans, links and the like as one piece
     state.pos = start
     if end < 0:
