@@ -167,3 +167,17 @@ def test_dumps_in_pieces_matches_json_dumps():
                 {1: "int key", None: "x"}, ("toc", (1, "a", "A", 0)), [[i] * 300 for i in range(40)], [], {}]
     for sample in samples:
         assert worker.dumps(sample) == json.dumps(sample, ensure_ascii=False)
+
+
+def test_word_count_in_pieces_matches_one_regex():
+    import random
+
+    from verso import statusbar
+
+    rng = random.Random(5)
+    pieces = ["słowo", "it's", "e-mail", "don’t", " ", "\n", "\t", "--", "x" * 70, "żółć", "a1_b", ".", "'"]
+    for size in (0, 10, 5000, 300_000):
+        text = "".join(rng.choice(pieces) for _ in range(size))
+        assert statusbar.count_words(text) == len(statusbar._WORD.findall(text))
+    one_long_word = "w" * (3 * statusbar.COUNT_CHUNK)  # no whitespace to cut at: still one piece
+    assert statusbar.count_words(one_long_word + " a") == 2

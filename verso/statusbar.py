@@ -28,8 +28,20 @@ NEWLINES = (
 )
 
 
+_SPACE = re.compile(r"\s")
+COUNT_CHUNK = 1 << 16  # characters per regex call: one call over 2 MB holds the GIL for ~180 ms
+
+
 def count_words(text):
-    return len(_WORD.findall(text))
+    """Words in text, counted in pieces cut at whitespace (no word contains any), so that a
+    count on the worker thread never keeps the main loop from the GIL for long."""
+    total, start = 0, 0
+    while start < len(text):
+        cut = _SPACE.search(text, start + COUNT_CHUNK) if start + COUNT_CHUNK < len(text) else None
+        end = cut.start() if cut else len(text)
+        total += len(_WORD.findall(text, start, end))
+        start = end
+    return total
 
 
 def _count(text, markdown, chars):
