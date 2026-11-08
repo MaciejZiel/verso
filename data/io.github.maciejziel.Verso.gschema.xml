@@ -143,5 +143,10 @@
       <summary>Text highlighted in focus mode</summary>
       <description>In focus mode, text outside the current sentence or paragraph is dimmed.</description>
     </key>
+    <key name="word-completion" type="b">
+      <default>false</default>
+      <summary>Word completion</summary>
+      <description>Suggest words from the open documents, and snippets in Markdown, while typing. Ctrl+Space shows the suggestions at any time.</description>
+    </key>
   </schema>
 </schemalist>

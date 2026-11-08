@@ -17,14 +17,17 @@ install_data(
   '__init__.py',
   '__main__.py',
   'app.py',
+  'completion.py',
   'document.py',
   'editorconfig.py',
   'emoji.py',
+  'focus.py',
   'fonts.py',
   'html2md.py',
   'md.py',
   'mdedit.py',
   'outline.py',
+  'palette.py',
   'preferences.py',
   'render.py',
   'session.py',
@@ -40,12 +43,17 @@ install_data(
   install_dir: moduledir / 'data',
 )
 
+install_data(
+  'data/snippets/verso.snippets',
+  install_dir: moduledir / 'data' / 'snippets',
+)
+
 install_subdir(
   'data/vendor',
   install_dir: moduledir / 'data',
 )
 
-# Every module in verso/ has to be in the list above; a missing one breaks only the installed app.
+# Every module in verso/ and every file in verso/data/ (outside vendor/) has to be in the lists above; a missing one breaks only the installed app.
 test(
   'install-list-complete',
   py,
