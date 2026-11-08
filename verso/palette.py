@@ -131,7 +131,7 @@ def window_entries(window):
     doc = window.current
     kind = doc.kind if doc is not None else None
     entries, seen = [], set()
-    for title, name in menu_items(window.main_menu) + list(other_actions()):
+    for title, name in menu_items(window.main_menu) + [(title, name) for name, title in other_actions()]:
         if name in seen or name == "win.command-palette":
             continue
         seen.add(name)
@@ -152,9 +152,8 @@ def window_entries(window):
         modes = (("edit", _("Edit")), ("split", _("Side by Side")), ("preview", _("Preview")))
         for mode, label in modes:
             entries.append(Entry(_("View: {mode}").format(mode=label), lambda mode=mode: doc.set_mode(mode), state=doc.mode == mode))
-    for path in window.recent_paths()[:MAX_RECENT]:
-        if doc is not None and doc.file is not None and doc.file.get_path() == str(path):
-            continue
+    current = doc.file.get_path() if doc is not None and doc.file is not None else None
+    for path in [p for p in window.recent_paths(MAX_RECENT + 1) if str(p) != current][:MAX_RECENT]:
         folder = render.shorten_home(str(path.parent))
         entries.append(Entry(
             path.name, lambda path=path: window.open_file(Gio.File.new_for_path(str(path))),
@@ -188,13 +187,18 @@ class Palette(Gtk.Popover):
 
         # The entry gets the focus once the popover is mapped (grabbing it before popup() is lost).
         self.connect("map", lambda *_: self.search.grab_focus())
+        self.connect("closed", lambda *_: GLib.idle_add(self._restore_focus))
+        self._return_focus = None
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         box.append(self.search)
         box.append(self.scroller)
         self.set_child(box)
 
-    def present(self):
+    def open(self):
         """Fills the list for the current document and shows the palette under the header bar."""
+        focus = self.window.get_focus()
+        if focus is not None and not focus.is_ancestor(self):
+            self._return_focus = focus
         self.entries = window_entries(self.window)
         self.search.set_text("")
         self._refilter()
@@ -204,6 +208,14 @@ class Palette(Gtk.Popover):
         rect.x, rect.y, rect.width, rect.height = width // 2, max(top - 6, 0), 1, 1
         self.set_pointing_to(rect)
         self.popup()
+
+    def _restore_focus(self):
+        """Back to where the keyboard was: closing hands it to the parent, so to the first header button.
+        Runs before the chosen command, which may move the focus on."""
+        focus, self._return_focus = self._return_focus, None
+        if focus is not None and focus.get_mapped():
+            focus.grab_focus()
+        return False
 
     def _refilter(self):
         self.list.remove_all()
@@ -239,7 +251,7 @@ class Palette(Gtk.Popover):
             target = self.list.get_row_at_index(max(0, min(count - 1, index)))
             self.list.select_row(target)
             target.grab_focus()
-            self.search.grab_focus_without_selecting()
+            self.search.get_delegate().grab_focus_without_selecting()  # the row only scrolled into view
         return True
 
     def _rows(self):

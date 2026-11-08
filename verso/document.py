@@ -2,6 +2,7 @@
 
 import gettext
 import json
+import os
 import re
 from gettext import gettext as _
 from gettext import ngettext
@@ -154,7 +155,7 @@ class Document(Gtk.Box):
         self.append(self.split_view)
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
-        self._vim = None  # (key controller, Vim input method, status labels) while Vim keybindings are on
+        self._vim = None  # (key controller, Vim input method, status labels, lock controller) while Vim keybindings are on
         self._apply_vim()
 
         style = Adw.StyleManager.get_default()
@@ -1905,12 +1906,19 @@ class Document(Gtk.Box):
             self.statusbar.prepend(bar)
             im.connect("execute-command", self._on_vim_command)
             im.connect("write", lambda _im, _view, path: self._vim_write(path))
-            im.connect("edit", lambda _im, _view, path: path and self.emit("open-file", Gio.File.new_for_path(path)))
+            im.connect("edit", lambda _im, _view, path: path and self.emit("open-file", self._vim_file(path)))
             if self.view.has_focus():
                 im.focus_in()
-            self._vim = (controller, im, bar, keys)
+            # Vim's normal mode edits the buffer itself ("x", "dd"), past the read-only view: while the buffer
+            # holds only part of the file its keys stop at the scroller, before the view (Ctrl and Alt pass).
+            lock = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+            lock.connect("key-pressed", lambda _c, _k, _code, state: self._text_locked
+                         and not state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK))
+            self.source_scroller.add_controller(lock)
+            self._vim = (controller, im, bar, keys, lock)
         else:
-            controller, im, bar, keys = self._vim
+            controller, im, bar, keys, lock = self._vim
+            self.source_scroller.remove_controller(lock)
             self._vim = None
             im.reset()
             im.set_client_widget(None)
@@ -1919,10 +1927,21 @@ class Document(Gtk.Box):
             self.statusbar.remove(keys)
             self.view.set_overwrite(False)  # normal mode draws a block cursor through overwrite mode
 
+    def _vim_file(self, path):
+        """The file a path typed after ":w" or ":e" names: relative to this document's folder, as in Vim."""
+        path = os.path.expanduser(path)
+        if not os.path.isabs(path) and self.file is not None and self.file.get_parent() is not None:
+            return self.file.get_parent().resolve_relative_path(path)
+        return Gio.File.new_for_path(path)
+
     def _vim_write(self, path):
         window = self.get_root()
         if path:
-            self.save(Gio.File.new_for_path(path))
+            target = self._vim_file(path)
+            if target.query_exists(None) and not (self.file is not None and self.file.equal(target)):
+                self._toast(_("The file already exists: {name}").format(name=target.get_basename()))
+                return
+            self.save(target)
         elif hasattr(window, "save_document"):
             window.save_document(self)
 
@@ -1938,8 +1957,11 @@ class Document(Gtk.Box):
             if ok and page is not None:
                 window.tab_view.close_page(page)
 
-        if name in self.VIM_SAVE_QUIT and (self.modified or self.file is None):
+        if name.endswith("!"):
+            self.buffer.set_modified(False)  # ":q!" drops the changes instead of asking about them
+            close()
+        elif name in self.VIM_SAVE_QUIT and (self.modified or (name == "wq" and self.file is None)):
             window.save_document(self, close)
         else:
-            close()
+            close()  # a modified document asks first, as when its tab is closed
         return True
