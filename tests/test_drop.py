@@ -1,4 +1,4 @@
-from verso.mdedit import destination, file_link, is_image_name, is_inside, relative_path, unique_name
+from verso.mdedit import destination, file_link, is_image_name, is_inside, path_url, relative_path, unique_name
 
 
 def test_image_names():
@@ -38,3 +38,8 @@ def test_unique_names():
     assert unique_name("a.png", taken.__contains__) == "a-3.png"
     assert unique_name("README", taken.__contains__) == "README-2"
     assert unique_name(".hidden", {".hidden"}.__contains__) == ".hidden-2"
+
+
+def test_path_url_keeps_special_characters_in_the_path():
+    assert file_link("a#1.png", path_url("images/a#1.png")) == "![a#1](images/a%231.png)"
+    assert path_url("100%?.pdf") == "100%25%3F.pdf"

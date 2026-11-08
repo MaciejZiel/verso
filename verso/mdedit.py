@@ -285,6 +285,11 @@ def relative_path(target, folder):
     return posixpath.relpath(target, folder)
 
 
+def path_url(path):
+    """A file path as a link target: % # ? would otherwise be read as an escape, fragment or query."""
+    return path.replace("%", "%25").replace("#", "%23").replace("?", "%3F")
+
+
 def is_inside(target, folder):
     path = relative_path(target, folder)
     return path != ".." and not path.startswith("../")
