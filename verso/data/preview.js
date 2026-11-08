@@ -262,8 +262,10 @@
 
   // ---------- tree paths: what the status line shows, Copy Path, the $ filter, jumps to the source ----------
   let treeFormat = "";
-  let treeFilter = null; // {matched, ancestors}: sets of position paths while a $ path filters the tree
+  let treeFilter = null; // {matched, ancestors, open}: sets of position paths while a $ path filters the tree
   const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
+  // XML names without their {namespace}: the URI holds "/", which a path could not read back.
+  const localName = (key) => String(key).replace(/^(@?)\{[^}]*\}/, "$1");
 
   function rootInfo() {
     return { label: treeFormat === "xml" ? "" : "$", goto: [], gotoDone: false, inside: false };
@@ -279,7 +281,8 @@
     const xml = treeFormat === "xml";
     const totals = new Map();
     const seen = new Map();
-    if (xml) entries.forEach(([key]) => totals.set(key, (totals.get(key) || 0) + 1));
+    const names = entries.map(([key]) => (xml ? localName(key) : key));
+    if (xml) names.forEach((name) => totals.set(name, (totals.get(name) || 0) + 1));
     let elements = 0;
     return entries.map(([key], i) => {
       const info = { goto: parent.goto, gotoDone: parent.gotoDone };
@@ -288,12 +291,12 @@
         info.label = parent.label + (typeof key === "number" ? "[" + key + "]" : IDENTIFIER.test(key) ? "." + key : "[" + JSON.stringify(key) + "]");
         if (!parent.gotoDone) info.goto = parent.goto.concat(i);
       } else if (key[0] === "@" || key === "#text") {
-        info.label = parent.label + "/" + (key === "#text" ? "text()" : key);
+        info.label = parent.label + "/" + (key === "#text" ? "text()" : names[i]);
         info.gotoDone = true; // attributes and text: the line of their element
       } else {
-        const n = (seen.get(key) || 0) + 1;
-        seen.set(key, n);
-        info.label = parent.label + "/" + key + (totals.get(key) > 1 ? "[" + n + "]" : "");
+        const n = (seen.get(names[i]) || 0) + 1;
+        seen.set(names[i], n);
+        info.label = parent.label + "/" + names[i] + (totals.get(names[i]) > 1 ? "[" + n + "]" : "");
         if (!parent.gotoDone) info.goto = parent.goto.concat(elements);
         elements++;
       }
@@ -303,11 +306,12 @@
 
   // A path expression: null when the text is not one (plain search), false when it is malformed,
   // otherwise steps {name | wild | index, desc (..), group (XML: the n-th of the same tags)}.
+  // Only text starting with "$." or "$[" (or "/" in XML) is a path: "$ref" and "$schema" stay text.
   // $.a.b, $["a b"], $.items[*].name, $..id, $.list[-1]; for XML also /rss/channel/item[2]/@id and //title.
   function parsePath(text, xml) {
     const s = text.trim();
     if (xml && s[0] === "/") return parseXPath(s);
-    if (s[0] !== "$") return null;
+    if (!/^\$[.[]/.test(s)) return null;
     const steps = [];
     let i = 1;
     while (i < s.length) {
@@ -380,8 +384,10 @@
       const groups = new Map();
       for (const [node, path] of sources) {
         if (step.index === undefined) {
+          if (step.name === "#text" && treeFormat === "xml" && "v" in node) next.push([node, path]); // <t>text</t> is a leaf
           childrenOf(node).forEach(([key, child], i) => {
-            if (step.wild || (node.o ? key === step.name : String(i) === step.name)) next.push([child, path + "/" + i]);
+            const named = node.o ? key === step.name || (treeFormat === "xml" && localName(key) === step.name) : String(i) === step.name;
+            if (step.wild || named) next.push([child, path + "/" + i]);
           });
         } else if (node.a) {
           const i = step.index < 0 ? node.a.length + step.index : step.index;
@@ -428,7 +434,10 @@
 
   function selectRow(row, jump) {
     const old = document.querySelector(".jrow.jsel");
-    if (old === row) return;
+    if (old === row) {
+      if (jump) post({ type: "goto", path: row.parentElement._info.goto });
+      return;
+    }
     if (old) {
       old.classList.remove("jsel");
       old.querySelectorAll(".jactions").forEach((n) => n.remove());
@@ -460,7 +469,6 @@
       row.classList.add("jhit");
       counter.n++;
     }
-    if (path === jsonState.selected) selectRow(row, false);
 
     if (key !== null) {
       const keySpan = el("span", "jkey");
@@ -474,6 +482,7 @@
       if (matches(scalarText(node), query)) counter.n++;
       row.append(scalar(node, query));
       if (!isLast) row.append(el("span", "jpunct", ","));
+      if (path === jsonState.selected) selectRow(row, false);
       return wrapper;
     }
 
@@ -510,21 +519,28 @@
     function setOpen(state) {
       if (state) build();
       wrapper.classList.toggle("jopen", state);
-      if (state) jsonState.open.add(path);
-      else jsonState.open.delete(path);
+      if (state) openPaths().add(path);
+      else openPaths().delete(path);
     }
     wrapper._setOpen = setOpen;
     toggle.addEventListener("click", () => setOpen(!wrapper.classList.contains("jopen")));
     summary.addEventListener("click", () => setOpen(true));
     if (!entries.length) toggle.style.visibility = "hidden";
-    if (jsonState.open.has(path) && entries.length) setOpen(true);
+    if (path === jsonState.selected) selectRow(row, false); // after the row is complete: its buttons go last
+    if (openPaths().has(path) && entries.length) setOpen(true);
     return wrapper;
+  }
+
+  // While a path filters the tree, nodes open and close in a set of their own, so clearing the
+  // filter brings back what the user had open.
+  function openPaths() {
+    return treeFilter ? treeFilter.open : jsonState.open;
   }
 
   function setAll(state) {
     // Expanding goes level by level, because children are created only when a node opens.
     if (!state) {
-      jsonState.open = new Set();
+      openPaths().clear();
       document.querySelectorAll(".jnode").forEach((n) => n._setOpen && n._setOpen(false));
       return;
     }
@@ -572,18 +588,19 @@
 
     function draw() {
       body.innerHTML = "";
-      const steps = parsePath(jsonState.query, payload.format === "xml");
+      const parsed = parsePath(jsonState.query, payload.format === "xml");
+      const matched = parsed ? new Set(evalPath(payload.tree, parsed)) : new Set();
+      // A path that selects nothing ("/usr/bin" in XML) is searched for as text.
+      const steps = matched.size ? parsed : null;
       treeFilter = null;
       if (steps) {
-        const matched = new Set(evalPath(payload.tree, steps));
         const ancestors = new Set();
         matched.forEach((path) => {
           for (let i = path.indexOf("/"); i !== -1; i = path.indexOf("/", i + 1)) ancestors.add(path.slice(0, i));
         });
-        ancestors.forEach((path) => jsonState.open.add(path));
-        treeFilter = { matched, ancestors };
+        treeFilter = { matched, ancestors, open: new Set(ancestors) };
       }
-      const query = steps === null ? jsonState.query.trim().toLowerCase() : "";
+      const query = steps ? "" : jsonState.query.trim().toLowerCase();
       if (jsonState.raw) {
         const pre = el("pre");
         pre.id = "json-raw";
@@ -604,7 +621,7 @@
       top.inside = !!treeFilter && treeFilter.matched.has("$");
       tree.append(buildNode(null, payload.tree, "$", true, query, counter, top));
       body.append(tree);
-      if (steps === false) count.textContent = T.badPath;
+      if (parsed === false && !counter.n) count.textContent = T.badPath;
       else count.textContent = query || steps ? T.matches.replace("{count}", String(counter.n)) : "";
       const first = tree.querySelector(steps ? ".jhit" : "mark");
       if (first && (query || steps)) first.scrollIntoView({ block: "center" });
@@ -741,6 +758,12 @@
   }
 
   const ALL_ROWS_UP_TO = 2000; // longer tables draw only the rows in view (and around it)
+  let beforePrint = null; // set by a long table
+  // The app calls this before printing; beforeprint covers a print started some other way.
+  window.versoBeforePrint = () => {
+    if (beforePrint && current === "table") beforePrint();
+  };
+  window.addEventListener("beforeprint", () => window.versoBeforePrint());
   const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 6 });
   const collator = new Intl.Collator(undefined, { numeric: true });
   const COPY_ICON =
@@ -872,10 +895,10 @@
       tr.append(td);
       return tr;
     }
-    function drawWindow(force) {
+    function drawWindow(force, all) {
       const query = tableState.query.trim().toLowerCase();
       let first = 0, last = shown.length;
-      if (shown.length > ALL_ROWS_UP_TO) {
+      if (shown.length > ALL_ROWS_UP_TO && !all) {
         const height = rowHeight || 30;
         const top = Math.max(0, wrap.scrollTop - head.offsetHeight);
         const span = Math.ceil(wrap.clientHeight / height) + 60;
@@ -891,7 +914,7 @@
       body.innerHTML = "";
       body.append(fragment);
       const sample = body.querySelector("tr:not(.spacer)");
-      if (shown.length > ALL_ROWS_UP_TO && sample && !rowHeight) {
+      if (shown.length > ALL_ROWS_UP_TO && sample && !rowHeight && !all) {
         rowHeight = sample.getBoundingClientRect().height || 30;
         drawWindow(true); // spacers in the measured height
         return;
@@ -902,6 +925,8 @@
       }
     }
     wrap.addEventListener("scroll", () => requestAnimationFrame(() => drawWindow(false)), { passive: true });
+    // Printing and PDF export need every row; the next scroll goes back to the rows in view.
+    beforePrint = () => drawWindow(false, true);
 
     function drawStats() {
       foot.innerHTML = "";
