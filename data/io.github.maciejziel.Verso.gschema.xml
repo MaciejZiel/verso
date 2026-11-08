@@ -132,5 +132,16 @@
       <summary>Vim keybindings</summary>
       <description>Edit with Vim-style modal keybindings (normal, insert, visual and command modes).</description>
     </key>
+    <key name="typewriter-scrolling" type="b">
+      <default>false</default>
+      <summary>Typewriter scrolling</summary>
+      <description>Keep the line with the cursor in the middle of the editor while typing.</description>
+    </key>
+    <key name="focus-highlight" type="s">
+      <choices><choice value="none"/><choice value="sentence"/><choice value="paragraph"/></choices>
+      <default>'paragraph'</default>
+      <summary>Text highlighted in focus mode</summary>
+      <description>In focus mode, text outside the current sentence or paragraph is dimmed.</description>
+    </key>
   </schema>
 </schemalist>

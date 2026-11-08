@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 
@@ -65,3 +67,12 @@ def test_entry_fields_are_sanitized(store):
     store.data_dir().mkdir(parents=True, exist_ok=True)
     (store.data_dir() / "session.json").write_text('{"documents": [{"uri": "file:///a", "encoding": 7, "extra": 1}], "selected": 0}')
     assert store.load_session()["documents"] == [{"uri": "file:///a", "draft": None, "encoding": None, "newline": None, "etag": None}]
+
+
+def test_word_goal_is_kept_only_when_valid(store):
+    store.data_dir().mkdir(parents=True, exist_ok=True)
+    entries = [{"uri": "file:///a", "goal": 1000}, {"uri": "file:///b", "goal": True}, {"uri": "file:///c", "goal": -5},
+               {"uri": "file:///d", "goal": "9"}]
+    (store.data_dir() / "session.json").write_text(json.dumps({"documents": entries, "selected": 0}))
+    goals = [entry.get("goal") for entry in store.load_session()["documents"]]
+    assert goals == [1000, None, None, None]

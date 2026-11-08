@@ -116,6 +116,8 @@ class PreferencesDialog(Adw.PreferencesDialog):
         editing.add(self._switch("vim-mode", _("Vim Keybindings"), _("Modal editing with normal, insert and command modes")))
         page.add(editing)
 
+        page.add(self._writing_group())
+
         session = Adw.PreferencesGroup(title=_("Session"))
         session.add(self._switch("restore-session", _("Restore Session"), _("Reopen the documents from last time")))
         page.add(session)
@@ -193,3 +195,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
         if desc is not None:
             self.prefs.set_string("custom-font", desc.to_string())
 
+    # ---------- writing ----------
+
+    def _writing_group(self):
+        group = Adw.PreferencesGroup(title=_("Writing"))
+        group.add(self._switch("typewriter-scrolling", _("Typewriter Scrolling"), _("Keep the line with the cursor in the middle of the editor")))
+        row = self._choice_row("focus-highlight", _("Highlight Current"), [
+            ("none", _("Nothing")), ("sentence", _("Sentence")), ("paragraph", _("Paragraph")),
+        ])
+        row.set_subtitle(_("In focus mode (F11) the rest of the text is dimmed"))
+        group.add(row)
+        return group
