@@ -127,5 +127,10 @@
       <default>'edit'</default>
       <summary>Default view for HTML and SVG files</summary>
     </key>
+    <key name="vim-mode" type="b">
+      <default>false</default>
+      <summary>Vim keybindings</summary>
+      <description>Edit with Vim-style modal keybindings (normal, insert, visual and command modes).</description>
+    </key>
   </schema>
 </schemalist>
