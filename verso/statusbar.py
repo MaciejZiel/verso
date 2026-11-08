@@ -1,13 +1,13 @@
-"""Status bar under the editor: word count (document statistics), cursor position (go to line), language,
-indentation, encoding and line endings. Every item is a button with a popover or menu for this document."""
+"""Status bar under the editor: word count (document statistics), cursor position (go to line), spell check
+language, language, indentation, encoding and line endings. Every item is a button with a popover or menu for this document."""
 
 import re
 from gettext import gettext as _
 from gettext import ngettext
 
-from gi.repository import Gio, GLib, Gtk, GtkSource
+from gi.repository import Gio, GLib, Gtk, GtkSource, Pango
 
-from . import md, mdedit, render
+from . import md, mdedit, render, spellcheck
 
 COUNT_DELAY_MS = 300
 COUNT_LIMIT = 2_000_000  # characters; above this the word count would slow typing down
@@ -113,6 +113,11 @@ class StatusBar(Gtk.Box):
         self.newline.set_menu_model(self._newline_menu())
         for widget in (self.position, self.language, self.indent, self.encoding, self.newline):
             self.append(widget)
+        # Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+        self.spell = _flat_button(_("Spell Check Language"))
+        self.spell.set_visible(False)
+        self.spell.set_create_popup_func(lambda _button: self._prepare_spell_popover())
+        self.insert_child_after(self.spell, self.position)
 
         self._install_actions()
         buffer = document.buffer
@@ -144,6 +149,7 @@ class StatusBar(Gtk.Box):
         # before that would be lost (reopening with another encoding is queued, so it stays available).
         self.save_encoding_action.set_enabled(not self.doc.loading)
         self.newline_action.set_enabled(not self.doc.loading)
+        self._update_spell()
         self._schedule_count()
 
     def _update_position(self):
@@ -371,6 +377,74 @@ class StatusBar(Gtk.Box):
     def _set_language(self, language):
         self.language.popdown()
         self.doc.buffer.set_language(language)
+
+    # ---------- spell check language ----------
+
+    def _update_spell(self):
+        spelling = self.doc.spelling
+        # No dictionary at all (no code to show): libspelling checks nothing, so there is nothing to choose.
+        code = self.doc.spell_language if spelling is not None and spelling.get_enabled() else None
+        if not code:
+            self.spell.popdown()
+        self.spell.set_visible(bool(code))
+        if code:
+            _set_label(self.spell, code)
+
+    def _spell_popover(self):
+        self.spell_search = Gtk.SearchEntry(placeholder_text=_("Search Dictionaries"))
+        self.spell_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["navigation-sidebar"])
+        self.spell_list.update_property([Gtk.AccessibleProperty.LABEL], [_("Spell Check Language")])
+        names = dict(spellcheck.installed_dictionaries())
+        codes = sorted(spellcheck.main_dictionaries(list(names)), key=lambda code: (names[code].lower(), code))
+        for code in [None, *codes]:
+            name = names[code] if code else _("Automatic")
+            box = Gtk.Box(spacing=6, margin_start=6)
+            check = Gtk.Image(icon_name="object-select-symbolic")
+            box.append(check)
+            box.append(Gtk.Label(label=name, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END))
+            code_label = Gtk.Label(label=code or "", css_classes=["caption", "dim-label"])
+            box.append(code_label)
+            row = Gtk.ListBoxRow(child=box)
+            row.code, row.check, row.code_label = code, check, code_label
+            row.search_text = f"{name} {code or ''}".lower()
+            self.spell_list.append(row)
+        self.spell_list.set_filter_func(lambda row: self.spell_search.get_text().lower() in row.search_text)
+        self.spell_search.connect("search-changed", lambda *_: self.spell_list.invalidate_filter())
+        self.spell_search.connect("activate", lambda *_: self._pick_first_spell())
+        self.spell_list.connect("row-activated", lambda _l, row: self._set_spell(row.code))
+        scroller = Gtk.ScrolledWindow(max_content_height=320, propagate_natural_height=True, min_content_width=300,
+                                      hscrollbar_policy=Gtk.PolicyType.NEVER, child=self.spell_list)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        box.append(self.spell_search)
+        box.append(scroller)
+        popover = Gtk.Popover(child=box)
+        popover.connect("show", lambda *_: self.spell_search.grab_focus())
+        return popover
+
+    def _prepare_spell_popover(self):
+        """Marks the current choice before the popover opens (built on first use)."""
+        if self.spell.get_popover() is None:
+            self.spell.set_popover(self._spell_popover())
+        self.spell_search.set_text("")
+        current = self.doc.spell_language if self.doc.spell_language_chosen else None
+        row = self.spell_list.get_first_child()
+        while row is not None:
+            row.check.set_opacity(1 if row.code == current else 0)
+            if row.code is None:
+                row.code_label.set_text(self.doc.automatic_spell_language or "")
+            row = row.get_next_sibling()
+
+    def _pick_first_spell(self):
+        row = self.spell_list.get_first_child()
+        while row is not None:
+            if row.get_child_visible():
+                self._set_spell(row.code)
+                return
+            row = row.get_next_sibling()
+
+    def _set_spell(self, code):
+        self.spell.popdown()
+        self.doc.set_spell_language(code)
 
     # ---------- indentation ----------
 

@@ -5,6 +5,7 @@ changes, so nothing is lost when Verso is closed, crashes or the computer restar
 
 import json
 import os
+import re
 import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -92,7 +93,7 @@ def delete_draft(draft_id):
 
 
 def save_session(documents, selected):
-    """documents: list of dicts with uri, draft, encoding, newline, etag and goal (any of them may be None)."""
+    """documents: list of dicts with uri, draft, encoding, newline, etag, goal and spell (any of them may be None)."""
     wait_for_writes()
     _atomic_write(data_dir() / "session.json", json.dumps({"version": 1, "documents": documents, "selected": selected}, indent=1))
 
@@ -108,6 +109,9 @@ def _clean_entry(entry):
     goal = entry.get("goal")  # word goal, only for documents that have one
     if isinstance(goal, int) and not isinstance(goal, bool) and goal > 0:
         clean["goal"] = goal
+    spell = entry.get("spell")  # dictionary chosen for the document ('pl_PL'), only when the user picked one
+    if isinstance(spell, str) and re.fullmatch(r"[A-Za-z0-9_@.-]{1,64}", spell):
+        clean["spell"] = spell
     return clean if clean["uri"] or clean["draft"] else None
 
 
