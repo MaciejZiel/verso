@@ -7,7 +7,7 @@ from gettext import ngettext
 
 from gi.repository import Gio, GLib, Gtk, GtkSource, Pango
 
-from . import md, mdedit, render, spellcheck
+from . import md, mdedit, render, spellcheck, worker
 
 COUNT_DELAY_MS = 300
 COUNT_LIMIT = 2_000_000  # characters; above this the word count would slow typing down
@@ -28,8 +28,25 @@ NEWLINES = (
 )
 
 
+_SPACE = re.compile(r"\s")
+COUNT_CHUNK = 1 << 16  # characters per regex call: one call over 2 MB holds the GIL for ~180 ms
+
+
 def count_words(text):
-    return len(_WORD.findall(text))
+    """Words in text, counted in pieces cut at whitespace (no word contains any), so that a
+    count on the worker thread never keeps the main loop from the GIL for long."""
+    total, start = 0, 0
+    while start < len(text):
+        cut = _SPACE.search(text, start + COUNT_CHUNK) if start + COUNT_CHUNK < len(text) else None
+        end = cut.start() if cut else len(text)
+        total += len(_WORD.findall(text, start, end))
+        start = end
+    return total
+
+
+def _count(text, markdown, chars):
+    """(words, chars) for the status bar; pure, so big texts are counted on the worker thread."""
+    return count_words(markdown_prose(text) if markdown else text), chars
 
 
 def markdown_prose(text):
@@ -85,6 +102,7 @@ class StatusBar(Gtk.Box):
         self.doc = document
         self._count_timer = 0
         self._syncing_goal = False  # the goal spin button is being set from the document
+        self._count_work = worker.Latest(self._show_count)  # counts of big texts run on the worker thread
 
         self.words = _flat_button(_("Document Statistics"))
         self.words.set_popover(self._stats_popover())
@@ -134,7 +152,8 @@ class StatusBar(Gtk.Box):
     def update(self):
         self._update_position()
         language = self.doc.buffer.get_language()
-        _set_label(self.language, language.get_name() if language else _("Plain Text"))
+        if not self.doc.loading:  # a load takes the language away until it ends (Document._start_load)
+            _set_label(self.language, language.get_name() if language else _("Plain Text"))
         view = self.doc.view
         if view.get_insert_spaces_instead_of_tabs():
             label = _("Spaces: {width}").format(width=view.get_tab_width())
@@ -153,6 +172,8 @@ class StatusBar(Gtk.Box):
         self._schedule_count()
 
     def _update_position(self):
+        if self.doc.loading:
+            return  # the loader moves the cursor with every block it inserts; update() follows at the end
         buffer = self.doc.buffer
         cursor = buffer.get_iter_at_mark(buffer.get_insert())
         line = cursor.get_line() + 1
@@ -171,14 +192,13 @@ class StatusBar(Gtk.Box):
         if self._count_timer:
             GLib.source_remove(self._count_timer)
             self._count_timer = 0
+        if self.doc.loading:
+            return  # counting a part of the file is wasted work; update() counts it when it has loaded
         if immediate:
             self._update_count()
         else:
-            self._count_timer = GLib.timeout_add(COUNT_DELAY_MS, self._update_count)
-
-    def _prose(self, text):
-        """The words that count: in Markdown, the selection or document without code blocks and front matter."""
-        return markdown_prose(text) if self.doc.kind == "markdown" else text
+            delay = worker.adaptive_delay(self.doc.buffer.get_char_count(), COUNT_DELAY_MS)
+            self._count_timer = GLib.timeout_add(delay, self._update_count)
 
     def _countable(self):
         return self.doc.buffer.get_char_count() <= COUNT_LIMIT and self.doc.kind not in render.DATA_KINDS
@@ -187,28 +207,37 @@ class StatusBar(Gtk.Box):
         self._count_timer = 0
         buffer = self.doc.buffer
         if not self._countable():
+            self._count_work.cancel()
             self.words.popdown()
             self.words.set_visible(False)
             self.goal_bar.set_visible(False)
             self.goal_badge.set_visible(False)
             return GLib.SOURCE_REMOVE
         bounds = buffer.get_selection_bounds()
-        if bounds:
-            selected = count_words(self._prose(buffer.get_text(*bounds, False)))
-            chars = bounds[1].get_offset() - bounds[0].get_offset()
-            text = ngettext("{count} word selected", "{count} words selected", selected).format(count=selected)
+        chars = bounds[1].get_offset() - bounds[0].get_offset() if bounds else None
+        text = buffer.get_text(*(bounds or buffer.get_bounds()), False)
+        markdown = self.doc.kind == "markdown"
+        if worker.in_background(len(text)):
+            self._count_work.request(_count, text, markdown, chars)
+        else:
+            self._count_work.cancel()
+            self._show_count(_count(text, markdown, chars))
+        return GLib.SOURCE_REMOVE
+
+    def _show_count(self, result):
+        """result: (words, selected characters or None for the whole document)."""
+        words, chars = result
+        if chars is not None:
+            text = ngettext("{count} word selected", "{count} words selected", words).format(count=words)
             text += " · " + ngettext("{count} character", "{count} characters", chars).format(count=chars)
             self._update_goal(None)  # the bar and the corner count keep the last total
         else:
-            text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
-            total = count_words(self._prose(text))
-            text = ngettext("{count} word", "{count} words", total).format(count=total)
-            self._update_goal(total)
+            text = ngettext("{count} word", "{count} words", words).format(count=words)
+            self._update_goal(words)
             if self.doc.word_goal:
-                text = goal_text(total, self.doc.word_goal)
+                text = goal_text(words, self.doc.word_goal)
         _set_label(self.words, text)
         self.words.set_visible(True)
-        return GLib.SOURCE_REMOVE
 
     def _update_goal(self, total):
         """The goal bar, and in focus mode the count in the editor's corner; total None: only which are shown."""
@@ -220,6 +249,7 @@ class StatusBar(Gtk.Box):
             self.goal_badge.set_text(goal_text(total, goal))
 
     def shutdown(self):
+        self._count_work.close()
         if self._count_timer:
             GLib.source_remove(self._count_timer)
             self._count_timer = 0

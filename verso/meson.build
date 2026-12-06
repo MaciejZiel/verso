@@ -37,6 +37,7 @@ install_data(
   'statusbar.py',
   'tables.py',
   'window.py',
+  'worker.py',
   install_dir: moduledir,
 )
 
