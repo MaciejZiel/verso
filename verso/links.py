@@ -19,6 +19,6 @@ def link_target(uri):
     scheme = parts.scheme.lower()
     if scheme in WEB_SCHEMES:
         return "uri"
-    if scheme != "file":
+    if scheme != "file" or parts.netloc.lower() not in ("", "localhost"):
         return None
     return "tab" if render.kind_of(unquote(parts.path)) else "file"
