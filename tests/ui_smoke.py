@@ -428,6 +428,25 @@ def steps(win):
     yield 300
     check("preview theme applies", "theme-reader" in theme.get("c", ""))
     _s0.get().set_string("preview-theme", "github")
+    # the preview takes the system accent colour: links in its readable (standalone) shade
+    style = Adw.StyleManager.get_default()
+    def css_rgb(rgba):
+        return f"rgb({round(rgba.red * 255)}, {round(rgba.green * 255)}, {round(rgba.blue * 255)})"
+    expected = {"accent": css_rgb(style.get_accent_color_rgba()),
+                "link": css_rgb(style.get_accent_color().to_standalone_rgba(style.get_dark()))}
+    accent = {}
+    md.webview.evaluate_javascript(
+        "(() => { const a = document.createElement('a'); a.href = '#x'; a.textContent = 'x';"
+        " document.getElementById('content').append(a); const box = document.createElement('div');"
+        " box.style.color = 'var(--accent)'; document.body.append(box);"
+        " const r = JSON.stringify({link: getComputedStyle(a).color, accent: getComputedStyle(box).color});"
+        " a.remove(); box.remove(); return r; })()", -1, None, None, None,
+        lambda w, r, _u: accent.setdefault("v", w.evaluate_javascript_finish(r).to_string()), None)
+    yield 300
+    import json as _json
+    check("preview follows the accent colour", _json.loads(accent.get("v", "{}")) == expected)
+    if _json.loads(accent.get("v", "{}")) != expected:
+        print("accent:", accent.get("v"), expected)
     # status bar: word count, position, go to line, language, indentation
     md.set_mode("edit")
     sb = md.statusbar

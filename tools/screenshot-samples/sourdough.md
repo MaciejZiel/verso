@@ -1,4 +1,4 @@
-# Sourdough :bread:
+# Sourdough
 
 A simple loaf with a ==long, cold proof==: little work, most of it waiting.
 
