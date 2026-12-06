@@ -18,7 +18,6 @@ install_data(
   '__main__.py',
   'app.py',
   'completion.py',
-  'document.py',
   'editorconfig.py',
   'emoji.py',
   'filecheck.py',
@@ -40,6 +39,21 @@ install_data(
   'window.py',
   'worker.py',
   install_dir: moduledir,
+)
+
+install_data(
+  'document/__init__.py',
+  'document/clipboard.py',
+  'document/core.py',
+  'document/editing.py',
+  'document/focusmode.py',
+  'document/preview.py',
+  'document/printing.py',
+  'document/search.py',
+  'document/spelling.py',
+  'document/table_editing.py',
+  'document/vim.py',
+  install_dir: moduledir / 'document',
 )
 
 install_data(

@@ -1033,7 +1033,7 @@ def steps(win):
           and not data.search_revealer.get_reveal_child() and new_win.get_focus() is data.webview)
     # --- performance: big files ---
     import threading as _threading
-    from verso import document as _document
+    from verso.document import preview as _document
     big_path = Path(f"{S}/e2e/big.md")
     big_path.write_text("# Big\n\n" + "Some words in a paragraph.\n\n" * 2000)  # ~56k characters
     big = new_win.open_file(Gio.File.new_for_path(str(big_path)))
