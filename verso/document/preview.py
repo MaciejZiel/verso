@@ -39,6 +39,14 @@ def _preview_background(dark):
     return color
 
 
+def _preview_accent(dark):
+    """The system accent colour for the page: as a fill (check boxes, the current heading) and in the
+    shade that stays readable as text on the page's background (links)."""
+    style = Adw.StyleManager.get_default()
+    return {"accent": style.get_accent_color_rgba().to_string(),
+            "link": style.get_accent_color().to_standalone_rgba(dark).to_string()}
+
+
 class PreviewMixin:
     def _ensure_preview(self):
         if self.webview is not None:

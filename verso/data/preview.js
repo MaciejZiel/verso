@@ -1,5 +1,5 @@
 "use strict";
-// Preview page. Python calls window.verso.update(payload) and window.verso.setDark(bool).
+// Preview page. Python calls window.verso.update(payload), window.verso.setDark(bool) and window.verso.setAccent(colors).
 // Translated strings arrive in window.VERSO_I18N (built by render.build_page).
 
 (function () {
@@ -1090,6 +1090,12 @@
       html.classList.remove("theme-github", "theme-document", "theme-reader", "width-narrow", "width-normal", "width-wide", "width-full");
       html.classList.add("theme-" + (options.theme || "github"), "width-" + (options.width || "normal"));
       html.classList.toggle("outline-shown", !!options.outline);
+    },
+    setAccent(colors) {
+      // The system accent colour; the style sheet falls back to Adwaita blue without it (exported pages).
+      const style = document.documentElement.style;
+      style.setProperty("--sys-accent", colors.accent);
+      style.setProperty("--sys-link", colors.link);
     },
     setDark(dark) {
       const changed = document.documentElement.classList.contains("dark") !== !!dark;

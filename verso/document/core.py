@@ -21,7 +21,7 @@ from ..statusbar import COMMON_ENCODINGS, StatusBar  # noqa: E402
 from .clipboard import ClipboardMixin  # noqa: E402
 from .editing import EditingMixin  # noqa: E402
 from .focusmode import FocusModeMixin  # noqa: E402
-from .preview import PreviewMixin, _preview_background  # noqa: E402
+from .preview import PreviewMixin, _preview_accent, _preview_background  # noqa: E402
 from .printing import PrintingMixin  # noqa: E402
 from .search import SearchMixin  # noqa: E402
 from .spelling import SpellingMixin  # noqa: E402
@@ -143,7 +143,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.editor_overlay.add_overlay(self.statusbar.goal_badge)
 
         style = Adw.StyleManager.get_default()
-        self._style_handler = style.connect("notify::dark", lambda *_: self._apply_theme())
+        self._style_handlers = [style.connect(f"notify::{name}", lambda *_: self._apply_theme())
+                                for name in ("dark", "accent-color-rgba")]
         self._settings_handler = settings.get().connect("changed", self._on_setting_changed)
         self._apply_editor_settings()
         self._apply_theme()
@@ -751,7 +752,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         if self.webview is not None:
             self.webview.set_background_color(_preview_background(dark))
         if self._preview_ready:
-            self._run_js(f"window.verso.setDark({json.dumps(dark)})")
+            self._run_js(f"window.verso.setDark({json.dumps(dark)}); window.verso.setAccent({json.dumps(_preview_accent(dark))})")
         self._schedule_dim()
 
     def _on_buffer_changed(self, *_):
@@ -959,7 +960,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         settings.get().disconnect(self._settings_handler)
         completion.shared_words().unregister(self.buffer)
         self.statusbar.shutdown()
-        Adw.StyleManager.get_default().disconnect(self._style_handler)
+        for handler in self._style_handlers:
+            Adw.StyleManager.get_default().disconnect(handler)
         if self._monitor is not None:
             self._monitor.cancel()
             self._monitor = None

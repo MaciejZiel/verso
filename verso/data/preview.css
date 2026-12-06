@@ -1,13 +1,14 @@
 /* Adwaita colours: the light and dark themes switch with a class on <html>. */
 :root {
+  color-scheme: light;  /* check boxes, scroll bars and fields drawn to match */
   --bg: #ffffff;
   --fg: rgba(0, 0, 6, 0.8);
   --muted: rgba(0, 0, 6, 0.55);
   --border: rgba(0, 0, 6, 0.12);
   --soft: rgba(0, 0, 6, 0.04);
   --code-bg: rgba(0, 0, 6, 0.05);
-  --accent: #3584e4;
-  --link: #1c71d8;
+  --accent: var(--sys-accent, #3584e4);
+  --link: var(--sys-link, #1c71d8);
   --hover: rgba(0, 0, 6, 0.06);
   --mark: rgba(246, 211, 45, 0.45);
   --j-key: #1a5fb4;
@@ -23,13 +24,14 @@
   --alert-caution: #cf222e;
 }
 html.dark {
+  color-scheme: dark;
   --bg: #1e1e1e;
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.55);
   --border: rgba(255, 255, 255, 0.12);
   --soft: rgba(255, 255, 255, 0.04);
   --code-bg: rgba(255, 255, 255, 0.07);
-  --link: #78aeed;
+  --link: var(--sys-link, #78aeed);
   --hover: rgba(255, 255, 255, 0.07);
   --mark: rgba(246, 211, 45, 0.3);
   --j-key: #99c1f1;
@@ -51,7 +53,8 @@ body {
   font: 15px/1.6 system-ui, "Adwaita Sans", "Ubuntu Sans", "Cantarell", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(53, 132, 228, 0.3); }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 1px; border-radius: 4px; }
 
 /* ---------- Markdown ---------- */
 #layout { display: flex; justify-content: center; gap: 32px; padding: 28px 32px 64px; }
@@ -67,7 +70,7 @@ html.width-full #layout { justify-content: stretch; }
   border-inline-start: 1px solid var(--border); padding-inline-start: 14px;
 }
 #toc[hidden] { display: none; }
-#toc .toc-title { font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .06em; margin-bottom: 8px; }
+#toc .toc-title { font-weight: 600; color: var(--muted); margin-bottom: 6px; }
 #toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 6px; border-radius: 6px; line-height: 1.35; }
 #toc a:hover { background: var(--hover); color: var(--fg); }
 #toc a.active { color: var(--accent); font-weight: 600; }
@@ -108,7 +111,7 @@ html.width-full #layout { justify-content: stretch; }
 .markdown tr:nth-child(2n) td { background: var(--soft); }
 .markdown .highlight[data-lang] { position: relative; }
 .markdown .highlight[data-lang]::after {
-  content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 11px; color: var(--muted);
+  content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 12px; color: var(--muted);
   font-family: ui-monospace, monospace; text-transform: lowercase;
 }
 .markdown .math-display { display: block; overflow-x: auto; margin: 0 0 1em; text-align: center; }
@@ -180,7 +183,8 @@ html.width-full #layout { justify-content: stretch; }
   flex: 1; max-width: 340px; font: inherit; font-size: 13px; color: var(--fg); background: var(--hover);
   border: 2px solid transparent; border-radius: 6px; padding: 4px 10px; outline: none;
 }
-#json-search:focus { border-color: rgba(53, 132, 228, 0.5); }
+#json-search:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+#json-search:focus-visible { outline: none; }  /* the border is its focus ring */
 #json-count { font-size: 12px; color: var(--muted); }
 #json-tree, #json-raw {
   font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 13.5px;
@@ -256,7 +260,7 @@ table.data-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%
 .jrow.jhit { box-shadow: inset 3px 0 var(--accent); }
 .jactions { margin-inline-start: 10px; font-family: system-ui, sans-serif; }
 .jactions button {
-  font: inherit; font-size: 11.5px; color: var(--fg); background: var(--hover); border: 0; border-radius: 5px;
+  font: inherit; font-size: 12px; color: var(--fg); background: var(--hover); border: 0; border-radius: 5px;
   padding: 1px 7px; margin-inline-end: 4px; cursor: pointer;
 }
 .jactions button:hover { background: var(--border); }
