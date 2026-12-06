@@ -64,6 +64,21 @@ def unlabeled_buttons(widget):
         child = child.get_next_sibling()
     return found
 
+def click_response(dialog, label):
+    """Clicks the button of an Adw.AlertDialog response, as the user would (emitting "response" by hand
+    would be followed by the close response when the dialog closes)."""
+    stack = [dialog]
+    while stack:
+        widget = stack.pop()
+        if isinstance(widget, Gtk.Button) and widget.get_label() == label:
+            widget.emit("clicked")
+            return True
+        child = widget.get_first_child()
+        while child is not None:
+            stack.append(child)
+            child = child.get_next_sibling()
+    return False
+
 def steps(win):
     md = win.open_file(Gio.File.new_for_path(f"{S}/e2e/test.md"))
     yield 1200
@@ -120,6 +135,59 @@ def steps(win):
     yield 300
     check("search works after reopen", md.buffer.get_has_selection())
     md.hide_search()
+    # saving over a change made on disk asks first: Cancel keeps the other program's text, Save Anyway writes ours
+    conflict_path = f"{S}/e2e/konflikt.md"
+    Path(conflict_path).write_text("pierwotny\n")
+    conflict = win.open_file(Gio.File.new_for_path(conflict_path))
+    yield from wait_loaded(conflict)
+    yield 300
+    conflict.buffer.insert(conflict.buffer.get_end_iter(), "\nmoje zmiany")  # the loader drops the last line break
+    Path(conflict_path).write_text("z innego programu\n")
+    _os.utime(conflict_path, (1_900_000_000, 1_900_000_000))  # a new modification time even within the same second
+    yield 1200
+    saved = {}
+    conflict.save(callback=lambda ok: saved.setdefault("first", ok))
+    yield 600
+    dialog = win.get_visible_dialog()
+    check("saving over a change on disk asks first", dialog is not None and Path(conflict_path).read_text() == "z innego programu\n")
+    if dialog:
+        click_response(dialog, "_Cancel")
+    yield 300
+    check("cancel keeps the file on disk", saved.get("first") is False and Path(conflict_path).read_text() == "z innego programu\n"
+          and conflict.modified)
+    conflict.save(callback=lambda ok: saved.setdefault("second", ok))
+    yield 600
+    dialog = win.get_visible_dialog()
+    check("the dialog offers to save anyway", dialog is not None and click_response(dialog, "_Save Anyway"))
+    yield 600
+    check("save anyway writes our text", saved.get("second") is True and Path(conflict_path).read_text() == "pierwotny\nmoje zmiany\n"
+          and not conflict.modified)
+    # the file deleted on disk: a banner, the text counts as unsaved, and saving writes the file again
+    Path(conflict_path).unlink()
+    yield 1500
+    check("deleted file shows a banner and keeps the text as unsaved", conflict.banner.get_revealed() and conflict.modified
+          and conflict.buffer.get_property("text") == "pierwotny\nmoje zmiany")
+    conflict.save(callback=lambda ok: saved.setdefault("deleted", ok))
+    yield 600
+    check("saving a deleted file writes it again", saved.get("deleted") is True and Path(conflict_path).exists()
+          and Path(conflict_path).read_text() == "pierwotny\nmoje zmiany\n" and not conflict.banner.get_revealed())
+    # bytes that do not fit the encoding: read-only (saving would fail or change them), with a way to reopen
+    lossy_path = f"{S}/e2e/kodowanie.txt"
+    Path(lossy_path).write_bytes(b"Za\xbf\xf3\xb3\xe6 g\xea\xb6l\xb1 ja\xbc\xf1\n")  # ISO-8859-2
+    conflict.load(Gio.File.new_for_path(lossy_path), GtkSource.Encoding.get_utf8())
+    yield from wait_loaded(conflict)
+    yield 300
+    conflict.save(callback=lambda ok: saved.setdefault("lossy", ok))
+    yield 400
+    check("a file read with replaced characters is read-only", not conflict.view.get_editable() and conflict.banner.get_revealed()
+          and saved.get("lossy") is False and Path(lossy_path).read_bytes().startswith(b"Za\xbf"))
+    conflict.reopen_with_encoding(GtkSource.Encoding.get_from_charset("ISO-8859-2"))
+    yield from wait_loaded(conflict)
+    yield 300
+    check("reopening in the right encoding makes it editable", conflict.view.get_editable() and not conflict.banner.get_revealed()
+          and conflict.buffer.get_property("text") == "Zażółć gęślą jaźń")
+    win.tab_view.close_page(win.tab_view.get_page(conflict))
+    yield 200
     # synchronized scrolling in Side by Side mode
     long_md = "".join(f"## Sekcja {i}\n\nAkapit numer {i} z odrobiną tekstu.\n\n" for i in range(120))
     md.buffer.set_text(long_md)
@@ -393,7 +461,6 @@ def steps(win):
     win.lookup_action("save").activate(None)
     yield 600
     check("save keeps cp1250 and CRLF", Path(cp).read_bytes() == "Zażółć gęślą jaźń\r\ndruga linia\r\ntrzecia\r\n".encode("cp1250"))
-    from gi.repository import GtkSource
     win_doc.set_newline_type(GtkSource.NewlineType.LF)
     win_doc.set_save_encoding(GtkSource.Encoding.get_utf8())
     check("changing line endings marks modified", win_doc.modified)
