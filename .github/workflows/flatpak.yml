@@ -1,9 +1,12 @@
-name: Flatpak
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   flatpak:
@@ -12,12 +15,23 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
-      - uses: actions/checkout@v5
-      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@933e9e8ca36e85046ebca8e211f0785c6becac40  # master, 2026-12
         with:
           bundle: verso.flatpak
           manifest-path: io.github.maciejziel.Verso.yml
           cache-key: flatpak-builder-${{ github.sha }}
+
+  lint-manifests:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-builder-lint:latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - name: Lint the Flatpak manifests as Flathub does
+        run: |
+          flatpak-builder-lint manifest io.github.maciejziel.Verso.yml
+          flatpak-builder-lint manifest packaging/flathub/io.github.maciejziel.Verso.yml
 
   tests:
     # The unit tests import the verso package, which pins the GTK 4 stack's
@@ -27,13 +41,40 @@ jobs:
     container:
       image: fedora:43
     steps:
-      - uses: actions/checkout@v5
-      - name: Install the GTK stack and the Python dependencies
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - name: Install the GTK stack, the Python dependencies and the build tools
         run: >-
           dnf install -y --setopt=install_weak_deps=False
           python3-gobject python3-cairo gobject-introspection
           gtk4 libadwaita gtksourceview5 webkitgtk6.0 libspelling
           python3-pytest python3-markdown-it-py python3-mdit-py-plugins
           python3-pygments python3-pyyaml
+          meson gettext glib2-devel desktop-file-utils appstream nodejs-npm
       - name: Unit tests
         run: python3 -m pytest tests -q
+      - name: Meson tests (desktop file, MetaInfo, schema, install list)
+        run: meson setup _build && meson test -C _build --print-errorlogs
+      - name: Type check
+        run: npx --yes pyright@1.1.414
+
+  ui-smoke:
+    # Drives a real window in a headless GNOME Shell (tools/headless.sh). Not yet
+    # proven on GitHub's runners, so it reports without failing the workflow.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    container:
+      image: fedora:43
+      options: --privileged
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - name: Install GNOME Shell, the GTK stack and the Python dependencies
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False
+          gnome-shell mutter dbus-daemon xdg-desktop-portal xdg-desktop-portal-gnome fuse3
+          python3-gobject python3-cairo gtk4 libadwaita gtksourceview5 webkitgtk6.0 libspelling
+          python3-markdown-it-py python3-mdit-py-plugins python3-pygments python3-pyyaml
+          glib2-devel adwaita-sans-fonts adwaita-mono-fonts
+      - name: UI smoke test
+        run: |
+          mkdir -p .dev/schemas && cp data/*.gschema.xml .dev/schemas && glib-compile-schemas .dev/schemas
+          GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_smoke.py
