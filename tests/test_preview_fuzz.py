@@ -1,5 +1,5 @@
-"""Regression tests from the preview audit (tools/fuzz_preview.py): work that grew quadratically with the
-input, Copy as Rich Text letting scripts through, and a short run of the random fuzzer."""
+"""Regression tests for the preview's text layer (see tools/fuzz_preview.py): work that grew quadratically
+with the input, Copy as Rich Text letting scripts through, and a short run of the random fuzzer."""
 
 import importlib.util
 import time

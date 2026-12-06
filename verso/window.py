@@ -1,4 +1,4 @@
-"""Okno w układzie Edytora tekstu GNOME: pasek z „Otwórz”, karty, menu."""
+"""The main window, laid out like GNOME Text Editor: an Open button, tabs and the main menu."""
 
 from gettext import gettext as _
 from pathlib import Path
@@ -53,7 +53,7 @@ class Window(Adw.ApplicationWindow):
         self._closing = False
         self._quitting = False  # closed by Ctrl+Q after the session was saved for every window
 
-    # ---------- pasek ----------
+    # ---------- header bar ----------
 
     def _build_open_button(self):
         self.recent_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["navigation-sidebar"])
@@ -79,7 +79,7 @@ class Window(Adw.ApplicationWindow):
         self.open_popover.connect("show", lambda *_: self._fill_recent())
 
         button = Gtk.MenuButton(popover=self.open_popover, tooltip_text=_("Open a File (Ctrl+O)"))
-        # Jak w Edytorze tekstu: napis, a strzałka po prawej.
+        # As in Text Editor: a label with the arrow on its right.
         label_box = Gtk.Box(spacing=6)
         label_box.append(Gtk.Label(label=_("Open")))
         label_box.append(Gtk.Image(icon_name="pan-down-symbolic"))
@@ -127,7 +127,7 @@ class Window(Adw.ApplicationWindow):
         group.connect("notify::active-name", self._on_mode_toggled)
         return group
 
-    # ---------- akcje ----------
+    # ---------- actions ----------
 
     def _install_actions(self):
         def add(name, callback, state=None):
@@ -229,7 +229,7 @@ class Window(Adw.ApplicationWindow):
         target.connect("drop", lambda _t, value, _x, _y: [self.open_file(f) for f in value.get_files()] or True)
         self.add_controller(target)
 
-    # ---------- dokumenty ----------
+    # ---------- documents ----------
 
     @property
     def current(self):
@@ -281,7 +281,7 @@ class Window(Adw.ApplicationWindow):
                 return doc
         current = self.current
         if current is not None and current.is_blank:
-            doc = current  # pusty szkic zastępujemy, jak w Edytorze tekstu
+            doc = current  # an empty, untouched draft is replaced, as in Text Editor
         else:
             doc = self._add_document(Document())
         doc.load(file)
@@ -384,7 +384,7 @@ class Window(Adw.ApplicationWindow):
 
         dialog.save(self, None, done)
 
-    # ---------- zamykanie ----------
+    # ---------- closing ----------
 
     def _close_current_tab(self):
         page = self.active_view.get_selected_page()
@@ -484,7 +484,7 @@ class Window(Adw.ApplicationWindow):
         return app is None or not [w for w in app.get_windows() if w is not self and isinstance(w, Window)]
 
     def _confirm_save(self, doc, callback):
-        """Pyta „Zapisać zmiany?”; callback(True) gdy można zamknąć dokument."""
+        """Asks whether to save the changes; callback(True) when the document may be closed."""
         dialog = Adw.AlertDialog(
             heading=_("Save Changes?"),
             body=_("Unsaved changes to “{title}” will be lost if you don’t save them.").format(title=doc.title),
@@ -506,7 +506,7 @@ class Window(Adw.ApplicationWindow):
         dialog.connect("response", on_response)
         dialog.present(self)
 
-    # ---------- stan ----------
+    # ---------- state ----------
 
     def _on_page_selected(self, view, *_):
         if view is not self.active_view:
@@ -554,7 +554,7 @@ class Window(Adw.ApplicationWindow):
     def toast(self, message):
         self.toasts.add_toast(Adw.Toast(title=message, timeout=3))
 
-    # ---------- ostatnie pliki ----------
+    # ---------- recent files ----------
 
     def _fill_recent(self):
         self.recent_list.remove_all()
@@ -572,7 +572,7 @@ class Window(Adw.ApplicationWindow):
         return not query or query in row.search_text
 
     def _activate_first_recent(self):
-        # Wśród dzieci listy jest też etykieta „Brak ostatnich plików”: bierzemy tylko wiersze plików.
+        # The placeholder label is among the list's children too: take only the file rows.
         row = next((r for r in self._rows() if hasattr(r, "uri") and self._filter_recent(r)), None)
         if row:
             self._on_recent_activated(self.recent_list, row)

@@ -1,4 +1,4 @@
-"""Jedna karta: edytor GtkSourceView, podgląd WebKit, pasek wyszukiwania i obsługa pliku."""
+"""One tab: the GtkSourceView editor, the WebKit preview, the find bar and the file it edits."""
 
 import gettext
 import json
@@ -85,9 +85,9 @@ def _rgba(spec):
 
 class Document(Gtk.Box):
     __gsignals__ = {
-        # Zmiana tytułu, ścieżki, stanu „zmodyfikowany” albo trybu widoku.
+        # The title, path, modified state or view mode changed.
         "state-changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
-        # Link w podglądzie do innego pliku .md/.json: otwórz go w nowej karcie.
+        # A link in the preview to another file with a preview (.md, .json…): open it in a new tab.
         "open-file": (GObject.SignalFlags.RUN_FIRST, None, (Gio.File,)),
     }
 
@@ -175,7 +175,7 @@ class Document(Gtk.Box):
         self._apply_theme()
         self.set_mode("edit")
 
-    # ---------- budowa ----------
+    # ---------- construction ----------
 
     def _build_banner(self):
         self.banner = Adw.Banner(title=_("The file has changed on disk."), button_label=_("_Reload"))
@@ -311,7 +311,7 @@ class Document(Gtk.Box):
         self.search_revealer = Gtk.Revealer(child=box, transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN)
         self.append(self.search_revealer)
 
-    # ---------- plik ----------
+    # ---------- file ----------
 
     @property
     def title(self):
@@ -606,7 +606,7 @@ class Document(Gtk.Box):
     def _on_file_changed(self, _monitor, _file, other, event):
         events = Gio.FileMonitorEvent
         if event == events.RENAMED:
-            # Zapis atomowy (plik tymczasowy przemianowany na nasz) zmienia treść; przemianowanie naszego pliku nie.
+            # An atomic save (a temporary file renamed over ours) changes the text; renaming our file does not.
             if other is None or not other.equal(self.file):
                 return
         elif event not in (events.CHANGES_DONE_HINT, events.CREATED, events.MOVED_IN):
@@ -619,13 +619,13 @@ class Document(Gtk.Box):
         except GLib.Error:
             return
         if info.get_etag() == self._etag:
-            return  # nasz własny zapis
+            return  # our own save
         if self.modified:
             self._show_changed_on_disk()
         else:
             self.reload()
 
-    # ---------- ustawienia ----------
+    # ---------- settings ----------
 
     EDITOR_KEYS = {
         "show-line-numbers", "highlight-current-line", "show-map", "show-whitespace", "show-right-margin",
@@ -1030,7 +1030,7 @@ class Document(Gtk.Box):
             texture.save_to_png_bytes(), None, False, Gio.FileCreateFlags.NONE, None, written
         )
 
-    # ---------- schowek: tekst sformatowany i upuszczone pliki ----------
+    # ---------- clipboard: rich text and dropped files ----------
 
     _rich_copy = None  # the content Copy as Rich Text put on the clipboard last
 
@@ -1236,7 +1236,7 @@ class Document(Gtk.Box):
         file.load_bytes_async(None, loaded)
         return mdedit.file_link(name, mdedit.path_url(f"images/{name}"))
 
-    # ---------- widok ----------
+    # ---------- view ----------
 
     def set_mode(self, mode):
         if mode != "edit" and not self.kind:
@@ -1339,14 +1339,14 @@ class Document(Gtk.Box):
             return
         if formatted == text:
             return
-        # set_text jest nieodwracalne; usunięcie i wstawienie w jednej akcji cofa się jednym Ctrl+Z.
+        # set_text cannot be undone; a delete and an insert in one user action undo with one Ctrl+Z.
         self.buffer.begin_user_action()
         self.buffer.delete(self.buffer.get_start_iter(), self.buffer.get_end_iter())
         self.buffer.insert(self.buffer.get_start_iter(), formatted)
         self.buffer.end_user_action()
         self.buffer.place_cursor(self.buffer.get_start_iter())
 
-    # ---------- podgląd ----------
+    # ---------- preview ----------
 
     def _load_page(self):
         self._preview_ready = False
@@ -1826,7 +1826,7 @@ class Document(Gtk.Box):
             Gtk.UriLauncher.new(uri).launch(self.get_root(), None, None, None)
         return True
 
-    # ---------- wyszukiwanie ----------
+    # ---------- find ----------
 
     def show_search(self, replace=False):
         surface = self._surface_for_search()
@@ -1852,7 +1852,7 @@ class Document(Gtk.Box):
         self.replace_toggle.set_visible(surface == "buffer")  # the preview cannot be edited
         self.replace_toggle.set_active(replace and surface == "buffer")
         self.search_revealer.set_reveal_child(True)
-        # hide_search czyści wyszukiwanie, a tekst w polu zostaje: przywróć je.
+        # hide_search cleared the search but kept the entry's text: search for it again.
         if self.search_entry.get_text():
             self._on_search_changed(self.search_entry)
         self.search_entry.grab_focus()
@@ -1932,7 +1932,7 @@ class Document(Gtk.Box):
             return
         total = self.search_context.get_occurrences_count()
         if total < 0:
-            return  # jeszcze liczy
+            return  # still counting
         bounds = self.buffer.get_selection_bounds()
         position = self.search_context.get_occurrence_position(*bounds) if bounds else 0
         self.search_label.set_text(_("{position} of {total}").format(position=max(position, 0), total=total) if total else _("No matches"))
@@ -2165,7 +2165,7 @@ class Document(Gtk.Box):
         }
 
     def shutdown(self):
-        """Sprzątanie po zamknięciu karty: wczytywanie, monitor pliku, timery i proces WebKit."""
+        """Cleans up after the tab is closed: the running load, the file monitor, timers and the web process."""
         self._closed = True
         self._next_load = None
         if self._load_cancellable is not None:
@@ -2281,7 +2281,7 @@ class Document(Gtk.Box):
             view_completion.add_provider(provider)
         self._providers = wanted
 
-    # ---------- pomocnicze ----------
+    # ---------- helpers ----------
 
     def _toast(self, message):
         window = self.get_root()

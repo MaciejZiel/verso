@@ -1,4 +1,4 @@
-/* Kolory Adwaita: jasny i ciemny motyw przełączane klasą na <html>. */
+/* Adwaita colours: the light and dark themes switch with a class on <html>. */
 :root {
   --bg: #ffffff;
   --fg: rgba(0, 0, 6, 0.8);

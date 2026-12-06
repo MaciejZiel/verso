@@ -1,4 +1,4 @@
-"""Aplikacja: jedna instancja (D-Bus), skróty, powiększenie wspólne dla okien."""
+"""The application: a single instance (D-Bus), keyboard shortcuts and the zoom shared by all windows."""
 
 import os
 from gettext import gettext as _
@@ -62,12 +62,12 @@ class Application(Adw.Application):
 
     def _on_local_options(self, _app, options):
         if options.contains("new-window"):
-            # Działa też, gdy program już jest uruchomiony: akcja trafia do pierwszej instancji.
+            # Also works while Verso is running: the action goes to the first instance.
             self.register(None)
             if self.get_is_remote():
                 self.activate_action("new-window", None)
                 return 0
-        return -1  # zwykłe uruchomienie: do_activate otworzy okno
+        return -1  # a normal start: do_activate opens the window
 
     def do_startup(self):
         Adw.Application.do_startup(self)
@@ -198,7 +198,7 @@ class Application(Adw.Application):
                 else:
                     window.close()
             return
-        # Przez close(), żeby każde okno zapytało o niezapisane zmiany (sam quit() to pomija).
+        # Through close(), so that every window asks about unsaved changes (quit() alone skips that).
         for window in windows:
             window.close()
 
@@ -209,7 +209,7 @@ class Application(Adw.Application):
             window.new_document()
         return window
 
-    # ---------- wygląd ----------
+    # ---------- appearance ----------
 
     def _preferences(self):
         from .preferences import PreferencesDialog
@@ -220,7 +220,7 @@ class Application(Adw.Application):
         if not settings.get().get_boolean("use-system-font"):
             desc = Pango.FontDescription.from_string(settings.get().get_string("custom-font"))
             return desc.get_family() or "Monospace", (desc.get_size() / Pango.SCALE) or 11
-        # Gio.Settings.new przy braku schematu przerywa proces, więc najpierw sprawdzamy, czy schemat jest.
+        # Gio.Settings.new aborts the process when the schema is missing, so check for it first.
         name = "Monospace 11"
         if settings.schema_exists("org.gnome.desktop.interface"):
             name = Gio.Settings.new("org.gnome.desktop.interface").get_string("monospace-font-name")
@@ -252,7 +252,7 @@ class Application(Adw.Application):
                     doc.set_zoom(self.zoom)
                 window.toast(_("Zoom: {percent}%").format(percent=round(self.zoom * 100)))
 
-    # ---------- okna informacyjne ----------
+    # ---------- about and shortcuts ----------
 
     def _about(self):
         dialog = Adw.AboutDialog(
@@ -290,10 +290,10 @@ class Application(Adw.Application):
             dialog.add(section)
         dialog.present(self.get_active_window())
 
-    # ---------- zrzut ekranu do testów ----------
+    # ---------- screenshots for tests ----------
 
     def _maybe_screenshot(self, window):
-        """VERSO_SCREENSHOT=plik.png: po chwili zapisuje widok okna i kończy (do weryfikacji)."""
+        """VERSO_SCREENSHOT=file.png: saves a picture of the window after a moment and quits."""
         path = os.environ.get("VERSO_SCREENSHOT")
         if not path or getattr(self, "_shot_scheduled", False):
             return
