@@ -552,16 +552,34 @@
     wrapper.append(kids, closing);
 
     let built = false;
+    let visible = [];  // indices of the children to show (all of them, or those a path filter keeps)
+    let infos = [];
+    let done = 0;  // how many of them are built
+    function more(until) {
+      for (; done < until; done++) {
+        const i = visible[done];
+        // Paths use positions, not keys: XML repeats tags (<item>…<item>), and each must open on its own.
+        kids.append(buildNode(entries[i][0], entries[i][1], path + "/" + i, done === visible.length - 1, query, counter, infos[i]));
+      }
+      if (done < visible.length) {
+        // A big container shows its children in pages: 150,000 rows at once cost the page gigabytes.
+        const rest = el("div", "jrow jsum jmore");
+        rest.append(el("span", "jellipsis", "…"), el("span", "jcount", String(visible.length - done)));
+        rest.addEventListener("click", () => {
+          rest.remove();
+          more(Math.min(visible.length, done + CHILDREN_PAGE));
+        });
+        kids.append(rest);
+      }
+    }
     function build() {
       if (built) return;
       built = true;
-      const infos = childInfos(info, entries, path);
+      infos = childInfos(info, entries, path);
       // With a path filter, only the matches, the nodes leading to them and everything inside them.
-      const shown = entries.map((_entry, i) => i).filter((i) => !treeFilter || infos[i].inside || treeFilter.ancestors.has(path + "/" + i));
-      shown.forEach((i, n) => {
-        // Paths use positions, not keys: XML repeats tags (<item>…<item>), and each must open on its own.
-        kids.append(buildNode(entries[i][0], entries[i][1], path + "/" + i, n === shown.length - 1, query, counter, infos[i]));
-      });
+      visible = entries.map((_entry, i) => i).filter((i) => !treeFilter || infos[i].inside || treeFilter.ancestors.has(path + "/" + i));
+      // While searching, every child is there, so that each match can be shown and counted.
+      more(query ? visible.length : Math.min(visible.length, CHILDREN_PAGE));
     }
     function setOpen(state) {
       if (state) build();
@@ -599,6 +617,8 @@
       pending.forEach((n) => n._setOpen(true));
     } while (pending.length);
   }
+
+  const CHILDREN_PAGE = 1000; // children of a node built at once; more come with a click on "… N"
 
   function renderTree(payload) {
     root.innerHTML = "";
