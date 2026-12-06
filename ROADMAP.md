@@ -1,6 +1,6 @@
 # Verso roadmap
 
-Goal: a GNOME text editor that can replace GNOME Text Editor for everyday work. It should be as fast and native, with live previews and deeper customization, and ship on Flathub in about 20 languages.
+Goal: a GNOME text editor that can replace GNOME Text Editor for everyday work. It should be as fast and native, with live previews and deeper customization, and ship on Flathub.
 
 Status legend: [ ] todo, [~] in progress, [x] done.
 
@@ -44,7 +44,7 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 
 - [x] Startup and memory: the preview's WebView (and web process) is made only when a tab shows it, spell checking loads after the preview; first frame 1.25 s → 0.65 s, five tabs 1 GB → 0.2 GB of WebKit memory
 
-- [~] Translations: pl (reference, reviewed); machine drafts waiting for native review: de, fr, es, pt_BR, it, ru, uk, zh_CN, zh_TW, ja, ko, tr, nl, cs, sv, hu, fi, ar, hi, id
+- [~] Translations: pl (reference, reviewed) ships; machine drafts of de, fr, es, pt_BR, it, ru, uk, zh_CN, zh_TW, ja, ko, tr, nl, cs, sv, hu, fi, ar, hi, id stay out of `po/LINGUAS` until native speakers review them
 - [x] RTL layout check (ar): the GTK UI mirrors; Markdown blocks, CSV cells and tables take their direction from their text
 - [x] MetaInfo: description, light and dark screenshots (`tools/screenshots.sh`), releases, OARS rating, URLs; validated with `appstreamcli`
 - [x] Accessibility pass: keyboard-only use, labels for icon buttons, screen reader names (UI test checks every icon button)
@@ -61,7 +61,6 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 
 ## After 1.0
 
-- Promotion: This Week in GNOME, r/gnome, r/linux; GNOME Circle application
 - Weblate for community translations
 - [x] Snippets and word completion (GtkSourceView); path completion in links is blocked by PyGObject (the async completion vfunc gets no task)
 - [x] Command palette (Ctrl+Shift+P) and Vim keybindings
@@ -69,5 +68,5 @@ Status legend: [ ] todo, [~] in progress, [x] done.
 - [x] Data tools: node paths, path filter, jump to line, CSV column statistics, Markdown table export
 - [x] Writing: typewriter scrolling, dimmed text around the current sentence or paragraph, word goal
 - [x] Markdown: GitHub alerts and Obsidian callouts, emoji shortcodes, wiki links, ==highlight==, find in the preview
-- Ideas: split editor (two files side by side)
+- [x] Split editor: two panes of tabs side by side (Ctrl+Alt+\, F6)
 - [x] Document statistics: a popover on the status bar word count (words, characters, lines, paragraphs, sentences, reading time)

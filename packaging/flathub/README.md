@@ -31,10 +31,8 @@ build: Flathub's builder mirrors the screenshots to
 ### Before the next release
 
 The manifest gained no modules or permissions since v1.0.0; the features added
-after it (command palette, snippets and completion, Markdown alerts, clipboard
-conversion, data tools) need only GtkSourceView 5 (in the runtime), the Python
-standard library and the wheels already listed. Still to check on a real
-Flatpak build, which this machine cannot run:
+after it need only GtkSourceView 5 (in the runtime), the Python standard library
+and the wheels already listed. Still to check on a Flatpak build:
 
 - the CI job (`.github/workflows/flatpak.yml`) builds the bundle; also start it
   once: `flatpak run io.github.maciejziel.Verso file.md` with footnotes,
@@ -44,7 +42,33 @@ Flatpak build, which this machine cannot run:
   relative links (the file-transfer portal hands over the real path only for
   files the app can already read);
 - Copy as Rich Text pastes formatted text into another app, and HTML copied
-  from a browser pastes as Markdown.
+  from a browser pastes as Markdown;
+- the screenshots: take them again from the Flatpak (Adwaita Sans, one window
+  size), and point the URLs in the MetaInfo at the release tag instead of `main`.
+
+To release: bump `version:` in `meson.build`, add the `<release>` element below
+(newest first, with the date) to the MetaInfo, regenerate the translation template
+(`meson compile -C _build verso-pot verso-update-po`) and translate the new
+strings, tag `v1.1.0` and run `tools/flathub_manifest.py v1.1.0`. Release notes
+in GNOME Software and on Flathub are one paragraph and one short list.
+
+```xml
+    <release version="1.1.0" date="YYYY-MM-DD">
+      <description>
+        <p>A command palette, Markdown alerts and smarter pasting.</p>
+        <ul>
+          <li>Command palette (Ctrl+Shift+P) with every command and recent file, and optional Vim keybindings</li>
+          <li>Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between notes and highlighted text</li>
+          <li>Text pasted from web pages and office documents becomes Markdown; dropped images and files become links; Copy as Rich Text for mail and office apps</li>
+          <li>Snippets (Tab) and word completion (Ctrl+Space)</li>
+          <li>Focus mode dims the text around the current sentence or paragraph, with typewriter scrolling and a word goal</li>
+          <li>Data trees show node paths and filter by path; CSV tables show column statistics and copy as a Markdown table</li>
+          <li>Find in the preview, and document statistics in the status bar</li>
+          <li>Large files render on a worker thread; saving asks before overwriting changes made by another program</li>
+        </ul>
+      </description>
+    </release>
+```
 
 ## Submission
 
@@ -83,5 +107,8 @@ Flatpak build, which this machine cannot run:
 > - `--share=ipc`, `--socket=wayland`, `--socket=fallback-x11`: the usual GUI
 >   permissions.
 >
-> No network access is requested: scripts in HTML previews are off by
-> default and the previews load only local files.
+> No network access is requested: scripts in HTML previews are off, and the
+> previews' content security policy allows only local files and `data:` URLs.
+> A file opened from outside the home folder (through the file chooser portal)
+> is edited normally, but its preview cannot load the images or follow the
+> links next to it.
