@@ -14,41 +14,62 @@ from . import fonts, session, settings  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.0"
+VERSION = "1.0.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 
-SHORTCUTS = {
-    "win.open": ["<Control>o"],
-    "win.new-tab": ["<Control>t", "<Control>n"],
-    "app.new-window": ["<Control><Shift>n"],
-    "win.save": ["<Control>s"],
-    "win.save-as": ["<Control><Shift>s"],
-    "win.close-tab": ["<Control>w"],
-    "win.find": ["<Control>f"],
-    "win.replace": ["<Control>h"],
-    "win.toggle-view": ["<Control>e"],
-    "win.format-json": ["<Control><Shift>i"],
-    "win.goto-line": ["<Control>l"],
-    "win.focus-mode": ["F11"],
-    "win.bold": ["<Control>b"],
-    "win.italic": ["<Control>i"],
-    "win.code": ["<Control>grave"],
-    "win.link": ["<Control>k"],
-    "win.copy-rich": ["<Control><Shift>c"],
-    "win.outline": ["F9"],
-    "win.print": ["<Control>p"],
-    "win.zoom-in": ["<Control>plus", "<Control>equal", "<Control>KP_Add"],
-    "win.zoom-out": ["<Control>minus", "<Control>KP_Subtract"],
-    "win.zoom-reset": ["<Control>0", "<Control>KP_0"],
-    "win.next-tab": ["<Control>Page_Down", "<Control>Tab"],
-    "win.prev-tab": ["<Control>Page_Up", "<Control><Shift>Tab"],
-    "win.split-view": ["<Control><Alt>backslash"],
-    "win.focus-other-pane": ["F6"],
-    "app.quit": ["<Control>q"],
-    "app.shortcuts": ["<Control>question"],
-    "app.preferences": ["<Control>comma"],
-    "win.command-palette": ["<Control><Shift>p"],
-}
+
+def N_(message):
+    """Marks a string for translation where it is defined; it is translated where it is shown."""
+    return message
+
+
+# Every keyboard shortcut, in the order of the Keyboard Shortcuts window: (section, title, accelerators,
+# action). The first accelerator is the one shown; action None marks keys a widget handles itself.
+SHORTCUTS = (
+    (N_("Files"), N_("Open"), ["<Control>o"], "win.open"),
+    (N_("Files"), N_("New Tab"), ["<Control>t", "<Control>n"], "win.new-tab"),
+    (N_("Files"), N_("New Window"), ["<Control><Shift>n"], "app.new-window"),
+    (N_("Files"), N_("Save"), ["<Control>s"], "win.save"),
+    (N_("Files"), N_("Save As"), ["<Control><Shift>s"], "win.save-as"),
+    (N_("Files"), N_("Print"), ["<Control>p"], "win.print"),
+    (N_("Files"), N_("Close Tab"), ["<Control>w"], "win.close-tab"),
+    (N_("View"), N_("Command Palette"), ["<Control><Shift>p"], "win.command-palette"),
+    (N_("View"), N_("Switch Between Edit and Preview"), ["<Control>e"], "win.toggle-view"),
+    (N_("View"), N_("Show Outline"), ["F9"], "win.outline"),
+    (N_("View"), N_("Focus Mode"), ["F11"], "win.focus-mode"),
+    (N_("View"), N_("Zoom In"), ["<Control>plus", "<Control>equal", "<Control>KP_Add"], "win.zoom-in"),
+    (N_("View"), N_("Zoom Out"), ["<Control>minus", "<Control>KP_Subtract"], "win.zoom-out"),
+    (N_("View"), N_("Reset Zoom"), ["<Control>0", "<Control>KP_0"], "win.zoom-reset"),
+    (N_("View"), N_("Next Tab"), ["<Control>Page_Down", "<Control>Tab"], "win.next-tab"),
+    (N_("View"), N_("Previous Tab"), ["<Control>Page_Up", "<Control><Shift>Tab"], "win.prev-tab"),
+    (N_("View"), N_("Split View"), ["<Control><Alt>backslash"], "win.split-view"),
+    (N_("View"), N_("Switch to Other Pane"), ["F6"], "win.focus-other-pane"),
+    (N_("Editing"), N_("Find"), ["<Control>f"], "win.find"),
+    (N_("Editing"), N_("Find and Replace"), ["<Control>h"], "win.replace"),
+    (N_("Editing"), N_("Go to Line"), ["<Control>l"], "win.goto-line"),
+    (N_("Editing"), N_("Format JSON or Markdown Table"), ["<Control><Shift>i"], "win.format-json"),
+    (N_("Editing"), N_("Undo"), ["<Control>z"], None),
+    (N_("Editing"), N_("Redo"), ["<Control><Shift>z"], None),
+    (N_("Editing"), N_("Paste as Plain Text"), ["<Control><Shift>v"], None),
+    (N_("Editing"), N_("Show Completion"), ["<Control>space"], None),
+    (N_("Markdown"), N_("Bold"), ["<Control>b"], "win.bold"),
+    (N_("Markdown"), N_("Italic"), ["<Control>i"], "win.italic"),
+    (N_("Markdown"), N_("Code"), ["<Control>grave"], "win.code"),
+    (N_("Markdown"), N_("Insert Link"), ["<Control>k"], "win.link"),
+    (N_("Markdown"), N_("Copy as Rich Text"), ["<Control><Shift>c"], "win.copy-rich"),
+    (N_("Markdown"), N_("Expand Snippet"), ["Tab"], None),
+    (N_("General"), N_("Preferences"), ["<Control>comma"], "app.preferences"),
+    (N_("General"), N_("Keyboard Shortcuts"), ["<Control>question"], "app.shortcuts"),
+    (N_("General"), N_("Quit"), ["<Control>q"], "app.quit"),
+)
+
+
+def shortcut_sections():
+    """[(section, [(title, accelerator), …]), …] for the Keyboard Shortcuts window, from SHORTCUTS."""
+    sections = {}
+    for section, title, accels, _action in SHORTCUTS:
+        sections.setdefault(section, []).append((title, accels[0]))
+    return list(sections.items())
 
 
 class Application(Adw.Application):
@@ -91,8 +112,9 @@ class Application(Adw.Application):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", lambda *_a, cb=callback: cb())
             self.add_action(action)
-        for action, accels in SHORTCUTS.items():
-            self.set_accels_for_action(action, accels)
+        for _section, _title, accels, action in SHORTCUTS:
+            if action:
+                self.set_accels_for_action(action, accels)
 
     def do_activate(self):
         first_window = self.get_active_window() is None
@@ -259,34 +281,24 @@ class Application(Adw.Application):
             application_name="Verso",
             application_icon=APP_ID,
             developer_name="Maciej Zieliński",
+            developers=["Maciej Zieliński"],
             version=VERSION,
             comments=_("Text editor with live previews for Markdown, JSON and more"),
+            website="https://github.com/MaciejZiel/verso",
+            issue_url="https://github.com/MaciejZiel/verso/issues",
+            copyright="© 2026 Maciej Zieliński",
+            # Translators: your names, one per line, shown in About Verso → Credits.
+            translator_credits=_("translator-credits"),
             license_type=Gtk.License.MIT_X11,
         )
         dialog.present(self.get_active_window())
 
     def _shortcuts(self):
         dialog = Adw.ShortcutsDialog()
-        groups = (
-            (_("Files"), ((_("Open"), "<Control>o"), (_("New Tab"), "<Control>t"), (_("New Window"), "<Control><Shift>n"),
-                          (_("Save"), "<Control>s"), (_("Save As"), "<Control><Shift>s"), (_("Print"), "<Control>p"),
-                          (_("Close Tab"), "<Control>w"))),
-            (_("View"), ((_("Command Palette"), "<Control><Shift>p"), (_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
-                         (_("Zoom In"), "<Control>plus"),
-                         (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
-                         (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"),
-                         (_("Split View"), "<Control><Alt>backslash"), (_("Switch to Other Pane"), "F6"))),
-            (_("Editing"), ((_("Find"), "<Control>f"), (_("Find and Replace"), "<Control>h"), (_("Go to Line"), "<Control>l"),
-                            (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"),
-                            (_("Paste as Plain Text"), "<Control><Shift>v"), (_("Show Completion"), "<Control>space"))),
-            (_("Markdown"), ((_("Bold"), "<Control>b"), (_("Italic"), "<Control>i"), (_("Code"), "<Control>grave"),
-                             (_("Insert Link"), "<Control>k"), (_("Format Table"), "<Control><Shift>i"),
-                             (_("Copy as Rich Text"), "<Control><Shift>c"), (_("Expand Snippet"), "Tab"))),
-        )
-        for title, items in groups:
-            section = Adw.ShortcutsSection(title=title)
-            for label, accel in items:
-                section.add(Adw.ShortcutsItem(title=label, accelerator=accel))
+        for section_title, items in shortcut_sections():
+            section = Adw.ShortcutsSection(title=_(section_title))
+            for title, accel in items:
+                section.add(Adw.ShortcutsItem(title=_(title), accelerator=accel))
             dialog.add(section)
         dialog.present(self.get_active_window())
 
