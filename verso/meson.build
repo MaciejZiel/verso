@@ -24,6 +24,7 @@ install_data(
   'focus.py',
   'fonts.py',
   'html2md.py',
+  'links.py',
   'md.py',
   'mdedit.py',
   'outline.py',
