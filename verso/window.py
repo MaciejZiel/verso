@@ -5,7 +5,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import render, settings
+from . import filecheck, render, settings
 from .document import Document
 
 TEXT_FILTER_SUFFIXES = ("*.md", "*.markdown", "*.json", "*.txt", "*.yaml", "*.yml", "*.py", "*.csv", "*.toml", "*.html", "*.css", "*.js")
@@ -274,11 +274,15 @@ class Window(Adw.ApplicationWindow):
         doc.view.grab_focus()
         return doc
 
-    def open_file(self, file):
+    def open_file(self, file, check=True):
+        """Opens file in a tab (or selects its tab); None when it first asks whether to open binary data
+        or a very big file (check=False: no question, e.g. when restoring the session)."""
         for doc in self.documents:
             if doc.file is not None and doc.file.equal(file):
                 self.select_document(doc)
                 return doc
+        if check and self._ask_before_opening(file):
+            return None
         current = self.current
         if current is not None and current.is_blank:
             doc = current  # an empty, untouched draft is replaced, as in Text Editor
@@ -287,6 +291,36 @@ class Window(Adw.ApplicationWindow):
         doc.load(file)
         Gtk.RecentManager.get_default().add_item(file.get_uri())
         return doc
+
+    def _ask_before_opening(self, file):
+        """Asks before opening binary data or a very big file; True when it asked (the answer opens it)."""
+        try:
+            size = file.query_info("standard::size", Gio.FileQueryInfoFlags.NONE, None).get_size()
+            stream = file.read(None)
+            try:
+                head = stream.read_bytes(filecheck.SNIFF_BYTES, None).get_data() or b""
+            finally:
+                stream.close(None)
+        except GLib.Error:
+            return False  # the loader reports why it cannot be read
+        warning = filecheck.open_warning(size, head)
+        if warning is None:
+            return False
+        name = file.get_basename() or file.get_uri()
+        if warning == "binary":
+            heading = _("Open Binary File?")
+            body = _("“{name}” does not look like text. Editing and saving it can damage it.").format(name=name)
+        else:
+            heading = _("Open Large File?")
+            body = _("“{name}” is {size}. Verso may respond slowly while it is open.").format(name=name, size=GLib.format_size(size))
+        dialog = Adw.AlertDialog(heading=heading, body=body)
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("open", _("_Open Anyway"))
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, response: response == "open" and self.open_file(file, check=False))
+        dialog.present(self)
+        return True
 
     def choose_file(self):
         dialog = Gtk.FileDialog(title=_("Open File"))

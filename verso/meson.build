@@ -21,6 +21,7 @@ install_data(
   'document.py',
   'editorconfig.py',
   'emoji.py',
+  'filecheck.py',
   'focus.py',
   'fonts.py',
   'html2md.py',

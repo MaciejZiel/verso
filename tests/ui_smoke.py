@@ -188,6 +188,22 @@ def steps(win):
           and conflict.buffer.get_property("text") == "Zażółć gęślą jaźń")
     win.tab_view.close_page(win.tab_view.get_page(conflict))
     yield 200
+    # binary data asks before opening; Open Anyway opens it
+    Path(f"{S}/e2e/program.bin").write_bytes(b"\x7fELF\x02\x01\x01\x00\x00\x00" * 50)
+    tabs_before = len(win.documents)
+    binary = win.open_file(Gio.File.new_for_path(f"{S}/e2e/program.bin"))
+    yield 300
+    dialog = win.get_visible_dialog()
+    check("binary file asks before opening", binary is None and dialog is not None and len(win.documents) == tabs_before)
+    check("binary file opens anyway on request", dialog is not None and click_response(dialog, "_Open Anyway"))
+    yield 600
+    binary = next((d for d in win.documents if d.file and d.file.get_basename() == "program.bin"), None)
+    check("binary file opened after the question", binary is not None)
+    if binary is not None:
+        yield from wait_loaded(binary)
+        binary.buffer.set_modified(False)
+        win.tab_view.close_page(win.tab_view.get_page(binary))
+    yield 200
     # synchronized scrolling in Side by Side mode
     long_md = "".join(f"## Sekcja {i}\n\nAkapit numer {i} z odrobiną tekstu.\n\n" for i in range(120))
     md.buffer.set_text(long_md)
