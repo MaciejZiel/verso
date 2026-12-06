@@ -119,7 +119,7 @@ def test_count_words_off_the_main_thread_helper():
 def test_preview_update_brings_the_outline_headings():
     gi = pytest.importorskip("gi")
     gi.require_version("Gtk", "4.0")
-    from verso.document import _preview_update
+    from verso.document.preview import _preview_update
 
     text = "# Title\n\n## Part *two*\n"
     features, script, toc = _preview_update("markdown", text, "a.md")
