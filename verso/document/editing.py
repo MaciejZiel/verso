@@ -108,7 +108,7 @@ class EditingMixin:
         if action == "end":
             buffer.delete(start, end)
         else:
-            buffer.insert_at_cursor("\n" + prefix)
+            buffer.insert_at_cursor("\n" + (prefix or ""))
         buffer.end_user_action()
         self.view.scroll_mark_onscreen(buffer.get_insert())
         return True

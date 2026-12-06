@@ -44,7 +44,7 @@ class VimMixin:
                          and not state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK))
             self.source_scroller.add_controller(lock)
             self._vim = (controller, im, bar, keys, lock)
-        else:
+        elif self._vim is not None:
             controller, im, bar, keys, lock = self._vim
             self.source_scroller.remove_controller(lock)
             self._vim = None
