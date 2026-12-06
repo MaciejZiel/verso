@@ -997,10 +997,10 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             section = Gio.Menu()
             section.append(_("Typewriter Scrolling"), "writing.typewriter-scrolling")
             highlight = Gio.Menu()
-            for value, label in (("none", _("Nothing")), ("sentence", _("Sentence")), ("paragraph", _("Paragraph"))):
+            for value, label in (("none", _("Whole Text")), ("sentence", _("Current Sentence")), ("paragraph", _("Current Paragraph"))):
                 item = Gio.MenuItem.new(label, None)
                 item.set_action_and_target_value("writing.focus-highlight", GLib.Variant.new_string(value))
                 highlight.append_item(item)
-            section.append_submenu(_("Highlight Current"), highlight)
+            section.append_submenu(_("Focus On"), highlight)
             menu.append_section(None, section)
         self.view.set_extra_menu(menu)

@@ -202,8 +202,8 @@ class PreferencesDialog(Adw.PreferencesDialog):
     def _writing_group(self):
         group = Adw.PreferencesGroup(title=_("Writing"))
         group.add(self._switch("typewriter-scrolling", _("Typewriter Scrolling"), _("Keep the line with the cursor in the middle of the editor")))
-        row = self._choice_row("focus-highlight", _("Highlight Current"), [
-            ("none", _("Nothing")), ("sentence", _("Sentence")), ("paragraph", _("Paragraph")),
+        row = self._choice_row("focus-highlight", _("Focus On"), [
+            ("none", _("Whole Text")), ("sentence", _("Current Sentence")), ("paragraph", _("Current Paragraph")),
         ])
         row.set_subtitle(_("In focus mode (F11) the rest of the text is dimmed"))
         group.add(row)
