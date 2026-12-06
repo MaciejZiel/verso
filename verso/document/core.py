@@ -63,7 +63,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     _untitled_counter = 0
 
     def __init__(self):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        Gtk.Box.__init__(self, orientation=Gtk.Orientation.VERTICAL)  # the mixins have no __init__
         Document._untitled_counter += 1
         self.untitled_number = Document._untitled_counter
         self.file = None

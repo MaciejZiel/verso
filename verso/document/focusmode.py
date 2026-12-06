@@ -223,7 +223,10 @@ class FocusModeMixin:
             return GLib.SOURCE_REMOVE
         base = top.get_offset()
         # get_slice keeps one character per embedded object, so offsets match the buffer's.
-        start, end = focus.current_range(buffer.get_slice(top, bottom, True), cursor.get_offset() - base, unit)
+        current = focus.current_range(buffer.get_slice(top, bottom, True), cursor.get_offset() - base, unit)
+        if current is None:
+            return GLib.SOURCE_REMOVE
+        start, end = current
         buffer.apply_tag(self._dim_tag, top, buffer.get_iter_at_offset(base + start))
         buffer.apply_tag(self._dim_tag, buffer.get_iter_at_offset(base + end), bottom)
         return GLib.SOURCE_REMOVE

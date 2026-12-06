@@ -559,7 +559,7 @@ _AUTO_DIR_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "blockquo
 def _build():
     md = MarkdownIt("commonmark", {"html": True, "linkify": LINKIFY, "typographer": False})
     md.enable(["table", "strikethrough", *(["linkify"] if LINKIFY else [])])
-    if footnote_plugin is not None:
+    if footnote_plugin is not None and deflist_plugin is not None:
         md.use(footnote_plugin).use(deflist_plugin)
     if LINKIFY:
         md.inline.ruler.at("linkify", _safe_linkify)
