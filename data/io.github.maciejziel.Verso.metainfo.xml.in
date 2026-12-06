@@ -9,22 +9,15 @@
     <name translate="no">Maciej Zieliński</name>
   </developer>
   <description>
-    <p>Verso is a text editor for GNOME that shows what your files look like while you write them.</p>
-    <p>Features:</p>
+    <p>Verso is a text editor that shows what your files look like while you write them. Markdown appears beside the text the way it will look when published, and data files become a tree or a table you can search.</p>
+    <p>Unsaved changes are kept as drafts, so closing Verso or restarting the computer does not lose them. The preview never loads anything from the network.</p>
     <ul>
-      <li>Live Markdown preview with tables, task lists, footnotes, math, diagrams, alerts and highlighted code</li>
-      <li>Edit, preview or both side by side, with synchronized scrolling</li>
-      <li>Outline of the headings to move around long documents</li>
-      <li>Writing helpers: lists continue on Enter, shortcuts for bold, italic, code and links, aligned tables, snippets and word completion</li>
-      <li>Text pasted from web pages and office documents becomes Markdown, and Copy as Rich Text works with mail and office apps</li>
-      <li>Command palette with every command and recent file, and optional Vim keybindings</li>
-      <li>JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as a collapsible, searchable tree with node paths and filtering</li>
-      <li>CSV and TSV as a table you can sort and filter, with column statistics</li>
-      <li>Syntax highlighting for many languages and all GtkSourceView style schemes</li>
-      <li>Focus mode that hides everything but the text, with typewriter scrolling and a word goal</li>
-      <li>Indentation from the project's .editorconfig</li>
-      <li>Unsaved changes survive closing the app and restarting the computer</li>
-      <li>Tabs, find and replace (also in the preview), spell checking, printing and export to PDF or HTML</li>
+      <li>Markdown preview with tables, task lists, footnotes, alerts, math and diagrams, scrolled together with the text</li>
+      <li>JSON, YAML, TOML, XML and INI files as a collapsible tree you can filter by path</li>
+      <li>CSV and TSV files as a table you can sort and filter</li>
+      <li>Shortcuts for Markdown formatting, list continuation, table editing and snippets</li>
+      <li>Focus mode with typewriter scrolling and a word goal</li>
+      <li>Tabs, a split view, find and replace, spell checking, printing and export to PDF or HTML</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
@@ -67,9 +60,13 @@
     <control>keyboard</control>
     <control>pointing</control>
   </supports>
+  <!-- The header bar makes the window at least 470 px wide; the preview beside the text needs more. -->
   <requires>
-    <display_length compare="ge">360</display_length>
+    <display_length compare="ge">480</display_length>
   </requires>
+  <recommends>
+    <display_length compare="ge">768</display_length>
+  </recommends>
   <branding>
     <color type="primary" scheme_preference="light">#99c1f1</color>
     <color type="primary" scheme_preference="dark">#1a5fb4</color>
