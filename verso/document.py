@@ -23,11 +23,12 @@ from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, rende
 from . import links, tables  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
-from .statusbar import StatusBar, markdown_prose  # noqa: E402
+from .statusbar import COMMON_ENCODINGS, StatusBar, markdown_prose  # noqa: E402
 
 PREVIEW_DELAY_MS = 250
 OUTLINE_DELAY_MS = 300
 AUTOSAVE_DELAY_MS = 1500
+DELETE_CHECK_MS = 500  # a file reported deleted is looked for again after this (some saves replace it)
 DIM_DELAY_MS = 40  # the dimmed text follows the cursor and the scrolling this much later
 TYPEWRITER_MS = 120  # length of the typewriter scroll animation
 DIM_ALPHA = 0.3  # opacity of the text outside the current sentence or paragraph
@@ -110,6 +111,7 @@ class Document(Gtk.Box):
         self._preview_timer = 0
         self._loading = False
         self._incomplete = False  # a reload failed partway: the buffer holds only part of the file
+        self._lossy = False  # some bytes did not fit the encoding and were replaced: read-only until reopened
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
@@ -178,9 +180,17 @@ class Document(Gtk.Box):
     # ---------- construction ----------
 
     def _build_banner(self):
-        self.banner = Adw.Banner(title=_("The file has changed on disk."), button_label=_("_Reload"))
-        self.banner.connect("button-clicked", lambda *_: self.reload())
+        self.banner = Adw.Banner()
+        self._banner_action = None
+        self.banner.connect("button-clicked", lambda *_: self._banner_action and self._banner_action())
         self.append(self.banner)
+
+    def _show_banner(self, title, button_label=None, action=None):
+        """The banner above the text: a problem with the file, and the button that solves it, if any."""
+        self._banner_action = action
+        self.banner.set_title(title)
+        self.banner.set_button_label(button_label)
+        self.banner.set_revealed(True)
 
     def _build_editor(self):
         self.buffer = GtkSource.Buffer()
@@ -338,8 +348,9 @@ class Document(Gtk.Box):
 
     @property
     def _text_locked(self):
-        """No edits: the buffer holds only part of the file (loading, or a reload that failed partway)."""
-        return self._loading or self._incomplete
+        """No edits: the buffer holds only part of the file (loading, or a reload that failed partway),
+        or a text whose unreadable bytes were replaced (saving it would fail or change them)."""
+        return self._loading or self._incomplete or self._lossy
 
     @property
     def loading(self):
@@ -378,6 +389,7 @@ class Document(Gtk.Box):
     def _on_loaded(self, loader, result, data):
         previous, offset = data
         file = loader.get_location()
+        lossy = False
         try:
             loader.load_finish(result)
         except GLib.Error as error:
@@ -392,8 +404,7 @@ class Document(Gtk.Box):
                     self.emit("state-changed")
                 return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
-                # Loaded, but some bytes did not fit the encoding and were replaced.
-                self._toast(_("Some characters could not be read correctly. Try reopening the file with another encoding."))
+                lossy = True  # loaded, but some bytes did not fit the encoding and were replaced
             else:
                 pending = self._finish_loading()
                 if previous is None or not previous.equal(file):
@@ -420,6 +431,8 @@ class Document(Gtk.Box):
             # Asked for after the loader had already finished reading: run it now.
             GLib.idle_add(lambda: self.load(*pending) and False)
         self.banner.set_revealed(False)
+        if lossy and pending is None:
+            self._keep_lossy(loader.get_encoding())
         first_load = self.kind is None and self._monitor is None
         self._set_kind_from_file()
         self._detect_spell_language()
@@ -436,17 +449,28 @@ class Document(Gtk.Box):
         self._incomplete = True
         self.view.set_editable(False)
         self.buffer.set_modified(False)
-        self.banner.set_title(_("Only part of the file could be read, so it cannot be edited: {error}").format(error=error.message))
-        self.banner.set_revealed(True)
+        self._show_banner(_("Only part of the file could be read, so it cannot be edited: {error}").format(error=error.message),
+                          _("_Reload"), self.reload)
+
+    def _keep_lossy(self, encoding):
+        """Some bytes of the file are not valid in the encoding it was read with and were replaced. Saving
+        would fail or write the replacements, so the text stays read-only until it is reopened."""
+        self._lossy = True
+        self.view.set_editable(False)
+        self.buffer.set_modified(False)
+        self._show_banner(
+            _("Some characters are not valid {encoding}, so the file cannot be edited. Reopen it with its encoding.").format(
+                encoding=encoding.get_charset() if encoding else ""),
+            _("_Choose Encoding…"), self.choose_reopen_encoding)
 
     def _show_changed_on_disk(self):
-        self.banner.set_title(_("The file has changed on disk."))
-        self.banner.set_revealed(True)
+        self._show_banner(_("The file has changed on disk."), _("_Reload"), self.reload)
 
     def _finish_loading(self):
         """Ends the running load (in every outcome) and hands back the load queued meanwhile, if any."""
         self._loading = False
         self._incomplete = False
+        self._lossy = False
         self._load_cancellable = None
         self.view.set_editable(True)
         self._on_cursor_moved()  # typewriter scrolling centres the restored cursor
@@ -509,6 +533,23 @@ class Document(Gtk.Box):
         dialog.connect("response", lambda _d, response: response == "reopen" and reopen())
         dialog.present(self.get_root())
 
+    def choose_reopen_encoding(self):
+        """Asks for the encoding to read the file again with (the banner of a file with unreadable bytes)."""
+        names = {e.get_charset(): e for e in GtkSource.Encoding.get_all()}
+        encodings = [names[charset] for charset in COMMON_ENCODINGS if charset in names]
+        choice = Gtk.DropDown.new_from_strings([f"{e.get_name()} ({e.get_charset()})" for e in encodings])
+        choice.update_property([Gtk.AccessibleProperty.LABEL], [_("Encoding")])
+        dialog = Adw.AlertDialog(heading=_("Reopen With Encoding"), extra_child=choice,
+                                 body=_("Choose the encoding “{title}” was written in.").format(title=self.title))
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("reopen", _("_Reopen"))
+        dialog.set_response_appearance("reopen", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("reopen")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, response: response == "reopen"
+                       and self.reopen_with_encoding(encodings[choice.get_selected()]))
+        dialog.present(self.get_root())
+
     def reload(self):
         if self.file is not None:
             self.load(self.file)
@@ -529,19 +570,25 @@ class Document(Gtk.Box):
         self._update_outline()
         self._update_extra_menu()  # the Table submenu is only for Markdown
 
-    def save(self, file=None, callback=None):
-        """Writes through GtkSource.FileSaver, keeping the file's encoding and line endings unless changed."""
+    def save(self, file=None, callback=None, overwrite=False):
+        """Writes through GtkSource.FileSaver, keeping the file's encoding and line endings unless changed.
+        A file changed on disk since it was read is overwritten only after asking (or with overwrite)."""
         target = file or self.file
         if target is None:
             return
-        if self._loading or self._incomplete:
-            # The buffer holds only part of the file: writing it would cut the file short.
+        if self._text_locked:
+            # The buffer holds only part of the file, or replacement characters: writing it would damage the file.
             if self._loading:
                 self._toast(_("The file is still loading. Try saving again when it has loaded."))
-            else:
+            elif self._incomplete:
                 self._toast(_("Only part of the file could be read. Reload it before saving."))
+            else:
+                self._toast(_("Reopen the file with its encoding before saving."))
             if callback:
                 callback(False)
+            return
+        if not overwrite and self.file is not None and target.equal(self.file) and self._changed_on_disk():
+            self._confirm_overwrite(lambda: self.save(file, callback, overwrite=True), callback)
             return
         if self.file is not None and target.equal(self.file):
             saver = GtkSource.FileSaver.new(self.buffer, self.source_file)
@@ -549,8 +596,8 @@ class Document(Gtk.Box):
             saver = GtkSource.FileSaver.new_with_target(self.buffer, self.source_file, target)
         saver.set_encoding(self.encoding)
         saver.set_newline_type(self.newline_type)
-        # Changes on disk are reported by the banner; saving after it means "overwrite".
-        saver.set_flags(GtkSource.FileSaverFlags.IGNORE_MODIFICATION_TIME)
+        if overwrite:
+            saver.set_flags(GtkSource.FileSaverFlags.IGNORE_MODIFICATION_TIME)
         serial = self._change_serial
         renamed = self.file is None or not target.equal(self.file)
         self._saving = True
@@ -560,6 +607,10 @@ class Document(Gtk.Box):
             try:
                 saver.save_finish(result)
             except GLib.Error as error:
+                if error.matches(GtkSource.FileSaverError.quark(), GtkSource.FileSaverError.EXTERNALLY_MODIFIED):
+                    # Changed on disk between the check above and the write.
+                    self._confirm_overwrite(lambda: self.save(file, callback, overwrite=True), callback)
+                    return
                 self._toast(_("Could not save the file: {error}").format(error=error.message))
                 if callback:
                     callback(False)
@@ -591,6 +642,35 @@ class Document(Gtk.Box):
 
         saver.save_async(GLib.PRIORITY_DEFAULT, None, None, None, done, None)
 
+    def _changed_on_disk(self):
+        """The file on disk is not the one this text was read from or last saved to (its etag changed).
+        A file that is gone is not a conflict: saving writes it again."""
+        if self._etag is None or self.file is None:
+            return False
+        current = self._query_etag(self.file)
+        return current is not None and current != self._etag
+
+    def _confirm_overwrite(self, overwrite, callback):
+        dialog = Adw.AlertDialog(
+            heading=_("File Changed on Disk"),
+            body=_("“{title}” was changed by another program after Verso read it. Saving replaces those changes with yours.").format(
+                title=self.title),
+        )
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("overwrite", _("_Save Anyway"))
+        dialog.set_response_appearance("overwrite", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+
+        def on_response(_dialog, response):
+            if response == "overwrite":
+                overwrite()
+            elif callback:
+                callback(False)
+
+        dialog.connect("response", on_response)
+        dialog.present(self.get_root())
+
     def _watch_file(self):
         if self._monitor is not None:
             self._monitor.cancel()
@@ -604,16 +684,21 @@ class Document(Gtk.Box):
             return
         self._monitor.connect("changed", self._on_file_changed)
 
-    def _on_file_changed(self, _monitor, _file, other, event):
+    def _on_file_changed(self, _monitor, file, other, event):
         events = Gio.FileMonitorEvent
+        if self._saving or self._loading or self._closed:
+            # Our own write can be reported before the save has finished and stored the new etag.
+            return
+        if event in (events.DELETED, events.MOVED_OUT) or (
+                event == events.RENAMED and file.equal(self.file) and not (other is not None and other.equal(self.file))):
+            # Some programs save by moving the old file away and writing a new one: look again in a moment.
+            GLib.timeout_add(DELETE_CHECK_MS, self._check_deleted)
+            return
         if event == events.RENAMED:
             # An atomic save (a temporary file renamed over ours) changes the text; renaming our file does not.
             if other is None or not other.equal(self.file):
                 return
         elif event not in (events.CHANGES_DONE_HINT, events.CREATED, events.MOVED_IN):
-            return
-        if self._saving or self._loading or self._closed:
-            # Our own write can be reported before the save has finished and stored the new etag.
             return
         try:
             info = self.file.query_info("etag::value", Gio.FileQueryInfoFlags.NONE, None)
@@ -625,6 +710,14 @@ class Document(Gtk.Box):
             self._show_changed_on_disk()
         else:
             self.reload()
+
+    def _check_deleted(self):
+        if self._closed or self._saving or self.file is None or self.file.query_exists(None):
+            return GLib.SOURCE_REMOVE
+        # The text is now the only copy: it counts as unsaved (kept as a draft, asked about on closing).
+        self.buffer.set_modified(True)
+        self._show_banner(_("The file was deleted or moved. Saving writes it again."))
+        return GLib.SOURCE_REMOVE
 
     # ---------- settings ----------
 
