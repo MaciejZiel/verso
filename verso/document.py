@@ -247,7 +247,8 @@ class Document(Gtk.Box):
         content.register_script_message_handler("verso", None)
         content.connect("script-message-received::verso", self._on_preview_message)
         self.webview = WebKit.WebView(
-            hexpand=True, vexpand=True, user_content_manager=content, network_session=_preview_session()
+            hexpand=True, vexpand=True, user_content_manager=content, network_session=_preview_session(),
+            default_content_security_policy=render.PREVIEW_BASELINE_CSP,
         )
         settings = self.webview.get_settings()
         settings.set_enable_developer_extras(False)

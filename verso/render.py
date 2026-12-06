@@ -735,8 +735,9 @@ def _katex_css_inline():
     return re.sub(r"url\(fonts/([^)]+\.woff2)\)", embed, css)
 
 
-# As the preview's policy, without its own scripts: images and media from anywhere, our inline styles and
-# embedded fonts; no scripts, frames, forms or <base> from the document's raw HTML.
+# A file meant to be read elsewhere, so unlike the preview it may show images from the web; otherwise as the
+# preview's policy without its scripts: our inline styles and embedded fonts, no scripts, frames, forms or
+# <base> from the document's raw HTML.
 _EXPORT_CSP = ("default-src 'none'; img-src file: data: https: http:; media-src file: data: https: http:; "
                "style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'")
 
@@ -764,6 +765,16 @@ def export_page(title, classes, content, toc, math=False):
     )
 
 
+# Applied by the WebView to every page it shows, as if sent in an HTTP header (WebKit's
+# default-content-security-policy), so it also covers HTML files, which are shown as they are: local
+# files and data: URLs only, never the network. Page scripts in HTML files are off anyway; the
+# preview page narrows scripts further with its own nonce policy (build_page).
+PREVIEW_BASELINE_CSP = (
+    "default-src 'none'; img-src file: data:; media-src file: data:; style-src 'unsafe-inline' file:; "
+    "font-src file: data:; script-src 'unsafe-inline' file:; base-uri 'none'; form-action 'none'"
+)
+
+
 def build_page():
     """The whole preview page for WebKit.load_html, with its style sheet and script inline."""
     nonce = secrets.token_urlsafe(16)
@@ -775,8 +786,8 @@ def build_page():
     # Vendored KaTeX/Mermaid are loaded on demand from file: URIs; content inserted with innerHTML
     # never runs scripts, so allowing file: scripts only lets our own loader in.
     csp = (
-        "default-src 'none'; img-src file: data: https: http:; media-src file: data: https:; "
-        f"style-src 'unsafe-inline' file:; font-src file: data:; script-src 'nonce-{nonce}' file:"
+        "default-src 'none'; img-src file: data:; media-src file: data:; style-src 'unsafe-inline' file:; "
+        f"font-src file: data:; script-src 'nonce-{nonce}' file:; base-uri 'none'; form-action 'none'"
     )
     vendor = json.dumps((DATA_DIR / "vendor").as_uri() + "/")
     return (
