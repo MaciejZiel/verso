@@ -1,4 +1,4 @@
-"""Czyste funkcje bez GTK: rozpoznanie rodzaju pliku i zamiana treści na dane podglądu."""
+"""Pure functions without GTK: the preview kind of a file, and its text turned into preview data."""
 
 import html as html_lib
 from gettext import gettext as _
@@ -35,7 +35,7 @@ TABLE_CELL_LIMIT = 300_000  # wide tables show fewer rows
 
 
 def shorten_home(path, home=None):
-    """/home/ja/x → ~/x, jak w tytułach okien GNOME."""
+    """/home/me/x → ~/x, as in GNOME window titles."""
     home = home or str(Path.home())
     if path == home or path.startswith(home + "/"):
         return "~" + path[len(home) :]
@@ -136,7 +136,7 @@ def _loads(text, literal_numbers=False, unique_keys=False):
 
 
 def parse_json(text, allow_comments=False, literal_numbers=False, unique_keys=False):
-    """Zwraca (dane, None) albo (None, opis błędu z numerem linii). With allow_comments, also JSON with
+    """(data, None) or (None, an error message with the line number). With allow_comments, also JSON with
     comments and trailing commas (tsconfig.json, VS Code settings, .jsonc). literal_numbers keeps
     numbers as JsonNumber; unique_keys raises DuplicateKey instead of keeping the last value."""
     options = {"literal_numbers": literal_numbers, "unique_keys": unique_keys}
@@ -279,7 +279,7 @@ def parse_env(text):
 
 
 def format_json(text, indent=2):
-    """(Ładnie sformatowany JSON, None) albo (None, komunikat błędu). Numbers stay as written, and
+    """(Pretty-printed JSON, None) or (None, an error message). Numbers stay as written, and
     duplicate keys are an error: formatting must not change the data."""
     try:
         data, error = parse_json(text, literal_numbers=True, unique_keys=True)
@@ -765,13 +765,13 @@ def export_page(title, classes, content, toc, math=False):
 
 
 def build_page():
-    """Pełna strona podglądu do WebKit.load_html (styl i skrypt wbudowane)."""
+    """The whole preview page for WebKit.load_html, with its style sheet and script inline."""
     nonce = secrets.token_urlsafe(16)
     css = (DATA_DIR / "preview.css").read_text(encoding="utf-8")
     js = (DATA_DIR / "preview.js").read_text(encoding="utf-8")
     # "</" would end the <script> element early.
     strings = json.dumps(preview_strings(), ensure_ascii=False).replace("</", "<\\/")
-    # Skrypty z treści pliku (surowy HTML w Markdownie) nie wykonają się: CSP wpuszcza tylko nasz nonce.
+    # Scripts from the file (raw HTML in Markdown) never run: the CSP lets in only our nonce.
     # Vendored KaTeX/Mermaid are loaded on demand from file: URIs; content inserted with innerHTML
     # never runs scripts, so allowing file: scripts only lets our own loader in.
     csp = (

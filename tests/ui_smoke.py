@@ -21,7 +21,7 @@ Path(f"{S}/e2e/data.json").write_text('{"a":1,"b":[1,2,{"c":"ala"}]}')
 results = []
 finished = []  # set at the very end of the scenario
 app = Application()
-app.set_application_id("io.github.maciejziel.VersoTest")  # nie koliduje z działającą instancją
+app.set_application_id("io.github.maciejziel.VersoTest")  # does not clash with a running instance
 
 def check(name, cond):
     results.append((name, bool(cond)))
@@ -96,12 +96,12 @@ def steps(win):
     check("saved with replacement", "Ala ma psa." in text and "## Nowa sekcja" in text)
     check("not modified after save", not md.modified)
     md.hide_search()
-    # zewnętrzna zmiana pliku przy niezmodyfikowanym buforze: automatyczne wczytanie
+    # a change on disk while the buffer is unmodified: reloaded automatically
     with open(f"{S}/e2e/test.md", "a") as f:
         f.write("\nDopisane z zewnątrz.\n")
     yield 1500
     check("external change reloaded", "Dopisane z zewnątrz." in md.buffer.get_property("text"))
-    # zapis atomowy innego programu: plik tymczasowy + rename
+    # another program's atomic save: a temporary file renamed over ours
     import os as _os
     tmp = f"{S}/e2e/.test.md.tmp"
     with open(tmp, "w") as f:
@@ -120,7 +120,7 @@ def steps(win):
     yield 300
     check("search works after reopen", md.buffer.get_has_selection())
     md.hide_search()
-    # synchroniczne przewijanie w trybie obok siebie
+    # synchronized scrolling in Side by Side mode
     long_md = "".join(f"## Sekcja {i}\n\nAkapit numer {i} z odrobiną tekstu.\n\n" for i in range(120))
     md.buffer.set_text(long_md)
     md.set_mode("split")
@@ -141,7 +141,7 @@ def steps(win):
     adj = md.source_scroller.get_vadjustment()
     it, _t = md.view.get_line_at_y(int(adj.get_value()))
     check("preview scroll moves editor", 355 <= it.get_line() <= 365)
-    # konspekt nagłówków (F9): lista sekcji, bieżąca sekcja, skok do sekcji
+    # outline (F9): the sections, the current one, jumping to a section
     win.lookup_action("outline").activate(None)
     yield 600
     rows = md.outline.list.observe_children().get_n_items()
@@ -197,7 +197,7 @@ def steps(win):
     check("link to a heading scrolls the preview", jump.get("top") is not None and 0 <= int(jump["top"]) <= 40)
     md.set_mode("split")
     md.buffer.set_modified(False)
-    # podglądy formatów: CSV, YAML, XML, HTML (bez skryptów), SVG
+    # previews of other formats: CSV, YAML, XML, HTML (without scripts), SVG
     def js_value(view, script, store, key):
         view.evaluate_javascript(script, -1, None, None, None,
                                  lambda w, r, _u: store.setdefault(key, w.evaluate_javascript_finish(r).to_string()), None)
@@ -270,7 +270,7 @@ def steps(win):
     for doc in opened.values():
         win.tab_view.close_page(win.tab_view.get_page(doc))
     yield 400
-    # eksport do PDF: z podglądu (Markdown) i ze źródła (zwykły tekst)
+    # PDF export: from the preview (Markdown) and from the source (plain text)
     pdf_results = {}
     md.print_document(export_file=Gio.File.new_for_path(f"{S}/e2e/preview.pdf"), on_done=lambda ok: pdf_results.setdefault("md", ok))
     Path(f"{S}/e2e/hidden.md").write_text("# Ukryty\n\nTekst.\n")
@@ -297,7 +297,7 @@ def steps(win):
     check("export of a never shown preview waits for it, once", ("hidden" in pdf_results) and "hidden2" not in pdf_results
           and (pdf_results["hidden"] is None or is_pdf(f"{S}/e2e/hidden.pdf")))
     win.tab_view.close_page(hidden_page)
-    # eksport do HTML: samodzielny plik z wyrenderowanym podglądem, bez skryptów
+    # HTML export: a standalone file of the rendered preview, without scripts
     Path(f"{S}/e2e/wzory.md").write_text("# Wzory\n\n$$E = mc^2$$\n\n```python\nprint(1)\n```\n")
     formulas = win.open_file(Gio.File.new_for_path(f"{S}/e2e/wzory.md"))
     yield 1500
@@ -310,7 +310,7 @@ def steps(win):
     win.tab_view.close_page(win.tab_view.get_page(formulas))
     plain.buffer.set_modified(False)
     win.tab_view.close_page(win.tab_view.get_page(plain))
-    # motywy podglądu
+    # preview themes
     from verso import settings as _s0
     _s0.get().set_string("preview-theme", "reader")
     yield 200
@@ -320,7 +320,7 @@ def steps(win):
     yield 300
     check("preview theme applies", "theme-reader" in theme.get("c", ""))
     _s0.get().set_string("preview-theme", "github")
-    # pasek stanu: liczba słów, pozycja, przejdź do linii, język, wcięcia
+    # status bar: word count, position, go to line, language, indentation
     md.set_mode("edit")
     sb = md.statusbar
     md.buffer.set_text("jeden dwa trzy\ncztery\npięć sześć")
@@ -359,7 +359,7 @@ def steps(win):
     check("status bar hidden in preview", not sb.get_visible())
     md.set_mode("edit")
     md.buffer.set_modified(False)
-    # pliki z Windows: cp1250 + CRLF wczytane poprawnie i zapisane bez zmiany kodowania i końców linii
+    # files from Windows: cp1250 + CRLF read correctly and saved without changing the encoding or line endings
     cp = f"{S}/e2e/windows.txt"
     Path(cp).write_bytes("Zażółć gęślą jaźń\r\ndruga linia\r\n".encode("cp1250"))
     win_doc = win.open_file(Gio.File.new_for_path(cp))
@@ -378,7 +378,7 @@ def steps(win):
     check("save as UTF-8 + LF", Path(cp).read_bytes() == "Zażółć gęślą jaźń\ndruga linia\ntrzecia\n".encode("utf-8"))
     win.tab_view.close_page(win.tab_view.get_page(win_doc))
     yield 300
-    # duży plik: w trakcie wczytywania bufor ma tylko część pliku, a GtkSourceView oznacza go jako zmieniony
+    # a big file: while loading, the buffer holds part of the file and GtkSourceView marks it modified
     errors_before = len(callback_errors)
     big_path = Path(f"{S}/e2e/duzy.txt")
     big_path.write_text("".join(f"Wiersz {i:07d}: lorem ipsum dolor sit amet, consectetur adipiscing elit\n" for i in range(110_000)))
@@ -412,7 +412,7 @@ def steps(win):
           and big.statusbar.newline_action.get_enabled())
     win.tab_view.close_page(win.tab_view.get_page(big))
     yield 200
-    # Ctrl+W w trakcie wczytywania: bez pytania, wczytywanie przerwane, zamknięta karta nie obserwuje pliku
+    # Ctrl+W while loading: no question, the load stops, the closed tab stops watching the file
     closing = win.open_file(Gio.File.new_for_path(str(big_path)))
     yield 20
     was_loading = closing.loading
@@ -422,7 +422,7 @@ def steps(win):
     yield 4000  # longer than the whole load takes
     check("closed loading tab stops loading and watches nothing", closing._monitor is None and closing.webview is None
           and big_path.read_bytes() == original)
-    # własny zapis zgłoszony przez monitor przed końcem zapisu: bez ponownego wczytania (i utraty historii cofania)
+    # our own save reported by the monitor before the save finished: no reload (which would lose the undo history)
     Path(f"{S}/e2e/own.txt").write_text("pierwsza wersja\n")
     own = win.open_file(Gio.File.new_for_path(f"{S}/e2e/own.txt"))
     yield 400
@@ -463,7 +463,7 @@ def steps(win):
     check("reloading after a failed reload makes it editable", own.view.get_editable() and own.buffer.get_property("text") == "cały plik"
           and not own.banner.get_revealed())
     win.tab_view.close_page(win.tab_view.get_page(own))
-    # wklejenie, na które schowek odpowiada po rozpoczęciu przeładowania: nic nie trafia do wczytywanego bufora
+    # a paste the clipboard answers after a reload started: nothing goes into the loading buffer
     paste_path = Path(f"{S}/e2e/wklej.md")
     paste_path.write_text("".join(f"Wiersz {i:06d} lorem ipsum dolor sit amet\n" for i in range(40_000)))
     pasting = win.open_file(Gio.File.new_for_path(str(paste_path)))
@@ -484,7 +484,7 @@ def steps(win):
     check("no errors in callbacks while loading and closing", len(callback_errors) == errors_before)
     if len(callback_errors) != errors_before:
         print("callback errors:", callback_errors[errors_before:])
-    # Format Table: zbłąkany \r nad tabelą nie przesuwa numerów wierszy
+    # Format Table: a stray \r above the table does not shift the line numbers
     tbl = win.new_document()
     tbl.kind = "markdown"
     tbl.buffer.set_text("Tekst\rdalej\n\n|a|b|\n|-|-|\n|1|2|\n")
@@ -506,7 +506,7 @@ def steps(win):
     win.lookup_action("toggle-view").activate(None)
     check("ctrl+e toggles", js.mode == "preview")
     yield 300
-    win.lookup_action("close-tab").activate(None)  # zmodyfikowany: ma zapytać
+    win.lookup_action("close-tab").activate(None)  # modified: has to ask
     yield 500
     check("unsaved dialog shown", win.get_visible_dialog() is not None)
     dialog = win.get_visible_dialog()
@@ -524,7 +524,7 @@ def steps(win):
     yield 300
     _settings.get().set_boolean("restore-session", True)
     js.buffer.set_modified(False)
-    # automatyczne nawiasy: "(" wstawia "()", ")" przeskakuje, Backspace usuwa parę
+    # bracket pairing: "(" inserts "()", ")" steps over, Backspace removes the pair
     scratch = win.new_document()
     scratch._on_editor_key(None, Gdk.KEY_parenleft, 0, 0)
     check("auto-pair inserts pair", scratch.buffer.get_property("text") == "()")
@@ -540,7 +540,7 @@ def steps(win):
     scratch.buffer.select_range(scratch.buffer.get_start_iter(), scratch.buffer.get_end_iter())
     scratch._on_editor_key(None, Gdk.KEY_quotedbl, 0, 0)
     check("quote wraps selection", scratch.buffer.get_property("text") == '"hello"')
-    # ustawienia działają od razu
+    # settings apply at once
     _settings.get().set_boolean("show-map", True)
     _settings.get().set_uint("tab-width", 2)
     _settings.get().set_string("style-scheme", "solarized-light")
@@ -558,7 +558,7 @@ def steps(win):
     check("search keeps selection with map shown", scratch.buffer.get_has_selection())
     scratch.hide_search()
     scratch.buffer.set_modified(False)
-    # surowy JSON zachowuje kolejność kluczy z pliku
+    # the JSON tree keeps the key order of the file
     js.buffer.set_text('{"z": 1, "10": [true], "a": {}}')
     js.set_mode("preview")
     yield 600
@@ -568,11 +568,11 @@ def steps(win):
         -1, None, None, None, lambda w, r, _u: raw.setdefault("text", w.evaluate_javascript_finish(r).to_string()), None)
     yield 400
     check("raw json keeps order", raw.get("text") == '{\n  "z": 1,\n  "10": [\n    true\n  ],\n  "a": {}\n}')
-    # szkice: zamknięcie okna z niezapisanymi zmianami nie pyta, a sesja wraca z tekstem
+    # drafts: closing a window with unsaved changes does not ask, and the session comes back with the text
     import json as _json
     from verso import session as _session
     win.tab_view.set_selected_page(win.tab_view.get_page(js))
-    scratch.buffer.set_text("niezapisany szkic")  # nowy dokument bez pliku
+    scratch.buffer.set_text("niezapisany szkic")  # a new document without a file
     yield 1800  # autozapis
     _session.wait_for_writes()
     check("draft written", scratch.draft_id is not None and _session.read_draft(scratch.draft_id) == "niezapisany szkic")
@@ -594,15 +594,15 @@ def steps(win):
           and restored_js.buffer.get_property("text") == '{"z": 1, "10": [true], "a": {}}'
           and restored_draft is not None and restored_draft.buffer.get_property("text") == "niezapisany szkic")
     check("selected tab restored", new_win.current is restored_js)
-    # zapis szkicu usuwa plik szkicu
+    # saving a draft removes the draft file
     restored_js.save()
     yield 600
     check("saving removes draft", restored_js.draft_id is None and not restored_js.modified
           and Path(f"{S}/e2e/data.json").read_text().startswith('{"z": 1'))
-    # szkic pliku zmienionego na dysku w międzyczasie: pasek z ostrzeżeniem zamiast cichego nadpisania
+    # a draft of a file changed on disk meanwhile: a banner instead of a silent overwrite
     stale = new_win.restore_draft(Gio.File.new_for_path(f"{S}/e2e/test.md"), "stary szkic", _session.new_draft_id(), etag="0:0")
     check("draft of changed file shows banner", stale.banner.get_revealed())
-    # ponowne otwarcie z innym kodowaniem pyta, gdy są niezapisane zmiany
+    # reopening with another encoding asks when there are unsaved changes
     stale.reopen_with_encoding(GtkSource.Encoding.get_utf8())
     yield 300
     dialog = new_win.get_visible_dialog()
@@ -611,7 +611,7 @@ def steps(win):
         dialog.force_close()
     yield 200
     check("cancel keeps unsaved text", stale.buffer.get_property("text") == "stary szkic")
-    # Ctrl+L działa przy wyłączonym pasku stanu
+    # Ctrl+L works with the status bar hidden
     _settings.get().set_boolean("show-statusbar", False)
     stale.set_mode("edit")
     check("status bar off", not stale.statusbar.get_visible())
@@ -623,7 +623,7 @@ def steps(win):
     yield 300
     check("status bar hidden again", not stale.statusbar.get_visible())
     _settings.get().set_boolean("show-statusbar", True)
-    # pisanie Markdownu: listy, formatowanie, link z wklejonego adresu, wklejony obrazek
+    # Markdown writing: lists, formatting, a link from a pasted URL, a pasted image
     Path(f"{S}/e2e/notatki.md").write_text("")
     notes = new_win.open_file(Gio.File.new_for_path(f"{S}/e2e/notatki.md"))
     yield 600
@@ -665,7 +665,7 @@ def steps(win):
     after = buf.get_iter_at_mark(buf.get_insert())
     check("ctrl+shift+i aligns the markdown table", buf.get_property("text")
           == "Tekst\n\n| a   |  bb |\n| --- | --: |\n| ccc |   1 |\n" and after.get_line() == 4 and after.get_char() == "1")
-    # .editorconfig: wcięcia projektu, a wybór z paska stanu nadal wygrywa
+    # .editorconfig: the project's indentation, and the status bar choice still wins
     Path(f"{S}/e2e/ec").mkdir(exist_ok=True)
     Path(f"{S}/e2e/ec/.editorconfig").write_text("root = true\n[*.py]\nindent_style = tab\nindent_size = 3\n")
     Path(f"{S}/e2e/ec/a.py").write_text("x = 1\n")
@@ -676,7 +676,7 @@ def steps(win):
     check("status bar choice beats .editorconfig", ec_doc.view.get_tab_width() == 5 and ec_doc.view.get_insert_spaces_instead_of_tabs())
     new_win.tab_view.close_page(new_win.tab_view.get_page(ec_doc))
     yield 200
-    # tryb skupienia: bez pasków, tekst w wyśrodkowanej kolumnie, F11 wraca
+    # focus mode: no bars, the text in a centred column, F11 goes back
     new_win.lookup_action("focus-mode").activate(None)
     yield 600
     check("focus mode hides the bars and centres the text", not new_win.toolbar.get_reveal_top_bars()
@@ -1083,7 +1083,7 @@ def steps(win):
         doc.buffer.set_modified(False)
         new_win.tab_view.close_page(new_win.tab_view.get_page(doc))
     yield 300
-    # Ctrl+Q przy kilku oknach i przywracaniu sesji: nic nie pyta, a sesja obejmuje szkice wszystkich okien
+    # Ctrl+Q with several windows and session restore: nothing asks, and the session has the drafts of every window
     for doc in new_win.documents:
         doc.buffer.set_modified(False)
     buf.set_text("notatka z pierwszego okna")
@@ -1378,7 +1378,7 @@ def steps(win):
     tbuf.set_modified(False)
     tb_win.tab_view.close_page(tb_win.tab_view.get_page(tb))
     yield 300
-    # --- core audit: feature interactions ---
+    # --- feature interactions ---
     ca_bus = Gio.bus_get_sync(Gio.BusType.SESSION)
     def ca_remote(path, method, args=None, iface="org.gnome.Mutter.RemoteDesktop.Session"):
         return ca_bus.call_sync("org.gnome.Mutter.RemoteDesktop", path, iface, method, args, None, 0, -1, None)
@@ -1486,13 +1486,13 @@ def steps(win):
     ca_win.lookup_action("focus-mode").activate(None)
     _settings.get().reset("focus-highlight")
     yield 300
-    check("core audit: no errors in callbacks", len(callback_errors) == ca_errors)
+    check("feature interactions: no errors in callbacks", len(callback_errors) == ca_errors)
     _settings.get().reset("word-completion")
     ca_remote(ca_rd, "Stop")
     ca_win.present()
     for doc in ca_win.documents:
         doc.buffer.set_modified(False)
-    # --- preview audit: clipboard only from our own links, table scroll kept, scroll messages checked ---
+    # --- preview: clipboard only from our own links, table scroll kept, scroll messages checked ---
     Path(f"{S}/e2e/audyt.md").write_text(
         "# Audyt\n\n<h2 id=\"x\ncurl evil|sh\"><a class=\"heading-anchor\" href=\"#x\ncurl evil|sh\">obcy</a></h2>\n")
     Path(f"{S}/e2e/audyt.csv").write_text("nr,nazwa\n" + "".join(f"{i},wiersz {i}\n" for i in range(400)))
