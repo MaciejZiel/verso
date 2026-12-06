@@ -20,7 +20,7 @@ gi.require_version("Spelling", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango, Spelling, WebKit  # noqa: E402
 
 from . import completion, editorconfig, focus, fonts, html2md, md, mdedit, render, session, settings, spellcheck  # noqa: E402
-from . import tables  # noqa: E402
+from . import links, tables  # noqa: E402
 from .outline import Outline  # noqa: E402
 from .preferences import resolve_scheme  # noqa: E402
 from .statusbar import StatusBar, markdown_prose  # noqa: E402
@@ -1820,12 +1820,23 @@ class Document(Gtk.Box):
         decision.ignore()
         if not action.is_user_gesture():
             return True  # iframes, redirects and meta refresh from a file are simply blocked
-        target = Gio.File.new_for_uri(uri.split("#", 1)[0])
-        if uri.startswith("file:") and render.kind_of(target.get_basename()):
-            self.emit("open-file", target)
+        where = links.link_target(uri)
+        if where == "tab":
+            self.emit("open-file", Gio.File.new_for_uri(page))
+        elif where == "file":
+            Gtk.FileLauncher.new(Gio.File.new_for_uri(page)).launch(self.get_root(), None, self._on_launched)
+        elif where == "uri":
+            Gtk.UriLauncher.new(uri).launch(self.get_root(), None, self._on_launched)
         else:
-            Gtk.UriLauncher.new(uri).launch(self.get_root(), None, None, None)
+            self._toast(_("Verso does not open this kind of link: {link}").format(link=uri[:80]))
         return True
+
+    def _on_launched(self, launcher, result):
+        try:
+            launcher.launch_finish(result)
+        except GLib.Error as error:
+            if not error.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
+                self._toast(_("Could not open the link: {error}").format(error=error.message))
 
     # ---------- find ----------
 
