@@ -130,7 +130,7 @@ class Application(Adw.Application):
                 doc = window.restore_draft(file, text, draft_id, entry["encoding"], entry["newline"], entry["etag"])
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
-                doc = window.open_file(file)
+                doc = window.open_file(file, check=False)
             if doc is not None and entry.get("goal"):
                 doc.set_word_goal(entry["goal"])
             if doc is not None and entry.get("spell"):
