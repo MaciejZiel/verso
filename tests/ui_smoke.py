@@ -201,7 +201,24 @@ def steps(win):
     def js_value(view, script, store, key):
         view.evaluate_javascript(script, -1, None, None, None,
                                  lambda w, r, _u: store.setdefault(key, w.evaluate_javascript_finish(r).to_string()), None)
+    # The previews must stay offline: a local server records any request the pages make.
+    import http.server, threading
+    remote_hits = []
+    class Recorder(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            remote_hits.append(self.path)
+            self.send_response(404)
+            self.end_headers()
+        def log_message(self, *_args):
+            pass
+    remote = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Recorder)
+    threading.Thread(target=remote.serve_forever, daemon=True).start()
+    remote_url = f"http://127.0.0.1:{remote.server_address[1]}"
     files = {
+        "zdalne.html": (f"<link rel='stylesheet' href='{remote_url}/style.css'><h1>Zdalne</h1>"
+                        f"<img src='{remote_url}/html.png'><img id='local' src='ikona.svg'>"
+                        f"<div style='background: url({remote_url}/bg.png)'>tło</div>"),
+        "zdalne.md": f"# Zdalne\n\n![obraz]({remote_url}/md.png)\n\n<img src='{remote_url}/raw.png'>\n",
         "dane.csv": "miasto;ludność\nKraków;800000\nŁódź;650000\nGdańsk;480000\n",
         "konf.yaml": "serwer:\n  port: 8080\n  hosty: [a, b]\n",
         "feed.xml": "<rss><channel><title>Wiadomości</title></channel></rss>",
@@ -266,6 +283,13 @@ def steps(win):
     check("xml tree", "Wiadomości" in out.get("xml", ""))
     check("html preview without scripts", out.get("html") == "Nagłówek")
     check("svg preview", out.get("svg") == "img")
+    js_value(opened["zdalne.html"].webview, "String(document.getElementById('local').naturalWidth)", out, "local_img")
+    yield 300
+    check("html preview shows local images", out.get("local_img") == "10")
+    check("previews make no network requests", not remote_hits)
+    if remote_hits:
+        print("requests:", remote_hits)
+    remote.shutdown()
     check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and not csv_doc.statusbar.words.get_visible())
     for doc in opened.values():
         win.tab_view.close_page(win.tab_view.get_page(doc))

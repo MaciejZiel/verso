@@ -60,6 +60,19 @@ def test_build_page_has_nonce_csp():
     assert "html.dark .highlight" in page
 
 
+def _meta_csp(page):
+    return page.split('http-equiv="Content-Security-Policy" content="')[1].split('"')[0]
+
+
+def test_preview_policies_never_reach_the_network():
+    from verso.render import PREVIEW_BASELINE_CSP, build_page
+
+    for csp in (_meta_csp(build_page()), PREVIEW_BASELINE_CSP):
+        assert "http:" not in csp and "https:" not in csp and "*" not in csp
+        assert "base-uri 'none'" in csp and "form-action 'none'" in csp
+        assert "default-src 'none'" in csp
+
+
 def test_toc_names_are_plain_text():
     _, toc, _ = render_markdown("# A &amp; B\n\n# x < y\n")
     assert [name for _, _, name, _ in toc] == ["A & B", "x < y"]
