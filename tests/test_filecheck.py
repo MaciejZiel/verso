@@ -22,9 +22,24 @@ def test_big_files_ask_first():
     assert open_warning(LARGE_FILE_BYTES + 1, b"\x00") == "binary"  # the stronger reason wins
 
 
-def test_compressed_text_is_not_called_binary():
-    # GtkSourceView reads and writes .gz files itself; their raw bytes are full of NULs.
-    assert open_warning(300, b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03" + b"\x00" * 20) is None
+def _checked(path):
+    from gi.repository import Gio
+
+    return open_warning(*read_start(Gio.File.new_for_path(str(path))))
+
+
+def test_gzip_files_are_checked_by_the_text_inside(tmp_path):
+    # GtkSourceView opens .gz files decompressed; their raw bytes are full of NULs either way.
+    import gzip
+
+    (tmp_path / "notes.md.gz").write_bytes(gzip.compress(b"# Notes\n" * 5000))
+    (tmp_path / "backup.tar.gz").write_bytes(gzip.compress(b"notes.md\x00\x00\x000000644\x00" * 500))
+    (tmp_path / "big.json.gz").write_bytes(gzip.compress(b" " * (LARGE_FILE_BYTES + 1)))
+    (tmp_path / "broken.gz").write_bytes(b"\x1f\x8b" + b"\x00" * 40)
+    assert _checked(tmp_path / "notes.md.gz") is None
+    assert _checked(tmp_path / "backup.tar.gz") == "binary"
+    assert _checked(tmp_path / "big.json.gz") == "large"
+    assert _checked(tmp_path / "broken.gz") == "binary"
 
 
 def test_start_of_a_regular_file(tmp_path):
