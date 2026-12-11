@@ -1,5 +1,7 @@
 # Verso
 
+[![Flatpak build](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml/badge.svg)](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml) [![Release](https://img.shields.io/github/v/release/MaciejZiel/verso)](https://github.com/MaciejZiel/verso/releases) [![License](https://img.shields.io/github/license/MaciejZiel/verso)](LICENSE)
+
 A text editor for GNOME that shows what your files look like while you write them. Built with GTK 4, libadwaita, GtkSourceView and WebKitGTK.
 
 ![Markdown with a live preview side by side](data/screenshots/markdown-split.png)
