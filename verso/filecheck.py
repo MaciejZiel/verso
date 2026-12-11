@@ -1,6 +1,8 @@
 """Checks made before a file is opened: binary data, which an editor would mangle on saving, and a size
 that makes editing slow. Both only ask; the file opens if the user wants it."""
 
+from gi.repository import Gio, GLib
+
 LARGE_FILE_BYTES = 20 * 1024 * 1024  # 20 MB of JSON reloads in ~7 s and its preview needs hundreds of MB
 SNIFF_BYTES = 8192  # the start of the file that is looked at, as git and grep do
 
@@ -20,3 +22,23 @@ def open_warning(size, head):
     if size > LARGE_FILE_BYTES:
         return "large"
     return None
+
+
+def read_start(file):
+    """(size, first SNIFF_BYTES bytes) of a regular local file, read on the calling (main) thread; None
+    when it is not checked: remote files (a slow mount would freeze the window), named pipes and devices
+    (reading could block for good) and files that cannot be read (the loader says why)."""
+    if not file.is_native():
+        return None
+    try:
+        info = file.query_info("standard::type,standard::size", Gio.FileQueryInfoFlags.NONE, None)
+        if info.get_file_type() != Gio.FileType.REGULAR:
+            return None
+        stream = file.read(None)
+        try:
+            head = stream.read_bytes(SNIFF_BYTES, None).get_data() or b""
+        finally:
+            stream.close(None)
+    except GLib.Error:
+        return None
+    return info.get_size(), head

@@ -1,4 +1,4 @@
-from verso.filecheck import LARGE_FILE_BYTES, open_warning
+from verso.filecheck import LARGE_FILE_BYTES, SNIFF_BYTES, open_warning, read_start
 
 
 def test_text_opens_without_a_question():
@@ -25,3 +25,29 @@ def test_big_files_ask_first():
 def test_compressed_text_is_not_called_binary():
     # GtkSourceView reads and writes .gz files itself; their raw bytes are full of NULs.
     assert open_warning(300, b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03" + b"\x00" * 20) is None
+
+
+def test_start_of_a_regular_file(tmp_path):
+    from gi.repository import Gio
+
+    path = tmp_path / "notes.md"
+    path.write_bytes(b"# Notes\n" * 2000)
+    size, head = read_start(Gio.File.new_for_path(str(path)))
+    assert size == 16000 and head == (b"# Notes\n" * 2000)[:SNIFF_BYTES]
+
+
+def test_named_pipes_and_remote_files_are_not_read(tmp_path):
+    import os
+    import threading
+
+    from gi.repository import Gio
+
+    os.mkfifo(tmp_path / "pipe")
+    result = {}
+    reader = threading.Thread(target=lambda: result.update(pipe=read_start(Gio.File.new_for_path(str(tmp_path / "pipe")))),
+                              daemon=True)
+    reader.start()
+    reader.join(2)
+    assert not reader.is_alive(), "reading a named pipe blocks until something writes to it"
+    assert result["pipe"] is None
+    assert read_start(Gio.File.new_for_uri("sftp://example.invalid/notes.md")) is None
