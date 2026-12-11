@@ -315,16 +315,19 @@ def _scan_notes(base):
 
 def _cached(cache, base, make):
     """cache[base] made again by make() after a few seconds; at most _WIKI_BASES folders kept.
-    Locked: the worker thread and the main thread render at the same time."""
+    Locked: the worker thread and the main thread render at the same time. make() runs outside the
+    lock, so a folder scan on the worker does not hold up a render on the main thread."""
     with _wiki_lock:
         now = time.monotonic()
         entry = cache.get(base)
         if entry and now - entry[0] < WIKI_INDEX_TTL:
             return entry[1]
+    value = make()
+    with _wiki_lock:
         if base not in cache and len(cache) >= _WIKI_BASES:
             cache.pop(min(cache, key=lambda b: cache[b][0]))
-        cache[base] = (now, make())
-        return cache[base][1]
+        cache[base] = (now, value)
+    return value
 
 
 def _note_index(base):

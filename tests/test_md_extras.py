@@ -371,3 +371,21 @@ def test_wiki_caches_are_safe_across_threads(monkeypatch):
     md._cached(cache, "/new", dict)
     other["thread"].join(2)
     assert not other["thread"].is_alive() and len(cache) <= 2 and "/new" in cache
+
+
+def test_wiki_scan_does_not_hold_up_other_renders():
+    # A folder scan on the worker must not make a render on the main thread wait for it.
+    import threading
+    import time
+
+    cache = {"/ready": (time.monotonic(), {"note": "/ready/note.md"})}
+    answered = {}
+
+    def slow_scan():
+        other = threading.Thread(target=lambda: answered.update(ready=md._cached(cache, "/ready", dict)), daemon=True)
+        other.start()
+        other.join(1)
+        return {}
+
+    md._cached(cache, "/slow", slow_scan)
+    assert answered.get("ready") == {"note": "/ready/note.md"}
