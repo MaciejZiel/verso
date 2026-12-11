@@ -690,7 +690,8 @@ def preview_payload(kind, text, name="", base_dir=None):
         message = _("Could not make the preview: {error}").format(error=detail)
     if kind == "markdown":
         content = f'<div class="error">{html_lib.escape(message)}</div>'
-        return {"kind": "markdown", "html": content, "toc": [], "features": {}}
+        # No toc: the headings are unknown, so the outline sidebar keeps the last ones it had.
+        return {"kind": "markdown", "html": content, "toc": None, "features": {}}
     if kind == "csv":
         return {"kind": "table", "header": [], "rows": [], "total": 0, "error": message}
     if kind in TREE_KINDS:

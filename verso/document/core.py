@@ -621,8 +621,10 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def _check_deleted(self):
         if self._closed or self._saving or self.file is None or self.file.query_exists(None):
             return GLib.SOURCE_REMOVE
-        # The text is now the only copy: it counts as unsaved (kept as a draft, asked about on closing).
-        self.buffer.set_modified(True)
+        # The text is now the only copy: it counts as unsaved (kept as a draft, asked about on closing),
+        # unless it is a damaged reading (cut short or with replaced characters) that must not reach the disk.
+        if not self._text_locked:
+            self.buffer.set_modified(True)
         self._show_banner(_("The file was deleted or moved. Saving writes it again."))
         return GLib.SOURCE_REMOVE
 

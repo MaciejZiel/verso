@@ -294,15 +294,10 @@ class Window(Adw.ApplicationWindow):
 
     def _ask_before_opening(self, file):
         """Asks before opening binary data or a very big file; True when it asked (the answer opens it)."""
-        try:
-            size = file.query_info("standard::size", Gio.FileQueryInfoFlags.NONE, None).get_size()
-            stream = file.read(None)
-            try:
-                head = stream.read_bytes(filecheck.SNIFF_BYTES, None).get_data() or b""
-            finally:
-                stream.close(None)
-        except GLib.Error:
-            return False  # the loader reports why it cannot be read
+        start = filecheck.read_start(file)
+        if start is None:
+            return False
+        size, head = start
         warning = filecheck.open_warning(size, head)
         if warning is None:
             return False
