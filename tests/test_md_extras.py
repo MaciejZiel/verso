@@ -322,6 +322,7 @@ def test_mark_skips_code_spans_and_code_blocks():
 
 
 def test_mark_and_emoji_leave_bare_urls_alone():
+    pytest.importorskip("linkify_it")  # bare URLs are links only with linkify-it-py (not on Fedora)
     for text in ("see https://a.com/?q=:tada: :tada:\n", "https://a.com/?q=:tada: :tada:\n",
                  "see www.a.com/:tada: :tada:\n"):
         html = html_of(text)

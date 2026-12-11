@@ -57,6 +57,7 @@ def test_repeated_headings_keep_their_ids():
 
 def test_emoji_in_heading_title_and_next_to_links():
     assert md.outline("# Done :tada:\n")[0][2] == "Done 🎉"
+    pytest.importorskip("linkify_it")  # bare URLs are links only with linkify-it-py (not on Fedora)
     html = md.render("see https://x.org/:smile: and :smile:")[0]
     assert 'href="https://x.org/:smile:"' in html and "and 😄" in html
 
