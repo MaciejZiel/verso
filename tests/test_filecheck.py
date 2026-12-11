@@ -20,3 +20,8 @@ def test_big_files_ask_first():
     assert open_warning(LARGE_FILE_BYTES, b"text") is None
     assert open_warning(LARGE_FILE_BYTES + 1, b"text") == "large"
     assert open_warning(LARGE_FILE_BYTES + 1, b"\x00") == "binary"  # the stronger reason wins
+
+
+def test_compressed_text_is_not_called_binary():
+    # GtkSourceView reads and writes .gz files itself; their raw bytes are full of NULs.
+    assert open_warning(300, b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03" + b"\x00" * 20) is None
