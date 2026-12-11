@@ -14,7 +14,7 @@ from . import fonts, session, settings  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.0.0"  # the installed launcher sets the version from meson.build
+VERSION = "1.1.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 
 

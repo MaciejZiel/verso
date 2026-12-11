@@ -23,31 +23,31 @@
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-split.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-split.png</image>
       <caption>Markdown with a live preview side by side</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-outline-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-outline-dark.png</image>
       <caption>Preview with the outline of headings, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/json-tree.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/json-tree.png</image>
       <caption>JSON as a collapsible, searchable tree</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/csv-table-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/csv-table-dark.png</image>
       <caption>CSV as a table you can sort and filter</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/focus-mode.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/focus-mode.png</image>
       <caption>Focus mode: only the text, full screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-alerts-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-alerts-dark.png</image>
       <caption>Alerts, math and diagrams in the preview, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/command-palette.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/command-palette.png</image>
       <caption>Command palette with every command and its shortcut</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +75,22 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2026-12-11">
+      <description>
+        <p>A command palette, a split editor, Markdown alerts and smarter pasting.</p>
+        <ul>
+          <li>Command palette (Ctrl+Shift+P) with every command and recent file, and optional Vim keybindings</li>
+          <li>Split editor: two panes of tabs side by side</li>
+          <li>Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between notes and highlighted text</li>
+          <li>Text pasted from web pages and office documents becomes Markdown; dropped images and files become links; Copy as Rich Text for mail and office apps</li>
+          <li>Snippets (Tab), word completion (Ctrl+Space) and a spell checking language for each document, detected from its text</li>
+          <li>Focus mode dims the text around the current sentence or paragraph, with typewriter scrolling and a word goal</li>
+          <li>Data trees show node paths and filter by path; CSV tables show column statistics and copy as a Markdown table</li>
+          <li>Find in the preview, and document statistics in the status bar</li>
+          <li>Large files render on a worker thread; saving asks before overwriting changes made by another program; binary and very large files open only after a question</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-11-01">
       <description>
         <p>First release.</p>
