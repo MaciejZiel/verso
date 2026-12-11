@@ -1152,6 +1152,11 @@ def steps(win):
     yield 300
     check("big JSON array: first page of items, the rest behind … N", paged.get("first") == "1000|…1500"
           and paged.get("second") == "2000|…500")
+    many.buffer.insert(many.buffer.get_end_iter(), "\n")
+    yield 1500
+    js_value(many.webview, page_js, paged, "edited")
+    yield 300
+    check("big JSON array: an edit keeps the pages the user opened", paged.get("edited") == "2000|…500")
     many.buffer.set_modified(False)
     new_win.tab_view.close_page(new_win.tab_view.get_page(many))
     yield 200
