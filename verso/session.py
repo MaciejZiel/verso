@@ -64,7 +64,8 @@ def write_draft_async(draft_id, text, on_error=None):
             write_draft(draft_id, text)
         except OSError as error:
             if on_error is not None:
-                GLib.idle_add(lambda: on_error(error.strerror or str(error)) and False)
+                message = error.strerror or str(error)  # "error" is gone once the except block ends
+                GLib.idle_add(lambda: on_error(message) and False)
 
     _writer.submit(job)
 
