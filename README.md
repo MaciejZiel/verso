@@ -1,6 +1,6 @@
 # Verso
 
-[![Flatpak build](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml/badge.svg)](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml) [![Release](https://img.shields.io/github/v/release/MaciejZiel/verso)](https://github.com/MaciejZiel/verso/releases) [![License](https://img.shields.io/github/license/MaciejZiel/verso)](LICENSE)
+[![CI](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml/badge.svg)](https://github.com/MaciejZiel/verso/actions/workflows/flatpak.yml) [![Release](https://img.shields.io/github/v/release/MaciejZiel/verso)](https://github.com/MaciejZiel/verso/releases) [![License](https://img.shields.io/github/license/MaciejZiel/verso)](LICENSE)
 
 GNOME Text Editor is where I write notes, READMEs and config files, but it cannot show me what a Markdown
 file looks like or make sense of a long JSON file. Verso is the editor I built for that: a GTK 4 and
@@ -71,8 +71,12 @@ reads the preview's DOM. `tools/screenshots.sh` regenerates the screenshots the 
 
 ## Translations
 
-`po/LINGUAS` lists the shipped languages. To update the template after changing strings:
-`meson compile -C _build verso-pot verso-update-po`.
+`po/LINGUAS` lists the shipped languages: only Polish so far. The other files in `po/` (ar, cs, de,
+es, fi, fr, hi, hu, id, it, ja, ko, nl, pt_BR, ru, sv, tr, uk, zh_CN, zh_TW) are machine-translated
+drafts. They are not built or installed until a native speaker reviews them, and they lack the strings
+added after they were drafted.
+
+To update the template after changing strings: `meson compile -C _build verso-pot verso-update-po`.
 
 ## License
 
