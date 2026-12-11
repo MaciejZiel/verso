@@ -425,7 +425,8 @@ def test_preview_payload_never_raises(monkeypatch):
     monkeypatch.setattr(render, "render_markdown", broken)
     monkeypatch.setattr(render, "table_payload", broken)
     payload = preview_payload("markdown", "# x")
-    assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] == []
+    # toc None: the headings are unknown, so the outline sidebar keeps the last ones instead of emptying
+    assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] is None
     assert "KeyError" in preview_payload("csv", "a,b")["error"]
 
 
