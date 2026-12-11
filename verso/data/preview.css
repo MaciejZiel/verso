@@ -1,13 +1,14 @@
-/* Kolory Adwaita: jasny i ciemny motyw przełączane klasą na <html>. */
+/* Adwaita colours: the light and dark themes switch with a class on <html>. */
 :root {
+  color-scheme: light;  /* check boxes, scroll bars and fields drawn to match */
   --bg: #ffffff;
   --fg: rgba(0, 0, 6, 0.8);
   --muted: rgba(0, 0, 6, 0.55);
   --border: rgba(0, 0, 6, 0.12);
   --soft: rgba(0, 0, 6, 0.04);
   --code-bg: rgba(0, 0, 6, 0.05);
-  --accent: #3584e4;
-  --link: #1c71d8;
+  --accent: var(--sys-accent, #3584e4);
+  --link: var(--sys-link, #1c71d8);
   --hover: rgba(0, 0, 6, 0.06);
   --mark: rgba(246, 211, 45, 0.45);
   --j-key: #1a5fb4;
@@ -16,15 +17,21 @@
   --j-bool: #9141ac;
   --j-null: #77767b;
   --danger: #c01c28;
+  --alert-note: #0969da;
+  --alert-tip: #1a7f37;
+  --alert-important: #8250df;
+  --alert-warning: #9a6700;
+  --alert-caution: #cf222e;
 }
 html.dark {
+  color-scheme: dark;
   --bg: #1e1e1e;
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.55);
   --border: rgba(255, 255, 255, 0.12);
   --soft: rgba(255, 255, 255, 0.04);
   --code-bg: rgba(255, 255, 255, 0.07);
-  --link: #78aeed;
+  --link: var(--sys-link, #78aeed);
   --hover: rgba(255, 255, 255, 0.07);
   --mark: rgba(246, 211, 45, 0.3);
   --j-key: #99c1f1;
@@ -33,6 +40,11 @@ html.dark {
   --j-bool: #dc8add;
   --j-null: #9a9996;
   --danger: #ff7b63;
+  --alert-note: #4493f8;
+  --alert-tip: #3fb950;
+  --alert-important: #ab7df8;
+  --alert-warning: #d29922;
+  --alert-caution: #f85149;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +53,8 @@ body {
   font: 15px/1.6 system-ui, "Adwaita Sans", "Ubuntu Sans", "Cantarell", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(53, 132, 228, 0.3); }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 1px; border-radius: 4px; }
 
 /* ---------- Markdown ---------- */
 #layout { display: flex; justify-content: center; gap: 32px; padding: 28px 32px 64px; }
@@ -54,10 +67,10 @@ html.width-full #layout { justify-content: stretch; }
 #toc {
   flex: 0 0 220px; position: sticky; top: 24px; align-self: flex-start;
   max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px;
-  border-left: 1px solid var(--border); padding-left: 14px;
+  border-inline-start: 1px solid var(--border); padding-inline-start: 14px;
 }
 #toc[hidden] { display: none; }
-#toc .toc-title { font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .06em; margin-bottom: 8px; }
+#toc .toc-title { font-weight: 600; color: var(--muted); margin-bottom: 6px; }
 #toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 6px; border-radius: 6px; line-height: 1.35; }
 #toc a:hover { background: var(--hover); color: var(--fg); }
 #toc a.active { color: var(--accent); font-weight: 600; }
@@ -75,12 +88,12 @@ html.width-full #layout { justify-content: stretch; }
 .markdown p, .markdown ul, .markdown ol, .markdown table, .markdown pre, .markdown blockquote { margin: 0 0 1em; }
 .markdown a { color: var(--link); text-decoration: none; }
 .markdown a:hover { text-decoration: underline; }
-.markdown ul, .markdown ol { padding-left: 2em; }
+.markdown ul, .markdown ol { padding-inline-start: 2em; }
 .markdown li + li { margin-top: .25em; }
-.markdown li.task-list-item { list-style: none; margin-left: -1.4em; }
-.markdown li.task-list-item input { margin: 0 .45em 0 0; vertical-align: -1px; accent-color: var(--accent); }
+.markdown li.task-list-item { list-style: none; margin-inline-start: -1.4em; }
+.markdown li.task-list-item input { margin: 0; margin-inline-end: .45em; vertical-align: -1px; accent-color: var(--accent); }
 .markdown hr { border: 0; height: 1px; background: var(--border); margin: 1.8em 0; }
-.markdown blockquote { margin-left: 0; padding: .1em 1em; color: var(--muted); border-left: 4px solid var(--border); }
+.markdown blockquote { margin-inline-start: 0; padding: .1em 1em; color: var(--muted); border-inline-start: 4px solid var(--border); }
 .markdown img { max-width: 100%; border-radius: 6px; }
 .markdown code {
   font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", "Source Code Pro", monospace;
@@ -92,12 +105,13 @@ html.width-full #layout { justify-content: stretch; }
 .markdown .highlight { background: transparent !important; }
 .markdown pre code { background: none; padding: 0; font-size: .86em; }
 .markdown table { border-collapse: collapse; display: block; width: max-content; max-width: 100%; overflow-x: auto; font-size: .94em; }
-.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; vertical-align: top; }
+.markdown > table:dir(rtl) { margin-left: auto; }  /* right-to-left tables sit at the right edge */
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 12px; text-align: start; vertical-align: top; }
 .markdown th { font-weight: 600; background: var(--soft); }
 .markdown tr:nth-child(2n) td { background: var(--soft); }
 .markdown .highlight[data-lang] { position: relative; }
 .markdown .highlight[data-lang]::after {
-  content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 11px; color: var(--muted);
+  content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 12px; color: var(--muted);
   font-family: ui-monospace, monospace; text-transform: lowercase;
 }
 .markdown .math-display { display: block; overflow-x: auto; margin: 0 0 1em; text-align: center; }
@@ -109,7 +123,7 @@ html.width-full #layout { justify-content: stretch; }
 .markdown pre.front-matter { font-size: .85em; color: var(--muted); }
 .markdown dl { margin: 0 0 1em; }
 .markdown dt { font-weight: 600; margin-top: .6em; }
-.markdown dd { margin: .2em 0 0 1.6em; }
+.markdown dd { margin: .2em 0 0; margin-inline-start: 1.6em; }
 .markdown sup.footnote-ref { font-size: .75em; line-height: 0; }
 .markdown sup.footnote-ref a { padding: 0 .1em; }
 .markdown hr.footnotes-sep { margin-top: 2.4em; }
@@ -117,6 +131,42 @@ html.width-full #layout { justify-content: stretch; }
 .markdown section.footnotes p { margin: 0 0 .4em; }
 .markdown .footnote-backref { font-family: system-ui, sans-serif; }
 .markdown [id] { scroll-margin-top: 16px; }
+
+/* GitHub alerts (> [!NOTE]) and Obsidian callouts; folding ones are <details>. */
+.markdown .markdown-alert { margin: 0 0 1em; padding: .5em 1em; border-inline-start: 4px solid var(--alert); }
+.markdown .markdown-alert > :last-child { margin-bottom: 0; }
+.markdown-alert-note { --alert: var(--alert-note); }
+.markdown-alert-tip { --alert: var(--alert-tip); }
+.markdown-alert-important { --alert: var(--alert-important); }
+.markdown-alert-warning { --alert: var(--alert-warning); }
+.markdown-alert-caution { --alert: var(--alert-caution); }
+.markdown .markdown-alert-title {
+  display: flex; align-items: center; gap: .5em; margin: 0 0 .5em; font-weight: 600; line-height: 1.4; color: var(--alert);
+  text-align: start; font-style: normal;
+}
+.markdown .markdown-alert-icon { flex: none; }
+.markdown details.markdown-alert:not([open]) > .markdown-alert-title { margin-bottom: 0; }
+.markdown details.markdown-alert > summary { cursor: pointer; list-style: none; }
+.markdown details.markdown-alert > summary::-webkit-details-marker { display: none; }
+.markdown details.markdown-alert > summary::after {
+  content: ""; width: .4em; height: .4em; margin-inline-start: .15em; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .12s;
+}
+.markdown details.markdown-alert:dir(rtl) > summary::after { transform: rotate(135deg); }
+.markdown details.markdown-alert[open] > summary::after { transform: rotate(45deg); }
+
+/* [[Wiki links]]: a missing note is not a link. */
+.markdown a.wikilink-missing { color: var(--danger); text-decoration: underline dashed; cursor: help; }
+
+/* The # beside a heading (added by preview.js): a link to the section. */
+.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 { position: relative; }
+.markdown .heading-anchor {
+  position: absolute; inset-inline-end: 100%; padding-inline-end: .3em; color: var(--muted);
+  font-weight: 400; opacity: 0; text-decoration: none !important;
+}
+.markdown .heading-anchor::before { content: "#"; }
+.markdown :hover > .heading-anchor, .markdown .heading-anchor:focus-visible { opacity: 1; }
+.markdown .heading-anchor:hover { color: var(--accent); }
 
 /* ---------- JSON ---------- */
 #json-bar {
@@ -133,7 +183,8 @@ html.width-full #layout { justify-content: stretch; }
   flex: 1; max-width: 340px; font: inherit; font-size: 13px; color: var(--fg); background: var(--hover);
   border: 2px solid transparent; border-radius: 6px; padding: 4px 10px; outline: none;
 }
-#json-search:focus { border-color: rgba(53, 132, 228, 0.5); }
+#json-search:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+#json-search:focus-visible { outline: none; }  /* the border is its focus ring */
 #json-count { font-size: 12px; color: var(--muted); }
 #json-tree, #json-raw {
   font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 13.5px;
@@ -173,7 +224,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 /* The wrapper is the scroll area (both directions), so the header sticks to its top. */
 .table-wrap { height: calc(100vh - 49px); overflow: auto; padding: 0 12px; }
 table.data-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
-.data-table th, .data-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: left; white-space: nowrap; }
+.data-table th, .data-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: start; white-space: nowrap; }
 .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .data-table th.num { text-align: right; }
 .data-table thead th {
@@ -183,8 +234,36 @@ table.data-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%
 .data-table thead th:hover { background: var(--hover); }
 .data-table thead th[data-sort="asc"]::after { content: " ▲"; font-size: .7em; color: var(--accent); }
 .data-table thead th[data-sort="desc"]::after { content: " ▼"; font-size: .7em; color: var(--accent); }
-.data-table tbody tr:nth-child(2n) td { background: var(--soft); }
+.data-table tbody tr.alt td { background: var(--soft); }
 .data-table tbody tr:hover td { background: var(--hover); }
+
+.data-table tr.spacer td { padding: 0; border: 0; background: none; }
+.data-table thead th .th-copy {
+  font: inherit; color: var(--muted); background: none; border: 0; border-radius: 4px; padding: 2px 4px;
+  margin-inline-start: 4px; vertical-align: middle; cursor: pointer; line-height: 0; opacity: 0;
+}
+.data-table thead th:hover .th-copy, .data-table thead th .th-copy:focus-visible { opacity: 1; }
+.data-table thead th .th-copy:hover { color: var(--fg); background: var(--border); }
+.data-table tfoot td {
+  position: sticky; bottom: 0; z-index: 1; background: var(--bg); box-shadow: inset 0 1px var(--border);
+  font-size: 12px; line-height: 1.4; vertical-align: top; font-variant-numeric: tabular-nums;
+}
+.data-table tfoot .stat-label { color: var(--muted); }
+.data-table tfoot td.stats-num { text-align: right; }
+
+/* ---------- data tools: node path and copy buttons ---------- */
+#json-path {
+  flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end;
+  font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 12px; color: var(--muted);
+}
+.jrow.jsel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.jrow.jhit { box-shadow: inset 3px 0 var(--accent); }
+.jactions { margin-inline-start: 10px; font-family: system-ui, sans-serif; }
+.jactions button {
+  font: inherit; font-size: 12px; color: var(--fg); background: var(--hover); border: 0; border-radius: 5px;
+  padding: 1px 7px; margin-inline-end: 4px; cursor: pointer;
+}
+.jactions button:hover { background: var(--border); }
 
 /* ---------- SVG ---------- */
 .image-preview {
@@ -218,11 +297,11 @@ html.theme-reader #toc, html.outline-shown #toc { display: none; }
   html, html.dark, html.theme-reader:not(.dark) {
     --bg: #ffffff; --fg: #000000; --muted: #555555; --border: #cccccc; --soft: #f5f5f5; --code-bg: #f3f3f3; --link: #1c4fa8;
   }
-  #toc, #json-bar { display: none !important; }
+  #toc, #json-bar, .heading-anchor, .jactions, .th-copy, .data-table tr.spacer { display: none !important; }
   #layout { padding: 0; display: block; }
   #content { max-width: none; }
-  .markdown pre, .markdown table, .markdown img, .mermaid-diagram, .math-display { break-inside: avoid; }
+  .markdown pre, .markdown table, .markdown img, .mermaid-diagram, .math-display, .markdown-alert { break-inside: avoid; }
   .markdown h1, .markdown h2, .markdown h3 { break-after: avoid; }
   .table-wrap { height: auto; overflow: visible; }
-  .data-table thead th { position: static; }
+  .data-table thead th, .data-table tfoot td { position: static; }
 }

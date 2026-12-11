@@ -1,0 +1,1505 @@
+# Hungarian translations for verso package.
+# Copyright (C) 2026 THE verso'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the verso package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: verso\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-08 23:21+0100\n"
+"PO-Revision-Date: 2026-11-05 19:50+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:3
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:6
+msgid "Verso"
+msgstr "Verso"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:4
+msgid "Text Editor"
+msgstr "Szövegszerkesztő"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:5
+msgid "Edit and preview Markdown, JSON and other text files"
+msgstr "Markdown, JSON és más szövegfájlok szerkesztése és előnézete"
+
+#. Translators: search terms for finding this application; keep the semicolons.
+#: data/io.github.maciejziel.Verso.desktop.in.in:7
+msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
+msgstr "szöveg;szerkesztő;markdown;json;előnézet;csv;yaml;jegyzetek;"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:271
+#: verso/window.py:92
+msgid "New Window"
+msgstr "Új ablak"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:7
+msgid "Edit text with live previews"
+msgstr "Szövegszerkesztés élő előnézettel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:12
+msgid ""
+"Verso is a text editor for GNOME that shows what your files look like while "
+"you write them."
+msgstr ""
+"A Verso egy szövegszerkesztő a GNOME-hoz, amely megmutatja, hogyan néznek ki "
+"a fájljai, miközben írja őket."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:13
+msgid "Features:"
+msgstr "Szolgáltatások:"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:15
+msgid ""
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
+msgstr ""
+"Élő Markdown-előnézet táblázatokkal, feladatlistákkal, lábjegyzetekkel, "
+"képletekkel, diagramokkal, figyelmeztető dobozokkal és kiemelt kóddal"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:16
+msgid "Edit, preview or both side by side, with synchronized scrolling"
+msgstr ""
+"Szerkesztés, előnézet vagy mindkettő egymás mellett, szinkronizált "
+"görgetéssel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:17
+msgid "Outline of the headings to move around long documents"
+msgstr "A címsorok vázlata a hosszú dokumentumokban való mozgáshoz"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:18
+msgid ""
+"Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
+"and links, aligned tables, snippets and word completion"
+msgstr ""
+"Írássegítők: a listák Enterre folytatódnak, gyorsbillentyűk a félkövér, "
+"dőlt, kód és hivatkozás formázáshoz, igazított táblázatok, kódrészletek és "
+"szókiegészítés"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:19
+msgid ""
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
+msgstr ""
+"A weboldalakról és irodai dokumentumokból beillesztett szöveg Markdownná "
+"alakul, a „Másolás formázott szövegként” pedig levelező- és irodai "
+"alkalmazásokkal is működik"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:20
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Parancspaletta az összes paranccsal és a legutóbbi fájlokkal, valamint "
+"választható Vim-billentyűparancsok"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, megjegyzésekkel ellátott JSON, JSON Lines, YAML, TOML, XML, INI "
+"és .env fájlok összecsukható, kereshető faként, csomópont-útvonalakkal és "
+"szűréssel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr "CSV és TSV rendezhető és szűrhető táblázatként, oszlopstatisztikákkal"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
+msgstr ""
+"Szintaxiskiemelés számos nyelvhez és az összes GtkSourceView stílussémához"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Fókusz mód, amely a szövegen kívül mindent elrejt, írógépszerű görgetéssel "
+"és szócéllal"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+msgid "Indentation from the project's .editorconfig"
+msgstr "Behúzás a projekt .editorconfig fájljából"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr ""
+"A mentetlen változtatások megmaradnak az alkalmazás bezárása és a számítógép "
+"újraindítása után is"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
+msgid ""
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
+msgstr ""
+"Lapok, keresés és csere (az előnézetben is), helyesírás-ellenőrzés, "
+"nyomtatás és exportálás PDF vagy HTML formátumba"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
+msgid "Markdown with a live preview side by side"
+msgstr "Markdown élő előnézettel egymás mellett"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
+msgid "Preview with the outline of headings, in dark mode"
+msgstr "Előnézet a címsorok vázlatával, sötét módban"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
+msgid "JSON as a collapsible, searchable tree"
+msgstr "JSON összecsukható, kereshető faként"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
+msgid "CSV as a table you can sort and filter"
+msgstr "CSV rendezhető és szűrhető táblázatként"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
+msgid "Focus mode: only the text, full screen"
+msgstr "Fókusz mód: csak a szöveg, teljes képernyőn"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Figyelmeztető dobozok, képletek és diagramok az előnézetben, sötét módban"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Parancspaletta az összes paranccsal és azok gyorsbillentyűivel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "First release."
+msgstr "Első kiadás."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:7
+msgid "Window width"
+msgstr "Ablakszélesség"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:11
+msgid "Window height"
+msgstr "Ablakmagasság"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:15
+msgid "Window maximized"
+msgstr "Ablak maximalizálva"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:19
+msgid "Restore session"
+msgstr "Munkamenet visszaállítása"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:20
+msgid ""
+"Reopen the documents from the last session when Verso starts without files."
+msgstr ""
+"Az előző munkamenet dokumentumainak újbóli megnyitása, ha a Verso fájlok "
+"nélkül indul."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:25
+msgid "Zoom level"
+msgstr "Nagyítási szint"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:29
+msgid "Wrap lines"
+msgstr "Sortörés"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:33
+msgid "Check spelling"
+msgstr "Helyesírás-ellenőrzés"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:37
+msgid "Style scheme"
+msgstr "Stílusséma"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:38
+msgid ""
+"Syntax highlighting scheme; its light or dark variant follows the system "
+"style."
+msgstr ""
+"Szintaxiskiemelési séma; világos vagy sötét változata a rendszer stílusát "
+"követi."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:42
+msgid "Use the system monospace font"
+msgstr "A rendszer rögzített szélességű betűkészletének használata"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:46
+msgid "Editor font"
+msgstr "Szerkesztő betűkészlete"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:50
+msgid "Show line numbers"
+msgstr "Sorszámok megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:54
+msgid "Highlight the current line"
+msgstr "Az aktuális sor kiemelése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:58
+msgid "Show the overview map"
+msgstr "Az áttekintő térkép megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:62
+msgid "Show the status bar"
+msgstr "Az állapotsor megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:66
+msgid "Show the outline"
+msgstr "A vázlat megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:67
+msgid "Show a sidebar with the headings of Markdown documents."
+msgstr "Oldalsáv megjelenítése a Markdown-dokumentumok címsoraival."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:71
+msgid "Show spaces and tabs"
+msgstr "Szóközök és tabulátorok megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:75
+msgid "Show the right margin"
+msgstr "A jobb margó megjelenítése"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:80
+msgid "Right margin position"
+msgstr "A jobb margó helyzete"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:85
+msgid "Tab width"
+msgstr "Tabulátorszélesség"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:89
+msgid "Insert spaces instead of tabs"
+msgstr "Szóközök beszúrása tabulátorok helyett"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:93
+msgid "Automatic indentation"
+msgstr "Automatikus behúzás"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:97
+msgid "Close brackets and quotes automatically"
+msgstr "Zárójelek és idézőjelek automatikus lezárása"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:103
+msgid "Preview style"
+msgstr "Előnézet stílusa"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:108
+msgid "Width of the preview text"
+msgstr "Az előnézeti szöveg szélessége"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:112
+msgid "Synchronized scrolling"
+msgstr "Szinkronizált görgetés"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:113
+msgid "Scroll the editor and the preview together in the side by side view."
+msgstr ""
+"A szerkesztő és az előnézet együttes görgetése az egymás melletti nézetben."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:118
+msgid "Default view for Markdown files"
+msgstr "Markdown fájlok alapértelmezett nézete"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:123
+msgid "Default view for JSON and other data files"
+msgstr "JSON és egyéb adatfájlok alapértelmezett nézete"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "HTML és SVG fájlok alapértelmezett nézete"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:132
+msgid "Vim keybindings"
+msgstr "Vim-billentyűparancsok"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:133
+msgid ""
+"Edit with Vim-style modal keybindings (normal, insert, visual and command "
+"modes)."
+msgstr ""
+"Szerkesztés Vim-stílusú, módalapú billentyűparancsokkal (normál, beszúró, "
+"vizuális és parancsmód)."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:137
+msgid "Typewriter scrolling"
+msgstr "Írógépszerű görgetés"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:138
+msgid "Keep the line with the cursor in the middle of the editor while typing."
+msgstr "A kurzort tartalmazó sor a szerkesztő közepén tartása gépelés közben."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:143
+msgid "Text highlighted in focus mode"
+msgstr "Fókusz módban kiemelt szöveg"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:144
+msgid ""
+"In focus mode, text outside the current sentence or paragraph is dimmed."
+msgstr ""
+"Fókusz módban az aktuális mondaton vagy bekezdésen kívüli szöveg elhalványul."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:148
+msgid "Word completion"
+msgstr "Szókiegészítés"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:149
+msgid ""
+"Suggest words from the open documents, and snippets in Markdown, while "
+"typing. Ctrl+Space shows the suggestions at any time."
+msgstr ""
+"Szavak javaslása gépelés közben a megnyitott dokumentumokból, Markdownban "
+"pedig kódrészleteké is. A Ctrl+Szóköz bármikor megjeleníti a javaslatokat."
+
+#: verso/app.py:60
+msgid "Open a new window"
+msgstr "Új ablak megnyitása"
+
+#: verso/app.py:253
+#, python-brace-format
+msgid "Zoom: {percent}%"
+msgstr "Nagyítás: {percent}%"
+
+#: verso/app.py:263
+msgid "Text editor with live previews for Markdown, JSON and more"
+msgstr "Szövegszerkesztő élő előnézettel Markdownhoz, JSON-hoz és máshoz"
+
+#: verso/app.py:271
+msgid "Files"
+msgstr "Fájlok"
+
+#: verso/app.py:271 verso/window.py:84 verso/palette.py:91
+msgid "Open"
+msgstr "Megnyitás"
+
+#: verso/app.py:271 verso/palette.py:92
+msgid "New Tab"
+msgstr "Új lap"
+
+#: verso/app.py:272 verso/window.py:93
+msgid "Save"
+msgstr "Mentés"
+
+#: verso/app.py:272 verso/window.py:371
+msgid "Save As"
+msgstr "Mentés másként"
+
+#: verso/app.py:272
+msgid "Print"
+msgstr "Nyomtatás"
+
+#: verso/app.py:273 verso/palette.py:93
+msgid "Close Tab"
+msgstr "Lap bezárása"
+
+#: verso/app.py:274
+msgid "View"
+msgstr "Nézet"
+
+#: verso/app.py:274 verso/window.py:114 verso/palette.py:178
+msgid "Command Palette"
+msgstr "Parancspaletta"
+
+#: verso/app.py:274 verso/palette.py:94
+msgid "Switch Between Edit and Preview"
+msgstr "Váltás szerkesztés és előnézet között"
+
+#: verso/app.py:274 verso/window.py:111
+msgid "Show Outline"
+msgstr "Vázlat megjelenítése"
+
+#: verso/app.py:274 verso/window.py:107
+msgid "Focus Mode"
+msgstr "Fókusz mód"
+
+#: verso/app.py:275 verso/palette.py:99
+msgid "Zoom In"
+msgstr "Nagyítás"
+
+#: verso/app.py:276 verso/palette.py:100
+msgid "Zoom Out"
+msgstr "Kicsinyítés"
+
+#: verso/app.py:276 verso/palette.py:101
+msgid "Reset Zoom"
+msgstr "Nagyítás visszaállítása"
+
+#: verso/app.py:277 verso/palette.py:102
+msgid "Next Tab"
+msgstr "Következő lap"
+
+#: verso/app.py:277 verso/palette.py:103
+msgid "Previous Tab"
+msgstr "Előző lap"
+
+#: verso/app.py:278 verso/window.py:108
+msgid "Split View"
+msgstr "Osztott nézet"
+
+#: verso/app.py:278 verso/palette.py:105
+msgid "Switch to Other Pane"
+msgstr "Váltás a másik panelre"
+
+#: verso/app.py:279 verso/preferences.py:112
+msgid "Editing"
+msgstr "Szerkesztés"
+
+#: verso/app.py:279 verso/document.py:268
+msgid "Find"
+msgstr "Keresés"
+
+#: verso/app.py:279
+msgid "Find and Replace"
+msgstr "Keresés és csere"
+
+#: verso/app.py:279
+msgid "Go to Line"
+msgstr "Ugrás sorra"
+
+#: verso/app.py:280
+msgid "Format JSON"
+msgstr "JSON formázása"
+
+#: verso/app.py:280
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: verso/app.py:280
+msgid "Redo"
+msgstr "Újra"
+
+#: verso/app.py:281 verso/document.py:1049
+msgid "Paste as Plain Text"
+msgstr "Beillesztés egyszerű szövegként"
+
+#: verso/app.py:281
+msgid "Show Completion"
+msgstr "Kiegészítés megjelenítése"
+
+#: verso/app.py:282 verso/preferences.py:151
+msgid "Markdown"
+msgstr "Markdown"
+
+#: verso/app.py:282 verso/palette.py:95
+msgid "Bold"
+msgstr "Félkövér"
+
+#: verso/app.py:282 verso/palette.py:96
+msgid "Italic"
+msgstr "Dőlt"
+
+#: verso/app.py:282 verso/palette.py:97
+msgid "Code"
+msgstr "Kód"
+
+#: verso/app.py:283 verso/palette.py:98
+msgid "Insert Link"
+msgstr "Hivatkozás beszúrása"
+
+#: verso/app.py:283
+msgid "Format Table"
+msgstr "Táblázat formázása"
+
+#: verso/app.py:284 verso/document.py:1050 verso/window.py:104
+msgid "Copy as Rich Text"
+msgstr "Másolás formázott szövegként"
+
+#: verso/app.py:284
+msgid "Expand Snippet"
+msgstr "Kódrészlet kibontása"
+
+#: verso/document.py:181 verso/document.py:442
+msgid "The file has changed on disk."
+msgstr "A fájl megváltozott a lemezen."
+
+#: verso/document.py:181
+msgid "_Reload"
+msgstr "Újra_töltés"
+
+#: verso/document.py:277
+msgid "Previous Match (Shift+Enter)"
+msgstr "Előző találat (Shift+Enter)"
+
+#: verso/document.py:279
+msgid "Next Match (Enter)"
+msgstr "Következő találat (Enter)"
+
+#: verso/document.py:285
+msgid "Replace (Ctrl+H)"
+msgstr "Csere (Ctrl+H)"
+
+#: verso/document.py:286 verso/document.py:287
+msgid "Match Case"
+msgstr "Kis- és nagybetűk megkülönböztetése"
+
+#: verso/document.py:289
+msgid "Close Search (Esc)"
+msgstr "Keresés bezárása (Esc)"
+
+#: verso/document.py:296
+msgid "Replace with"
+msgstr "Csere erre"
+
+#: verso/document.py:298
+msgid "Replace"
+msgstr "Csere"
+
+#: verso/document.py:300
+msgid "Replace All"
+msgstr "Összes cseréje"
+
+#: verso/document.py:319
+#, python-brace-format
+msgid "New Document {number}"
+msgstr "Új dokumentum {number}"
+
+#: verso/document.py:319 verso/window.py:372
+msgid "New Document"
+msgstr "Új dokumentum"
+
+#: verso/document.py:325
+msgid "Draft"
+msgstr "Piszkozat"
+
+#. Loaded, but some bytes did not fit the encoding and were replaced.
+#: verso/document.py:395
+msgid ""
+"Some characters could not be read correctly. Try reopening the file with "
+"another encoding."
+msgstr ""
+"Néhány karaktert nem sikerült helyesen beolvasni. Próbálja meg újra "
+"megnyitni a fájlt egy másik kódolással."
+
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:409
+#, python-brace-format
+msgid "Could not open the file: {error}"
+msgstr "Nem sikerült megnyitni a fájlt: {error}"
+
+#: verso/document.py:438
+#, python-brace-format
+msgid "Only part of the file could be read, so it cannot be edited: {error}"
+msgstr ""
+"A fájlnak csak egy részét sikerült beolvasni, ezért nem szerkeszthető: "
+"{error}"
+
+#: verso/document.py:501
+msgid "Discard Changes and Reopen?"
+msgstr "Elveti a változtatásokat és újra megnyitja?"
+
+#: verso/document.py:502
+#, python-brace-format
+msgid ""
+"Reopening “{title}” with another encoding replaces your unsaved changes with "
+"the file on disk."
+msgstr ""
+"Ha a(z) „{title}” fájlt másik kódolással nyitja meg újra, a mentetlen "
+"változtatásai helyére a lemezen lévő fájl kerül."
+
+#: verso/document.py:504 verso/window.py:492
+msgid "_Cancel"
+msgstr "_Mégse"
+
+#: verso/document.py:505
+msgid "_Discard and Reopen"
+msgstr "_Elvetés és újranyitás"
+
+#: verso/document.py:539
+msgid "The file is still loading. Try saving again when it has loaded."
+msgstr ""
+"A fájl betöltése még folyamatban van. Próbálja meg újra menteni, ha a "
+"betöltés befejeződött."
+
+#: verso/document.py:541
+msgid "Only part of the file could be read. Reload it before saving."
+msgstr ""
+"A fájlnak csak egy részét sikerült beolvasni. Mentés előtt töltse be újra."
+
+#: verso/document.py:562
+#, python-brace-format
+msgid "Could not save the file: {error}"
+msgstr "Nem sikerült menteni a fájlt: {error}"
+
+#: verso/document.py:949 verso/document.py:1197
+msgid "Save the document first to paste images."
+msgstr "Képek beillesztéséhez először mentse a dokumentumot."
+
+#: verso/document.py:963
+msgid "The file is still loading. Try pasting again when it has loaded."
+msgstr ""
+"A fájl betöltése még folyamatban van. Próbálja meg újra beilleszteni, ha a "
+"betöltés befejeződött."
+
+#: verso/document.py:995 verso/document.py:1012 verso/document.py:1027
+#, python-brace-format
+msgid "Could not paste the image: {error}"
+msgstr "Nem sikerült beilleszteni a képet: {error}"
+
+#: verso/document.py:1218 verso/document.py:1226 verso/document.py:1232
+#, python-brace-format
+msgid "Could not copy the image: {error}"
+msgstr "Nem sikerült átmásolni a képet: {error}"
+
+#: verso/document.py:1302
+msgid "There is no table to format."
+msgstr "Nincs formázható táblázat."
+
+#: verso/document.py:1333
+msgid "Formatting is available only for JSON files."
+msgstr "A formázás csak JSON fájlokhoz érhető el."
+
+#: verso/document.py:1615
+msgid "Page %N of %Q"
+msgstr "%N. oldal / %Q"
+
+#: verso/document.py:1938 verso/document.py:2041
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{position} / {total}"
+
+#: verso/document.py:1938 verso/document.py:2038
+msgid "No matches"
+msgstr "Nincs találat"
+
+#: verso/document.py:1953
+#, python-brace-format
+msgid "Replaced {count} match"
+msgid_plural "Replaced {count} matches"
+msgstr[0] "{count} találat cserélve"
+msgstr[1] "{count} találat cserélve"
+
+#: verso/document.py:2112
+#, python-brace-format
+msgid "Could not keep a backup of unsaved changes: {error}"
+msgstr ""
+"Nem sikerült biztonsági másolatot tartani a mentetlen változtatásokról: "
+"{error}"
+
+#: verso/document.py:2350
+#, python-brace-format
+msgid "The file already exists: {name}"
+msgstr "A fájl már létezik: {name}"
+
+#. those that apply at the cursor
+#: verso/document.py:2411 verso/palette.py:159
+msgid "Table"
+msgstr "Táblázat"
+
+#: verso/document.py:2414 verso/preferences.py:204
+msgid "Typewriter Scrolling"
+msgstr "Írógépszerű görgetés"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Nothing"
+msgstr "Semmi"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Sentence"
+msgstr "Mondat"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Paragraph"
+msgstr "Bekezdés"
+
+#: verso/document.py:2420 verso/preferences.py:205
+msgid "Highlight Current"
+msgstr "Aktuális rész kiemelése"
+
+#: verso/document.py:2596 verso/document.py:2634
+msgid "Insert Table"
+msgstr "Táblázat beszúrása"
+
+#: verso/document.py:2617
+msgid "Insert Row Above"
+msgstr "Sor beszúrása fölé"
+
+#: verso/document.py:2618
+msgid "Insert Row Below"
+msgstr "Sor beszúrása alá"
+
+#: verso/document.py:2619
+msgid "Delete Row"
+msgstr "Sor törlése"
+
+#: verso/document.py:2620
+msgid "Insert Column Left"
+msgstr "Oszlop beszúrása balra"
+
+#: verso/document.py:2621
+msgid "Insert Column Right"
+msgstr "Oszlop beszúrása jobbra"
+
+#: verso/document.py:2622
+msgid "Delete Column"
+msgstr "Oszlop törlése"
+
+#: verso/document.py:2623
+msgid "Align Column Left"
+msgstr "Oszlop balra igazítása"
+
+#: verso/document.py:2624
+msgid "Align Column Center"
+msgstr "Oszlop középre igazítása"
+
+#: verso/document.py:2625
+msgid "Align Column Right"
+msgstr "Oszlop jobbra igazítása"
+
+#: verso/render.py:74 verso/render.py:610
+#, python-brace-format
+msgid "Line {line}, column {column}: {message}"
+msgstr "{line}. sor, {column}. oszlop: {message}"
+
+#: verso/render.py:78
+msgid "The data is nested too deeply."
+msgstr "Az adatok túl mélyen vannak egymásba ágyazva."
+
+#: verso/render.py:135
+msgid "NaN and Infinity are not valid JSON"
+msgstr "A NaN és az Infinity nem érvényes JSON"
+
+#: verso/render.py:215 verso/render.py:257
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "{line}. sor: {text}"
+
+#: verso/render.py:219 verso/render.py:705
+#, python-brace-format
+msgid "Invalid {format}. {error}"
+msgstr "Érvénytelen {format}. {error}"
+
+#. Translators: the table preview shows only the start of very long files.
+#: verso/render.py:222 verso/render.py:518
+#, python-brace-format
+msgid "Showing the first {shown} of {total} rows"
+msgstr "Az első {shown} sor megjelenítése a(z) {total} sorból"
+
+#: verso/render.py:252
+#, python-brace-format
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
+"{line}. sor: a(z) [{name}] szakasz neve megegyezik egy fentebbi kulcs "
+"nevével."
+
+#: verso/render.py:287
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+"A(z) {key} kulcs kétszer szerepel egy objektumban; a formázás csak az utolsó "
+"értéket tartaná meg."
+
+#: verso/render.py:290
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "Érvénytelen JSON. {error}"
+
+#: verso/render.py:506
+msgid "Contents"
+msgstr "Tartalom"
+
+#: verso/render.py:507
+msgid "Search keys and values…"
+msgstr "Keresés kulcsokban és értékekben…"
+
+#: verso/render.py:508
+msgid "Expand All"
+msgstr "Összes kibontása"
+
+#: verso/render.py:509
+msgid "Collapse All"
+msgstr "Összes összecsukása"
+
+#: verso/render.py:510
+msgid "Raw"
+msgstr "Nyers"
+
+#. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
+#: verso/render.py:512
+#, python-brace-format
+msgid "Matches: {count}"
+msgstr "Találatok: {count}"
+
+#: verso/render.py:513
+msgid "No preview for this file type."
+msgstr "Ehhez a fájltípushoz nincs előnézet."
+
+#: verso/render.py:514
+msgid "Filter rows…"
+msgstr "Sorok szűrése…"
+
+#. Translators: e.g. "Rows: 120"
+#: verso/render.py:516
+#, python-brace-format
+msgid "Rows: {count}"
+msgstr "Sorok: {count}"
+
+#: verso/render.py:519
+msgid "The file has no rows."
+msgstr "A fájl nem tartalmaz sorokat."
+
+#: verso/render.py:520
+msgid "Copy Path"
+msgstr "Útvonal másolása"
+
+#: verso/render.py:521
+msgid "Copy Value"
+msgstr "Érték másolása"
+
+#: verso/render.py:522
+msgid "Copied"
+msgstr "Másolva"
+
+#. Translators: tooltip of the search box above a JSON/YAML/XML tree.
+#: verso/render.py:524
+msgid ""
+"Text to find, or a path such as $.items[*].name to show only the matching "
+"nodes"
+msgstr ""
+"Keresendő szöveg vagy egy útvonal, például $.items[*].name, hogy csak az "
+"egyező csomópontok jelenjenek meg"
+
+#: verso/render.py:525
+msgid "Invalid path"
+msgstr "Érvénytelen útvonal"
+
+#: verso/render.py:526
+msgid "Copy Column"
+msgstr "Oszlop másolása"
+
+#: verso/render.py:527
+msgid "Copy as Markdown Table"
+msgstr "Másolás Markdown-táblázatként"
+
+#. Translators: statistics of a numeric column below the table preview.
+#: verso/render.py:529
+msgid "Count"
+msgstr "Darab"
+
+#: verso/render.py:530
+msgid "Sum"
+msgstr "Összeg"
+
+#: verso/render.py:531
+msgid "Min"
+msgstr "Min."
+
+#: verso/render.py:532
+msgid "Max"
+msgstr "Max."
+
+#: verso/render.py:533
+msgid "Mean"
+msgstr "Átlag"
+
+#: verso/render.py:534
+msgid "Copy Link to Section"
+msgstr "Hivatkozás másolása a szakaszra"
+
+#: verso/render.py:554
+msgid "The document is too large or has too many repeated aliases to preview."
+msgstr ""
+"A dokumentum túl nagy vagy túl sok ismétlődő aliast tartalmaz az előnézethez."
+
+#: verso/render.py:580
+#, python-brace-format
+msgid "Line {line}, column {column}: "
+msgstr "{line}. sor, {column}. oszlop: "
+
+#: verso/render.py:645
+#, python-brace-format
+msgid "Could not read the table: {error}"
+msgstr "Nem sikerült beolvasni a táblázatot: {error}"
+
+#. Valid JSONC: say why it is still an error here.
+#: verso/render.py:665
+msgid "Comments and trailing commas are allowed only in .jsonc files."
+msgstr "Megjegyzések és záró vesszők csak .jsonc fájlokban engedélyezettek."
+
+#: verso/render.py:678
+#, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Nem sikerült létrehozni az előnézetet: {error}"
+
+#: verso/md.py:146
+msgid "Note"
+msgstr "Megjegyzés"
+
+#: verso/md.py:146
+msgid "Tip"
+msgstr "Tipp"
+
+#: verso/md.py:146
+msgid "Important"
+msgstr "Fontos"
+
+#: verso/md.py:146
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
+#: verso/md.py:147
+msgid "Caution"
+msgstr "Vigyázat"
+
+#: verso/md.py:408
+#, python-brace-format
+msgid "No file “{name}” found"
+msgstr "Nem található „{name}” nevű fájl"
+
+#: verso/window.py:39
+msgid "New Tab (Ctrl+T)"
+msgstr "Új lap (Ctrl+T)"
+
+#: verso/window.py:61
+msgid "Search Recent Documents"
+msgstr "Keresés a legutóbbi dokumentumokban"
+
+#: verso/window.py:65
+msgid "No Recent Documents"
+msgstr "Nincsenek legutóbbi dokumentumok"
+
+#: verso/window.py:71
+msgid "Browse Files…"
+msgstr "Fájlok tallózása…"
+
+#: verso/window.py:81
+msgid "Open a File (Ctrl+O)"
+msgstr "Fájl megnyitása (Ctrl+O)"
+
+#: verso/window.py:94
+msgid "Save As…"
+msgstr "Mentés másként…"
+
+#: verso/window.py:95
+msgid "Print…"
+msgstr "Nyomtatás…"
+
+#: verso/window.py:96
+msgid "Export as PDF…"
+msgstr "Exportálás PDF-be…"
+
+#: verso/window.py:97
+msgid "Export as HTML…"
+msgstr "Exportálás HTML-be…"
+
+#: verso/window.py:100
+msgid "Find…"
+msgstr "Keresés…"
+
+#: verso/window.py:101
+msgid "Find and Replace…"
+msgstr "Keresés és csere…"
+
+#: verso/window.py:102
+msgid "Go to Line…"
+msgstr "Ugrás sorra…"
+
+#: verso/window.py:103
+msgid "Format"
+msgstr "Formázás"
+
+#: verso/window.py:109 verso/preferences.py:117
+msgid "Check Spelling"
+msgstr "Helyesírás-ellenőrzés"
+
+#: verso/window.py:110 verso/preferences.py:116
+msgid "Wrap Lines"
+msgstr "Sortörés"
+
+#: verso/window.py:115 verso/preferences.py:26
+msgid "Preferences"
+msgstr "Beállítások"
+
+#: verso/window.py:116
+msgid "Keyboard Shortcuts"
+msgstr "Gyorsbillentyűk"
+
+#: verso/window.py:117
+msgid "About Verso"
+msgstr "A Verso névjegye"
+
+#. the command palette lists its items
+#: verso/window.py:120
+msgid "Main Menu"
+msgstr "Főmenü"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/palette.py:154
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: verso/window.py:125
+msgid "Edit and Preview Side by Side"
+msgstr "Szerkesztés és előnézet egymás mellett"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:154
+msgid "Preview"
+msgstr "Előnézet"
+
+#: verso/window.py:126
+#, python-brace-format
+msgid "{mode} (Ctrl+E to switch)"
+msgstr "{mode} (váltás: Ctrl+E)"
+
+#: verso/window.py:216
+msgid "Focus mode. Press F11 to leave it."
+msgstr "Fókusz mód. A kilépéshez nyomja meg az F11 billentyűt."
+
+#: verso/window.py:292
+msgid "Open File"
+msgstr "Fájl megnyitása"
+
+#: verso/window.py:294
+msgid "Text Files"
+msgstr "Szövegfájlok"
+
+#: verso/window.py:299
+msgid "All Files"
+msgstr "Minden fájl"
+
+#: verso/window.py:321
+msgid "Export as PDF"
+msgstr "Exportálás PDF-be"
+
+#: verso/window.py:335 verso/window.py:356
+#, python-brace-format
+msgid "Saved as {name}"
+msgstr "Mentve: {name}"
+
+#: verso/window.py:335
+msgid "Could not export the PDF"
+msgstr "Nem sikerült exportálni a PDF-et"
+
+#: verso/window.py:344
+msgid "Export as HTML"
+msgstr "Exportálás HTML-be"
+
+#: verso/window.py:356
+msgid "Could not export the HTML file"
+msgstr "Nem sikerült exportálni a HTML-fájlt"
+
+#: verso/window.py:489
+msgid "Save Changes?"
+msgstr "Menti a változtatásokat?"
+
+#: verso/window.py:490
+#, python-brace-format
+msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
+msgstr "A(z) „{title}” mentetlen változtatásai elvesznek, ha nem menti őket."
+
+#: verso/window.py:493
+msgid "_Discard"
+msgstr "_Elvetés"
+
+#: verso/window.py:494
+msgid "_Save"
+msgstr "_Mentés"
+
+#: verso/window.py:652 verso/palette.py:104
+msgid "Move to Other Pane"
+msgstr "Áthelyezés a másik panelre"
+
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
+msgid "Side by Side"
+msgstr "Egymás mellett"
+
+#: verso/preferences.py:54 verso/preferences.py:139
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: verso/preferences.py:56 verso/preferences.py:140
+msgid "Style"
+msgstr "Stílus"
+
+#: verso/preferences.py:74
+msgid "Font"
+msgstr "Betűkészlet"
+
+#: verso/preferences.py:75
+msgid "Use System Font"
+msgstr "Rendszer betűkészletének használata"
+
+#: verso/preferences.py:77 verso/preferences.py:78
+msgid "Editor Font"
+msgstr "Szerkesztő betűkészlete"
+
+#: verso/preferences.py:89
+msgid "Display"
+msgstr "Megjelenítés"
+
+#: verso/preferences.py:90
+msgid "Line Numbers"
+msgstr "Sorszámok"
+
+#: verso/preferences.py:91
+msgid "Highlight Current Line"
+msgstr "Aktuális sor kiemelése"
+
+#: verso/preferences.py:92
+msgid "Overview Map"
+msgstr "Áttekintő térkép"
+
+#: verso/preferences.py:92
+msgid "A miniature of the document next to the scrollbar"
+msgstr "A dokumentum kicsinyített képe a görgetősáv mellett"
+
+#: verso/preferences.py:93
+msgid "Show Spaces and Tabs"
+msgstr "Szóközök és tabulátorok megjelenítése"
+
+#: verso/preferences.py:94
+msgid "Status Bar"
+msgstr "Állapotsor"
+
+#: verso/preferences.py:94
+msgid "Word count, cursor position, language, indentation and encoding"
+msgstr "Szavak száma, kurzorpozíció, nyelv, behúzás és kódolás"
+
+#: verso/preferences.py:95 verso/outline.py:20 verso/outline.py:27
+msgid "Outline"
+msgstr "Vázlat"
+
+#: verso/preferences.py:95
+msgid "Sidebar with the headings of Markdown documents (F9)"
+msgstr "Oldalsáv a Markdown-dokumentumok címsoraival (F9)"
+
+#: verso/preferences.py:96
+msgid "Right Margin"
+msgstr "Jobb margó"
+
+#: verso/preferences.py:98
+msgid "Margin Position"
+msgstr "Margó helyzete"
+
+#: verso/preferences.py:104
+msgid "Behavior"
+msgstr "Viselkedés"
+
+#: verso/preferences.py:106 verso/statusbar.py:108
+msgid "Indentation"
+msgstr "Behúzás"
+
+#: verso/preferences.py:107
+msgid "Tab Width"
+msgstr "Tabulátorszélesség"
+
+#: verso/preferences.py:108
+msgid "Insert Spaces Instead of Tabs"
+msgstr "Szóközök beszúrása tabulátorok helyett"
+
+#: verso/preferences.py:109
+msgid "Automatic Indentation"
+msgstr "Automatikus behúzás"
+
+#: verso/preferences.py:113
+msgid "Close Brackets and Quotes"
+msgstr "Zárójelek és idézőjelek lezárása"
+
+#: verso/preferences.py:113
+msgid "Typing ( [ { \" ' inserts the closing character"
+msgstr "A ( [ { \" ' begépelése beszúrja a záró karaktert"
+
+#: verso/preferences.py:114
+msgid "Word Completion"
+msgstr "Szókiegészítés"
+
+#: verso/preferences.py:115
+msgid ""
+"Suggest words and snippets while typing; Ctrl+Space shows them at any time"
+msgstr ""
+"Szavak és kódrészletek javaslása gépelés közben; a Ctrl+Szóköz bármikor "
+"megjeleníti őket"
+
+#: verso/preferences.py:118 verso/palette.py:106
+msgid "Vim Keybindings"
+msgstr "Vim-billentyűparancsok"
+
+#: verso/preferences.py:118
+msgid "Modal editing with normal, insert and command modes"
+msgstr "Módalapú szerkesztés normál, beszúró és parancsmóddal"
+
+#: verso/preferences.py:123
+msgid "Session"
+msgstr "Munkamenet"
+
+#: verso/preferences.py:124
+msgid "Restore Session"
+msgstr "Munkamenet visszaállítása"
+
+#: verso/preferences.py:124
+msgid "Reopen the documents from last time"
+msgstr "Az előző alkalom dokumentumainak újbóli megnyitása"
+
+#: verso/preferences.py:141
+msgid "GitHub"
+msgstr "GitHub"
+
+#: verso/preferences.py:141 verso/statusbar.py:260
+msgid "Document"
+msgstr "Dokumentum"
+
+#: verso/preferences.py:141
+msgid "Reader"
+msgstr "Olvasó"
+
+#: verso/preferences.py:143
+msgid "Text Width"
+msgstr "Szövegszélesség"
+
+#: verso/preferences.py:144
+msgid "Narrow"
+msgstr "Keskeny"
+
+#: verso/preferences.py:144
+msgid "Normal"
+msgstr "Normál"
+
+#: verso/preferences.py:144
+msgid "Wide"
+msgstr "Széles"
+
+#: verso/preferences.py:144
+msgid "Full Width"
+msgstr "Teljes szélesség"
+
+#: verso/preferences.py:148
+msgid "Default View"
+msgstr "Alapértelmezett nézet"
+
+#: verso/preferences.py:149
+msgid "How files open; Ctrl+E switches at any time"
+msgstr "Hogyan nyíljanak meg a fájlok; a Ctrl+E bármikor vált"
+
+#: verso/preferences.py:152
+msgid "JSON and Data Files"
+msgstr "JSON és adatfájlok"
+
+#: verso/preferences.py:153
+msgid "HTML and SVG"
+msgstr "HTML és SVG"
+
+#: verso/preferences.py:156
+msgid "Synchronized Scrolling"
+msgstr "Szinkronizált görgetés"
+
+#: verso/preferences.py:156
+msgid "The preview follows the editor and the other way round"
+msgstr "Az előnézet követi a szerkesztőt és fordítva"
+
+#: verso/preferences.py:203
+msgid "Writing"
+msgstr "Írás"
+
+#: verso/preferences.py:204
+msgid "Keep the line with the cursor in the middle of the editor"
+msgstr "A kurzort tartalmazó sor a szerkesztő közepén marad"
+
+#: verso/preferences.py:208
+msgid "In focus mode (F11) the rest of the text is dimmed"
+msgstr "Fókusz módban (F11) a szöveg többi része elhalványul"
+
+#: verso/statusbar.py:25
+msgid "Unix and macOS (LF)"
+msgstr "Unix és macOS (LF)"
+
+#: verso/statusbar.py:26
+msgid "Windows (CRLF)"
+msgstr "Windows (CRLF)"
+
+#: verso/statusbar.py:27
+msgid "Classic Mac OS (CR)"
+msgstr "Klasszikus Mac OS (CR)"
+
+#: verso/statusbar.py:69
+msgid "< 1 min"
+msgstr "< 1 perc"
+
+#: verso/statusbar.py:69
+#, python-brace-format
+msgid "{minutes} min"
+msgstr "{minutes} perc"
+
+#. the goal spin button is being set from the document
+#: verso/statusbar.py:89 verso/statusbar.py:231
+msgid "Document Statistics"
+msgstr "Dokumentumstatisztika"
+
+#: verso/statusbar.py:97 verso/statusbar.py:238 verso/statusbar.py:241
+msgid "Word Goal"
+msgstr "Szócél"
+
+#: verso/statusbar.py:103
+msgid "Go to Line (Ctrl+L)"
+msgstr "Ugrás sorra (Ctrl+L)"
+
+#: verso/statusbar.py:105
+msgid "Syntax Highlighting"
+msgstr "Szintaxiskiemelés"
+
+#: verso/statusbar.py:110
+msgid "Encoding"
+msgstr "Kódolás"
+
+#: verso/statusbar.py:112
+msgid "Line Endings"
+msgstr "Sorvégek"
+
+#. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+#: verso/statusbar.py:117 verso/statusbar.py:396
+msgid "Spell Check Language"
+msgstr "Helyesírás-ellenőrzés nyelve"
+
+#: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
+msgid "Plain Text"
+msgstr "Egyszerű szöveg"
+
+#: verso/statusbar.py:140
+#, python-brace-format
+msgid "Spaces: {width}"
+msgstr "Szóközök: {width}"
+
+#: verso/statusbar.py:142
+#, python-brace-format
+msgid "Tab Width: {width}"
+msgstr "Tabulátorszélesség: {width}"
+
+#: verso/statusbar.py:160
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "{line}. sor, {column}. oszlop"
+
+#: verso/statusbar.py:199
+#, python-brace-format
+msgid "{count} word selected"
+msgid_plural "{count} words selected"
+msgstr[0] "{count} szó kijelölve"
+msgstr[1] "{count} szó kijelölve"
+
+#: verso/statusbar.py:200
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} karakter"
+msgstr[1] "{count} karakter"
+
+#: verso/statusbar.py:205
+#, python-brace-format
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} szó"
+msgstr[1] "{count} szó"
+
+#: verso/statusbar.py:237
+msgid "0 means no goal"
+msgstr "A 0 azt jelenti, hogy nincs cél"
+
+#: verso/statusbar.py:260
+msgid "Selection"
+msgstr "Kijelölés"
+
+#: verso/statusbar.py:278
+msgid "Words"
+msgstr "Szavak"
+
+#: verso/statusbar.py:278
+msgid "Characters"
+msgstr "Karakterek"
+
+#: verso/statusbar.py:278
+msgid "Characters without spaces"
+msgstr "Karakterek szóközök nélkül"
+
+#: verso/statusbar.py:279
+msgid "Lines"
+msgstr "Sorok"
+
+#: verso/statusbar.py:279
+msgid "Paragraphs"
+msgstr "Bekezdések"
+
+#: verso/statusbar.py:279
+msgid "Sentences"
+msgstr "Mondatok"
+
+#: verso/statusbar.py:279
+msgid "Reading time"
+msgstr "Olvasási idő"
+
+#: verso/statusbar.py:299
+msgid "Line or line:column"
+msgstr "Sor vagy sor:oszlop"
+
+#: verso/statusbar.py:303
+msgid "Go"
+msgstr "Ugrás"
+
+#: verso/statusbar.py:344
+msgid "Search Languages"
+msgstr "Nyelvek keresése"
+
+#: verso/statusbar.py:394
+msgid "Search Dictionaries"
+msgstr "Szótárak keresése"
+
+#: verso/statusbar.py:400
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: verso/statusbar.py:452
+msgid "Spaces"
+msgstr "Szóközök"
+
+#: verso/statusbar.py:453
+msgid "Tabs"
+msgstr "Tabulátorok"
+
+#: verso/statusbar.py:456
+msgid "Width"
+msgstr "Szélesség"
+
+#: verso/statusbar.py:497
+msgid "Save With Encoding"
+msgstr "Mentés kódolással"
+
+#: verso/statusbar.py:497
+msgid "Reopen With Encoding"
+msgstr "Újranyitás kódolással"
+
+#: verso/statusbar.py:527
+#, python-brace-format
+msgid "{count} / {goal} word"
+msgid_plural "{count} / {goal} words"
+msgstr[0] "{count} / {goal} szó"
+msgstr[1] "{count} / {goal} szó"
+
+#: verso/outline.py:34
+msgid "No headings"
+msgstr "Nincsenek címsorok"
+
+#: verso/palette.py:107
+msgid "Quit"
+msgstr "Kilépés"
+
+#: verso/palette.py:156
+#, python-brace-format
+msgid "View: {mode}"
+msgstr "Nézet: {mode}"
+
+#: verso/palette.py:177
+msgid "Search Commands and Recent Files"
+msgstr "Parancsok és legutóbbi fájlok keresése"
+
+#: verso/palette.py:188
+msgid "No Matching Commands"
+msgstr "Nincs egyező parancs"
+
+#: verso/palette.py:245
+msgid "On"
+msgstr "Be"

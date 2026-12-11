@@ -36,16 +36,27 @@ def continue_line(line):
     return (None, None)
 
 
+def _front_matter_end(lines):
+    """Index of the line closing the front matter, or -1. As md._FRONT_MATTER: "---" on the first line
+    and a closing "---" or "..." line from the third line on; without it, the first line is a thematic break."""
+    if lines and lines[0].rstrip() == "---":
+        return next((i for i in range(2, len(lines)) if lines[i].rstrip() in ("---", "...")), -1)
+    return -1
+
+
+def front_matter_open(lines):
+    """Whether these first lines of a document start a front matter that they do not close yet."""
+    return bool(lines) and lines[0].rstrip() == "---" and _front_matter_end(lines) == -1
+
+
 def literal_lines(lines):
     """For each line, whether it is inside a fenced code block or the front matter (one pass)."""
     flags = []
     fence = None
-    front = bool(lines) and lines[0].rstrip() == "---"
+    front_end = _front_matter_end(lines)
     for index, line in enumerate(lines):
-        if front:
+        if index <= front_end:
             flags.append(True)
-            if index > 0 and line.rstrip() in ("---", "..."):
-                front = False
             continue
         match = _FENCE.match(line)
         flags.append(fence is not None or match is not None)
@@ -59,22 +70,54 @@ def literal_lines(lines):
     return flags
 
 
-def in_literal_block(lines):
+def in_literal_block(lines, following=()):
     """True when the line after these lines is inside a fenced code block or the front matter,
-    where list markers are just text."""
-    return bool(lines) and literal_lines(lines + [""])[-1]
+    where list markers are just text. following: the lines after that one, where the front
+    matter's closing line may be."""
+    return bool(lines) and literal_lines([*lines, "", *following])[len(lines)]
 
 
 def toggle_wrap(text, marker):
-    """Wraps text in marker (** for bold, * or _ for italic, ` for code), or unwraps it when it
-    already is. A single * does not mistake bold (**x**) for italic: ***x*** is both."""
-    char = marker[0]
-    run = min(len(text) - len(text.lstrip(char)), len(text) - len(text.rstrip(char)))
-    if len(text) > 2 * len(marker) and run >= len(marker):
-        wrapped = run % 2 == 1 if len(marker) == 1 and char in "*_" else True
-        if wrapped:
-            return text[len(marker):-len(marker)]
+    """Wraps text in marker (** for bold, * or _ for italic, ` for code), or unwraps it when the
+    whole text already is one such span. A single * does not mistake bold (**x**) for italic: ***x*** is both."""
+    if len(text) > 2 * len(marker) and _is_one_span(text, marker):
+        return text[len(marker):-len(marker)]
     return f"{marker}{text}{marker}"
+
+
+_SPAN_TYPES = {"*": "em", "_": "em", "**": "strong", "__": "strong"}
+
+
+def _is_one_span(text, marker):
+    """Whether the Markdown parser reads the whole text as one span made with this marker: not
+    "*foo* and *bar*" (two spans), "*a\\*b*" (an escaped star) or "a * b" (a literal star)."""
+    from . import md  # markdown-it is loaded only when formatting is used
+
+    tokens = md.inline_tokens(text)
+    if marker == "`":
+        return len(tokens) == 1 and tokens[0].type == "code_inline" and tokens[0].markup == "`"
+    wanted = _SPAN_TYPES.get(marker)
+    last = len(tokens) - 1
+    # Walk the spans that wrap everything, outermost first (***x*** is italic around bold).
+    for i in range(len(tokens) // 2):
+        opening = tokens[i]
+        if not opening.type.endswith("_open") or _matching_close(tokens, i) != last - i:
+            return False
+        if opening.type == f"{wanted}_open" and opening.markup == marker:
+            return True
+    return False
+
+
+def _matching_close(tokens, index):
+    kind, depth = tokens[index].type[: -len("_open")], 0
+    for j in range(index, len(tokens)):
+        if tokens[j].type == f"{kind}_open":
+            depth += 1
+        elif tokens[j].type == f"{kind}_close":
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
 
 
 def is_url(text):
@@ -216,3 +259,57 @@ def column_of(line, cell, offset):
     text_start = start + len(span) - len(span.lstrip())
     text_end = start + len(span.rstrip())
     return min(text_start + offset, max(text_start, text_end))
+
+
+# ---------- dropped files ----------
+
+IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif", ".ico")
+
+
+def is_image_name(name):
+    return name.lower().endswith(IMAGE_SUFFIXES)
+
+
+def destination(url):
+    """A link destination: in angle brackets when it has spaces or parentheses (my file.png → <my file.png>)."""
+    url = re.sub(r"[ \t\n\r\f]+", lambda m: " " if m.group(0) == " " else "%20", url.strip())
+    if re.search(r"[ <>()]", url) or not url:
+        url = "<" + url.replace("<", "%3C").replace(">", "%3E") + ">"
+    return url
+
+
+def relative_path(target, folder):
+    """The POSIX path of target as seen from folder, with "../" when it is outside."""
+    import posixpath
+
+    return posixpath.relpath(target, folder)
+
+
+def path_url(path):
+    """A file path as a link target: % # ? would otherwise be read as an escape, fragment or query."""
+    return path.replace("%", "%25").replace("#", "%23").replace("?", "%3F")
+
+
+def is_inside(target, folder):
+    path = relative_path(target, folder)
+    return path != ".." and not path.startswith("../")
+
+
+def file_link(name, path):
+    """![photo](images/photo.png) for an image, [report.pdf](../report.pdf) for any other file."""
+    if is_image_name(name):
+        alt = name.rsplit(".", 1)[0]
+        return f"![{escape_label(alt)}]({destination(path)})"
+    return f"[{escape_label(name)}]({destination(path)})"
+
+
+def unique_name(name, taken):
+    """name, or name-2, name-3 … before the extension, the first one that taken(name) says is free."""
+    stem, dot, suffix = name.rpartition(".")
+    if not dot or not stem:
+        stem, suffix = name, ""
+    candidate, number = name, 1
+    while taken(candidate):
+        number += 1
+        candidate = f"{stem}-{number}{dot}{suffix}" if suffix else f"{stem}-{number}"
+    return candidate

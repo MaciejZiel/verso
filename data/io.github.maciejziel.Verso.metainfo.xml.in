@@ -9,43 +9,46 @@
     <name translate="no">Maciej Zieliński</name>
   </developer>
   <description>
-    <p>Verso is a text editor for GNOME that shows what your files look like while you write them.</p>
-    <p>Features:</p>
+    <p>Verso is a text editor that shows what your files look like while you write them. Markdown appears beside the text the way it will look when published, and data files become a tree or a table you can search.</p>
+    <p>Unsaved changes are kept as drafts, so closing Verso or restarting the computer does not lose them. The preview never loads anything from the network.</p>
     <ul>
-      <li>Live Markdown preview with tables, task lists, footnotes, math, diagrams and highlighted code</li>
-      <li>Edit, preview or both side by side, with synchronized scrolling</li>
-      <li>Outline of the headings to move around long documents</li>
-      <li>Writing helpers: lists continue on Enter, shortcuts for bold, italic, code and links, pasted images saved next to the document, aligned tables</li>
-      <li>JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as a collapsible, searchable tree</li>
-      <li>CSV and TSV as a table you can sort and filter</li>
-      <li>Syntax highlighting for many languages and all GtkSourceView style schemes</li>
-      <li>Focus mode that hides everything but the text</li>
-      <li>Indentation from the project's .editorconfig</li>
-      <li>Unsaved changes survive closing the app and restarting the computer</li>
-      <li>Tabs, find and replace, spell checking, printing and export to PDF or HTML</li>
+      <li>Markdown preview with tables, task lists, footnotes, alerts, math and diagrams, scrolled together with the text</li>
+      <li>JSON, YAML, TOML, XML and INI files as a collapsible tree you can filter by path</li>
+      <li>CSV and TSV files as a table you can sort and filter</li>
+      <li>Shortcuts for Markdown formatting, list continuation, table editing and snippets</li>
+      <li>Focus mode with typewriter scrolling and a word goal</li>
+      <li>Tabs, a split view, find and replace, spell checking, printing and export to PDF or HTML</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-split.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-split.png</image>
       <caption>Markdown with a live preview side by side</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/markdown-outline-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-outline-dark.png</image>
       <caption>Preview with the outline of headings, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/json-tree.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/json-tree.png</image>
       <caption>JSON as a collapsible, searchable tree</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/csv-table-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/csv-table-dark.png</image>
       <caption>CSV as a table you can sort and filter</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/main/data/screenshots/focus-mode.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/focus-mode.png</image>
       <caption>Focus mode: only the text, full screen</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-alerts-dark.png</image>
+      <caption>Alerts, math and diagrams in the preview, in dark mode</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/command-palette.png</image>
+      <caption>Command palette with every command and its shortcut</caption>
     </screenshot>
   </screenshots>
   <url type="homepage">https://github.com/MaciejZiel/verso</url>
@@ -57,9 +60,13 @@
     <control>keyboard</control>
     <control>pointing</control>
   </supports>
+  <!-- The header bar makes the window at least 470 px wide; the preview beside the text needs more. -->
   <requires>
-    <display_length compare="ge">360</display_length>
+    <display_length compare="ge">480</display_length>
   </requires>
+  <recommends>
+    <display_length compare="ge">768</display_length>
+  </recommends>
   <branding>
     <color type="primary" scheme_preference="light">#99c1f1</color>
     <color type="primary" scheme_preference="dark">#1a5fb4</color>
@@ -68,6 +75,22 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2026-12-11">
+      <description>
+        <p>A command palette, a split editor, Markdown alerts and smarter pasting.</p>
+        <ul>
+          <li>Command palette (Ctrl+Shift+P) with every command and recent file, and optional Vim keybindings</li>
+          <li>Split editor: two panes of tabs side by side</li>
+          <li>Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between notes and highlighted text</li>
+          <li>Text pasted from web pages and office documents becomes Markdown; dropped images and files become links; Copy as Rich Text for mail and office apps</li>
+          <li>Snippets (Tab), word completion (Ctrl+Space) and a spell checking language for each document, detected from its text</li>
+          <li>Focus mode dims the text around the current sentence or paragraph, with typewriter scrolling and a word goal</li>
+          <li>Data trees show node paths and filter by path; CSV tables show column statistics and copy as a Markdown table</li>
+          <li>Find in the preview, and document statistics in the status bar</li>
+          <li>Large files render on a worker thread; saving asks before overwriting changes made by another program; binary and very large files open only after a question</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-11-01">
       <description>
         <p>First release.</p>

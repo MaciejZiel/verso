@@ -1,0 +1,1515 @@
+# French translations for verso package.
+# Copyright (C) 2026 THE verso'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the verso package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: verso\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-08 23:21+0100\n"
+"PO-Revision-Date: 2026-11-05 19:50+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:3
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:6
+msgid "Verso"
+msgstr "Verso"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:4
+msgid "Text Editor"
+msgstr "Éditeur de texte"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:5
+msgid "Edit and preview Markdown, JSON and other text files"
+msgstr ""
+"Modifier et prévisualiser des fichiers Markdown, JSON et autres fichiers "
+"texte"
+
+#. Translators: search terms for finding this application; keep the semicolons.
+#: data/io.github.maciejziel.Verso.desktop.in.in:7
+msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
+msgstr "texte;éditeur;markdown;json;aperçu;csv;yaml;notes;"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:271
+#: verso/window.py:92
+msgid "New Window"
+msgstr "Nouvelle fenêtre"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:7
+msgid "Edit text with live previews"
+msgstr "Modifier du texte avec un aperçu en direct"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:12
+msgid ""
+"Verso is a text editor for GNOME that shows what your files look like while "
+"you write them."
+msgstr ""
+"Verso est un éditeur de texte pour GNOME qui montre l’apparence de vos "
+"fichiers pendant que vous les écrivez."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:13
+msgid "Features:"
+msgstr "Fonctionnalités :"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:15
+msgid ""
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
+msgstr ""
+"Aperçu Markdown en direct avec tableaux, listes de tâches, notes de bas de "
+"page, formules mathématiques, diagrammes, encadrés d’alerte et coloration du "
+"code"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:16
+msgid "Edit, preview or both side by side, with synchronized scrolling"
+msgstr ""
+"Modification, aperçu ou les deux côte à côte, avec défilement synchronisé"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:17
+msgid "Outline of the headings to move around long documents"
+msgstr "Plan des titres pour se déplacer dans les longs documents"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:18
+msgid ""
+"Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
+"and links, aligned tables, snippets and word completion"
+msgstr ""
+"Aides à la rédaction : les listes se poursuivent avec Entrée, raccourcis "
+"pour le gras, l’italique, le code et les liens, tableaux alignés, extraits "
+"et complétion des mots"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:19
+msgid ""
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
+msgstr ""
+"Le texte collé depuis des pages web et des documents bureautiques devient du "
+"Markdown, et « Copier en texte enrichi » fonctionne avec les logiciels de "
+"courriel et de bureautique"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:20
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr ""
+"Palette de commandes avec toutes les commandes et les fichiers récents, et "
+"raccourcis clavier Vim en option"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"Fichiers JSON, JSON avec commentaires, JSON Lines, YAML, TOML, XML, INI "
+"et .env sous forme d’arborescence repliable et consultable, avec chemins des "
+"nœuds et filtrage"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr ""
+"CSV et TSV sous forme de tableau que l’on peut trier et filtrer, avec "
+"statistiques des colonnes"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
+msgstr ""
+"Coloration syntaxique pour de nombreux langages et tous les jeux de couleurs "
+"GtkSourceView"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"Mode concentration qui masque tout sauf le texte, avec défilement machine à "
+"écrire et objectif de mots"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+msgid "Indentation from the project's .editorconfig"
+msgstr "Indentation issue du fichier .editorconfig du projet"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr ""
+"Les modifications non enregistrées survivent à la fermeture de l’application "
+"et au redémarrage de l’ordinateur"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
+msgid ""
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
+msgstr ""
+"Onglets, recherche et remplacement (aussi dans l’aperçu), vérification "
+"orthographique, impression et export en PDF ou HTML"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
+msgid "Markdown with a live preview side by side"
+msgstr "Markdown avec un aperçu en direct côte à côte"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
+msgid "Preview with the outline of headings, in dark mode"
+msgstr "Aperçu avec le plan des titres, en mode sombre"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
+msgid "JSON as a collapsible, searchable tree"
+msgstr "JSON sous forme d’arborescence repliable et consultable"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
+msgid "CSV as a table you can sort and filter"
+msgstr "CSV sous forme de tableau que l’on peut trier et filtrer"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
+msgid "Focus mode: only the text, full screen"
+msgstr "Mode concentration : uniquement le texte, en plein écran"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr ""
+"Encadrés d’alerte, formules et diagrammes dans l’aperçu, en mode sombre"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "Palette de commandes avec toutes les commandes et leurs raccourcis"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "First release."
+msgstr "Première version."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:7
+msgid "Window width"
+msgstr "Largeur de la fenêtre"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:11
+msgid "Window height"
+msgstr "Hauteur de la fenêtre"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:15
+msgid "Window maximized"
+msgstr "Fenêtre maximisée"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:19
+msgid "Restore session"
+msgstr "Restaurer la session"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:20
+msgid ""
+"Reopen the documents from the last session when Verso starts without files."
+msgstr ""
+"Rouvrir les documents de la dernière session lorsque Verso démarre sans "
+"fichier."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:25
+msgid "Zoom level"
+msgstr "Niveau de zoom"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:29
+msgid "Wrap lines"
+msgstr "Retour à la ligne automatique"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:33
+msgid "Check spelling"
+msgstr "Vérifier l’orthographe"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:37
+msgid "Style scheme"
+msgstr "Jeu de couleurs"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:38
+msgid ""
+"Syntax highlighting scheme; its light or dark variant follows the system "
+"style."
+msgstr ""
+"Jeu de couleurs de la coloration syntaxique ; sa variante claire ou sombre "
+"suit le style du système."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:42
+msgid "Use the system monospace font"
+msgstr "Utiliser la police à chasse fixe du système"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:46
+msgid "Editor font"
+msgstr "Police de l’éditeur"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:50
+msgid "Show line numbers"
+msgstr "Afficher les numéros de ligne"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:54
+msgid "Highlight the current line"
+msgstr "Mettre en évidence la ligne actuelle"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:58
+msgid "Show the overview map"
+msgstr "Afficher la carte d’aperçu"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:62
+msgid "Show the status bar"
+msgstr "Afficher la barre d’état"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:66
+msgid "Show the outline"
+msgstr "Afficher le plan"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:67
+msgid "Show a sidebar with the headings of Markdown documents."
+msgstr "Afficher un panneau latéral avec les titres des documents Markdown."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:71
+msgid "Show spaces and tabs"
+msgstr "Afficher les espaces et les tabulations"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:75
+msgid "Show the right margin"
+msgstr "Afficher la marge de droite"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:80
+msgid "Right margin position"
+msgstr "Position de la marge de droite"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:85
+msgid "Tab width"
+msgstr "Largeur des tabulations"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:89
+msgid "Insert spaces instead of tabs"
+msgstr "Insérer des espaces au lieu des tabulations"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:93
+msgid "Automatic indentation"
+msgstr "Indentation automatique"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:97
+msgid "Close brackets and quotes automatically"
+msgstr "Fermer automatiquement les parenthèses et les guillemets"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:103
+msgid "Preview style"
+msgstr "Style de l’aperçu"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:108
+msgid "Width of the preview text"
+msgstr "Largeur du texte de l’aperçu"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:112
+msgid "Synchronized scrolling"
+msgstr "Défilement synchronisé"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:113
+msgid "Scroll the editor and the preview together in the side by side view."
+msgstr "Faire défiler l’éditeur et l’aperçu ensemble dans la vue côte à côte."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:118
+msgid "Default view for Markdown files"
+msgstr "Vue par défaut des fichiers Markdown"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:123
+msgid "Default view for JSON and other data files"
+msgstr "Vue par défaut des fichiers JSON et autres fichiers de données"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "Vue par défaut des fichiers HTML et SVG"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:132
+msgid "Vim keybindings"
+msgstr "Raccourcis clavier Vim"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:133
+msgid ""
+"Edit with Vim-style modal keybindings (normal, insert, visual and command "
+"modes)."
+msgstr ""
+"Modifier avec des raccourcis clavier modaux à la manière de Vim (modes "
+"normal, insertion, visuel et commande)."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:137
+msgid "Typewriter scrolling"
+msgstr "Défilement machine à écrire"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:138
+msgid "Keep the line with the cursor in the middle of the editor while typing."
+msgstr "Garder la ligne du curseur au milieu de l’éditeur pendant la saisie."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:143
+msgid "Text highlighted in focus mode"
+msgstr "Texte mis en évidence en mode concentration"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:144
+msgid ""
+"In focus mode, text outside the current sentence or paragraph is dimmed."
+msgstr ""
+"En mode concentration, le texte en dehors de la phrase ou du paragraphe "
+"actuel est estompé."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:148
+msgid "Word completion"
+msgstr "Complétion des mots"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:149
+msgid ""
+"Suggest words from the open documents, and snippets in Markdown, while "
+"typing. Ctrl+Space shows the suggestions at any time."
+msgstr ""
+"Suggérer pendant la saisie des mots des documents ouverts et, en Markdown, "
+"des extraits. Ctrl+Espace affiche les suggestions à tout moment."
+
+#: verso/app.py:60
+msgid "Open a new window"
+msgstr "Ouvrir une nouvelle fenêtre"
+
+#: verso/app.py:253
+#, python-brace-format
+msgid "Zoom: {percent}%"
+msgstr "Zoom : {percent} %"
+
+#: verso/app.py:263
+msgid "Text editor with live previews for Markdown, JSON and more"
+msgstr ""
+"Éditeur de texte avec aperçu en direct pour Markdown, JSON et plus encore"
+
+#: verso/app.py:271
+msgid "Files"
+msgstr "Fichiers"
+
+#: verso/app.py:271 verso/window.py:84 verso/palette.py:91
+msgid "Open"
+msgstr "Ouvrir"
+
+#: verso/app.py:271 verso/palette.py:92
+msgid "New Tab"
+msgstr "Nouvel onglet"
+
+#: verso/app.py:272 verso/window.py:93
+msgid "Save"
+msgstr "Enregistrer"
+
+#: verso/app.py:272 verso/window.py:371
+msgid "Save As"
+msgstr "Enregistrer sous"
+
+#: verso/app.py:272
+msgid "Print"
+msgstr "Imprimer"
+
+#: verso/app.py:273 verso/palette.py:93
+msgid "Close Tab"
+msgstr "Fermer l’onglet"
+
+#: verso/app.py:274
+msgid "View"
+msgstr "Affichage"
+
+#: verso/app.py:274 verso/window.py:114 verso/palette.py:178
+msgid "Command Palette"
+msgstr "Palette de commandes"
+
+#: verso/app.py:274 verso/palette.py:94
+msgid "Switch Between Edit and Preview"
+msgstr "Basculer entre modification et aperçu"
+
+#: verso/app.py:274 verso/window.py:111
+msgid "Show Outline"
+msgstr "Afficher le plan"
+
+#: verso/app.py:274 verso/window.py:107
+msgid "Focus Mode"
+msgstr "Mode concentration"
+
+#: verso/app.py:275 verso/palette.py:99
+msgid "Zoom In"
+msgstr "Zoom avant"
+
+#: verso/app.py:276 verso/palette.py:100
+msgid "Zoom Out"
+msgstr "Zoom arrière"
+
+#: verso/app.py:276 verso/palette.py:101
+msgid "Reset Zoom"
+msgstr "Réinitialiser le zoom"
+
+#: verso/app.py:277 verso/palette.py:102
+msgid "Next Tab"
+msgstr "Onglet suivant"
+
+#: verso/app.py:277 verso/palette.py:103
+msgid "Previous Tab"
+msgstr "Onglet précédent"
+
+#: verso/app.py:278 verso/window.py:108
+msgid "Split View"
+msgstr "Vue partagée"
+
+#: verso/app.py:278 verso/palette.py:105
+msgid "Switch to Other Pane"
+msgstr "Basculer vers l’autre panneau"
+
+#: verso/app.py:279 verso/preferences.py:112
+msgid "Editing"
+msgstr "Modification"
+
+#: verso/app.py:279 verso/document.py:268
+msgid "Find"
+msgstr "Rechercher"
+
+#: verso/app.py:279
+msgid "Find and Replace"
+msgstr "Rechercher et remplacer"
+
+#: verso/app.py:279
+msgid "Go to Line"
+msgstr "Aller à la ligne"
+
+#: verso/app.py:280
+msgid "Format JSON"
+msgstr "Formater le JSON"
+
+#: verso/app.py:280
+msgid "Undo"
+msgstr "Annuler"
+
+#: verso/app.py:280
+msgid "Redo"
+msgstr "Rétablir"
+
+#: verso/app.py:281 verso/document.py:1049
+msgid "Paste as Plain Text"
+msgstr "Coller en texte brut"
+
+#: verso/app.py:281
+msgid "Show Completion"
+msgstr "Afficher les suggestions"
+
+#: verso/app.py:282 verso/preferences.py:151
+msgid "Markdown"
+msgstr "Markdown"
+
+#: verso/app.py:282 verso/palette.py:95
+msgid "Bold"
+msgstr "Gras"
+
+#: verso/app.py:282 verso/palette.py:96
+msgid "Italic"
+msgstr "Italique"
+
+#: verso/app.py:282 verso/palette.py:97
+msgid "Code"
+msgstr "Code"
+
+#: verso/app.py:283 verso/palette.py:98
+msgid "Insert Link"
+msgstr "Insérer un lien"
+
+#: verso/app.py:283
+msgid "Format Table"
+msgstr "Formater le tableau"
+
+#: verso/app.py:284 verso/document.py:1050 verso/window.py:104
+msgid "Copy as Rich Text"
+msgstr "Copier en texte enrichi"
+
+#: verso/app.py:284
+msgid "Expand Snippet"
+msgstr "Développer l’extrait"
+
+#: verso/document.py:181 verso/document.py:442
+msgid "The file has changed on disk."
+msgstr "Le fichier a été modifié sur le disque."
+
+#: verso/document.py:181
+msgid "_Reload"
+msgstr "_Recharger"
+
+#: verso/document.py:277
+msgid "Previous Match (Shift+Enter)"
+msgstr "Occurrence précédente (Maj+Entrée)"
+
+#: verso/document.py:279
+msgid "Next Match (Enter)"
+msgstr "Occurrence suivante (Entrée)"
+
+#: verso/document.py:285
+msgid "Replace (Ctrl+H)"
+msgstr "Remplacer (Ctrl+H)"
+
+#: verso/document.py:286 verso/document.py:287
+msgid "Match Case"
+msgstr "Respecter la casse"
+
+#: verso/document.py:289
+msgid "Close Search (Esc)"
+msgstr "Fermer la recherche (Échap)"
+
+#: verso/document.py:296
+msgid "Replace with"
+msgstr "Remplacer par"
+
+#: verso/document.py:298
+msgid "Replace"
+msgstr "Remplacer"
+
+#: verso/document.py:300
+msgid "Replace All"
+msgstr "Tout remplacer"
+
+#: verso/document.py:319
+#, python-brace-format
+msgid "New Document {number}"
+msgstr "Nouveau document {number}"
+
+#: verso/document.py:319 verso/window.py:372
+msgid "New Document"
+msgstr "Nouveau document"
+
+#: verso/document.py:325
+msgid "Draft"
+msgstr "Brouillon"
+
+#. Loaded, but some bytes did not fit the encoding and were replaced.
+#: verso/document.py:395
+msgid ""
+"Some characters could not be read correctly. Try reopening the file with "
+"another encoding."
+msgstr ""
+"Certains caractères n’ont pas pu être lus correctement. Essayez de rouvrir "
+"le fichier avec un autre encodage."
+
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:409
+#, python-brace-format
+msgid "Could not open the file: {error}"
+msgstr "Impossible d’ouvrir le fichier : {error}"
+
+#: verso/document.py:438
+#, python-brace-format
+msgid "Only part of the file could be read, so it cannot be edited: {error}"
+msgstr ""
+"Seule une partie du fichier a pu être lue, il ne peut donc pas être "
+"modifié : {error}"
+
+#: verso/document.py:501
+msgid "Discard Changes and Reopen?"
+msgstr "Abandonner les modifications et rouvrir ?"
+
+#: verso/document.py:502
+#, python-brace-format
+msgid ""
+"Reopening “{title}” with another encoding replaces your unsaved changes with "
+"the file on disk."
+msgstr ""
+"Rouvrir « {title} » avec un autre encodage remplacera vos modifications non "
+"enregistrées par le fichier présent sur le disque."
+
+#: verso/document.py:504 verso/window.py:492
+msgid "_Cancel"
+msgstr "_Annuler"
+
+#: verso/document.py:505
+msgid "_Discard and Reopen"
+msgstr "A_bandonner et rouvrir"
+
+#: verso/document.py:539
+msgid "The file is still loading. Try saving again when it has loaded."
+msgstr ""
+"Le fichier est encore en cours de chargement. Réessayez d’enregistrer une "
+"fois le chargement terminé."
+
+#: verso/document.py:541
+msgid "Only part of the file could be read. Reload it before saving."
+msgstr ""
+"Seule une partie du fichier a pu être lue. Rechargez-le avant d’enregistrer."
+
+#: verso/document.py:562
+#, python-brace-format
+msgid "Could not save the file: {error}"
+msgstr "Impossible d’enregistrer le fichier : {error}"
+
+#: verso/document.py:949 verso/document.py:1197
+msgid "Save the document first to paste images."
+msgstr "Enregistrez d’abord le document pour coller des images."
+
+#: verso/document.py:963
+msgid "The file is still loading. Try pasting again when it has loaded."
+msgstr ""
+"Le fichier est encore en cours de chargement. Réessayez de coller une fois "
+"le chargement terminé."
+
+#: verso/document.py:995 verso/document.py:1012 verso/document.py:1027
+#, python-brace-format
+msgid "Could not paste the image: {error}"
+msgstr "Impossible de coller l’image : {error}"
+
+#: verso/document.py:1218 verso/document.py:1226 verso/document.py:1232
+#, python-brace-format
+msgid "Could not copy the image: {error}"
+msgstr "Impossible de copier l’image : {error}"
+
+#: verso/document.py:1302
+msgid "There is no table to format."
+msgstr "Il n’y a aucun tableau à formater."
+
+#: verso/document.py:1333
+msgid "Formatting is available only for JSON files."
+msgstr "Le formatage n’est disponible que pour les fichiers JSON."
+
+#: verso/document.py:1615
+msgid "Page %N of %Q"
+msgstr "Page %N sur %Q"
+
+#: verso/document.py:1938 verso/document.py:2041
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{position} sur {total}"
+
+#: verso/document.py:1938 verso/document.py:2038
+msgid "No matches"
+msgstr "Aucune correspondance"
+
+#: verso/document.py:1953
+#, python-brace-format
+msgid "Replaced {count} match"
+msgid_plural "Replaced {count} matches"
+msgstr[0] "{count} occurrence remplacée"
+msgstr[1] "{count} occurrences remplacées"
+
+#: verso/document.py:2112
+#, python-brace-format
+msgid "Could not keep a backup of unsaved changes: {error}"
+msgstr ""
+"Impossible de conserver une sauvegarde des modifications non enregistrées : "
+"{error}"
+
+#: verso/document.py:2350
+#, python-brace-format
+msgid "The file already exists: {name}"
+msgstr "Le fichier existe déjà : {name}"
+
+#. those that apply at the cursor
+#: verso/document.py:2411 verso/palette.py:159
+msgid "Table"
+msgstr "Tableau"
+
+#: verso/document.py:2414 verso/preferences.py:204
+msgid "Typewriter Scrolling"
+msgstr "Défilement machine à écrire"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Nothing"
+msgstr "Rien"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Sentence"
+msgstr "Phrase"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Paragraph"
+msgstr "Paragraphe"
+
+#: verso/document.py:2420 verso/preferences.py:205
+msgid "Highlight Current"
+msgstr "Mettre en évidence"
+
+#: verso/document.py:2596 verso/document.py:2634
+msgid "Insert Table"
+msgstr "Insérer un tableau"
+
+#: verso/document.py:2617
+msgid "Insert Row Above"
+msgstr "Insérer une ligne au-dessus"
+
+#: verso/document.py:2618
+msgid "Insert Row Below"
+msgstr "Insérer une ligne en dessous"
+
+#: verso/document.py:2619
+msgid "Delete Row"
+msgstr "Supprimer la ligne"
+
+#: verso/document.py:2620
+msgid "Insert Column Left"
+msgstr "Insérer une colonne à gauche"
+
+#: verso/document.py:2621
+msgid "Insert Column Right"
+msgstr "Insérer une colonne à droite"
+
+#: verso/document.py:2622
+msgid "Delete Column"
+msgstr "Supprimer la colonne"
+
+#: verso/document.py:2623
+msgid "Align Column Left"
+msgstr "Aligner la colonne à gauche"
+
+#: verso/document.py:2624
+msgid "Align Column Center"
+msgstr "Centrer la colonne"
+
+#: verso/document.py:2625
+msgid "Align Column Right"
+msgstr "Aligner la colonne à droite"
+
+#: verso/render.py:74 verso/render.py:610
+#, python-brace-format
+msgid "Line {line}, column {column}: {message}"
+msgstr "Ligne {line}, colonne {column} : {message}"
+
+#: verso/render.py:78
+msgid "The data is nested too deeply."
+msgstr "Les données sont trop profondément imbriquées."
+
+#: verso/render.py:135
+msgid "NaN and Infinity are not valid JSON"
+msgstr "NaN et Infinity ne sont pas du JSON valide"
+
+#: verso/render.py:215 verso/render.py:257
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "Ligne {line} : {text}"
+
+#: verso/render.py:219 verso/render.py:705
+#, python-brace-format
+msgid "Invalid {format}. {error}"
+msgstr "{format} non valide. {error}"
+
+#. Translators: the table preview shows only the start of very long files.
+#: verso/render.py:222 verso/render.py:518
+#, python-brace-format
+msgid "Showing the first {shown} of {total} rows"
+msgstr "Affichage des {shown} premières lignes sur {total}"
+
+#: verso/render.py:252
+#, python-brace-format
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr ""
+"Ligne {line} : la section [{name}] porte le nom d’une clé définie plus haut."
+
+#: verso/render.py:287
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+"La clé {key} apparaît deux fois dans un même objet ; le formatage ne "
+"conserverait que la dernière valeur."
+
+#: verso/render.py:290
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "JSON non valide. {error}"
+
+#: verso/render.py:506
+msgid "Contents"
+msgstr "Sommaire"
+
+#: verso/render.py:507
+msgid "Search keys and values…"
+msgstr "Rechercher dans les clés et les valeurs…"
+
+#: verso/render.py:508
+msgid "Expand All"
+msgstr "Tout déplier"
+
+#: verso/render.py:509
+msgid "Collapse All"
+msgstr "Tout replier"
+
+#: verso/render.py:510
+msgid "Raw"
+msgstr "Brut"
+
+#. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
+#: verso/render.py:512
+#, python-brace-format
+msgid "Matches: {count}"
+msgstr "Correspondances : {count}"
+
+#: verso/render.py:513
+msgid "No preview for this file type."
+msgstr "Aucun aperçu pour ce type de fichier."
+
+#: verso/render.py:514
+msgid "Filter rows…"
+msgstr "Filtrer les lignes…"
+
+#. Translators: e.g. "Rows: 120"
+#: verso/render.py:516
+#, python-brace-format
+msgid "Rows: {count}"
+msgstr "Lignes : {count}"
+
+#: verso/render.py:519
+msgid "The file has no rows."
+msgstr "Le fichier ne contient aucune ligne."
+
+#: verso/render.py:520
+msgid "Copy Path"
+msgstr "Copier le chemin"
+
+#: verso/render.py:521
+msgid "Copy Value"
+msgstr "Copier la valeur"
+
+#: verso/render.py:522
+msgid "Copied"
+msgstr "Copié"
+
+#. Translators: tooltip of the search box above a JSON/YAML/XML tree.
+#: verso/render.py:524
+msgid ""
+"Text to find, or a path such as $.items[*].name to show only the matching "
+"nodes"
+msgstr ""
+"Texte à rechercher, ou un chemin comme $.items[*].name pour n’afficher que "
+"les nœuds correspondants"
+
+#: verso/render.py:525
+msgid "Invalid path"
+msgstr "Chemin non valide"
+
+#: verso/render.py:526
+msgid "Copy Column"
+msgstr "Copier la colonne"
+
+#: verso/render.py:527
+msgid "Copy as Markdown Table"
+msgstr "Copier en tableau Markdown"
+
+#. Translators: statistics of a numeric column below the table preview.
+#: verso/render.py:529
+msgid "Count"
+msgstr "Nombre"
+
+#: verso/render.py:530
+msgid "Sum"
+msgstr "Somme"
+
+#: verso/render.py:531
+msgid "Min"
+msgstr "Min"
+
+#: verso/render.py:532
+msgid "Max"
+msgstr "Max"
+
+#: verso/render.py:533
+msgid "Mean"
+msgstr "Moyenne"
+
+#: verso/render.py:534
+msgid "Copy Link to Section"
+msgstr "Copier le lien vers la section"
+
+#: verso/render.py:554
+msgid "The document is too large or has too many repeated aliases to preview."
+msgstr ""
+"Le document est trop volumineux ou contient trop d’alias répétés pour être "
+"prévisualisé."
+
+#: verso/render.py:580
+#, python-brace-format
+msgid "Line {line}, column {column}: "
+msgstr "Ligne {line}, colonne {column} :"
+
+#: verso/render.py:645
+#, python-brace-format
+msgid "Could not read the table: {error}"
+msgstr "Impossible de lire le tableau : {error}"
+
+#. Valid JSONC: say why it is still an error here.
+#: verso/render.py:665
+msgid "Comments and trailing commas are allowed only in .jsonc files."
+msgstr ""
+"Les commentaires et les virgules finales ne sont autorisés que dans les "
+"fichiers .jsonc."
+
+#: verso/render.py:678
+#, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "Impossible de créer l’aperçu : {error}"
+
+#: verso/md.py:146
+msgid "Note"
+msgstr "Remarque"
+
+#: verso/md.py:146
+msgid "Tip"
+msgstr "Astuce"
+
+#: verso/md.py:146
+msgid "Important"
+msgstr "Important"
+
+#: verso/md.py:146
+msgid "Warning"
+msgstr "Avertissement"
+
+#: verso/md.py:147
+msgid "Caution"
+msgstr "Attention"
+
+#: verso/md.py:408
+#, python-brace-format
+msgid "No file “{name}” found"
+msgstr "Aucun fichier « {name} » trouvé"
+
+#: verso/window.py:39
+msgid "New Tab (Ctrl+T)"
+msgstr "Nouvel onglet (Ctrl+T)"
+
+#: verso/window.py:61
+msgid "Search Recent Documents"
+msgstr "Rechercher dans les documents récents"
+
+#: verso/window.py:65
+msgid "No Recent Documents"
+msgstr "Aucun document récent"
+
+#: verso/window.py:71
+msgid "Browse Files…"
+msgstr "Parcourir les fichiers…"
+
+#: verso/window.py:81
+msgid "Open a File (Ctrl+O)"
+msgstr "Ouvrir un fichier (Ctrl+O)"
+
+#: verso/window.py:94
+msgid "Save As…"
+msgstr "Enregistrer sous…"
+
+#: verso/window.py:95
+msgid "Print…"
+msgstr "Imprimer…"
+
+#: verso/window.py:96
+msgid "Export as PDF…"
+msgstr "Exporter en PDF…"
+
+#: verso/window.py:97
+msgid "Export as HTML…"
+msgstr "Exporter en HTML…"
+
+#: verso/window.py:100
+msgid "Find…"
+msgstr "Rechercher…"
+
+#: verso/window.py:101
+msgid "Find and Replace…"
+msgstr "Rechercher et remplacer…"
+
+#: verso/window.py:102
+msgid "Go to Line…"
+msgstr "Aller à la ligne…"
+
+#: verso/window.py:103
+msgid "Format"
+msgstr "Formater"
+
+#: verso/window.py:109 verso/preferences.py:117
+msgid "Check Spelling"
+msgstr "Vérifier l’orthographe"
+
+#: verso/window.py:110 verso/preferences.py:116
+msgid "Wrap Lines"
+msgstr "Retour à la ligne automatique"
+
+#: verso/window.py:115 verso/preferences.py:26
+msgid "Preferences"
+msgstr "Préférences"
+
+#: verso/window.py:116
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+#: verso/window.py:117
+msgid "About Verso"
+msgstr "À propos de Verso"
+
+#. the command palette lists its items
+#: verso/window.py:120
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/palette.py:154
+msgid "Edit"
+msgstr "Modification"
+
+#: verso/window.py:125
+msgid "Edit and Preview Side by Side"
+msgstr "Modification et aperçu côte à côte"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:154
+msgid "Preview"
+msgstr "Aperçu"
+
+#: verso/window.py:126
+#, python-brace-format
+msgid "{mode} (Ctrl+E to switch)"
+msgstr "{mode} (Ctrl+E pour basculer)"
+
+#: verso/window.py:216
+msgid "Focus mode. Press F11 to leave it."
+msgstr "Mode concentration. Appuyez sur F11 pour le quitter."
+
+#: verso/window.py:292
+msgid "Open File"
+msgstr "Ouvrir un fichier"
+
+#: verso/window.py:294
+msgid "Text Files"
+msgstr "Fichiers texte"
+
+#: verso/window.py:299
+msgid "All Files"
+msgstr "Tous les fichiers"
+
+#: verso/window.py:321
+msgid "Export as PDF"
+msgstr "Exporter en PDF"
+
+#: verso/window.py:335 verso/window.py:356
+#, python-brace-format
+msgid "Saved as {name}"
+msgstr "Enregistré sous {name}"
+
+#: verso/window.py:335
+msgid "Could not export the PDF"
+msgstr "Impossible d’exporter le PDF"
+
+#: verso/window.py:344
+msgid "Export as HTML"
+msgstr "Exporter en HTML"
+
+#: verso/window.py:356
+msgid "Could not export the HTML file"
+msgstr "Impossible d’exporter le fichier HTML"
+
+#: verso/window.py:489
+msgid "Save Changes?"
+msgstr "Enregistrer les modifications ?"
+
+#: verso/window.py:490
+#, python-brace-format
+msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
+msgstr ""
+"Les modifications non enregistrées de « {title} » seront perdues si vous ne "
+"les enregistrez pas."
+
+#: verso/window.py:493
+msgid "_Discard"
+msgstr "A_bandonner"
+
+#: verso/window.py:494
+msgid "_Save"
+msgstr "_Enregistrer"
+
+#: verso/window.py:652 verso/palette.py:104
+msgid "Move to Other Pane"
+msgstr "Déplacer vers l’autre panneau"
+
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
+msgid "Side by Side"
+msgstr "Côte à côte"
+
+#: verso/preferences.py:54 verso/preferences.py:139
+msgid "Appearance"
+msgstr "Apparence"
+
+#: verso/preferences.py:56 verso/preferences.py:140
+msgid "Style"
+msgstr "Style"
+
+#: verso/preferences.py:74
+msgid "Font"
+msgstr "Police"
+
+#: verso/preferences.py:75
+msgid "Use System Font"
+msgstr "Utiliser la police du système"
+
+#: verso/preferences.py:77 verso/preferences.py:78
+msgid "Editor Font"
+msgstr "Police de l’éditeur"
+
+#: verso/preferences.py:89
+msgid "Display"
+msgstr "Affichage"
+
+#: verso/preferences.py:90
+msgid "Line Numbers"
+msgstr "Numéros de ligne"
+
+#: verso/preferences.py:91
+msgid "Highlight Current Line"
+msgstr "Mettre en évidence la ligne actuelle"
+
+#: verso/preferences.py:92
+msgid "Overview Map"
+msgstr "Carte d’aperçu"
+
+#: verso/preferences.py:92
+msgid "A miniature of the document next to the scrollbar"
+msgstr "Une miniature du document à côté de la barre de défilement"
+
+#: verso/preferences.py:93
+msgid "Show Spaces and Tabs"
+msgstr "Afficher les espaces et les tabulations"
+
+#: verso/preferences.py:94
+msgid "Status Bar"
+msgstr "Barre d’état"
+
+#: verso/preferences.py:94
+msgid "Word count, cursor position, language, indentation and encoding"
+msgstr "Nombre de mots, position du curseur, langage, indentation et encodage"
+
+#: verso/preferences.py:95 verso/outline.py:20 verso/outline.py:27
+msgid "Outline"
+msgstr "Plan"
+
+#: verso/preferences.py:95
+msgid "Sidebar with the headings of Markdown documents (F9)"
+msgstr "Panneau latéral avec les titres des documents Markdown (F9)"
+
+#: verso/preferences.py:96
+msgid "Right Margin"
+msgstr "Marge de droite"
+
+#: verso/preferences.py:98
+msgid "Margin Position"
+msgstr "Position de la marge"
+
+#: verso/preferences.py:104
+msgid "Behavior"
+msgstr "Comportement"
+
+#: verso/preferences.py:106 verso/statusbar.py:108
+msgid "Indentation"
+msgstr "Indentation"
+
+#: verso/preferences.py:107
+msgid "Tab Width"
+msgstr "Largeur des tabulations"
+
+#: verso/preferences.py:108
+msgid "Insert Spaces Instead of Tabs"
+msgstr "Insérer des espaces au lieu des tabulations"
+
+#: verso/preferences.py:109
+msgid "Automatic Indentation"
+msgstr "Indentation automatique"
+
+#: verso/preferences.py:113
+msgid "Close Brackets and Quotes"
+msgstr "Fermer les parenthèses et les guillemets"
+
+#: verso/preferences.py:113
+msgid "Typing ( [ { \" ' inserts the closing character"
+msgstr "Saisir ( [ { \" ' insère le caractère fermant"
+
+#: verso/preferences.py:114
+msgid "Word Completion"
+msgstr "Complétion des mots"
+
+#: verso/preferences.py:115
+msgid ""
+"Suggest words and snippets while typing; Ctrl+Space shows them at any time"
+msgstr ""
+"Suggérer des mots et des extraits pendant la saisie ; Ctrl+Espace les "
+"affiche à tout moment"
+
+#: verso/preferences.py:118 verso/palette.py:106
+msgid "Vim Keybindings"
+msgstr "Raccourcis clavier Vim"
+
+#: verso/preferences.py:118
+msgid "Modal editing with normal, insert and command modes"
+msgstr "Modification modale avec les modes normal, insertion et commande"
+
+#: verso/preferences.py:123
+msgid "Session"
+msgstr "Session"
+
+#: verso/preferences.py:124
+msgid "Restore Session"
+msgstr "Restaurer la session"
+
+#: verso/preferences.py:124
+msgid "Reopen the documents from last time"
+msgstr "Rouvrir les documents de la dernière fois"
+
+#: verso/preferences.py:141
+msgid "GitHub"
+msgstr "GitHub"
+
+#: verso/preferences.py:141 verso/statusbar.py:260
+msgid "Document"
+msgstr "Document"
+
+#: verso/preferences.py:141
+msgid "Reader"
+msgstr "Lecture"
+
+#: verso/preferences.py:143
+msgid "Text Width"
+msgstr "Largeur du texte"
+
+#: verso/preferences.py:144
+msgid "Narrow"
+msgstr "Étroite"
+
+#: verso/preferences.py:144
+msgid "Normal"
+msgstr "Normale"
+
+#: verso/preferences.py:144
+msgid "Wide"
+msgstr "Large"
+
+#: verso/preferences.py:144
+msgid "Full Width"
+msgstr "Pleine largeur"
+
+#: verso/preferences.py:148
+msgid "Default View"
+msgstr "Vue par défaut"
+
+#: verso/preferences.py:149
+msgid "How files open; Ctrl+E switches at any time"
+msgstr "Mode d’ouverture des fichiers ; Ctrl+E bascule à tout moment"
+
+#: verso/preferences.py:152
+msgid "JSON and Data Files"
+msgstr "JSON et fichiers de données"
+
+#: verso/preferences.py:153
+msgid "HTML and SVG"
+msgstr "HTML et SVG"
+
+#: verso/preferences.py:156
+msgid "Synchronized Scrolling"
+msgstr "Défilement synchronisé"
+
+#: verso/preferences.py:156
+msgid "The preview follows the editor and the other way round"
+msgstr "L’aperçu suit l’éditeur et inversement"
+
+#: verso/preferences.py:203
+msgid "Writing"
+msgstr "Écriture"
+
+#: verso/preferences.py:204
+msgid "Keep the line with the cursor in the middle of the editor"
+msgstr "La ligne du curseur reste au milieu de l’éditeur"
+
+#: verso/preferences.py:208
+msgid "In focus mode (F11) the rest of the text is dimmed"
+msgstr "En mode concentration (F11), le reste du texte est estompé"
+
+#: verso/statusbar.py:25
+msgid "Unix and macOS (LF)"
+msgstr "Unix et macOS (LF)"
+
+#: verso/statusbar.py:26
+msgid "Windows (CRLF)"
+msgstr "Windows (CRLF)"
+
+#: verso/statusbar.py:27
+msgid "Classic Mac OS (CR)"
+msgstr "Mac OS classique (CR)"
+
+#: verso/statusbar.py:69
+msgid "< 1 min"
+msgstr "< 1 min"
+
+#: verso/statusbar.py:69
+#, python-brace-format
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#. the goal spin button is being set from the document
+#: verso/statusbar.py:89 verso/statusbar.py:231
+msgid "Document Statistics"
+msgstr "Statistiques du document"
+
+#: verso/statusbar.py:97 verso/statusbar.py:238 verso/statusbar.py:241
+msgid "Word Goal"
+msgstr "Objectif de mots"
+
+#: verso/statusbar.py:103
+msgid "Go to Line (Ctrl+L)"
+msgstr "Aller à la ligne (Ctrl+L)"
+
+#: verso/statusbar.py:105
+msgid "Syntax Highlighting"
+msgstr "Coloration syntaxique"
+
+#: verso/statusbar.py:110
+msgid "Encoding"
+msgstr "Encodage"
+
+#: verso/statusbar.py:112
+msgid "Line Endings"
+msgstr "Fins de ligne"
+
+#. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+#: verso/statusbar.py:117 verso/statusbar.py:396
+msgid "Spell Check Language"
+msgstr "Langue de la vérification orthographique"
+
+#: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
+msgid "Plain Text"
+msgstr "Texte brut"
+
+#: verso/statusbar.py:140
+#, python-brace-format
+msgid "Spaces: {width}"
+msgstr "Espaces : {width}"
+
+#: verso/statusbar.py:142
+#, python-brace-format
+msgid "Tab Width: {width}"
+msgstr "Largeur des tabulations : {width}"
+
+#: verso/statusbar.py:160
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "Ligne {line}, col. {column}"
+
+#: verso/statusbar.py:199
+#, python-brace-format
+msgid "{count} word selected"
+msgid_plural "{count} words selected"
+msgstr[0] "{count} mot sélectionné"
+msgstr[1] "{count} mots sélectionnés"
+
+#: verso/statusbar.py:200
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} caractère"
+msgstr[1] "{count} caractères"
+
+#: verso/statusbar.py:205
+#, python-brace-format
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} mot"
+msgstr[1] "{count} mots"
+
+#: verso/statusbar.py:237
+msgid "0 means no goal"
+msgstr "0 signifie aucun objectif"
+
+#: verso/statusbar.py:260
+msgid "Selection"
+msgstr "Sélection"
+
+#: verso/statusbar.py:278
+msgid "Words"
+msgstr "Mots"
+
+#: verso/statusbar.py:278
+msgid "Characters"
+msgstr "Caractères"
+
+#: verso/statusbar.py:278
+msgid "Characters without spaces"
+msgstr "Caractères sans espaces"
+
+#: verso/statusbar.py:279
+msgid "Lines"
+msgstr "Lignes"
+
+#: verso/statusbar.py:279
+msgid "Paragraphs"
+msgstr "Paragraphes"
+
+#: verso/statusbar.py:279
+msgid "Sentences"
+msgstr "Phrases"
+
+#: verso/statusbar.py:279
+msgid "Reading time"
+msgstr "Temps de lecture"
+
+#: verso/statusbar.py:299
+msgid "Line or line:column"
+msgstr "Ligne ou ligne:colonne"
+
+#: verso/statusbar.py:303
+msgid "Go"
+msgstr "Aller"
+
+#: verso/statusbar.py:344
+msgid "Search Languages"
+msgstr "Rechercher des langages"
+
+#: verso/statusbar.py:394
+msgid "Search Dictionaries"
+msgstr "Rechercher des dictionnaires"
+
+#: verso/statusbar.py:400
+msgid "Automatic"
+msgstr "Automatique"
+
+#: verso/statusbar.py:452
+msgid "Spaces"
+msgstr "Espaces"
+
+#: verso/statusbar.py:453
+msgid "Tabs"
+msgstr "Tabulations"
+
+#: verso/statusbar.py:456
+msgid "Width"
+msgstr "Largeur"
+
+#: verso/statusbar.py:497
+msgid "Save With Encoding"
+msgstr "Enregistrer avec l’encodage"
+
+#: verso/statusbar.py:497
+msgid "Reopen With Encoding"
+msgstr "Rouvrir avec l’encodage"
+
+#: verso/statusbar.py:527
+#, python-brace-format
+msgid "{count} / {goal} word"
+msgid_plural "{count} / {goal} words"
+msgstr[0] "{count} / {goal} mot"
+msgstr[1] "{count} / {goal} mots"
+
+#: verso/outline.py:34
+msgid "No headings"
+msgstr "Aucun titre"
+
+#: verso/palette.py:107
+msgid "Quit"
+msgstr "Quitter"
+
+#: verso/palette.py:156
+#, python-brace-format
+msgid "View: {mode}"
+msgstr "Affichage : {mode}"
+
+#: verso/palette.py:177
+msgid "Search Commands and Recent Files"
+msgstr "Rechercher des commandes et des fichiers récents"
+
+#: verso/palette.py:188
+msgid "No Matching Commands"
+msgstr "Aucune commande correspondante"
+
+#: verso/palette.py:245
+msgid "On"
+msgstr "Activé"

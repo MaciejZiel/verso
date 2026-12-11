@@ -1,0 +1,1008 @@
+"""One tab: a GtkSourceView editor with its file, the preview beside it, and the outline.
+
+Document holds the state of the tab and its file (loading, saving, watching it on disk, drafts); the
+rest is split by concern into mixins in this package, which use the widgets and fields made in
+Document.__init__."""
+
+import json
+from gettext import gettext as _
+
+import gi
+
+gi.require_version("Adw", "1")
+gi.require_version("Gtk", "4.0")
+gi.require_version("GtkSource", "5")
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource  # noqa: E402
+
+from .. import completion, editorconfig, md, render, session, settings, worker  # noqa: E402
+from ..outline import Outline  # noqa: E402
+from ..preferences import resolve_scheme  # noqa: E402
+from ..statusbar import COMMON_ENCODINGS, StatusBar  # noqa: E402
+from .clipboard import ClipboardMixin  # noqa: E402
+from .editing import EditingMixin  # noqa: E402
+from .focusmode import FocusModeMixin  # noqa: E402
+from .preview import PreviewMixin, _preview_accent, _preview_background  # noqa: E402
+from .printing import PrintingMixin  # noqa: E402
+from .search import SearchMixin  # noqa: E402
+from .spelling import SpellingMixin  # noqa: E402
+from .table_editing import TablesMixin  # noqa: E402
+from .vim import VimMixin  # noqa: E402
+
+OUTLINE_DELAY_MS = 300
+AUTOSAVE_DELAY_MS = 1500
+DELETE_CHECK_MS = 500  # a file reported deleted is looked for again after this (some saves replace it)
+
+# Windows code pages first: they are supersets of the ISO ones for printable text, and files from
+# Windows are far more common. GtkSourceView's own order makes cp1250 Polish text look broken.
+_WINDOWS_FIRST = {"ISO-8859-1": "WINDOWS-1252", "ISO-8859-15": "WINDOWS-1252", "ISO-8859-2": "WINDOWS-1250",
+                  "ISO-8859-5": "WINDOWS-1251", "ISO-8859-7": "WINDOWS-1253", "ISO-8859-9": "WINDOWS-1254"}
+
+
+def candidate_encodings():
+    result, seen = [GtkSource.Encoding.get_utf8()], {"UTF-8"}
+    for encoding in GtkSource.Encoding.get_default_candidates():
+        charsets = [_WINDOWS_FIRST.get(encoding.get_charset()), encoding.get_charset()]
+        for charset in charsets:
+            if charset and charset not in seen:
+                candidate = GtkSource.Encoding.get_from_charset(charset)
+                if candidate is not None:
+                    result.append(candidate)
+                    seen.add(charset)
+    return result
+
+
+class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMixin, PrintingMixin, SpellingMixin, FocusModeMixin, VimMixin, Gtk.Box):
+
+    __gsignals__ = {
+        # The title, path, modified state or view mode changed.
+        "state-changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
+        # A link in the preview to another file with a preview (.md, .json…): open it in a new tab.
+        "open-file": (GObject.SignalFlags.RUN_FIRST, None, (Gio.File,)),
+    }
+
+    _untitled_counter = 0
+
+    def __init__(self):
+        Gtk.Box.__init__(self, orientation=Gtk.Orientation.VERTICAL)  # the mixins have no __init__
+        Document._untitled_counter += 1
+        self.untitled_number = Document._untitled_counter
+        self.file = None
+        self.kind = None
+        self.mode = "edit"
+        self._etag = None
+        self._monitor = None
+        self._preview_ready = False
+        self._html_shown = False
+        self._html_serial = 0
+        self._html_scroll = 0
+        self._async_features = False  # last Markdown preview had math or diagrams
+        self._preview_timer = 0
+        self._loading = False
+        self._incomplete = False  # a reload failed partway: the buffer holds only part of the file
+        self._lossy = False  # some bytes did not fit the encoding and were replaced: read-only until reopened
+        self._load_cancellable = None
+        self._next_load = None  # (file, encoding) asked for while another load was running
+        self._load_language = None  # the buffer's language, taken away while a load runs
+        self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
+        self._closed = False  # set by shutdown(); late async callbacks must leave the tab alone
+        self._change_serial = 0  # grows with every buffer change; detects typing during a save
+        self.source_file = GtkSource.File()
+        self._save_encoding = None  # set when the user picks another encoding for saving
+        self._save_newline = None
+        self._indent_override = None  # (insert_spaces, width) chosen in the status bar for this document
+        self._editorconfig = (None, None)  # (insert_spaces, width) from the project's .editorconfig
+        self.draft_id = None  # set while unsaved text is kept in the drafts folder
+        self._autosave_timer = 0
+        self._saving = False
+        self._outline_timer = 0
+        # Big texts render and parse on the worker thread; only the newest result is shown.
+        self._preview_work = worker.Latest(self._on_preview_result)
+        self._outline_work = worker.Latest(self._show_outline)
+        self._preview_line = 0.0  # top line of the preview, as reported by the page
+        self._zoom = 1.0
+        self._focus_mode = False
+        self._focus_handler = 0
+        self._focus_layout = None  # (width, character width) the margins were computed for
+        self.word_goal = 0  # words the writer aims for in this document; 0: none (kept in the session)
+        self._search_surface = "buffer"  # where the find bar searches: "buffer" or "preview"
+        self._preview_matches = 0  # matches of the find bar's text in the preview (WebKit find)
+        self._preview_match = 0  # which of them is selected, 1-based; 0 = none
+        self._preview_search_stale = False  # searched before the page had content: search again after update
+        self._page_search_pending = None  # query for the data page's own search box, once the page is ready
+
+        self._build_banner()
+        self._build_search()
+        self._build_editor()
+        # The WebView (and its web process, tens of MB) is made only once the preview is shown:
+        # tabs in the background and plain text files never start one.
+        self.webview = None
+        self.preview_box = Gtk.Box(hexpand=True, vexpand=True, visible=False)
+        self._pending = set()  # keys of prints waiting for the preview
+        self.connect("map", self._on_map)
+
+        self.paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, vexpand=True, hexpand=True)
+        self.paned.set_start_child(self.editor_box)
+        self.paned.set_end_child(self.preview_box)
+        self.paned.set_resize_start_child(True)
+        self.paned.set_resize_end_child(True)
+        self.paned.set_shrink_start_child(False)
+        self.paned.set_shrink_end_child(False)
+        self.outline = Outline()
+        self.outline.connect("heading-activated", lambda _o, line: self.go_to_heading(line))
+        outline_keys = Gtk.EventControllerKey()
+        outline_keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == Gdk.KEY_Escape and self.focus_text())
+        self.outline.add_controller(outline_keys)
+        self.split_view = Adw.OverlaySplitView(
+            sidebar=self.outline, content=self.paned, show_sidebar=False, min_sidebar_width=180, max_sidebar_width=280
+        )
+        self.append(self.split_view)
+        self.statusbar = StatusBar(self)
+        self.append(self.statusbar)
+        self._vim = None  # (key controller, Vim input method, status labels, lock controller) while Vim keybindings are on
+        self._apply_vim()
+        self.editor_overlay.add_overlay(self.statusbar.goal_badge)
+
+        style = Adw.StyleManager.get_default()
+        self._style_handlers = [style.connect(f"notify::{name}", lambda *_: self._apply_theme())
+                                for name in ("dark", "accent-color-rgba")]
+        self._settings_handler = settings.get().connect("changed", self._on_setting_changed)
+        self._apply_editor_settings()
+        self._apply_theme()
+        self.set_mode("edit")
+
+    # ---------- construction ----------
+
+    def _build_banner(self):
+        self.banner = Adw.Banner()
+        self._banner_action = None
+        self.banner.connect("button-clicked", lambda *_: self._banner_action and self._banner_action())
+        self.append(self.banner)
+
+    def _show_banner(self, title, button_label=None, action=None):
+        """The banner above the text: a problem with the file, and the button that solves it, if any."""
+        self._banner_action = action
+        self.banner.set_title(title)
+        self.banner.set_button_label(button_label)
+        self.banner.set_revealed(True)
+
+    def _build_editor(self):
+        self.buffer = GtkSource.Buffer()
+        self.buffer.set_highlight_matching_brackets(True)
+        self.view = GtkSource.View(buffer=self.buffer)
+        self.view.set_smart_backspace(True)
+        self.view.set_top_margin(10)
+        self.view.set_bottom_margin(120)
+        self.view.set_left_margin(6)
+        self.view.set_right_margin(12)
+        self.view.add_css_class("verso-source")
+
+        self.source_scroller = Gtk.ScrolledWindow(hexpand=True, vexpand=True)
+        self.source_scroller.set_child(self.view)
+        self.source_scroller.get_vadjustment().connect("value-changed", self._on_editor_scroll)
+        self._scroll_lock_until = 0  # monotonic µs; ignore scroll echoes from the other side until then
+        # The overview map is created only when enabled: an existing but hidden GtkSource.Map
+        # clears the editor's selection shortly after it is made (breaks find next/previous).
+        self.map = None
+        self.editor_box = Gtk.Box(hexpand=True, vexpand=True)
+        self.editor_overlay = Gtk.Overlay(child=self.source_scroller, hexpand=True, vexpand=True)
+        self.editor_box.append(self.editor_overlay)
+
+        # Capture phase: the view's input method would otherwise take "(" and Enter before this sees them.
+        pairs = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        pairs.connect("key-pressed", self._on_editor_key)
+        self._preedit = ""  # text an input method is still composing: its keys (Enter picks a candidate) are its own
+        self.view.connect("preedit-changed", lambda _view, text: setattr(self, "_preedit", text))
+        self.view.add_controller(pairs)
+        self.view.connect("paste-clipboard", self._on_paste)
+        self._install_clipboard_extras()
+        self._build_completion()
+        self._build_tables()
+
+        self.buffer.connect("modified-changed", self._on_modified_changed)
+        self.buffer.connect("changed", self._on_buffer_changed)
+
+        # Spell checking as in Text Editor (libspelling, system dictionaries). Loading the dictionaries
+        # blocks for a quarter of a second, so the adapter is made once the tab is shown and its
+        # preview, if any, has loaded (see _schedule_spelling).
+        self.spelling = None
+        self._spelling_idle = 0
+        self._spelling_delay = 0
+        self._spell_user = None  # dictionary chosen for this document (status bar, context menu, session)
+        self._spell_hint = None  # language from the front matter or detected in the text ('pl', 'en-GB')
+        self._spell_hint_front = False  # the hint came from the front matter
+
+        self.search_settings = GtkSource.SearchSettings(wrap_around=True)
+        self.search_context = GtkSource.SearchContext(buffer=self.buffer, settings=self.search_settings)
+        self.search_context.connect("notify::occurrences-count", lambda *_: self._update_search_label())
+        self._build_writing()
+
+    def _on_map(self, *_):
+        if self.mode != "edit" and self.webview is None:
+            self._ensure_preview()
+            self._focus_main()  # set_mode could not focus the preview while it did not exist
+        # Normally once the preview has loaded (_on_load_changed); this is the fallback.
+        self._schedule_spelling(delay=0 if self.mode == "edit" else 2000)
+
+    # ---------- file ----------
+
+    @property
+    def title(self):
+        if self.file is None:
+            return _("New Document {number}").format(number=self.untitled_number) if self.untitled_number > 1 else _("New Document")
+        return self.file.get_basename()
+
+    @property
+    def subtitle(self):
+        if self.file is None:
+            return _("Draft")
+        parent = self.file.get_parent()
+        path = parent.get_path() if parent else None
+        if not path:
+            return self.file.get_uri()
+        return render.shorten_home(path)
+
+    @property
+    def modified(self):
+        # While GtkSource.FileLoader fills the buffer it is marked modified but holds only part of the
+        # file: there is nothing of the user's to save, keep as a draft or ask about.
+        return self.buffer.get_modified() and not self._loading
+
+    @property
+    def _text_locked(self):
+        """No edits: the buffer holds only part of the file (loading, or a reload that failed partway),
+        or a text whose unreadable bytes were replaced (saving it would fail or change them)."""
+        return self._loading or self._incomplete or self._lossy
+
+    @property
+    def loading(self):
+        return self._loading
+
+    @property
+    def is_blank(self):
+        return self.file is None and not self.modified and self.buffer.get_char_count() == 0
+
+    def load(self, file, encoding=None):
+        """Reads the file through GtkSource.FileLoader: detects encoding, line endings and compression."""
+        if self._closed:
+            return
+        if self._loading:
+            # Two loaders must not fill one buffer: stop the running one, start this when it has stopped.
+            self._next_load = (file, encoding)
+            if self._load_cancellable is not None:
+                self._load_cancellable.cancel()
+            return
+        self._start_load(file, encoding, self.file)
+
+    def _start_load(self, file, encoding, previous):
+        self.file = file
+        self._loading = True
+        self._loads += 1
+        # Like gedit: no typing into a buffer the loader is still filling.
+        self.view.set_editable(False)
+        self.emit("state-changed")
+        # Without a language while loading: with one, GtkSourceView makes reading 20 MB of JSON (a
+        # reload) take 40 s instead of 1.5 s. _finish_loading gives it back, in every outcome.
+        self._load_language = self.buffer.get_language()
+        self.buffer.set_language(None)
+        self.source_file.set_location(file)
+        loader = GtkSource.FileLoader.new(self.buffer, self.source_file)
+        loader.set_candidate_encodings([encoding] if encoding else candidate_encodings())
+        offset = self.buffer.get_property("cursor-position")
+        self._load_cancellable = Gio.Cancellable()
+        loader.load_async(GLib.PRIORITY_DEFAULT, self._load_cancellable, None, None, self._on_loaded, (previous, offset))
+
+    def _on_loaded(self, loader, result, data):
+        previous, offset = data
+        file = loader.get_location()
+        lossy = False
+        try:
+            loader.load_finish(result)
+        except GLib.Error as error:
+            if self._closed:
+                return
+            if error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
+                pending = self._finish_loading()
+                if pending is not None:
+                    # The buffer holds part of a file: the next load must still know what to fall back to.
+                    self._start_load(*pending, previous)
+                else:
+                    self.emit("state-changed")
+                return
+            if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
+                lossy = True  # loaded, but some bytes did not fit the encoding and were replaced
+            else:
+                pending = self._finish_loading()
+                if previous is None or not previous.equal(file):
+                    # An empty buffer must not stay attached to a real file: saving would wipe it.
+                    self.file = previous
+                    self.source_file.set_location(previous)
+                if pending is None:
+                    self.emit("state-changed")
+                if pending is None and previous is not None and previous.equal(file):
+                    self._keep_incomplete(error)
+                elif pending is None or not pending[0].equal(file):
+                    # A reload of the same file asked for meanwhile reports its own errors (this one may
+                    # only come from the interruption).
+                    self._toast(_("Could not open the file: {error}").format(error=error.message))
+                if pending is not None:
+                    self._start_load(*pending, previous)
+                return
+        if self._closed:
+            return  # the tab was closed while its file was loading
+        self._etag = self._query_etag(file)
+        self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
+        pending = self._finish_loading()
+        if pending is not None:
+            # Asked for after the loader had already finished reading: run it now.
+            GLib.idle_add(lambda: self.load(*pending) and False)
+        self.banner.set_revealed(False)
+        if lossy and pending is None:
+            self._keep_lossy(loader.get_encoding())
+        first_load = self.kind is None and self._monitor is None
+        self._set_kind_from_file()
+        self._detect_spell_language()
+        if first_load:
+            self.set_mode(self._default_mode())
+            self.buffer.place_cursor(self.buffer.get_start_iter())
+        self._watch_file()
+        self._schedule_preview(immediate=True)
+        self.emit("state-changed")
+
+    def _keep_incomplete(self, error):
+        """A reload of this file failed partway: the buffer holds only part of it. Saving that, or
+        keeping it as a draft, would cut the file short, so it stays read-only until a reload works."""
+        self._incomplete = True
+        self.view.set_editable(False)
+        self.buffer.set_modified(False)
+        self._show_banner(_("Only part of the file could be read, so it cannot be edited: {error}").format(error=error.message),
+                          _("_Reload"), self.reload)
+
+    def _keep_lossy(self, encoding):
+        """Some bytes of the file are not valid in the encoding it was read with and were replaced. Saving
+        would fail or write the replacements, so the text stays read-only until it is reopened."""
+        self._lossy = True
+        self.view.set_editable(False)
+        self.buffer.set_modified(False)
+        self._show_banner(
+            _("Some characters are not valid {encoding}, so the file cannot be edited. Reopen it with its encoding.").format(
+                encoding=encoding.get_charset() if encoding else ""),
+            _("_Choose Encoding…"), self.choose_reopen_encoding)
+
+    def _show_changed_on_disk(self):
+        self._show_banner(_("The file has changed on disk."), _("_Reload"), self.reload)
+
+    def _finish_loading(self):
+        """Ends the running load (in every outcome) and hands back the load queued meanwhile, if any."""
+        self._loading = False
+        self._incomplete = False
+        self._lossy = False
+        self._load_cancellable = None
+        self.view.set_editable(True)
+        language, self._load_language = self._load_language, None
+        self.buffer.set_language(language)
+        self._on_cursor_moved()  # typewriter scrolling centres the restored cursor
+        pending, self._next_load = self._next_load, None
+        return pending
+
+    @staticmethod
+    def _query_etag(file):
+        try:
+            return file.query_info("etag::value", Gio.FileQueryInfoFlags.NONE, None).get_etag()
+        except GLib.Error:
+            return None
+
+    @property
+    def encoding(self):
+        return self._save_encoding or self.source_file.get_encoding() or GtkSource.Encoding.get_utf8()
+
+    @property
+    def newline_type(self):
+        if self._save_newline is not None:
+            return self._save_newline
+        return self.source_file.get_newline_type() if self.file else GtkSource.NewlineType.LF
+
+    def set_save_encoding(self, encoding):
+        """Encoding for the next save (the document counts as changed until then)."""
+        if self._text_locked:
+            return  # the loader resets the modified flag: the choice would apply unseen
+        if encoding.get_charset() != self.encoding.get_charset():
+            self._save_encoding = encoding
+            self.buffer.set_modified(True)
+            self.emit("state-changed")
+
+    def set_newline_type(self, newline):
+        if self._text_locked:
+            return
+        if newline != self.newline_type:
+            self._save_newline = newline
+            self.buffer.set_modified(True)
+            self.emit("state-changed")
+
+    def reopen_with_encoding(self, encoding):
+        if self.file is None:
+            return
+
+        def reopen():
+            self._save_encoding = None
+            self.load(self.file, encoding)
+
+        if not self.modified:
+            reopen()
+            return
+        dialog = Adw.AlertDialog(
+            heading=_("Discard Changes and Reopen?"),
+            body=_("Reopening “{title}” with another encoding replaces your unsaved changes with the file on disk.").format(title=self.title),
+        )
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("reopen", _("_Discard and Reopen"))
+        dialog.set_response_appearance("reopen", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, response: response == "reopen" and reopen())
+        dialog.present(self.get_root())
+
+    def choose_reopen_encoding(self):
+        """Asks for the encoding to read the file again with (the banner of a file with unreadable bytes)."""
+        names = {e.get_charset(): e for e in GtkSource.Encoding.get_all()}
+        encodings = [names[charset] for charset in COMMON_ENCODINGS if charset in names]
+        choice = Gtk.DropDown.new_from_strings([f"{e.get_name()} ({e.get_charset()})" for e in encodings])
+        choice.update_property([Gtk.AccessibleProperty.LABEL], [_("Encoding")])
+        dialog = Adw.AlertDialog(heading=_("Reopen With Encoding"), extra_child=choice,
+                                 body=_("Choose the encoding “{title}” was written in.").format(title=self.title))
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("reopen", _("_Reopen"))
+        dialog.set_response_appearance("reopen", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("reopen")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, response: response == "reopen"
+                       and self.reopen_with_encoding(encodings[choice.get_selected()]))
+        dialog.present(self.get_root())
+
+    def reload(self):
+        if self.file is not None:
+            self.load(self.file)
+
+    def _set_kind_from_file(self):
+        name = self.file.get_basename() if self.file else None
+        self.kind = render.kind_of(name)
+        manager = GtkSource.LanguageManager.get_default()
+        language = manager.guess_language(name, None) if name else None
+        if language is None and self.kind:
+            # Names GtkSourceView does not recognise: .env, .jsonl, .jsonc, .editorconfig.
+            fallback = {"markdown": "markdown", "json": "json", "jsonl": "json", "ini": "ini"}.get(self.kind)
+            language = manager.get_language(fallback) if fallback else None
+        self.buffer.set_language(language)
+        path = self.file.get_path() if self.file else None
+        self._editorconfig = editorconfig.indentation(editorconfig.properties(path)) if path else (None, None)
+        self._apply_editor_settings()
+        self._update_outline()
+        self._update_extra_menu()  # the Table submenu is only for Markdown
+
+    def save(self, file=None, callback=None, overwrite=False):
+        """Writes through GtkSource.FileSaver, keeping the file's encoding and line endings unless changed.
+        A file changed on disk since it was read is overwritten only after asking (or with overwrite)."""
+        target = file or self.file
+        if target is None:
+            return
+        if self._text_locked:
+            # The buffer holds only part of the file, or replacement characters: writing it would damage the file.
+            if self._loading:
+                self._toast(_("The file is still loading. Try saving again when it has loaded."))
+            elif self._incomplete:
+                self._toast(_("Only part of the file could be read. Reload it before saving."))
+            else:
+                self._toast(_("Reopen the file with its encoding before saving."))
+            if callback:
+                callback(False)
+            return
+        if not overwrite and self.file is not None and target.equal(self.file) and self._changed_on_disk():
+            self._confirm_overwrite(lambda: self.save(file, callback, overwrite=True), callback)
+            return
+        if self.file is not None and target.equal(self.file):
+            saver = GtkSource.FileSaver.new(self.buffer, self.source_file)
+        else:
+            saver = GtkSource.FileSaver.new_with_target(self.buffer, self.source_file, target)
+        saver.set_encoding(self.encoding)
+        saver.set_newline_type(self.newline_type)
+        if overwrite:
+            saver.set_flags(GtkSource.FileSaverFlags.IGNORE_MODIFICATION_TIME)
+        serial = self._change_serial
+        renamed = self.file is None or not target.equal(self.file)
+        self._saving = True
+
+        def done(saver, result, _data):
+            self._saving = False
+            try:
+                saver.save_finish(result)
+            except GLib.Error as error:
+                if error.matches(GtkSource.FileSaverError.quark(), GtkSource.FileSaverError.EXTERNALLY_MODIFIED):
+                    # Changed on disk between the check above and the write.
+                    self._confirm_overwrite(lambda: self.save(file, callback, overwrite=True), callback)
+                    return
+                self._toast(_("Could not save the file: {error}").format(error=error.message))
+                if callback:
+                    callback(False)
+                return
+            self._etag = self._query_etag(target)
+            self._save_encoding = None
+            self._save_newline = None
+            self.file = target
+            # Text typed while saving did not reach the file, so the document stays modified (and keeps its draft).
+            typed_meanwhile = self._change_serial != serial
+            self.buffer.set_modified(typed_meanwhile)
+            if typed_meanwhile:
+                self.flush_draft()
+            else:
+                self.discard_draft()
+            self.banner.set_revealed(False)
+            if renamed:
+                old_kind = self.kind
+                self._set_kind_from_file()
+                if self.kind != old_kind:
+                    self.set_mode("split" if self.kind else "edit")
+                self._watch_file()
+            if not typed_meanwhile:
+                self._detect_spell_language()  # a new document gets its language once saved; `lang:` may have changed
+            Gtk.RecentManager.get_default().add_item(target.get_uri())
+            self.emit("state-changed")
+            if callback:
+                callback(True)
+
+        saver.save_async(GLib.PRIORITY_DEFAULT, None, None, None, done, None)
+
+    def _changed_on_disk(self):
+        """The file on disk is not the one this text was read from or last saved to (its etag changed).
+        A file that is gone is not a conflict: saving writes it again."""
+        if self._etag is None or self.file is None:
+            return False
+        current = self._query_etag(self.file)
+        return current is not None and current != self._etag
+
+    def _confirm_overwrite(self, overwrite, callback):
+        dialog = Adw.AlertDialog(
+            heading=_("File Changed on Disk"),
+            body=_("“{title}” was changed by another program after Verso read it. Saving replaces those changes with yours.").format(
+                title=self.title),
+        )
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("overwrite", _("_Save Anyway"))
+        dialog.set_response_appearance("overwrite", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+
+        def on_response(_dialog, response):
+            if response == "overwrite":
+                overwrite()
+            elif callback:
+                callback(False)
+
+        dialog.connect("response", on_response)
+        dialog.present(self.get_root())
+
+    def _watch_file(self):
+        if self._monitor is not None:
+            self._monitor.cancel()
+            self._monitor = None
+        if self._closed or self.file is None:
+            return  # a monitor would keep a closed tab alive and reload it on every change
+        try:
+            self._monitor = self.file.monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, None)
+        except GLib.Error:
+            self._monitor = None
+            return
+        self._monitor.connect("changed", self._on_file_changed)
+
+    def _on_file_changed(self, _monitor, file, other, event):
+        events = Gio.FileMonitorEvent
+        if self._saving or self._loading or self._closed:
+            # Our own write can be reported before the save has finished and stored the new etag.
+            return
+        if event in (events.DELETED, events.MOVED_OUT) or (
+                event == events.RENAMED and file.equal(self.file) and not (other is not None and other.equal(self.file))):
+            # Some programs save by moving the old file away and writing a new one: look again in a moment.
+            GLib.timeout_add(DELETE_CHECK_MS, self._check_deleted)
+            return
+        if event == events.RENAMED:
+            # An atomic save (a temporary file renamed over ours) changes the text; renaming our file does not.
+            if other is None or not other.equal(self.file):
+                return
+        elif event not in (events.CHANGES_DONE_HINT, events.CREATED, events.MOVED_IN):
+            return
+        try:
+            info = self.file.query_info("etag::value", Gio.FileQueryInfoFlags.NONE, None)
+        except GLib.Error:
+            return
+        if info.get_etag() == self._etag:
+            return  # our own save
+        if self.modified:
+            self._show_changed_on_disk()
+        else:
+            self.reload()
+
+    def _check_deleted(self):
+        if self._closed or self._saving or self.file is None or self.file.query_exists(None):
+            return GLib.SOURCE_REMOVE
+        # The text is now the only copy: it counts as unsaved (kept as a draft, asked about on closing),
+        # unless it is a damaged reading (cut short or with replaced characters) that must not reach the disk.
+        if not self._text_locked:
+            self.buffer.set_modified(True)
+        self._show_banner(_("The file was deleted or moved. Saving writes it again."))
+        return GLib.SOURCE_REMOVE
+
+    # ---------- settings ----------
+
+    EDITOR_KEYS = {
+        "show-line-numbers", "highlight-current-line", "show-map", "show-whitespace", "show-right-margin",
+        "right-margin-position", "tab-width", "insert-spaces", "auto-indent", "wrap-lines", "spellcheck",
+        "show-statusbar", "word-completion",
+    }
+
+    def _on_setting_changed(self, _settings, key):
+        if key == "style-scheme":
+            self._apply_theme()
+        elif key in ("preview-theme", "preview-width"):
+            self._apply_preview_options()
+        elif key == "show-outline":
+            self._update_outline()
+        elif key == "vim-mode":
+            self._apply_vim()
+        elif key in self.EDITOR_KEYS:
+            self._apply_editor_settings()
+        elif key == "typewriter-scrolling":
+            self._apply_typewriter()
+        elif key == "focus-highlight":
+            self._schedule_dim()
+
+    def _apply_editor_settings(self):
+        prefs = settings.get()
+        view = self.view
+        view.set_show_line_numbers(prefs.get_boolean("show-line-numbers") and not self._focus_mode)
+        view.set_highlight_current_line(prefs.get_boolean("highlight-current-line"))
+        view.set_show_right_margin(prefs.get_boolean("show-right-margin"))
+        view.set_right_margin_position(prefs.get_uint("right-margin-position"))
+        # The status bar choice wins, then the project's .editorconfig, then the preferences.
+        ec_spaces, ec_width = self._editorconfig
+        spaces, width = self._indent_override or (
+            prefs.get_boolean("insert-spaces") if ec_spaces is None else ec_spaces,
+            prefs.get_uint("tab-width") if ec_width is None else ec_width,
+        )
+        view.set_tab_width(width)
+        view.set_indent_width(-1)  # = tab width
+        view.set_insert_spaces_instead_of_tabs(spaces)
+        view.set_auto_indent(prefs.get_boolean("auto-indent"))
+        view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR if prefs.get_boolean("wrap-lines") else Gtk.WrapMode.NONE)
+        if prefs.get_boolean("show-map"):
+            if self.map is None:
+                self.map = GtkSource.Map(view=self.view, vexpand=True, focusable=False)
+                self.editor_box.append(self.map)
+        elif self.map is not None:
+            self.editor_box.remove(self.map)
+            self.map = None
+        drawer = view.get_space_drawer()
+        drawer.set_types_for_locations(GtkSource.SpaceLocationFlags.ALL, GtkSource.SpaceTypeFlags.NONE)
+        if prefs.get_boolean("show-whitespace"):
+            drawer.set_types_for_locations(
+                GtkSource.SpaceLocationFlags.ALL,
+                GtkSource.SpaceTypeFlags.SPACE | GtkSource.SpaceTypeFlags.TAB | GtkSource.SpaceTypeFlags.NBSP,
+            )
+        drawer.set_enable_matrix(prefs.get_boolean("show-whitespace"))
+        self._apply_completion()
+        self._update_spelling()
+        self._update_statusbar_visibility()
+        self.statusbar.update()
+
+    def set_indent_override(self, insert_spaces, width):
+        self._indent_override = (insert_spaces, width)
+        self._apply_editor_settings()
+
+    def _update_statusbar_visibility(self):
+        self.statusbar.set_visible(
+            settings.get().get_boolean("show-statusbar") and self.mode != "preview" and not self._focus_mode
+        )
+
+    # ---------- view ----------
+
+    def show_goto(self):
+        if self.mode == "preview":
+            self.set_mode("edit")
+        self.statusbar.show_goto()
+
+    def _default_mode(self):
+        if not self.kind:
+            return "edit"
+        return settings.get().get_string(settings.default_mode_key(self.kind))
+
+    def set_mode(self, mode):
+        if mode != "edit" and not self.kind:
+            mode = "edit"
+        self.mode = mode
+        self.editor_box.set_visible(mode in ("edit", "split"))
+        self._update_statusbar_visibility()
+        self.preview_box.set_visible(mode in ("split", "preview"))
+        if mode != "edit" and self.get_mapped():
+            self._ensure_preview()
+        if mode == "split":
+            GLib.idle_add(self._center_paned)
+            self._schedule_preview(immediate=True)
+        elif mode == "preview":
+            self._schedule_preview(immediate=True)
+        self._focus_main()
+        self._retarget_search()
+        self._update_outline_current()
+        self.emit("state-changed")
+
+    def _center_paned(self):
+        width = self.paned.get_width()
+        if width > 0:
+            self.paned.set_position(width // 2)
+        return GLib.SOURCE_REMOVE
+
+    def cycle_mode(self):
+        if not self.kind:
+            return
+        self.set_mode("preview" if self.mode == "edit" else "edit")
+
+    def set_zoom(self, factor):
+        self._zoom = factor
+        if self.webview is not None:
+            self.webview.set_zoom_level(factor)
+
+    def _apply_theme(self):
+        dark = Adw.StyleManager.get_default().get_dark()
+        scheme = resolve_scheme(settings.get().get_string("style-scheme"), dark)
+        if scheme is not None:
+            self.buffer.set_style_scheme(scheme)
+        if self.webview is not None:
+            self.webview.set_background_color(_preview_background(dark))
+        if self._preview_ready:
+            self._run_js(f"window.verso.setDark({json.dumps(dark)}); window.verso.setAccent({json.dumps(_preview_accent(dark))})")
+        self._schedule_dim()
+
+    def _on_buffer_changed(self, *_):
+        self._change_serial += 1
+        if not self._loading:
+            self._schedule_autosave()
+            self._schedule_preview()
+            self._schedule_outline()
+
+    # ---------- outline sidebar (Markdown) ----------
+
+    @property
+    def outline_visible(self):
+        return self.kind == "markdown" and settings.get().get_boolean("show-outline") and not self._focus_mode
+
+    def _update_outline(self):
+        visible = self.outline_visible
+        self.split_view.set_show_sidebar(visible)
+        if visible:
+            self._refresh_outline()
+        self._apply_preview_options()
+
+    def _schedule_outline(self):
+        if self._outline_timer or not self.outline_visible:
+            return
+        if self.mode != "edit":
+            return  # the preview renders this change too and brings the headings (_on_preview_result)
+        delay = worker.adaptive_delay(self.buffer.get_char_count(), OUTLINE_DELAY_MS)
+        self._outline_timer = GLib.timeout_add(delay, self._refresh_outline)
+
+    def _refresh_outline(self):
+        self._outline_timer = 0
+        if self.outline_visible:
+            text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+            if worker.in_background(len(text)):
+                self._outline_work.request(md.outline, text)
+            else:
+                self._outline_work.cancel()
+                self._show_outline(md.outline(text))
+        return GLib.SOURCE_REMOVE
+
+    def _show_outline(self, entries):
+        if self._closed or not self.outline_visible:
+            return
+        self.outline.set_entries(entries)
+        self._update_outline_current()
+
+    def _update_outline_current(self):
+        """Highlights the section at the top of the editor, or of the preview when only the preview is shown."""
+        if not self.outline_visible:
+            return
+        if self.mode == "preview":
+            line = self.buffer.get_line_count() if self._preview_line < 0 else self._preview_line
+        else:
+            adjustment = self.source_scroller.get_vadjustment()
+            it, _top = self.view.get_line_at_y(int(adjustment.get_value()) + 8)
+            line = it.get_line()
+            if adjustment.get_value() + adjustment.get_page_size() >= adjustment.get_upper() - 1:
+                # At the end the last headings cannot reach the top: follow the cursor when it is in view.
+                cursor = self.buffer.get_iter_at_mark(self.buffer.get_insert())
+                cursor_y, _height = self.view.get_line_yrange(cursor)
+                if cursor_y >= adjustment.get_value():
+                    line = max(line, cursor.get_line())
+        self.outline.set_current_line(int(line))
+
+    def focus_outline(self):
+        """Keyboard access to the sidebar: the highlighted heading (or the first) takes the focus."""
+        if self.outline_visible:
+            row = self.outline.list.get_selected_row() or self.outline.list.get_row_at_index(0)
+            if row is not None:
+                row.grab_focus()
+
+    def focus_text(self):
+        self._focus_main()
+        return True
+
+    def _focus_main(self):
+        if getattr(self.get_root(), "current", self) is not self:
+            return  # a document loading in the other pane of a split view must not take the focus
+        (self.webview if self.mode == "preview" and self.webview is not None else self.view).grab_focus()
+
+    def go_to_heading(self, line):
+        if self.mode in ("edit", "split"):
+            _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
+            self.buffer.place_cursor(it)
+            self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.0)
+            self.view.grab_focus()
+        if self.mode == "preview" or (self.mode == "split" and not self._sync_active()):
+            self._preview_line = float(line)  # the page does not report scrolls it was told to make
+            self._run_js(f"window.verso.scrollToLine({int(line)})")
+        if self.mode == "preview":
+            self._focus_main()
+
+    # ---------- drafts and session ----------
+
+    def _on_modified_changed(self, *_):
+        if not self.buffer.get_modified() and not self._saving:
+            self.discard_draft()  # reverted or reloaded: the draft is no longer needed (saves decide in done())
+        self.emit("state-changed")
+
+    def _schedule_autosave(self):
+        if not settings.get().get_boolean("restore-session"):
+            return  # drafts would be deleted unread at the next start
+        if self._autosave_timer:
+            GLib.source_remove(self._autosave_timer)
+        self._autosave_timer = GLib.timeout_add(AUTOSAVE_DELAY_MS, self._autosave)
+
+    def _autosave(self):
+        self._autosave_timer = 0
+        self.flush_draft()
+        return GLib.SOURCE_REMOVE
+
+    def flush_draft(self):
+        """Writes the unsaved text to the drafts folder right now (or removes a draft that is not needed)."""
+        if self._autosave_timer:
+            GLib.source_remove(self._autosave_timer)
+            self._autosave_timer = 0
+        if self._loading:
+            return  # a part of the file is no draft; the file itself is reopened from the session
+        if not self.modified:
+            self.discard_draft()
+            return
+        if self.draft_id is None:
+            self.draft_id = session.new_draft_id()
+            self.emit("state-changed")  # the session has to learn about the new draft
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        session.write_draft_async(self.draft_id, text, self._on_draft_error)
+
+    def _on_draft_error(self, error):
+        self._toast(_("Could not keep a backup of unsaved changes: {error}").format(error=error))
+
+    def discard_draft(self):
+        if self.draft_id is not None:
+            session.delete_draft(self.draft_id)
+            self.draft_id = None
+
+    def restore_draft(self, file, text, draft_id, encoding=None, newline=None, etag=None):
+        """Brings back a document from the last session together with its unsaved text."""
+        self.file = file
+        if file is not None:
+            self.source_file.set_location(file)
+        if encoding:
+            self._save_encoding = GtkSource.Encoding.get_from_charset(encoding)
+        if newline in ("LF", "CR_LF", "CR"):
+            self._save_newline = getattr(GtkSource.NewlineType, newline)
+        self._loading = True
+        self.buffer.begin_irreversible_action()
+        self.buffer.set_text(text)
+        self.buffer.end_irreversible_action()
+        self._loading = False
+        self.draft_id = draft_id
+        self.buffer.set_modified(True)
+        self.buffer.place_cursor(self.buffer.get_start_iter())
+        self._set_kind_from_file()
+        self._detect_spell_language()
+        self.set_mode(self._default_mode())
+        if file is not None:
+            # Compare with the file as it was when the draft was written: changes made on disk in
+            # the meantime must be reported, not silently overwritten by the next save.
+            current = self._query_etag(file)
+            self._etag = etag or current
+            if etag is not None and current != etag:
+                self._show_changed_on_disk()
+            self._watch_file()
+        self._schedule_preview(immediate=True)
+        self.emit("state-changed")
+
+    def session_entry(self):
+        """What session.json needs to bring this document back; None for an empty, untouched draft."""
+        if self.file is None and not self.modified:
+            return None
+        if self.modified and self.draft_id is None:
+            self.flush_draft()
+        newline = {GtkSource.NewlineType.LF: "LF", GtkSource.NewlineType.CR_LF: "CR_LF", GtkSource.NewlineType.CR: "CR"}[self.newline_type]
+        return {
+            "uri": self.file.get_uri() if self.file else None,
+            "draft": self.draft_id if self.modified else None,
+            "encoding": self.encoding.get_charset(),
+            "newline": newline,
+            "etag": self._etag if self.file else None,
+            "goal": self.word_goal or None,
+            "spell": self._spell_user,
+        }
+
+    def shutdown(self):
+        """Cleans up after the tab is closed: the running load, the file monitor, timers and the web process."""
+        self._closed = True
+        self._next_load = None
+        if self._load_cancellable is not None:
+            self._load_cancellable.cancel()
+            self._load_cancellable = None
+        if self._autosave_timer:
+            GLib.source_remove(self._autosave_timer)
+            self._autosave_timer = 0
+        if self._spelling_idle:
+            GLib.source_remove(self._spelling_idle)
+            self._spelling_idle = 0
+        if self._table_idle:
+            GLib.source_remove(self._table_idle)
+            self._table_idle = 0
+        if self._focus_handler:
+            self.source_scroller.get_hadjustment().disconnect(self._focus_handler)
+            self._focus_handler = 0
+        self._stop_writing()
+        settings.get().disconnect(self._settings_handler)
+        completion.shared_words().unregister(self.buffer)
+        self.statusbar.shutdown()
+        for handler in self._style_handlers:
+            Adw.StyleManager.get_default().disconnect(handler)
+        if self._monitor is not None:
+            self._monitor.cancel()
+            self._monitor = None
+        if self._preview_timer:
+            GLib.source_remove(self._preview_timer)
+            self._preview_timer = 0
+        if self._outline_timer:
+            GLib.source_remove(self._outline_timer)
+            self._outline_timer = 0
+        self._preview_work.close()
+        self._outline_work.close()
+        if self.webview is not None:
+            self.webview.terminate_web_process()
+            self.webview = None  # waiting prints and exports see the tab is gone
+
+    # ---------- helpers ----------
+
+    def _toast(self, message):
+        window = self.get_root()
+        if hasattr(window, "toast"):
+            window.toast(message)
+
+    def _update_extra_menu(self):
+        """The editor's context menu: spelling suggestions, and in focus mode the writing options."""
+        menu = Gio.Menu()
+        if getattr(self, "spelling", None) is not None:  # made after the first page is shown
+            menu.append_section(None, self.spelling.get_menu_model())
+        if getattr(self, "_clipboard_menu", None) is not None:
+            menu.append_section(None, self._clipboard_menu)
+        if self.kind == "markdown" and getattr(self, "_table_menu", None) is not None:
+            menu.append_submenu(_("Table"), self._table_menu)
+        if getattr(self, "_focus_mode", False):
+            section = Gio.Menu()
+            section.append(_("Typewriter Scrolling"), "writing.typewriter-scrolling")
+            highlight = Gio.Menu()
+            for value, label in (("none", _("Whole Text")), ("sentence", _("Current Sentence")), ("paragraph", _("Current Paragraph"))):
+                item = Gio.MenuItem.new(label, None)
+                item.set_action_and_target_value("writing.focus-highlight", GLib.Variant.new_string(value))
+                highlight.append_item(item)
+            section.append_submenu(_("Focus On"), highlight)
+            menu.append_section(None, section)
+        self.view.set_extra_menu(menu)

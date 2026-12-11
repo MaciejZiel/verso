@@ -1,4 +1,4 @@
-"""Aplikacja: jedna instancja (D-Bus), skróty, powiększenie wspólne dla okien."""
+"""The application: a single instance (D-Bus), keyboard shortcuts and the zoom shared by all windows."""
 
 import os
 from gettext import gettext as _
@@ -8,43 +8,68 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango  # noqa: E402
 
 from . import fonts, session, settings  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.0"
+VERSION = "1.1.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 
-SHORTCUTS = {
-    "win.open": ["<Control>o"],
-    "win.new-tab": ["<Control>t", "<Control>n"],
-    "app.new-window": ["<Control><Shift>n"],
-    "win.save": ["<Control>s"],
-    "win.save-as": ["<Control><Shift>s"],
-    "win.close-tab": ["<Control>w"],
-    "win.find": ["<Control>f"],
-    "win.replace": ["<Control>h"],
-    "win.toggle-view": ["<Control>e"],
-    "win.format-json": ["<Control><Shift>i"],
-    "win.goto-line": ["<Control>l"],
-    "win.focus-mode": ["F11"],
-    "win.bold": ["<Control>b"],
-    "win.italic": ["<Control>i"],
-    "win.code": ["<Control>grave"],
-    "win.link": ["<Control>k"],
-    "win.outline": ["F9"],
-    "win.print": ["<Control>p"],
-    "win.zoom-in": ["<Control>plus", "<Control>equal", "<Control>KP_Add"],
-    "win.zoom-out": ["<Control>minus", "<Control>KP_Subtract"],
-    "win.zoom-reset": ["<Control>0", "<Control>KP_0"],
-    "win.next-tab": ["<Control>Page_Down", "<Control>Tab"],
-    "win.prev-tab": ["<Control>Page_Up", "<Control><Shift>Tab"],
-    "app.quit": ["<Control>q"],
-    "app.shortcuts": ["<Control>question"],
-    "app.preferences": ["<Control>comma"],
-}
+
+def N_(message):
+    """Marks a string for translation where it is defined; it is translated where it is shown."""
+    return message
+
+
+# Every keyboard shortcut, in the order of the Keyboard Shortcuts window: (section, title, accelerators,
+# action). The first accelerator is the one shown; action None marks keys a widget handles itself.
+SHORTCUTS = (
+    (N_("Files"), N_("Open"), ["<Control>o"], "win.open"),
+    (N_("Files"), N_("New Tab"), ["<Control>t", "<Control>n"], "win.new-tab"),
+    (N_("Files"), N_("New Window"), ["<Control><Shift>n"], "app.new-window"),
+    (N_("Files"), N_("Save"), ["<Control>s"], "win.save"),
+    (N_("Files"), N_("Save As"), ["<Control><Shift>s"], "win.save-as"),
+    (N_("Files"), N_("Print"), ["<Control>p"], "win.print"),
+    (N_("Files"), N_("Close Tab"), ["<Control>w"], "win.close-tab"),
+    (N_("View"), N_("Command Palette"), ["<Control><Shift>p"], "win.command-palette"),
+    (N_("View"), N_("Switch Between Edit and Preview"), ["<Control>e"], "win.toggle-view"),
+    (N_("View"), N_("Show Outline"), ["F9"], "win.outline"),
+    (N_("View"), N_("Focus Mode"), ["F11"], "win.focus-mode"),
+    (N_("View"), N_("Zoom In"), ["<Control>plus", "<Control>equal", "<Control>KP_Add"], "win.zoom-in"),
+    (N_("View"), N_("Zoom Out"), ["<Control>minus", "<Control>KP_Subtract"], "win.zoom-out"),
+    (N_("View"), N_("Reset Zoom"), ["<Control>0", "<Control>KP_0"], "win.zoom-reset"),
+    (N_("View"), N_("Next Tab"), ["<Control>Page_Down", "<Control>Tab"], "win.next-tab"),
+    (N_("View"), N_("Previous Tab"), ["<Control>Page_Up", "<Control><Shift>Tab"], "win.prev-tab"),
+    (N_("View"), N_("Split View"), ["<Control><Alt>backslash"], "win.split-view"),
+    (N_("View"), N_("Switch to Other Pane"), ["F6"], "win.focus-other-pane"),
+    (N_("Editing"), N_("Find"), ["<Control>f"], "win.find"),
+    (N_("Editing"), N_("Find and Replace"), ["<Control>h"], "win.replace"),
+    (N_("Editing"), N_("Go to Line"), ["<Control>l"], "win.goto-line"),
+    (N_("Editing"), N_("Format JSON or Markdown Table"), ["<Control><Shift>i"], "win.format-json"),
+    (N_("Editing"), N_("Undo"), ["<Control>z"], None),
+    (N_("Editing"), N_("Redo"), ["<Control><Shift>z"], None),
+    (N_("Editing"), N_("Paste as Plain Text"), ["<Control><Shift>v"], None),
+    (N_("Editing"), N_("Show Completion"), ["<Control>space"], None),
+    (N_("Markdown"), N_("Bold"), ["<Control>b"], "win.bold"),
+    (N_("Markdown"), N_("Italic"), ["<Control>i"], "win.italic"),
+    (N_("Markdown"), N_("Code"), ["<Control>grave"], "win.code"),
+    (N_("Markdown"), N_("Insert Link"), ["<Control>k"], "win.link"),
+    (N_("Markdown"), N_("Copy as Rich Text"), ["<Control><Shift>c"], "win.copy-rich"),
+    (N_("Markdown"), N_("Expand Snippet"), ["Tab"], None),
+    (N_("General"), N_("Preferences"), ["<Control>comma"], "app.preferences"),
+    (N_("General"), N_("Keyboard Shortcuts"), ["<Control>question"], "app.shortcuts"),
+    (N_("General"), N_("Quit"), ["<Control>q"], "app.quit"),
+)
+
+
+def shortcut_sections():
+    """[(section, [(title, accelerator), …]), …] for the Keyboard Shortcuts window, from SHORTCUTS."""
+    sections = {}
+    for section, title, accels, _action in SHORTCUTS:
+        sections.setdefault(section, []).append((title, accels[0]))
+    return list(sections.items())
 
 
 class Application(Adw.Application):
@@ -58,12 +83,12 @@ class Application(Adw.Application):
 
     def _on_local_options(self, _app, options):
         if options.contains("new-window"):
-            # Działa też, gdy program już jest uruchomiony: akcja trafia do pierwszej instancji.
+            # Also works while Verso is running: the action goes to the first instance.
             self.register(None)
             if self.get_is_remote():
                 self.activate_action("new-window", None)
                 return 0
-        return -1  # zwykłe uruchomienie: do_activate otworzy okno
+        return -1  # a normal start: do_activate opens the window
 
     def do_startup(self):
         Adw.Application.do_startup(self)
@@ -87,8 +112,9 @@ class Application(Adw.Application):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", lambda *_a, cb=callback: cb())
             self.add_action(action)
-        for action, accels in SHORTCUTS.items():
-            self.set_accels_for_action(action, accels)
+        for _section, _title, accels, action in SHORTCUTS:
+            if action:
+                self.set_accels_for_action(action, accels)
 
     def do_activate(self):
         first_window = self.get_active_window() is None
@@ -126,12 +152,21 @@ class Application(Adw.Application):
                 doc = window.restore_draft(file, text, draft_id, entry["encoding"], entry["newline"], entry["etag"])
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
-                doc = window.open_file(file)
+                doc = window.open_file(file, check=False)
+            if doc is not None and entry.get("goal"):
+                doc.set_word_goal(entry["goal"])
+            if doc is not None and entry.get("spell"):
+                doc.set_spell_language(entry["spell"])
             restored.append(doc)
         session.prune_drafts(keep)
-        selected = data["selected"]
-        if 0 <= selected < len(restored) and restored[selected] is not None:
-            window.tab_view.set_selected_page(window.tab_view.get_page(restored[selected]))
+        panes = session.pane_layout([entry.get("pane", 0) if doc is not None else None for entry, doc in zip(data["documents"], restored)])
+        second = [doc for doc, pane in zip(restored, panes) if pane == 1]
+        if second:
+            window.restore_split(second)
+        # The pane without focus first: selecting the focused document last makes its pane the active one.
+        for selected in (data.get("other_selected"), data["selected"]):
+            if selected is not None and 0 <= selected < len(restored) and restored[selected] is not None:
+                window.select_document(restored[selected])
 
     def schedule_session_save(self):
         if getattr(self, "_session_timer", 0):
@@ -153,7 +188,7 @@ class Application(Adw.Application):
             # No open windows means the last one already wrote the session while closing;
             # writing now would replace it with an empty list and lose the drafts.
             return
-        documents, selected = [], 0
+        documents, selected, other_selected = [], 0, None
         active = self.get_active_window()
         for window in windows:
             for doc in window.documents:
@@ -162,12 +197,31 @@ class Application(Adw.Application):
                     continue
                 if window is active and doc is window.current:
                     selected = len(documents)
+                if window is active and doc is window.other_current:
+                    other_selected = len(documents)
+                if window is active and window.pane_of(doc):  # restore makes one window: keep the active one's split
+                    entry["pane"] = 1
                 documents.append(entry)
-        session.save_session(documents, selected)
+        session.save_session(documents, selected, other_selected)
 
     def _quit(self):
-        # Przez close(), żeby każde okno zapytało o niezapisane zmiany (sam quit() to pomija).
-        for window in list(self.get_windows()):
+        windows = list(self.get_windows())
+        if settings.get().get_boolean("restore-session"):
+            # One session for all windows, written before any of them closes: closed one by one, only
+            # the last would count as last, the others would ask and drop out of the session.
+            for window in windows:
+                if isinstance(window, Window):
+                    for doc in window.documents:
+                        doc.flush_draft()
+            self.save_session_now()
+            for window in windows:
+                if isinstance(window, Window):
+                    window.close_for_quit()
+                else:
+                    window.close()
+            return
+        # Through close(), so that every window asks about unsaved changes (quit() alone skips that).
+        for window in windows:
             window.close()
 
     def _new_window(self):
@@ -177,7 +231,7 @@ class Application(Adw.Application):
             window.new_document()
         return window
 
-    # ---------- wygląd ----------
+    # ---------- appearance ----------
 
     def _preferences(self):
         from .preferences import PreferencesDialog
@@ -188,7 +242,7 @@ class Application(Adw.Application):
         if not settings.get().get_boolean("use-system-font"):
             desc = Pango.FontDescription.from_string(settings.get().get_string("custom-font"))
             return desc.get_family() or "Monospace", (desc.get_size() / Pango.SCALE) or 11
-        # Gio.Settings.new przy braku schematu przerywa proces, więc najpierw sprawdzamy, czy schemat jest.
+        # Gio.Settings.new aborts the process when the schema is missing, so check for it first.
         name = "Monospace 11"
         if settings.schema_exists("org.gnome.desktop.interface"):
             name = Gio.Settings.new("org.gnome.desktop.interface").get_string("monospace-font-name")
@@ -220,45 +274,38 @@ class Application(Adw.Application):
                     doc.set_zoom(self.zoom)
                 window.toast(_("Zoom: {percent}%").format(percent=round(self.zoom * 100)))
 
-    # ---------- okna informacyjne ----------
+    # ---------- about and shortcuts ----------
 
     def _about(self):
         dialog = Adw.AboutDialog(
             application_name="Verso",
             application_icon=APP_ID,
             developer_name="Maciej Zieliński",
+            developers=["Maciej Zieliński"],
             version=VERSION,
             comments=_("Text editor with live previews for Markdown, JSON and more"),
+            website="https://github.com/MaciejZiel/verso",
+            issue_url="https://github.com/MaciejZiel/verso/issues",
+            copyright="© 2026 Maciej Zieliński",
+            # Translators: your names, one per line, shown in About Verso → Credits.
+            translator_credits=_("translator-credits"),
             license_type=Gtk.License.MIT_X11,
         )
         dialog.present(self.get_active_window())
 
     def _shortcuts(self):
         dialog = Adw.ShortcutsDialog()
-        groups = (
-            (_("Files"), ((_("Open"), "<Control>o"), (_("New Tab"), "<Control>t"), (_("New Window"), "<Control><Shift>n"),
-                          (_("Save"), "<Control>s"), (_("Save As"), "<Control><Shift>s"), (_("Print"), "<Control>p"),
-                          (_("Close Tab"), "<Control>w"))),
-            (_("View"), ((_("Switch Between Edit and Preview"), "<Control>e"), (_("Show Outline"), "F9"), (_("Focus Mode"), "F11"),
-                         (_("Zoom In"), "<Control>plus"),
-                         (_("Zoom Out"), "<Control>minus"), (_("Reset Zoom"), "<Control>0"),
-                         (_("Next Tab"), "<Control>Page_Down"), (_("Previous Tab"), "<Control>Page_Up"))),
-            (_("Editing"), ((_("Find"), "<Control>f"), (_("Find and Replace"), "<Control>h"), (_("Go to Line"), "<Control>l"),
-                            (_("Format JSON"), "<Control><Shift>i"), (_("Undo"), "<Control>z"), (_("Redo"), "<Control><Shift>z"))),
-            (_("Markdown"), ((_("Bold"), "<Control>b"), (_("Italic"), "<Control>i"), (_("Code"), "<Control>grave"),
-                             (_("Insert Link"), "<Control>k"), (_("Format Table"), "<Control><Shift>i"))),
-        )
-        for title, items in groups:
-            section = Adw.ShortcutsSection(title=title)
-            for label, accel in items:
-                section.add(Adw.ShortcutsItem(title=label, accelerator=accel))
+        for section_title, items in shortcut_sections():
+            section = Adw.ShortcutsSection(title=_(section_title))
+            for title, accel in items:
+                section.add(Adw.ShortcutsItem(title=_(title), accelerator=accel))
             dialog.add(section)
         dialog.present(self.get_active_window())
 
-    # ---------- zrzut ekranu do testów ----------
+    # ---------- screenshots for tests ----------
 
     def _maybe_screenshot(self, window):
-        """VERSO_SCREENSHOT=plik.png: po chwili zapisuje widok okna i kończy (do weryfikacji)."""
+        """VERSO_SCREENSHOT=file.png: saves a picture of the window after a moment and quits."""
         path = os.environ.get("VERSO_SCREENSHOT")
         if not path or getattr(self, "_shot_scheduled", False):
             return
@@ -274,7 +321,7 @@ class Application(Adw.Application):
             if found is None:
                 print(f"VERSO_ACTION: no action {action!r}", file=sys.stderr)
             else:
-                GLib.timeout_add(900, lambda: found.activate(None) and False)
+                GLib.timeout_add(int(os.environ.get("VERSO_ACTION_DELAY", "900")), lambda: found.activate(None) and False)
         dark = os.environ.get("VERSO_DARK")  # 1: dark, 0: light, unset: follow the system
         if dark:
             scheme = Adw.ColorScheme.FORCE_LIGHT if dark == "0" else Adw.ColorScheme.FORCE_DARK
@@ -285,6 +332,7 @@ class Application(Adw.Application):
             paintable = Gtk.WidgetPaintable.new(window)
             snapshot = Gtk.Snapshot()
             paintable.snapshot(snapshot, width, height)
+            _paint_popovers(snapshot, window)
             node = snapshot.to_node()
             if node is not None:
                 texture = window.get_renderer().render_texture(node, None)
@@ -293,6 +341,25 @@ class Application(Adw.Application):
             return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(int(os.environ.get("VERSO_DELAY", "2500")), shoot)
+
+
+def _paint_popovers(snapshot, window):
+    """Screenshots: open popovers (the command palette) are surfaces of their own, so the window's
+    paintable misses them; paint each one where it appears over the window."""
+    stack = [window]
+    while stack:
+        widget = stack.pop()
+        child = widget.get_first_child()
+        while child is not None:
+            stack.append(child)
+            child = child.get_next_sibling()
+        if widget is window or not isinstance(widget, Gtk.Popover) or not widget.get_mapped():
+            continue
+        surface, (wx, wy), (px, py) = widget.get_surface(), window.get_surface_transform(), widget.get_surface_transform()
+        snapshot.save()
+        snapshot.translate(Graphene.Point().init(surface.get_position_x() + px - wx, surface.get_position_y() + py - wy))
+        Gtk.WidgetPaintable.new(widget).snapshot(snapshot, widget.get_width(), widget.get_height())
+        snapshot.restore()
 
 
 def main():

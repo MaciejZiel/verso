@@ -5,6 +5,7 @@ changes, so nothing is lost when Verso is closed, crashes or the computer restar
 
 import json
 import os
+import re
 import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -63,7 +64,8 @@ def write_draft_async(draft_id, text, on_error=None):
             write_draft(draft_id, text)
         except OSError as error:
             if on_error is not None:
-                GLib.idle_add(lambda: on_error(error.strerror or str(error)) and False)
+                message = error.strerror or str(error)  # "error" is gone once the except block ends
+                GLib.idle_add(lambda: on_error(message) and False)
 
     _writer.submit(job)
 
@@ -91,10 +93,15 @@ def delete_draft(draft_id):
     _writer.submit(job)
 
 
-def save_session(documents, selected):
-    """documents: list of dicts with uri, draft, encoding, newline, etag (any of them may be None)."""
+def save_session(documents, selected, other_selected=None):
+    """documents: list of dicts with uri, draft, encoding, newline, etag, goal and spell (any of them may be None),
+    plus pane 1 for documents in the second pane of a split view; other_selected: the document shown in
+    the pane without focus."""
     wait_for_writes()
-    _atomic_write(data_dir() / "session.json", json.dumps({"version": 1, "documents": documents, "selected": selected}, indent=1))
+    data = {"version": 1, "documents": documents, "selected": selected}
+    if other_selected is not None:
+        data["other_selected"] = other_selected
+    _atomic_write(data_dir() / "session.json", json.dumps(data, indent=1))
 
 
 _ENTRY_KEYS = ("uri", "draft", "encoding", "newline", "etag")
@@ -105,6 +112,14 @@ def _clean_entry(entry):
     if not isinstance(entry, dict):
         return None
     clean = {key: entry.get(key) if isinstance(entry.get(key), str) else None for key in _ENTRY_KEYS}
+    goal = entry.get("goal")  # word goal, only for documents that have one
+    if isinstance(goal, int) and not isinstance(goal, bool) and goal > 0:
+        clean["goal"] = goal
+    spell = entry.get("spell")  # dictionary chosen for the document ('pl_PL'), only when the user picked one
+    if isinstance(spell, str) and re.fullmatch(r"[A-Za-z0-9_@.-]{1,64}", spell):
+        clean["spell"] = spell
+    if type(entry.get("pane")) is int and entry["pane"] == 1:
+        clean["pane"] = 1
     return clean if clean["uri"] or clean["draft"] else None
 
 
@@ -117,9 +132,33 @@ def load_session():
         return empty
     if not isinstance(data, dict) or not isinstance(data.get("documents"), list):
         return empty
-    documents = [e for e in (_clean_entry(d) for d in data["documents"]) if e is not None]
+    cleaned = [_clean_entry(d) for d in data["documents"]]
+    documents = [e for e in cleaned if e is not None]
+
+    def position(index):
+        """Where the entry at index of the file is among the usable ones (None if dropped)."""
+        if not _is_index(index) or index >= len(cleaned) or cleaned[index] is None:
+            return None
+        return index - cleaned[:index].count(None)
+
     selected = data.get("selected")
-    return {"documents": documents, "selected": selected if isinstance(selected, int) and not isinstance(selected, bool) else 0}
+    selected = selected if isinstance(selected, int) and not isinstance(selected, bool) else 0
+    result = {"documents": documents, "selected": position(selected) if position(selected) is not None else selected}
+    if position(data.get("other_selected")) is not None:
+        result["other_selected"] = position(data["other_selected"])
+    return result
+
+
+def _is_index(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def pane_layout(panes):
+    """panes: the pane (0 or 1) of each restored document, None where it could not be restored.
+    The split view comes back only when both panes keep a document; otherwise everything goes to the first."""
+    if {p for p in panes if p is not None} == {0, 1}:
+        return list(panes)
+    return [None if p is None else 0 for p in panes]
 
 
 def prune_drafts(keep):

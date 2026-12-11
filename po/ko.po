@@ -1,0 +1,1469 @@
+# Korean translations for verso package.
+# Copyright (C) 2026 THE verso'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the verso package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: verso\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-08 23:21+0100\n"
+"PO-Revision-Date: 2026-11-05 19:50+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:3
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:6
+msgid "Verso"
+msgstr "Verso"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:4
+msgid "Text Editor"
+msgstr "텍스트 편집기"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:5
+msgid "Edit and preview Markdown, JSON and other text files"
+msgstr "마크다운, JSON 및 기타 텍스트 파일 편집 및 미리 보기"
+
+#. Translators: search terms for finding this application; keep the semicolons.
+#: data/io.github.maciejziel.Verso.desktop.in.in:7
+msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
+msgstr "텍스트;편집기;에디터;markdown;마크다운;json;미리보기;csv;yaml;메모;"
+
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:271
+#: verso/window.py:92
+msgid "New Window"
+msgstr "새 창"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:7
+msgid "Edit text with live previews"
+msgstr "실시간 미리 보기로 텍스트 편집"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:12
+msgid ""
+"Verso is a text editor for GNOME that shows what your files look like while "
+"you write them."
+msgstr ""
+"Verso는 작성하는 동안 파일이 어떻게 보이는지 보여 주는 그놈용 텍스트 편집기입"
+"니다."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:13
+msgid "Features:"
+msgstr "기능:"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:15
+msgid ""
+"Live Markdown preview with tables, task lists, footnotes, math, diagrams, "
+"alerts and highlighted code"
+msgstr ""
+"표, 작업 목록, 각주, 수식, 다이어그램, 알림 상자, 강조 표시된 코드를 지원하"
+"는 실시간 마크다운 미리 보기"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:16
+msgid "Edit, preview or both side by side, with synchronized scrolling"
+msgstr "편집, 미리 보기 또는 둘을 나란히 보기, 동기화된 스크롤 지원"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:17
+msgid "Outline of the headings to move around long documents"
+msgstr "긴 문서를 탐색할 수 있는 제목 개요"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:18
+msgid ""
+"Writing helpers: lists continue on Enter, shortcuts for bold, italic, code "
+"and links, aligned tables, snippets and word completion"
+msgstr ""
+"작성 도우미: Enter를 누르면 목록이 이어지고, 굵게, 기울임, 코드, 링크 바로 가"
+"기 키, 표 정렬, 스니펫과 단어 자동 완성"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:19
+msgid ""
+"Text pasted from web pages and office documents becomes Markdown, and Copy "
+"as Rich Text works with mail and office apps"
+msgstr ""
+"웹 페이지와 오피스 문서에서 붙여 넣은 텍스트는 마크다운이 되고, 서식 있는 텍"
+"스트로 복사는 메일 및 오피스 앱에서 사용 가능"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:20
+msgid ""
+"Command palette with every command and recent file, and optional Vim "
+"keybindings"
+msgstr "모든 명령과 최근 파일이 있는 명령 팔레트, 선택 가능한 Vim 키 바인딩"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:21
+msgid ""
+"JSON, JSON with comments, JSON Lines, YAML, TOML, XML, INI and .env files as "
+"a collapsible, searchable tree with node paths and filtering"
+msgstr ""
+"JSON, 주석이 있는 JSON, JSON Lines, YAML, TOML, XML, INI 및 .env 파일을 접을 "
+"수 있고 검색 가능한 트리로 표시, 노드 경로와 필터링 지원"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:22
+msgid "CSV and TSV as a table you can sort and filter, with column statistics"
+msgstr "정렬과 필터링이 가능하고 열 통계를 제공하는 표로 표시되는 CSV 및 TSV"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:23
+msgid ""
+"Syntax highlighting for many languages and all GtkSourceView style schemes"
+msgstr "여러 언어의 구문 강조와 모든 GtkSourceView 스타일 스키마"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:24
+msgid ""
+"Focus mode that hides everything but the text, with typewriter scrolling and "
+"a word goal"
+msgstr ""
+"텍스트 외의 모든 것을 숨기는 집중 모드, 타자기 스크롤과 목표 단어 수 지원"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:25
+msgid "Indentation from the project's .editorconfig"
+msgstr "프로젝트의 .editorconfig에서 가져오는 들여쓰기"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:26
+msgid "Unsaved changes survive closing the app and restarting the computer"
+msgstr "저장하지 않은 변경 사항은 앱을 닫거나 컴퓨터를 다시 시작해도 유지"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:27
+msgid ""
+"Tabs, find and replace (also in the preview), spell checking, printing and "
+"export to PDF or HTML"
+msgstr ""
+"탭, 찾아 바꾸기(미리 보기에서도), 맞춤법 검사, 인쇄, PDF 또는 HTML로 내보내기"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:34
+msgid "Markdown with a live preview side by side"
+msgstr "실시간 미리 보기를 나란히 표시한 마크다운"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:38
+msgid "Preview with the outline of headings, in dark mode"
+msgstr "어두운 모드에서 제목 개요와 함께 표시한 미리 보기"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:42
+msgid "JSON as a collapsible, searchable tree"
+msgstr "접을 수 있고 검색 가능한 트리로 표시한 JSON"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:46
+msgid "CSV as a table you can sort and filter"
+msgstr "정렬과 필터링이 가능한 표로 표시한 CSV"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:50
+msgid "Focus mode: only the text, full screen"
+msgstr "집중 모드: 텍스트만, 전체 화면으로"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:54
+msgid "Alerts, math and diagrams in the preview, in dark mode"
+msgstr "어두운 모드의 미리 보기에 표시된 알림 상자, 수식, 다이어그램"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:58
+msgid "Command palette with every command and its shortcut"
+msgstr "모든 명령과 바로 가기 키를 보여 주는 명령 팔레트"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "First release."
+msgstr "첫 릴리스."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:7
+msgid "Window width"
+msgstr "창 너비"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:11
+msgid "Window height"
+msgstr "창 높이"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:15
+msgid "Window maximized"
+msgstr "창 최대화"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:19
+msgid "Restore session"
+msgstr "세션 복원"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:20
+msgid ""
+"Reopen the documents from the last session when Verso starts without files."
+msgstr "파일 없이 Verso를 시작하면 지난 세션의 문서를 다시 엽니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:25
+msgid "Zoom level"
+msgstr "확대/축소 수준"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:29
+msgid "Wrap lines"
+msgstr "줄 바꿈"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:33
+msgid "Check spelling"
+msgstr "맞춤법 검사"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:37
+msgid "Style scheme"
+msgstr "스타일 스키마"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:38
+msgid ""
+"Syntax highlighting scheme; its light or dark variant follows the system "
+"style."
+msgstr ""
+"구문 강조 스키마입니다. 밝은 또는 어두운 변형은 시스템 스타일을 따릅니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:42
+msgid "Use the system monospace font"
+msgstr "시스템 고정폭 글꼴 사용"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:46
+msgid "Editor font"
+msgstr "편집기 글꼴"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:50
+msgid "Show line numbers"
+msgstr "줄 번호 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:54
+msgid "Highlight the current line"
+msgstr "현재 줄 강조"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:58
+msgid "Show the overview map"
+msgstr "개요 지도 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:62
+msgid "Show the status bar"
+msgstr "상태 표시줄 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:66
+msgid "Show the outline"
+msgstr "개요 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:67
+msgid "Show a sidebar with the headings of Markdown documents."
+msgstr "마크다운 문서의 제목이 있는 사이드바를 표시합니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:71
+msgid "Show spaces and tabs"
+msgstr "공백과 탭 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:75
+msgid "Show the right margin"
+msgstr "오른쪽 여백 표시"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:80
+msgid "Right margin position"
+msgstr "오른쪽 여백 위치"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:85
+msgid "Tab width"
+msgstr "탭 너비"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:89
+msgid "Insert spaces instead of tabs"
+msgstr "탭 대신 공백 삽입"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:93
+msgid "Automatic indentation"
+msgstr "자동 들여쓰기"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:97
+msgid "Close brackets and quotes automatically"
+msgstr "괄호와 따옴표 자동으로 닫기"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:103
+msgid "Preview style"
+msgstr "미리 보기 스타일"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:108
+msgid "Width of the preview text"
+msgstr "미리 보기 텍스트 너비"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:112
+msgid "Synchronized scrolling"
+msgstr "동기화된 스크롤"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:113
+msgid "Scroll the editor and the preview together in the side by side view."
+msgstr "나란히 보기에서 편집기와 미리 보기를 함께 스크롤합니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:118
+msgid "Default view for Markdown files"
+msgstr "마크다운 파일의 기본 보기"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:123
+msgid "Default view for JSON and other data files"
+msgstr "JSON 및 기타 데이터 파일의 기본 보기"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:128
+msgid "Default view for HTML and SVG files"
+msgstr "HTML 및 SVG 파일의 기본 보기"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:132
+msgid "Vim keybindings"
+msgstr "Vim 키 바인딩"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:133
+msgid ""
+"Edit with Vim-style modal keybindings (normal, insert, visual and command "
+"modes)."
+msgstr ""
+"Vim 방식의 모드 기반 키 바인딩(일반, 삽입, 비주얼, 명령 모드)으로 편집합니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:137
+msgid "Typewriter scrolling"
+msgstr "타자기 스크롤"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:138
+msgid "Keep the line with the cursor in the middle of the editor while typing."
+msgstr "입력하는 동안 커서가 있는 줄을 편집기 가운데에 유지합니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:143
+msgid "Text highlighted in focus mode"
+msgstr "집중 모드에서 강조할 텍스트"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:144
+msgid ""
+"In focus mode, text outside the current sentence or paragraph is dimmed."
+msgstr "집중 모드에서 현재 문장이나 단락 밖의 텍스트를 흐리게 표시합니다."
+
+#: data/io.github.maciejziel.Verso.gschema.xml:148
+msgid "Word completion"
+msgstr "단어 자동 완성"
+
+#: data/io.github.maciejziel.Verso.gschema.xml:149
+msgid ""
+"Suggest words from the open documents, and snippets in Markdown, while "
+"typing. Ctrl+Space shows the suggestions at any time."
+msgstr ""
+"입력하는 동안 열린 문서의 단어를 제안하고, 마크다운에서는 스니펫도 제안합니"
+"다. Ctrl+Space를 누르면 언제든 제안을 표시합니다."
+
+#: verso/app.py:60
+msgid "Open a new window"
+msgstr "새 창 열기"
+
+#: verso/app.py:253
+#, python-brace-format
+msgid "Zoom: {percent}%"
+msgstr "확대/축소: {percent}%"
+
+#: verso/app.py:263
+msgid "Text editor with live previews for Markdown, JSON and more"
+msgstr "마크다운, JSON 등을 실시간으로 미리 볼 수 있는 텍스트 편집기"
+
+#: verso/app.py:271
+msgid "Files"
+msgstr "파일"
+
+#: verso/app.py:271 verso/window.py:84 verso/palette.py:91
+msgid "Open"
+msgstr "열기"
+
+#: verso/app.py:271 verso/palette.py:92
+msgid "New Tab"
+msgstr "새 탭"
+
+#: verso/app.py:272 verso/window.py:93
+msgid "Save"
+msgstr "저장"
+
+#: verso/app.py:272 verso/window.py:371
+msgid "Save As"
+msgstr "다른 이름으로 저장"
+
+#: verso/app.py:272
+msgid "Print"
+msgstr "인쇄"
+
+#: verso/app.py:273 verso/palette.py:93
+msgid "Close Tab"
+msgstr "탭 닫기"
+
+#: verso/app.py:274
+msgid "View"
+msgstr "보기"
+
+#: verso/app.py:274 verso/window.py:114 verso/palette.py:178
+msgid "Command Palette"
+msgstr "명령 팔레트"
+
+#: verso/app.py:274 verso/palette.py:94
+msgid "Switch Between Edit and Preview"
+msgstr "편집과 미리 보기 간 전환"
+
+#: verso/app.py:274 verso/window.py:111
+msgid "Show Outline"
+msgstr "개요 표시"
+
+#: verso/app.py:274 verso/window.py:107
+msgid "Focus Mode"
+msgstr "집중 모드"
+
+#: verso/app.py:275 verso/palette.py:99
+msgid "Zoom In"
+msgstr "확대"
+
+#: verso/app.py:276 verso/palette.py:100
+msgid "Zoom Out"
+msgstr "축소"
+
+#: verso/app.py:276 verso/palette.py:101
+msgid "Reset Zoom"
+msgstr "원래 크기"
+
+#: verso/app.py:277 verso/palette.py:102
+msgid "Next Tab"
+msgstr "다음 탭"
+
+#: verso/app.py:277 verso/palette.py:103
+msgid "Previous Tab"
+msgstr "이전 탭"
+
+#: verso/app.py:278 verso/window.py:108
+msgid "Split View"
+msgstr "분할 보기"
+
+#: verso/app.py:278 verso/palette.py:105
+msgid "Switch to Other Pane"
+msgstr "다른 창으로 전환"
+
+#: verso/app.py:279 verso/preferences.py:112
+msgid "Editing"
+msgstr "편집"
+
+#: verso/app.py:279 verso/document.py:268
+msgid "Find"
+msgstr "찾기"
+
+#: verso/app.py:279
+msgid "Find and Replace"
+msgstr "찾아 바꾸기"
+
+#: verso/app.py:279
+msgid "Go to Line"
+msgstr "줄로 이동"
+
+#: verso/app.py:280
+msgid "Format JSON"
+msgstr "JSON 서식 지정"
+
+#: verso/app.py:280
+msgid "Undo"
+msgstr "실행 취소"
+
+#: verso/app.py:280
+msgid "Redo"
+msgstr "다시 실행"
+
+#: verso/app.py:281 verso/document.py:1049
+msgid "Paste as Plain Text"
+msgstr "일반 텍스트로 붙여 넣기"
+
+#: verso/app.py:281
+msgid "Show Completion"
+msgstr "자동 완성 표시"
+
+#: verso/app.py:282 verso/preferences.py:151
+msgid "Markdown"
+msgstr "마크다운"
+
+#: verso/app.py:282 verso/palette.py:95
+msgid "Bold"
+msgstr "굵게"
+
+#: verso/app.py:282 verso/palette.py:96
+msgid "Italic"
+msgstr "기울임"
+
+#: verso/app.py:282 verso/palette.py:97
+msgid "Code"
+msgstr "코드"
+
+#: verso/app.py:283 verso/palette.py:98
+msgid "Insert Link"
+msgstr "링크 삽입"
+
+#: verso/app.py:283
+msgid "Format Table"
+msgstr "표 서식 지정"
+
+#: verso/app.py:284 verso/document.py:1050 verso/window.py:104
+msgid "Copy as Rich Text"
+msgstr "서식 있는 텍스트로 복사"
+
+#: verso/app.py:284
+msgid "Expand Snippet"
+msgstr "스니펫 펼치기"
+
+#: verso/document.py:181 verso/document.py:442
+msgid "The file has changed on disk."
+msgstr "디스크에서 파일이 바뀌었습니다."
+
+#: verso/document.py:181
+msgid "_Reload"
+msgstr "다시 읽기(_R)"
+
+#: verso/document.py:277
+msgid "Previous Match (Shift+Enter)"
+msgstr "이전 일치 항목 (Shift+Enter)"
+
+#: verso/document.py:279
+msgid "Next Match (Enter)"
+msgstr "다음 일치 항목 (Enter)"
+
+#: verso/document.py:285
+msgid "Replace (Ctrl+H)"
+msgstr "바꾸기 (Ctrl+H)"
+
+#: verso/document.py:286 verso/document.py:287
+msgid "Match Case"
+msgstr "대소문자 구분"
+
+#: verso/document.py:289
+msgid "Close Search (Esc)"
+msgstr "검색 닫기 (Esc)"
+
+#: verso/document.py:296
+msgid "Replace with"
+msgstr "바꿀 내용"
+
+#: verso/document.py:298
+msgid "Replace"
+msgstr "바꾸기"
+
+#: verso/document.py:300
+msgid "Replace All"
+msgstr "모두 바꾸기"
+
+#: verso/document.py:319
+#, python-brace-format
+msgid "New Document {number}"
+msgstr "새 문서 {number}"
+
+#: verso/document.py:319 verso/window.py:372
+msgid "New Document"
+msgstr "새 문서"
+
+#: verso/document.py:325
+msgid "Draft"
+msgstr "초안"
+
+#. Loaded, but some bytes did not fit the encoding and were replaced.
+#: verso/document.py:395
+msgid ""
+"Some characters could not be read correctly. Try reopening the file with "
+"another encoding."
+msgstr ""
+"일부 문자를 올바르게 읽을 수 없습니다. 다른 인코딩으로 파일을 다시 열어 보십"
+"시오."
+
+#. A reload of the same file asked for meanwhile reports its own errors (this one may
+#. only come from the interruption).
+#: verso/document.py:409
+#, python-brace-format
+msgid "Could not open the file: {error}"
+msgstr "파일을 열 수 없습니다: {error}"
+
+#: verso/document.py:438
+#, python-brace-format
+msgid "Only part of the file could be read, so it cannot be edited: {error}"
+msgstr "파일의 일부만 읽을 수 있어서 편집할 수 없습니다: {error}"
+
+#: verso/document.py:501
+msgid "Discard Changes and Reopen?"
+msgstr "변경 사항을 버리고 다시 엽니까?"
+
+#: verso/document.py:502
+#, python-brace-format
+msgid ""
+"Reopening “{title}” with another encoding replaces your unsaved changes with "
+"the file on disk."
+msgstr ""
+"“{title}” 파일을 다른 인코딩으로 다시 열면 저장하지 않은 변경 사항이 디스크"
+"의 파일 내용으로 바뀝니다."
+
+#: verso/document.py:504 verso/window.py:492
+msgid "_Cancel"
+msgstr "취소(_C)"
+
+#: verso/document.py:505
+msgid "_Discard and Reopen"
+msgstr "버리고 다시 열기(_D)"
+
+#: verso/document.py:539
+msgid "The file is still loading. Try saving again when it has loaded."
+msgstr "파일을 아직 불러오는 중입니다. 불러오기가 끝나면 다시 저장해 보십시오."
+
+#: verso/document.py:541
+msgid "Only part of the file could be read. Reload it before saving."
+msgstr ""
+"파일의 일부만 읽을 수 있었습니다. 저장하기 전에 파일을 다시 읽으십시오."
+
+#: verso/document.py:562
+#, python-brace-format
+msgid "Could not save the file: {error}"
+msgstr "파일을 저장할 수 없습니다: {error}"
+
+#: verso/document.py:949 verso/document.py:1197
+msgid "Save the document first to paste images."
+msgstr "그림을 붙여 넣으려면 먼저 문서를 저장하십시오."
+
+#: verso/document.py:963
+msgid "The file is still loading. Try pasting again when it has loaded."
+msgstr ""
+"파일을 아직 불러오는 중입니다. 불러오기가 끝나면 다시 붙여 넣어 보십시오."
+
+#: verso/document.py:995 verso/document.py:1012 verso/document.py:1027
+#, python-brace-format
+msgid "Could not paste the image: {error}"
+msgstr "그림을 붙여 넣을 수 없습니다: {error}"
+
+#: verso/document.py:1218 verso/document.py:1226 verso/document.py:1232
+#, python-brace-format
+msgid "Could not copy the image: {error}"
+msgstr "그림을 복사할 수 없습니다: {error}"
+
+#: verso/document.py:1302
+msgid "There is no table to format."
+msgstr "서식을 지정할 표가 없습니다."
+
+#: verso/document.py:1333
+msgid "Formatting is available only for JSON files."
+msgstr "서식 지정은 JSON 파일에서만 사용할 수 있습니다."
+
+#: verso/document.py:1615
+msgid "Page %N of %Q"
+msgstr "%Q쪽 중 %N쪽"
+
+#: verso/document.py:1938 verso/document.py:2041
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{total}개 중 {position}번째"
+
+#: verso/document.py:1938 verso/document.py:2038
+msgid "No matches"
+msgstr "일치 항목 없음"
+
+#: verso/document.py:1953
+#, python-brace-format
+msgid "Replaced {count} match"
+msgid_plural "Replaced {count} matches"
+msgstr[0] "일치 항목 {count}개를 바꿨습니다"
+
+#: verso/document.py:2112
+#, python-brace-format
+msgid "Could not keep a backup of unsaved changes: {error}"
+msgstr "저장하지 않은 변경 사항의 백업을 보관할 수 없습니다: {error}"
+
+#: verso/document.py:2350
+#, python-brace-format
+msgid "The file already exists: {name}"
+msgstr "파일이 이미 있습니다: {name}"
+
+#. those that apply at the cursor
+#: verso/document.py:2411 verso/palette.py:159
+msgid "Table"
+msgstr "표"
+
+#: verso/document.py:2414 verso/preferences.py:204
+msgid "Typewriter Scrolling"
+msgstr "타자기 스크롤"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Nothing"
+msgstr "없음"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Sentence"
+msgstr "문장"
+
+#: verso/document.py:2416 verso/preferences.py:206
+msgid "Paragraph"
+msgstr "단락"
+
+#: verso/document.py:2420 verso/preferences.py:205
+msgid "Highlight Current"
+msgstr "현재 부분 강조"
+
+#: verso/document.py:2596 verso/document.py:2634
+msgid "Insert Table"
+msgstr "표 삽입"
+
+#: verso/document.py:2617
+msgid "Insert Row Above"
+msgstr "위에 행 삽입"
+
+#: verso/document.py:2618
+msgid "Insert Row Below"
+msgstr "아래에 행 삽입"
+
+#: verso/document.py:2619
+msgid "Delete Row"
+msgstr "행 삭제"
+
+#: verso/document.py:2620
+msgid "Insert Column Left"
+msgstr "왼쪽에 열 삽입"
+
+#: verso/document.py:2621
+msgid "Insert Column Right"
+msgstr "오른쪽에 열 삽입"
+
+#: verso/document.py:2622
+msgid "Delete Column"
+msgstr "열 삭제"
+
+#: verso/document.py:2623
+msgid "Align Column Left"
+msgstr "열 왼쪽 정렬"
+
+#: verso/document.py:2624
+msgid "Align Column Center"
+msgstr "열 가운데 정렬"
+
+#: verso/document.py:2625
+msgid "Align Column Right"
+msgstr "열 오른쪽 정렬"
+
+#: verso/render.py:74 verso/render.py:610
+#, python-brace-format
+msgid "Line {line}, column {column}: {message}"
+msgstr "{line}번째 줄, {column}번째 열: {message}"
+
+#: verso/render.py:78
+msgid "The data is nested too deeply."
+msgstr "데이터가 너무 깊게 중첩되어 있습니다."
+
+#: verso/render.py:135
+msgid "NaN and Infinity are not valid JSON"
+msgstr "NaN과 Infinity는 올바른 JSON이 아닙니다"
+
+#: verso/render.py:215 verso/render.py:257
+#, python-brace-format
+msgid "Line {line}: {text}"
+msgstr "{line}번째 줄: {text}"
+
+#: verso/render.py:219 verso/render.py:705
+#, python-brace-format
+msgid "Invalid {format}. {error}"
+msgstr "잘못된 {format}입니다. {error}"
+
+#. Translators: the table preview shows only the start of very long files.
+#: verso/render.py:222 verso/render.py:518
+#, python-brace-format
+msgid "Showing the first {shown} of {total} rows"
+msgstr "{total}개 행 중 처음 {shown}개 표시"
+
+#: verso/render.py:252
+#, python-brace-format
+msgid "Line {line}: the section [{name}] has the name of a key above it."
+msgstr "{line}번째 줄: [{name}] 섹션의 이름이 위에 있는 키의 이름과 같습니다."
+
+#: verso/render.py:287
+#, python-brace-format
+msgid ""
+"The key {key} appears twice in one object; formatting would keep only the "
+"last value."
+msgstr ""
+"키 {key}이(가) 한 객체에 두 번 나타납니다. 서식을 지정하면 마지막 값만 남습니"
+"다."
+
+#: verso/render.py:290
+#, python-brace-format
+msgid "Invalid JSON. {error}"
+msgstr "잘못된 JSON입니다. {error}"
+
+#: verso/render.py:506
+msgid "Contents"
+msgstr "목차"
+
+#: verso/render.py:507
+msgid "Search keys and values…"
+msgstr "키와 값 검색…"
+
+#: verso/render.py:508
+msgid "Expand All"
+msgstr "모두 펼치기"
+
+#: verso/render.py:509
+msgid "Collapse All"
+msgstr "모두 접기"
+
+#: verso/render.py:510
+msgid "Raw"
+msgstr "원본"
+
+#. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
+#: verso/render.py:512
+#, python-brace-format
+msgid "Matches: {count}"
+msgstr "일치 항목: {count}"
+
+#: verso/render.py:513
+msgid "No preview for this file type."
+msgstr "이 파일 형식에 대한 미리 보기가 없습니다."
+
+#: verso/render.py:514
+msgid "Filter rows…"
+msgstr "행 필터…"
+
+#. Translators: e.g. "Rows: 120"
+#: verso/render.py:516
+#, python-brace-format
+msgid "Rows: {count}"
+msgstr "행: {count}"
+
+#: verso/render.py:519
+msgid "The file has no rows."
+msgstr "파일에 행이 없습니다."
+
+#: verso/render.py:520
+msgid "Copy Path"
+msgstr "경로 복사"
+
+#: verso/render.py:521
+msgid "Copy Value"
+msgstr "값 복사"
+
+#: verso/render.py:522
+msgid "Copied"
+msgstr "복사함"
+
+#. Translators: tooltip of the search box above a JSON/YAML/XML tree.
+#: verso/render.py:524
+msgid ""
+"Text to find, or a path such as $.items[*].name to show only the matching "
+"nodes"
+msgstr "찾을 텍스트 또는 일치하는 노드만 표시할 $.items[*].name 같은 경로"
+
+#: verso/render.py:525
+msgid "Invalid path"
+msgstr "잘못된 경로"
+
+#: verso/render.py:526
+msgid "Copy Column"
+msgstr "열 복사"
+
+#: verso/render.py:527
+msgid "Copy as Markdown Table"
+msgstr "마크다운 표로 복사"
+
+#. Translators: statistics of a numeric column below the table preview.
+#: verso/render.py:529
+msgid "Count"
+msgstr "개수"
+
+#: verso/render.py:530
+msgid "Sum"
+msgstr "합계"
+
+#: verso/render.py:531
+msgid "Min"
+msgstr "최소"
+
+#: verso/render.py:532
+msgid "Max"
+msgstr "최대"
+
+#: verso/render.py:533
+msgid "Mean"
+msgstr "평균"
+
+#: verso/render.py:534
+msgid "Copy Link to Section"
+msgstr "섹션 링크 복사"
+
+#: verso/render.py:554
+msgid "The document is too large or has too many repeated aliases to preview."
+msgstr "문서가 너무 크거나 반복되는 별칭이 너무 많아 미리 볼 수 없습니다."
+
+#: verso/render.py:580
+#, python-brace-format
+msgid "Line {line}, column {column}: "
+msgstr "{line}번째 줄, {column}번째 열: "
+
+#: verso/render.py:645
+#, python-brace-format
+msgid "Could not read the table: {error}"
+msgstr "표를 읽을 수 없습니다: {error}"
+
+#. Valid JSONC: say why it is still an error here.
+#: verso/render.py:665
+msgid "Comments and trailing commas are allowed only in .jsonc files."
+msgstr "주석과 끝 쉼표는 .jsonc 파일에서만 허용됩니다."
+
+#: verso/render.py:678
+#, python-brace-format
+msgid "Could not make the preview: {error}"
+msgstr "미리 보기를 만들 수 없습니다: {error}"
+
+#: verso/md.py:146
+msgid "Note"
+msgstr "참고"
+
+#: verso/md.py:146
+msgid "Tip"
+msgstr "팁"
+
+#: verso/md.py:146
+msgid "Important"
+msgstr "중요"
+
+#: verso/md.py:146
+msgid "Warning"
+msgstr "경고"
+
+#: verso/md.py:147
+msgid "Caution"
+msgstr "주의"
+
+#: verso/md.py:408
+#, python-brace-format
+msgid "No file “{name}” found"
+msgstr "“{name}” 파일이 없습니다"
+
+#: verso/window.py:39
+msgid "New Tab (Ctrl+T)"
+msgstr "새 탭 (Ctrl+T)"
+
+#: verso/window.py:61
+msgid "Search Recent Documents"
+msgstr "최근 문서 검색"
+
+#: verso/window.py:65
+msgid "No Recent Documents"
+msgstr "최근 문서 없음"
+
+#: verso/window.py:71
+msgid "Browse Files…"
+msgstr "파일 찾아보기…"
+
+#: verso/window.py:81
+msgid "Open a File (Ctrl+O)"
+msgstr "파일 열기 (Ctrl+O)"
+
+#: verso/window.py:94
+msgid "Save As…"
+msgstr "다른 이름으로 저장…"
+
+#: verso/window.py:95
+msgid "Print…"
+msgstr "인쇄…"
+
+#: verso/window.py:96
+msgid "Export as PDF…"
+msgstr "PDF로 내보내기…"
+
+#: verso/window.py:97
+msgid "Export as HTML…"
+msgstr "HTML로 내보내기…"
+
+#: verso/window.py:100
+msgid "Find…"
+msgstr "찾기…"
+
+#: verso/window.py:101
+msgid "Find and Replace…"
+msgstr "찾아 바꾸기…"
+
+#: verso/window.py:102
+msgid "Go to Line…"
+msgstr "줄로 이동…"
+
+#: verso/window.py:103
+msgid "Format"
+msgstr "서식 지정"
+
+#: verso/window.py:109 verso/preferences.py:117
+msgid "Check Spelling"
+msgstr "맞춤법 검사"
+
+#: verso/window.py:110 verso/preferences.py:116
+msgid "Wrap Lines"
+msgstr "줄 바꿈"
+
+#: verso/window.py:115 verso/preferences.py:26
+msgid "Preferences"
+msgstr "기본 설정"
+
+#: verso/window.py:116
+msgid "Keyboard Shortcuts"
+msgstr "키보드 바로 가기"
+
+#: verso/window.py:117
+msgid "About Verso"
+msgstr "Verso 정보"
+
+#. the command palette lists its items
+#: verso/window.py:120
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/palette.py:154
+msgid "Edit"
+msgstr "편집"
+
+#: verso/window.py:125
+msgid "Edit and Preview Side by Side"
+msgstr "편집과 미리 보기를 나란히"
+
+#: verso/window.py:125 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:154
+msgid "Preview"
+msgstr "미리 보기"
+
+#: verso/window.py:126
+#, python-brace-format
+msgid "{mode} (Ctrl+E to switch)"
+msgstr "{mode} (Ctrl+E로 전환)"
+
+#: verso/window.py:216
+msgid "Focus mode. Press F11 to leave it."
+msgstr "집중 모드입니다. 나가려면 F11을 누르십시오."
+
+#: verso/window.py:292
+msgid "Open File"
+msgstr "파일 열기"
+
+#: verso/window.py:294
+msgid "Text Files"
+msgstr "텍스트 파일"
+
+#: verso/window.py:299
+msgid "All Files"
+msgstr "모든 파일"
+
+#: verso/window.py:321
+msgid "Export as PDF"
+msgstr "PDF로 내보내기"
+
+#: verso/window.py:335 verso/window.py:356
+#, python-brace-format
+msgid "Saved as {name}"
+msgstr "{name}(으)로 저장했습니다"
+
+#: verso/window.py:335
+msgid "Could not export the PDF"
+msgstr "PDF를 내보낼 수 없습니다"
+
+#: verso/window.py:344
+msgid "Export as HTML"
+msgstr "HTML로 내보내기"
+
+#: verso/window.py:356
+msgid "Could not export the HTML file"
+msgstr "HTML 파일을 내보낼 수 없습니다"
+
+#: verso/window.py:489
+msgid "Save Changes?"
+msgstr "변경 사항을 저장합니까?"
+
+#: verso/window.py:490
+#, python-brace-format
+msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
+msgstr "저장하지 않으면 “{title}”의 변경 사항을 잃게 됩니다."
+
+#: verso/window.py:493
+msgid "_Discard"
+msgstr "버리기(_D)"
+
+#: verso/window.py:494
+msgid "_Save"
+msgstr "저장(_S)"
+
+#: verso/window.py:652 verso/palette.py:104
+msgid "Move to Other Pane"
+msgstr "다른 창으로 이동"
+
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
+msgid "Side by Side"
+msgstr "나란히"
+
+#: verso/preferences.py:54 verso/preferences.py:139
+msgid "Appearance"
+msgstr "모양"
+
+#: verso/preferences.py:56 verso/preferences.py:140
+msgid "Style"
+msgstr "스타일"
+
+#: verso/preferences.py:74
+msgid "Font"
+msgstr "글꼴"
+
+#: verso/preferences.py:75
+msgid "Use System Font"
+msgstr "시스템 글꼴 사용"
+
+#: verso/preferences.py:77 verso/preferences.py:78
+msgid "Editor Font"
+msgstr "편집기 글꼴"
+
+#: verso/preferences.py:89
+msgid "Display"
+msgstr "표시"
+
+#: verso/preferences.py:90
+msgid "Line Numbers"
+msgstr "줄 번호"
+
+#: verso/preferences.py:91
+msgid "Highlight Current Line"
+msgstr "현재 줄 강조"
+
+#: verso/preferences.py:92
+msgid "Overview Map"
+msgstr "개요 지도"
+
+#: verso/preferences.py:92
+msgid "A miniature of the document next to the scrollbar"
+msgstr "스크롤 막대 옆에 표시되는 문서 축소판"
+
+#: verso/preferences.py:93
+msgid "Show Spaces and Tabs"
+msgstr "공백과 탭 표시"
+
+#: verso/preferences.py:94
+msgid "Status Bar"
+msgstr "상태 표시줄"
+
+#: verso/preferences.py:94
+msgid "Word count, cursor position, language, indentation and encoding"
+msgstr "단어 수, 커서 위치, 언어, 들여쓰기, 인코딩"
+
+#: verso/preferences.py:95 verso/outline.py:20 verso/outline.py:27
+msgid "Outline"
+msgstr "개요"
+
+#: verso/preferences.py:95
+msgid "Sidebar with the headings of Markdown documents (F9)"
+msgstr "마크다운 문서의 제목이 있는 사이드바 (F9)"
+
+#: verso/preferences.py:96
+msgid "Right Margin"
+msgstr "오른쪽 여백"
+
+#: verso/preferences.py:98
+msgid "Margin Position"
+msgstr "여백 위치"
+
+#: verso/preferences.py:104
+msgid "Behavior"
+msgstr "동작"
+
+#: verso/preferences.py:106 verso/statusbar.py:108
+msgid "Indentation"
+msgstr "들여쓰기"
+
+#: verso/preferences.py:107
+msgid "Tab Width"
+msgstr "탭 너비"
+
+#: verso/preferences.py:108
+msgid "Insert Spaces Instead of Tabs"
+msgstr "탭 대신 공백 삽입"
+
+#: verso/preferences.py:109
+msgid "Automatic Indentation"
+msgstr "자동 들여쓰기"
+
+#: verso/preferences.py:113
+msgid "Close Brackets and Quotes"
+msgstr "괄호와 따옴표 닫기"
+
+#: verso/preferences.py:113
+msgid "Typing ( [ { \" ' inserts the closing character"
+msgstr "( [ { \" ' 입력 시 닫는 문자를 삽입합니다"
+
+#: verso/preferences.py:114
+msgid "Word Completion"
+msgstr "단어 자동 완성"
+
+#: verso/preferences.py:115
+msgid ""
+"Suggest words and snippets while typing; Ctrl+Space shows them at any time"
+msgstr ""
+"입력하는 동안 단어와 스니펫을 제안합니다. Ctrl+Space로 언제든 표시할 수 있습"
+"니다"
+
+#: verso/preferences.py:118 verso/palette.py:106
+msgid "Vim Keybindings"
+msgstr "Vim 키 바인딩"
+
+#: verso/preferences.py:118
+msgid "Modal editing with normal, insert and command modes"
+msgstr "일반, 삽입, 명령 모드를 사용하는 모드 기반 편집"
+
+#: verso/preferences.py:123
+msgid "Session"
+msgstr "세션"
+
+#: verso/preferences.py:124
+msgid "Restore Session"
+msgstr "세션 복원"
+
+#: verso/preferences.py:124
+msgid "Reopen the documents from last time"
+msgstr "지난번 문서를 다시 엽니다"
+
+#: verso/preferences.py:141
+msgid "GitHub"
+msgstr "GitHub"
+
+#: verso/preferences.py:141 verso/statusbar.py:260
+msgid "Document"
+msgstr "문서"
+
+#: verso/preferences.py:141
+msgid "Reader"
+msgstr "읽기 모드"
+
+#: verso/preferences.py:143
+msgid "Text Width"
+msgstr "텍스트 너비"
+
+#: verso/preferences.py:144
+msgid "Narrow"
+msgstr "좁게"
+
+#: verso/preferences.py:144
+msgid "Normal"
+msgstr "보통"
+
+#: verso/preferences.py:144
+msgid "Wide"
+msgstr "넓게"
+
+#: verso/preferences.py:144
+msgid "Full Width"
+msgstr "전체 너비"
+
+#: verso/preferences.py:148
+msgid "Default View"
+msgstr "기본 보기"
+
+#: verso/preferences.py:149
+msgid "How files open; Ctrl+E switches at any time"
+msgstr "파일을 여는 방식입니다. Ctrl+E로 언제든 전환할 수 있습니다"
+
+#: verso/preferences.py:152
+msgid "JSON and Data Files"
+msgstr "JSON 및 데이터 파일"
+
+#: verso/preferences.py:153
+msgid "HTML and SVG"
+msgstr "HTML 및 SVG"
+
+#: verso/preferences.py:156
+msgid "Synchronized Scrolling"
+msgstr "동기화된 스크롤"
+
+#: verso/preferences.py:156
+msgid "The preview follows the editor and the other way round"
+msgstr "미리 보기가 편집기를 따라가고, 편집기도 미리 보기를 따라갑니다"
+
+#: verso/preferences.py:203
+msgid "Writing"
+msgstr "글쓰기"
+
+#: verso/preferences.py:204
+msgid "Keep the line with the cursor in the middle of the editor"
+msgstr "커서가 있는 줄을 편집기 가운데에 유지합니다"
+
+#: verso/preferences.py:208
+msgid "In focus mode (F11) the rest of the text is dimmed"
+msgstr "집중 모드(F11)에서 나머지 텍스트를 흐리게 표시합니다"
+
+#: verso/statusbar.py:25
+msgid "Unix and macOS (LF)"
+msgstr "유닉스 및 macOS (LF)"
+
+#: verso/statusbar.py:26
+msgid "Windows (CRLF)"
+msgstr "윈도우 (CRLF)"
+
+#: verso/statusbar.py:27
+msgid "Classic Mac OS (CR)"
+msgstr "클래식 Mac OS (CR)"
+
+#: verso/statusbar.py:69
+msgid "< 1 min"
+msgstr "< 1분"
+
+#: verso/statusbar.py:69
+#, python-brace-format
+msgid "{minutes} min"
+msgstr "{minutes}분"
+
+#. the goal spin button is being set from the document
+#: verso/statusbar.py:89 verso/statusbar.py:231
+msgid "Document Statistics"
+msgstr "문서 통계"
+
+#: verso/statusbar.py:97 verso/statusbar.py:238 verso/statusbar.py:241
+msgid "Word Goal"
+msgstr "목표 단어 수"
+
+#: verso/statusbar.py:103
+msgid "Go to Line (Ctrl+L)"
+msgstr "줄로 이동 (Ctrl+L)"
+
+#: verso/statusbar.py:105
+msgid "Syntax Highlighting"
+msgstr "구문 강조"
+
+#: verso/statusbar.py:110
+msgid "Encoding"
+msgstr "인코딩"
+
+#: verso/statusbar.py:112
+msgid "Line Endings"
+msgstr "줄 끝"
+
+#. Shown once the document's spell checker exists (Enchant is slow to start, see Document._schedule_spelling).
+#: verso/statusbar.py:117 verso/statusbar.py:396
+msgid "Spell Check Language"
+msgstr "맞춤법 검사 언어"
+
+#: verso/statusbar.py:137 verso/statusbar.py:351 verso/statusbar.py:353
+msgid "Plain Text"
+msgstr "일반 텍스트"
+
+#: verso/statusbar.py:140
+#, python-brace-format
+msgid "Spaces: {width}"
+msgstr "공백: {width}"
+
+#: verso/statusbar.py:142
+#, python-brace-format
+msgid "Tab Width: {width}"
+msgstr "탭 너비: {width}"
+
+#: verso/statusbar.py:160
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "줄 {line}, 열 {column}"
+
+#: verso/statusbar.py:199
+#, python-brace-format
+msgid "{count} word selected"
+msgid_plural "{count} words selected"
+msgstr[0] "단어 {count}개 선택됨"
+
+#: verso/statusbar.py:200
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "문자 {count}개"
+
+#: verso/statusbar.py:205
+#, python-brace-format
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "단어 {count}개"
+
+#: verso/statusbar.py:237
+msgid "0 means no goal"
+msgstr "0은 목표 없음"
+
+#: verso/statusbar.py:260
+msgid "Selection"
+msgstr "선택 영역"
+
+#: verso/statusbar.py:278
+msgid "Words"
+msgstr "단어"
+
+#: verso/statusbar.py:278
+msgid "Characters"
+msgstr "문자"
+
+#: verso/statusbar.py:278
+msgid "Characters without spaces"
+msgstr "공백 제외 문자"
+
+#: verso/statusbar.py:279
+msgid "Lines"
+msgstr "줄"
+
+#: verso/statusbar.py:279
+msgid "Paragraphs"
+msgstr "단락"
+
+#: verso/statusbar.py:279
+msgid "Sentences"
+msgstr "문장"
+
+#: verso/statusbar.py:279
+msgid "Reading time"
+msgstr "읽기 시간"
+
+#: verso/statusbar.py:299
+msgid "Line or line:column"
+msgstr "줄 또는 줄:열"
+
+#: verso/statusbar.py:303
+msgid "Go"
+msgstr "이동"
+
+#: verso/statusbar.py:344
+msgid "Search Languages"
+msgstr "언어 검색"
+
+#: verso/statusbar.py:394
+msgid "Search Dictionaries"
+msgstr "사전 검색"
+
+#: verso/statusbar.py:400
+msgid "Automatic"
+msgstr "자동"
+
+#: verso/statusbar.py:452
+msgid "Spaces"
+msgstr "공백"
+
+#: verso/statusbar.py:453
+msgid "Tabs"
+msgstr "탭"
+
+#: verso/statusbar.py:456
+msgid "Width"
+msgstr "너비"
+
+#: verso/statusbar.py:497
+msgid "Save With Encoding"
+msgstr "인코딩을 지정하여 저장"
+
+#: verso/statusbar.py:497
+msgid "Reopen With Encoding"
+msgstr "인코딩을 지정하여 다시 열기"
+
+#: verso/statusbar.py:527
+#, python-brace-format
+msgid "{count} / {goal} word"
+msgid_plural "{count} / {goal} words"
+msgstr[0] "단어 {count} / {goal}개"
+
+#: verso/outline.py:34
+msgid "No headings"
+msgstr "문서에 제목이 없습니다"
+
+#: verso/palette.py:107
+msgid "Quit"
+msgstr "끝내기"
+
+#: verso/palette.py:156
+#, python-brace-format
+msgid "View: {mode}"
+msgstr "보기: {mode}"
+
+#: verso/palette.py:177
+msgid "Search Commands and Recent Files"
+msgstr "명령 및 최근 파일 검색"
+
+#: verso/palette.py:188
+msgid "No Matching Commands"
+msgstr "일치하는 명령 없음"
+
+#: verso/palette.py:245
+msgid "On"
+msgstr "켜짐"
