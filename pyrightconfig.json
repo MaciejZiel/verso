@@ -1,4 +1,9 @@
 {
+  "include": ["verso"],
   "reportMissingModuleSource": "none",
-  "reportAttributeAccessIssue": "warning"
+  "reportAttributeAccessIssue": "warning",
+  "reportOptionalMemberAccess": "warning",
+  "reportOptionalIterable": "warning",
+  "reportOptionalCall": "warning",
+  "reportOptionalOperand": "warning"
 }

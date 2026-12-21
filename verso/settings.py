@@ -20,3 +20,12 @@ def get():
             raise RuntimeError(f"GSettings schema {APP_ID} is not installed; run Verso via bin/verso or install it with Meson.")
         _settings = Gio.Settings.new(APP_ID)
     return _settings
+
+
+def default_mode_key(kind):
+    """The default-mode-* key that decides how a file of this kind opens."""
+    if kind == "markdown":
+        return "default-mode-markdown"
+    if kind in ("html", "svg"):
+        return "default-mode-web"
+    return "default-mode-data"

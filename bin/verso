@@ -22,7 +22,9 @@ def compile_dev_data():
     os.environ["GSETTINGS_SCHEMA_DIR"] = str(schemas)
 
     if shutil.which("msgfmt"):
-        for po in (ROOT / "po").glob("*.po"):
+        # Only the languages in po/LINGUAS ship; the other .po files are unreviewed drafts.
+        languages = (ROOT / "po" / "LINGUAS").read_text().split()
+        for po in (ROOT / "po" / f"{language}.po" for language in languages):
             target = DEV / "locale" / po.stem / "LC_MESSAGES" / "verso.mo"
             target.parent.mkdir(parents=True, exist_ok=True)
             if not target.exists() or target.stat().st_mtime < po.stat().st_mtime:

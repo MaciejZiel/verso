@@ -24,12 +24,18 @@ shoot() {
   "$root/tools/headless.sh" env -C "$root" \
     HOME="$work/home" XDG_CONFIG_HOME="$work/config" GSETTINGS_BACKEND=keyfile GSETTINGS_SCHEMA_DIR="$work/schemas" \
     LC_ALL=C.UTF-8 LANGUAGE= VERSO_SCREENSHOT="$out/$name.png" VERSO_MODE="$mode" VERSO_DELAY="${VERSO_DELAY:-3000}" VERSO_ACTION="${VERSO_ACTION:-}" \
+    VERSO_ACTION_DELAY="${VERSO_ACTION_DELAY:-900}" \
     VERSO_DARK="$dark" python3 -m verso "$work/home/Documents/$file" >/dev/null 2>&1
   echo "$out/$name.png"
 }
 
-shoot markdown-split trip-notes.md split 0
+# The file loads asynchronously and then switches to the default view, which may come after VERSO_MODE:
+# the view is also set as the default for Markdown, and KaTeX gets time to typeset.
+VERSO_DELAY=5000 shoot markdown-split trip-notes.md split 0 "default-mode-markdown='split'"
 shoot markdown-outline-dark trip-notes.md preview 1 "show-outline=true"
 shoot json-tree weather.json preview 0
 shoot csv-table-dark cities.csv preview 1
-VERSO_ACTION=win.focus-mode VERSO_DELAY=9000 shoot focus-mode trip-notes.md edit 0
+# The cursor starts on the title, so dimming around it would grey out the whole page.
+VERSO_ACTION=win.focus-mode VERSO_DELAY=9000 shoot focus-mode trip-notes.md edit 0 "focus-highlight='none'"
+shoot markdown-alerts-dark sourdough.md preview 1
+VERSO_ACTION=win.command-palette VERSO_ACTION_DELAY=2000 shoot command-palette trip-notes.md split 0 "default-mode-markdown='split'"

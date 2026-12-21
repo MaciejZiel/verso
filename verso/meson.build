@@ -17,19 +17,43 @@ install_data(
   '__init__.py',
   '__main__.py',
   'app.py',
-  'document.py',
+  'completion.py',
   'editorconfig.py',
+  'emoji.py',
+  'filecheck.py',
+  'focus.py',
   'fonts.py',
+  'html2md.py',
+  'links.py',
   'md.py',
   'mdedit.py',
   'outline.py',
+  'palette.py',
   'preferences.py',
   'render.py',
   'session.py',
   'settings.py',
+  'spellcheck.py',
   'statusbar.py',
+  'tables.py',
   'window.py',
+  'worker.py',
   install_dir: moduledir,
+)
+
+install_data(
+  'document/__init__.py',
+  'document/clipboard.py',
+  'document/core.py',
+  'document/editing.py',
+  'document/focusmode.py',
+  'document/preview.py',
+  'document/printing.py',
+  'document/search.py',
+  'document/spelling.py',
+  'document/table_editing.py',
+  'document/vim.py',
+  install_dir: moduledir / 'document',
 )
 
 install_data(
@@ -38,12 +62,17 @@ install_data(
   install_dir: moduledir / 'data',
 )
 
+install_data(
+  'data/snippets/verso.snippets',
+  install_dir: moduledir / 'data' / 'snippets',
+)
+
 install_subdir(
   'data/vendor',
   install_dir: moduledir / 'data',
 )
 
-# Every module in verso/ has to be in the list above; a missing one breaks only the installed app.
+# Every module in verso/ and every file in verso/data/ (outside vendor/) has to be in the lists above; a missing one breaks only the installed app.
 test(
   'install-list-complete',
   py,

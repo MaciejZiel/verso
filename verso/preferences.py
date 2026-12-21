@@ -111,9 +111,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
         editing = Adw.PreferencesGroup(title=_("Editing"))
         editing.add(self._switch("auto-pair", _("Close Brackets and Quotes"), _("Typing ( [ { \" ' inserts the closing character")))
+        editing.add(self._switch("word-completion", _("Word Completion"),
+                                 _("Suggest words and snippets while typing; Ctrl+Space shows them at any time")))
         editing.add(self._switch("wrap-lines", _("Wrap Lines")))
         editing.add(self._switch("spellcheck", _("Check Spelling")))
+        editing.add(self._switch("vim-mode", _("Vim Keybindings"), _("Modal editing with normal, insert and command modes")))
         page.add(editing)
+
+        page.add(self._writing_group())
 
         session = Adw.PreferencesGroup(title=_("Session"))
         session.add(self._switch("restore-session", _("Restore Session"), _("Reopen the documents from last time")))
@@ -145,6 +150,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         )
         modes.add(self._mode_row("default-mode-markdown", _("Markdown")))
         modes.add(self._mode_row("default-mode-data", _("JSON and Data Files")))
+        modes.add(self._mode_row("default-mode-web", _("HTML and SVG")))
         page.add(modes)
         split = Adw.PreferencesGroup(title=_("Side by Side"))
         split.add(self._switch("sync-scroll", _("Synchronized Scrolling"), _("The preview follows the editor and the other way round")))
@@ -191,3 +197,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
         if desc is not None:
             self.prefs.set_string("custom-font", desc.to_string())
 
+    # ---------- writing ----------
+
+    def _writing_group(self):
+        group = Adw.PreferencesGroup(title=_("Writing"))
+        group.add(self._switch("typewriter-scrolling", _("Typewriter Scrolling"), _("Keep the line with the cursor in the middle of the editor")))
+        row = self._choice_row("focus-highlight", _("Focus On"), [
+            ("none", _("Whole Text")), ("sentence", _("Current Sentence")), ("paragraph", _("Current Paragraph")),
+        ])
+        row.set_subtitle(_("In focus mode (F11) the rest of the text is dimmed"))
+        group.add(row)
+        return group
