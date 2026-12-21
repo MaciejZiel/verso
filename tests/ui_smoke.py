@@ -89,9 +89,14 @@ def steps(win):
     yield 600
     check("modified marker", win.window_title.get_title().startswith("• "))
     res = {}
-    md.webview.evaluate_javascript("document.querySelector('#content h2') ? document.querySelector('#content h2').textContent : ''", -1, None, None, None,
-        lambda w, r, _u: res.setdefault("h2", w.evaluate_javascript_finish(r).to_string()), None)
-    yield 400
+    # The first render can lag on a slow machine (the dictionary loads with the first document): ask until it is there.
+    for _ in range(30):  # at most 30 × 200 ms
+        res.clear()
+        md.webview.evaluate_javascript("document.querySelector('#content h2') ? document.querySelector('#content h2').textContent : ''", -1, None, None, None,
+            lambda w, r, _u: res.setdefault("h2", w.evaluate_javascript_finish(r).to_string()), None)
+        yield 200
+        if res.get("h2") == "Nowa sekcja":
+            break
     check("live preview shows new heading", res.get("h2") == "Nowa sekcja")
     md.show_search(replace=True)
     yield 300

@@ -17,7 +17,9 @@ if [ "${VERSO_HEADLESS_INNER:-}" != "1" ]; then
 fi
 display="verso-headless-$$"
 log="$(mktemp)"
-gnome-shell --headless --wayland --no-x11 --virtual-monitor 1280x900 --wayland-display "$display" >"$log" 2>&1 &
+# GNOME Shell needs logind on the system bus; where there is none (a CI container), plain Mutter does the job.
+compositor="${VERSO_HEADLESS_COMPOSITOR:-gnome-shell}"
+"$compositor" --headless --wayland --no-x11 --virtual-monitor 1280x900 --wayland-display "$display" >"$log" 2>&1 &
 shell=$!
 trap 'kill $shell 2>/dev/null; wait $shell 2>/dev/null; rm -f "$log"' EXIT
 for _ in $(seq 1 100); do
@@ -25,7 +27,7 @@ for _ in $(seq 1 100); do
   sleep 0.1
 done
 if [ ! -S "${XDG_RUNTIME_DIR}/${display}" ]; then
-  echo "headless gnome-shell did not start:" >&2; cat "$log" >&2; exit 1
+  echo "headless $compositor did not start:" >&2; cat "$log" >&2; exit 1
 fi
 # Session files and drafts of test runs go to a throwaway folder, never to the real ~/.local/share/verso.
 data_home="$(mktemp -d)"
