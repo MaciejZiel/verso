@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:26+0100\n"
+"POT-Creation-Date: 2026-12-25 17:36+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -597,36 +597,36 @@ msgstr "그림을 붙여 넣을 수 없습니다: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "그림을 복사할 수 없습니다: {error}"
 
-#: verso/document/core.py:244
+#: verso/document/core.py:247
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "새 문서 {number}"
 
-#: verso/document/core.py:244 verso/window.py:406
+#: verso/document/core.py:247 verso/window.py:406
 msgid "New Document"
 msgstr "새 문서"
 
-#: verso/document/core.py:250
+#: verso/document/core.py:253
 msgid "Draft"
 msgstr "초안"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:339
+#: verso/document/core.py:342
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "파일을 열 수 없습니다: {error}"
 
-#: verso/document/core.py:370
+#: verso/document/core.py:373
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "파일의 일부만 읽을 수 있어서 편집할 수 없습니다: {error}"
 
-#: verso/document/core.py:371 verso/document/core.py:385
+#: verso/document/core.py:374 verso/document/core.py:388
 msgid "_Reload"
 msgstr "다시 읽기(_R)"
 
-#: verso/document/core.py:380
+#: verso/document/core.py:383
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -635,19 +635,19 @@ msgstr ""
 "일부 문자가 올바른 {encoding}이(가) 아니므로 파일을 편집할 수 없습니다. 해당 "
 "인코딩으로 다시 여십시오."
 
-#: verso/document/core.py:382
+#: verso/document/core.py:385
 msgid "_Choose Encoding…"
 msgstr "인코딩 선택(_E)…"
 
-#: verso/document/core.py:385
+#: verso/document/core.py:388
 msgid "The file has changed on disk."
 msgstr "디스크에서 파일이 바뀌었습니다."
 
-#: verso/document/core.py:446
+#: verso/document/core.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "변경 사항을 버리고 다시 엽니까?"
 
-#: verso/document/core.py:447
+#: verso/document/core.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -656,55 +656,55 @@ msgstr ""
 "“{title}” 파일을 다른 인코딩으로 다시 열면 저장하지 않은 변경 사항이 디스크"
 "의 파일 내용으로 바뀝니다."
 
-#: verso/document/core.py:449 verso/document/core.py:464
-#: verso/document/core.py:579 verso/window.py:317 verso/window.py:526
+#: verso/document/core.py:452 verso/document/core.py:467
+#: verso/document/core.py:582 verso/window.py:317 verso/window.py:526
 msgid "_Cancel"
 msgstr "취소(_C)"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:453
 msgid "_Discard and Reopen"
 msgstr "버리고 다시 열기(_D)"
 
-#: verso/document/core.py:461 verso/statusbar.py:128
+#: verso/document/core.py:464 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "인코딩"
 
-#: verso/document/core.py:462 verso/statusbar.py:527
+#: verso/document/core.py:465 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "인코딩을 지정하여 다시 열기"
 
-#: verso/document/core.py:463
+#: verso/document/core.py:466
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "“{title}” 파일이 작성된 인코딩을 선택하십시오."
 
-#: verso/document/core.py:465
+#: verso/document/core.py:468
 msgid "_Reopen"
 msgstr "다시 열기(_R)"
 
-#: verso/document/core.py:502
+#: verso/document/core.py:505
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "파일을 아직 불러오는 중입니다. 불러오기가 끝나면 다시 저장해 보십시오."
 
-#: verso/document/core.py:504
+#: verso/document/core.py:507
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "파일의 일부만 읽을 수 있었습니다. 저장하기 전에 파일을 다시 읽으십시오."
 
-#: verso/document/core.py:506
+#: verso/document/core.py:509
 msgid "Reopen the file with its encoding before saving."
 msgstr "저장하기 전에 해당 인코딩으로 파일을 다시 여십시오."
 
-#: verso/document/core.py:534
+#: verso/document/core.py:537
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "파일을 저장할 수 없습니다: {error}"
 
-#: verso/document/core.py:575
+#: verso/document/core.py:578
 msgid "File Changed on Disk"
 msgstr "디스크의 파일이 바뀌었습니다"
 
-#: verso/document/core.py:576
+#: verso/document/core.py:579
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -713,41 +713,41 @@ msgstr ""
 "Verso가 읽은 뒤에 다른 프로그램이 “{title}” 파일을 바꿨습니다. 저장하면 그 변"
 "경 내용이 현재 내용으로 바뀝니다."
 
-#: verso/document/core.py:580
+#: verso/document/core.py:583
 msgid "_Save Anyway"
 msgstr "그래도 저장(_S)"
 
-#: verso/document/core.py:641
+#: verso/document/core.py:644
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "파일이 삭제되었거나 이동되었습니다. 저장하면 다시 기록합니다."
 
-#: verso/document/core.py:971
+#: verso/document/core.py:1008
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "저장하지 않은 변경 사항의 백업을 보관할 수 없습니다: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1081 verso/palette.py:159
+#: verso/document/core.py:1118 verso/palette.py:159
 msgid "Table"
 msgstr "표"
 
-#: verso/document/core.py:1084 verso/preferences.py:204
+#: verso/document/core.py:1121 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "타자기 스크롤"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "전체 텍스트"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "현재 문장"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "현재 단락"
 
-#: verso/document/core.py:1090 verso/preferences.py:205
+#: verso/document/core.py:1127 verso/preferences.py:205
 msgid "Focus On"
 msgstr "강조 대상"
 
@@ -755,17 +755,17 @@ msgstr "강조 대상"
 msgid "Formatting is available only for JSON files."
 msgstr "서식 지정은 JSON 파일에서만 사용할 수 있습니다."
 
-#: verso/document/preview.py:278
+#: verso/document/preview.py:283
 #, python-brace-format
 msgid "Verso does not open this kind of link: {link}"
 msgstr "Verso는 이런 종류의 링크를 열지 않습니다: {link}"
 
-#: verso/document/preview.py:286
+#: verso/document/preview.py:291
 #, python-brace-format
 msgid "Could not open the link: {error}"
 msgstr "링크를 열 수 없습니다: {error}"
 
-#: verso/document/printing.py:152
+#: verso/document/printing.py:154
 msgid "Page %N of %Q"
 msgstr "%Q쪽 중 %N쪽"
 
@@ -1293,7 +1293,7 @@ msgstr "상태 표시줄"
 msgid "Word count, cursor position, language, indentation and encoding"
 msgstr "단어 수, 커서 위치, 언어, 들여쓰기, 인코딩"
 
-#: verso/preferences.py:95 verso/outline.py:115 verso/outline.py:132
+#: verso/preferences.py:95 verso/outline.py:119 verso/outline.py:136
 msgid "Outline"
 msgstr "개요"
 
@@ -1600,27 +1600,27 @@ msgid "{count} / {goal} word"
 msgid_plural "{count} / {goal} words"
 msgstr[0] "단어 {count} / {goal}개"
 
-#: verso/outline.py:117 verso/outline.py:122
+#: verso/outline.py:121 verso/outline.py:126
 msgid "Search Headings"
 msgstr "제목 검색"
 
-#: verso/outline.py:135
+#: verso/outline.py:139
 msgid "No Results"
 msgstr "결과 없음"
 
-#: verso/outline.py:147
+#: verso/outline.py:151
 msgid "No headings"
 msgstr "문서에 제목이 없습니다"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Up"
 msgstr "섹션 위로 이동"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Down"
 msgstr "섹션 아래로 이동"
 
-#: verso/outline.py:371
+#: verso/outline.py:390
 msgid "Copy Link"
 msgstr "링크 복사"
 

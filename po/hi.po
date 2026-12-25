@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:26+0100\n"
+"POT-Creation-Date: 2026-12-25 17:36+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -592,37 +592,37 @@ msgstr "छवि चिपकाई नहीं जा सकी: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "छवि कॉपी नहीं की जा सकी: {error}"
 
-#: verso/document/core.py:244
+#: verso/document/core.py:247
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "नया दस्तावेज़ {number}"
 
-#: verso/document/core.py:244 verso/window.py:406
+#: verso/document/core.py:247 verso/window.py:406
 msgid "New Document"
 msgstr "नया दस्तावेज़"
 
-#: verso/document/core.py:250
+#: verso/document/core.py:253
 msgid "Draft"
 msgstr "मसौदा"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:339
+#: verso/document/core.py:342
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
 
-#: verso/document/core.py:370
+#: verso/document/core.py:373
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका, इसलिए उसे संपादित नहीं किया जा सकता: {error}"
 
-#: verso/document/core.py:371 verso/document/core.py:385
+#: verso/document/core.py:374 verso/document/core.py:388
 msgid "_Reload"
 msgstr "फिर से लोड करें (_R)"
 
-#: verso/document/core.py:380
+#: verso/document/core.py:383
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -631,19 +631,19 @@ msgstr ""
 "कुछ वर्ण मान्य {encoding} नहीं हैं, इसलिए फ़ाइल संपादित नहीं की जा सकती। इसे इसकी "
 "एन्कोडिंग के साथ फिर से खोलें।"
 
-#: verso/document/core.py:382
+#: verso/document/core.py:385
 msgid "_Choose Encoding…"
 msgstr "एन्कोडिंग चुनें (_C)…"
 
-#: verso/document/core.py:385
+#: verso/document/core.py:388
 msgid "The file has changed on disk."
 msgstr "डिस्क पर फ़ाइल बदल गई है।"
 
-#: verso/document/core.py:446
+#: verso/document/core.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "बदलाव त्यागकर फिर से खोलें?"
 
-#: verso/document/core.py:447
+#: verso/document/core.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -652,54 +652,54 @@ msgstr ""
 "“{title}” को किसी अन्य एन्कोडिंग के साथ फिर से खोलने पर आपके सहेजे न गए बदलाव डिस्क पर "
 "मौजूद फ़ाइल से बदल जाएँगे।"
 
-#: verso/document/core.py:449 verso/document/core.py:464
-#: verso/document/core.py:579 verso/window.py:317 verso/window.py:526
+#: verso/document/core.py:452 verso/document/core.py:467
+#: verso/document/core.py:582 verso/window.py:317 verso/window.py:526
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:453
 msgid "_Discard and Reopen"
 msgstr "त्यागें और फिर से खोलें (_D)"
 
-#: verso/document/core.py:461 verso/statusbar.py:128
+#: verso/document/core.py:464 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "एन्कोडिंग"
 
-#: verso/document/core.py:462 verso/statusbar.py:527
+#: verso/document/core.py:465 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "एन्कोडिंग के साथ फिर से खोलें"
 
-#: verso/document/core.py:463
+#: verso/document/core.py:466
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "वह एन्कोडिंग चुनें जिसमें “{title}” लिखी गई थी।"
 
-#: verso/document/core.py:465
+#: verso/document/core.py:468
 msgid "_Reopen"
 msgstr "फिर से खोलें (_R)"
 
-#: verso/document/core.py:502
+#: verso/document/core.py:505
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से सहेजकर देखें।"
 
-#: verso/document/core.py:504
+#: verso/document/core.py:507
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका। सहेजने से पहले उसे फिर से लोड करें।"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:509
 msgid "Reopen the file with its encoding before saving."
 msgstr "सहेजने से पहले फ़ाइल को उसकी एन्कोडिंग के साथ फिर से खोलें।"
 
-#: verso/document/core.py:534
+#: verso/document/core.py:537
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
 
-#: verso/document/core.py:575
+#: verso/document/core.py:578
 msgid "File Changed on Disk"
 msgstr "डिस्क पर फ़ाइल बदल गई"
 
-#: verso/document/core.py:576
+#: verso/document/core.py:579
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -708,41 +708,41 @@ msgstr ""
 "Verso के पढ़ने के बाद “{title}” को किसी अन्य प्रोग्राम ने बदल दिया। सहेजने पर उन "
 "बदलावों की जगह आपके बदलाव आ जाएँगे।"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:583
 msgid "_Save Anyway"
 msgstr "फिर भी सहेजें (_S)"
 
-#: verso/document/core.py:641
+#: verso/document/core.py:644
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "फ़ाइल हटा दी गई या कहीं और ले जाई गई। सहेजने पर वह फिर से लिखी जाएगी।"
 
-#: verso/document/core.py:971
+#: verso/document/core.py:1008
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "सहेजे न गए बदलावों का बैकअप नहीं रखा जा सका: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1081 verso/palette.py:159
+#: verso/document/core.py:1118 verso/palette.py:159
 msgid "Table"
 msgstr "तालिका"
 
-#: verso/document/core.py:1084 verso/preferences.py:204
+#: verso/document/core.py:1121 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "टाइपराइटर स्क्रॉलिंग"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "पूरा पाठ"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "वर्तमान वाक्य"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "वर्तमान अनुच्छेद"
 
-#: verso/document/core.py:1090 verso/preferences.py:205
+#: verso/document/core.py:1127 verso/preferences.py:205
 msgid "Focus On"
 msgstr "इस पर फ़ोकस"
 
@@ -750,17 +750,17 @@ msgstr "इस पर फ़ोकस"
 msgid "Formatting is available only for JSON files."
 msgstr "फ़ॉर्मैटिंग केवल JSON फ़ाइलों के लिए उपलब्ध है।"
 
-#: verso/document/preview.py:278
+#: verso/document/preview.py:283
 #, python-brace-format
 msgid "Verso does not open this kind of link: {link}"
 msgstr "Verso इस तरह का लिंक नहीं खोलता: {link}"
 
-#: verso/document/preview.py:286
+#: verso/document/preview.py:291
 #, python-brace-format
 msgid "Could not open the link: {error}"
 msgstr "लिंक नहीं खोला जा सका: {error}"
 
-#: verso/document/printing.py:152
+#: verso/document/printing.py:154
 msgid "Page %N of %Q"
 msgstr "पृष्ठ %N / %Q"
 
@@ -1283,7 +1283,7 @@ msgstr "स्थिति पट्टी"
 msgid "Word count, cursor position, language, indentation and encoding"
 msgstr "शब्द संख्या, कर्सर की स्थिति, भाषा, इंडेंटेशन और एन्कोडिंग"
 
-#: verso/preferences.py:95 verso/outline.py:115 verso/outline.py:132
+#: verso/preferences.py:95 verso/outline.py:119 verso/outline.py:136
 msgid "Outline"
 msgstr "रूपरेखा"
 
@@ -1592,27 +1592,27 @@ msgid_plural "{count} / {goal} words"
 msgstr[0] "{count} / {goal} शब्द"
 msgstr[1] "{count} / {goal} शब्द"
 
-#: verso/outline.py:117 verso/outline.py:122
+#: verso/outline.py:121 verso/outline.py:126
 msgid "Search Headings"
 msgstr "शीर्षक खोजें"
 
-#: verso/outline.py:135
+#: verso/outline.py:139
 msgid "No Results"
 msgstr "कोई परिणाम नहीं"
 
-#: verso/outline.py:147
+#: verso/outline.py:151
 msgid "No headings"
 msgstr "कोई शीर्षक नहीं"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Up"
 msgstr "अनुभाग ऊपर ले जाएँ"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Down"
 msgstr "अनुभाग नीचे ले जाएँ"
 
-#: verso/outline.py:371
+#: verso/outline.py:390
 msgid "Copy Link"
 msgstr "लिंक कॉपी करें"
 

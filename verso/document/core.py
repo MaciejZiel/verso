@@ -101,6 +101,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._preview_work = worker.Latest(self._on_preview_result)
         self._outline_work = worker.Latest(self._show_outline)
         self._preview_line = 0.0  # line being read in the preview, as reported by the page
+        self._outline_stale = False  # the text changed and its headings are not read again yet
+        self._heading_after_render = None  # line the preview scrolls to once it shows the changed text
         self._cursor_moved = 0  # monotonic µs; the outline follows the cursor until the text is scrolled
         self._outline_by_cursor = False
         self._zoom = 1.0
@@ -134,6 +136,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.outline = Outline()
         self.outline.connect("heading-activated", lambda _o, line: self.go_to_heading(line))
         self.outline.connect("move-section", lambda _o, index, step: self.move_section(index, step))
+        self.outline.connect("undo", lambda _o, redo: self._undo_from_outline(redo))
         self.outline.can_move = lambda index, step: self._section_move(index, step) is not None
         outline_keys = Gtk.EventControllerKey()
         outline_keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == Gdk.KEY_Escape and self._leave_outline())
@@ -772,6 +775,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
 
     def _on_buffer_changed(self, *_):
         self._change_serial += 1
+        self._outline_stale = True
         if not self._loading:
             self._schedule_autosave()
             self._schedule_preview()
@@ -792,6 +796,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
 
     def _show_outline_sidebar(self):
         self.split_view.set_show_sidebar(self.outline_visible and not self.split_view.get_collapsed())
+        self.split_view.set_enable_show_gesture(self.outline_visible)
 
     def toggle_narrow_outline(self):
         """F9 in a narrow window with the outline turned on: opens or closes it over the text.
@@ -828,13 +833,14 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def _show_outline(self, entries):
         if self._closed or not self.outline_visible:
             return
+        self._outline_stale = False
         self.outline.set_entries(entries)
         self._update_outline_current()
 
     def _update_outline_current(self, scrolled=False):
         """Highlights the section being read, or the one being written in after the cursor moved."""
-        if not self.outline_visible:
-            return
+        if not self.outline_visible or self._outline_stale:
+            return  # _show_outline calls again with headings that match the text
         if self.mode == "preview":
             self.outline.set_current_line(int(self._preview_line))
             return
@@ -862,28 +868,59 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         if self._text_locked or not self.view.get_editable() or not 0 <= index < len(self.outline.entries):
             return None
         text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
-        return mdedit.move_section(text, self.outline.entries, index, step)
+        headings, top_level = md.sections(text)
+        shown = self.outline.entries
+        if index >= len(headings) or headings[index][:3] != tuple(shown[index][:3]):
+            return None  # the outline is a moment behind the text
+        edit = mdedit.move_section(text, headings, top_level, index, step)
+        if edit is None:
+            return None
+        start, end, replacement, _offset = edit
+        after = md.outline(text[:start] + replacement + text[end:])
+
+        def names(entries):
+            return sorted((level, title) for level, _anchor, title, _line in entries)
+
+        # An unclosed code block, for one, would swallow the section that comes to stand after it.
+        return edit if names(after) == names(headings) else None
 
     def move_section(self, index, step):
         """Swaps a heading and everything under it with the section before or after it, as one undo step."""
         edit = self._section_move(index, step)
         if edit is None:
             return
-        in_outline = self.outline.list.get_focus_child() is not None
         self._replace_range(*edit[:3])
-        self.buffer.place_cursor(self.buffer.get_iter_at_offset(edit[3]))
+        self._after_outline_edit(self.buffer.get_iter_at_offset(edit[3]))
+
+    def _undo_from_outline(self, redo):
+        """Ctrl+Z and Ctrl+Shift+Z with the focus in the outline, as after moving a section there."""
+        if self._text_locked or not (self.buffer.get_can_redo() if redo else self.buffer.get_can_undo()):
+            return
+        if redo:
+            self.buffer.redo()
+        else:
+            self.buffer.undo()
+        self._after_outline_edit(self.buffer.get_iter_at_mark(self.buffer.get_insert()))
+
+    def _after_outline_edit(self, place):
+        """Shows the place of an edit made from the outline and keeps the focus there, for the next one."""
+        line = place.get_line()
+        self.buffer.place_cursor(place)
         self._refresh_outline_now()
-        self.go_to_heading(self.buffer.get_iter_at_offset(edit[3]).get_line())
-        if in_outline:
-            self.outline.focus_current()
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.0)
+        if self.mode == "preview" or (self.mode == "split" and not self._sync_active()):
+            self._preview_line = float(line)
+            self._heading_after_render = line
+            self._schedule_preview(immediate=True)
+        self.outline.choose_line(line)
 
     def insert_toc(self):
         """Puts a table of contents at the cursor, or brings the one in the document up to date."""
         if self.kind != "markdown" or self._text_locked or not self.view.get_editable():
             return
         text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
-        offset = self.buffer.get_iter_at_mark(self.buffer.get_insert()).get_offset()
-        edit = mdedit.table_of_contents(text, md.outline(text), offset, md.toc_marks(text))
+        line = md.line_after_block(text, self.buffer.get_iter_at_mark(self.buffer.get_insert()).get_line())
+        edit = mdedit.table_of_contents(text, md.outline(text), line, md.toc_marks(text))
         if edit is not None:
             self._replace_range(*edit)
 

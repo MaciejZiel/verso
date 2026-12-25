@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:26+0100\n"
+"POT-Creation-Date: 2026-12-25 17:36+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hungarian\n"
@@ -613,38 +613,38 @@ msgstr "Nem sikerült beilleszteni a képet: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Nem sikerült átmásolni a képet: {error}"
 
-#: verso/document/core.py:244
+#: verso/document/core.py:247
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Új dokumentum {number}"
 
-#: verso/document/core.py:244 verso/window.py:406
+#: verso/document/core.py:247 verso/window.py:406
 msgid "New Document"
 msgstr "Új dokumentum"
 
-#: verso/document/core.py:250
+#: verso/document/core.py:253
 msgid "Draft"
 msgstr "Piszkozat"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:339
+#: verso/document/core.py:342
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Nem sikerült megnyitni a fájlt: {error}"
 
-#: verso/document/core.py:370
+#: verso/document/core.py:373
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "A fájlnak csak egy részét sikerült beolvasni, ezért nem szerkeszthető: "
 "{error}"
 
-#: verso/document/core.py:371 verso/document/core.py:385
+#: verso/document/core.py:374 verso/document/core.py:388
 msgid "_Reload"
 msgstr "Újra_töltés"
 
-#: verso/document/core.py:380
+#: verso/document/core.py:383
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -653,19 +653,19 @@ msgstr ""
 "Egyes karakterek érvénytelenek a(z) {encoding} kódolásban, ezért a fájl nem "
 "szerkeszthető. Nyissa meg újra a saját kódolásával."
 
-#: verso/document/core.py:382
+#: verso/document/core.py:385
 msgid "_Choose Encoding…"
 msgstr "Kódolás _kiválasztása…"
 
-#: verso/document/core.py:385
+#: verso/document/core.py:388
 msgid "The file has changed on disk."
 msgstr "A fájl megváltozott a lemezen."
 
-#: verso/document/core.py:446
+#: verso/document/core.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "Elveti a változtatásokat és újra megnyitja?"
 
-#: verso/document/core.py:447
+#: verso/document/core.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -674,57 +674,57 @@ msgstr ""
 "Ha a(z) „{title}” fájlt másik kódolással nyitja meg újra, a mentetlen "
 "változtatásai helyére a lemezen lévő fájl kerül."
 
-#: verso/document/core.py:449 verso/document/core.py:464
-#: verso/document/core.py:579 verso/window.py:317 verso/window.py:526
+#: verso/document/core.py:452 verso/document/core.py:467
+#: verso/document/core.py:582 verso/window.py:317 verso/window.py:526
 msgid "_Cancel"
 msgstr "_Mégse"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:453
 msgid "_Discard and Reopen"
 msgstr "_Elvetés és újranyitás"
 
-#: verso/document/core.py:461 verso/statusbar.py:128
+#: verso/document/core.py:464 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Kódolás"
 
-#: verso/document/core.py:462 verso/statusbar.py:527
+#: verso/document/core.py:465 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Újranyitás kódolással"
 
-#: verso/document/core.py:463
+#: verso/document/core.py:466
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Válassza ki azt a kódolást, amellyel a(z) „{title}” fájlt írták."
 
-#: verso/document/core.py:465
+#: verso/document/core.py:468
 msgid "_Reopen"
 msgstr "Új_ranyitás"
 
-#: verso/document/core.py:502
+#: verso/document/core.py:505
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "A fájl betöltése még folyamatban van. Próbálja meg újra menteni, ha a "
 "betöltés befejeződött."
 
-#: verso/document/core.py:504
+#: verso/document/core.py:507
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "A fájlnak csak egy részét sikerült beolvasni. Mentés előtt töltse be újra."
 
-#: verso/document/core.py:506
+#: verso/document/core.py:509
 msgid "Reopen the file with its encoding before saving."
 msgstr "Mentés előtt nyissa meg újra a fájlt a saját kódolásával."
 
-#: verso/document/core.py:534
+#: verso/document/core.py:537
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Nem sikerült menteni a fájlt: {error}"
 
-#: verso/document/core.py:575
+#: verso/document/core.py:578
 msgid "File Changed on Disk"
 msgstr "A fájl megváltozott a lemezen"
 
-#: verso/document/core.py:576
+#: verso/document/core.py:579
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -733,15 +733,15 @@ msgstr ""
 "A(z) „{title}” fájlt egy másik program módosította, miután a Verso "
 "beolvasta. Mentéskor az Ön változtatásai lépnek azok helyébe."
 
-#: verso/document/core.py:580
+#: verso/document/core.py:583
 msgid "_Save Anyway"
 msgstr "Mentés _mindenképp"
 
-#: verso/document/core.py:641
+#: verso/document/core.py:644
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "A fájlt törölték vagy áthelyezték. Mentéskor újra létrejön."
 
-#: verso/document/core.py:971
+#: verso/document/core.py:1008
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
@@ -749,27 +749,27 @@ msgstr ""
 "{error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1081 verso/palette.py:159
+#: verso/document/core.py:1118 verso/palette.py:159
 msgid "Table"
 msgstr "Táblázat"
 
-#: verso/document/core.py:1084 verso/preferences.py:204
+#: verso/document/core.py:1121 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Írógépszerű görgetés"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Teljes szöveg"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Aktuális mondat"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Aktuális bekezdés"
 
-#: verso/document/core.py:1090 verso/preferences.py:205
+#: verso/document/core.py:1127 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Fókusz erre"
 
@@ -777,17 +777,17 @@ msgstr "Fókusz erre"
 msgid "Formatting is available only for JSON files."
 msgstr "A formázás csak JSON fájlokhoz érhető el."
 
-#: verso/document/preview.py:278
+#: verso/document/preview.py:283
 #, python-brace-format
 msgid "Verso does not open this kind of link: {link}"
 msgstr "A Verso nem nyit meg ilyen típusú hivatkozást: {link}"
 
-#: verso/document/preview.py:286
+#: verso/document/preview.py:291
 #, python-brace-format
 msgid "Could not open the link: {error}"
 msgstr "Nem sikerült megnyitni a hivatkozást: {error}"
 
-#: verso/document/printing.py:152
+#: verso/document/printing.py:154
 msgid "Page %N of %Q"
 msgstr "%N. oldal / %Q"
 
@@ -1319,7 +1319,7 @@ msgstr "Állapotsor"
 msgid "Word count, cursor position, language, indentation and encoding"
 msgstr "Szavak száma, kurzorpozíció, nyelv, behúzás és kódolás"
 
-#: verso/preferences.py:95 verso/outline.py:115 verso/outline.py:132
+#: verso/preferences.py:95 verso/outline.py:119 verso/outline.py:136
 msgid "Outline"
 msgstr "Vázlat"
 
@@ -1630,27 +1630,27 @@ msgid_plural "{count} / {goal} words"
 msgstr[0] "{count} / {goal} szó"
 msgstr[1] "{count} / {goal} szó"
 
-#: verso/outline.py:117 verso/outline.py:122
+#: verso/outline.py:121 verso/outline.py:126
 msgid "Search Headings"
 msgstr "Keresés a címsorokban"
 
-#: verso/outline.py:135
+#: verso/outline.py:139
 msgid "No Results"
 msgstr "Nincs eredmény"
 
-#: verso/outline.py:147
+#: verso/outline.py:151
 msgid "No headings"
 msgstr "Nincsenek címsorok"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Up"
 msgstr "Szakasz mozgatása fel"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Down"
 msgstr "Szakasz mozgatása le"
 
-#: verso/outline.py:371
+#: verso/outline.py:390
 msgid "Copy Link"
 msgstr "Hivatkozás másolása"
 

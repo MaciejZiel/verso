@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:26+0100\n"
+"POT-Creation-Date: 2026-12-25 17:36+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: French\n"
@@ -621,38 +621,38 @@ msgstr "Impossible de coller l’image : {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Impossible de copier l’image : {error}"
 
-#: verso/document/core.py:244
+#: verso/document/core.py:247
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nouveau document {number}"
 
-#: verso/document/core.py:244 verso/window.py:406
+#: verso/document/core.py:247 verso/window.py:406
 msgid "New Document"
 msgstr "Nouveau document"
 
-#: verso/document/core.py:250
+#: verso/document/core.py:253
 msgid "Draft"
 msgstr "Brouillon"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:339
+#: verso/document/core.py:342
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Impossible d’ouvrir le fichier : {error}"
 
-#: verso/document/core.py:370
+#: verso/document/core.py:373
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "Seule une partie du fichier a pu être lue, il ne peut donc pas être "
 "modifié : {error}"
 
-#: verso/document/core.py:371 verso/document/core.py:385
+#: verso/document/core.py:374 verso/document/core.py:388
 msgid "_Reload"
 msgstr "_Recharger"
 
-#: verso/document/core.py:380
+#: verso/document/core.py:383
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -661,19 +661,19 @@ msgstr ""
 "Certains caractères ne sont pas valides en {encoding}, le fichier ne peut "
 "donc pas être modifié. Rouvrez-le avec son encodage."
 
-#: verso/document/core.py:382
+#: verso/document/core.py:385
 msgid "_Choose Encoding…"
 msgstr "_Choisir l’encodage…"
 
-#: verso/document/core.py:385
+#: verso/document/core.py:388
 msgid "The file has changed on disk."
 msgstr "Le fichier a été modifié sur le disque."
 
-#: verso/document/core.py:446
+#: verso/document/core.py:449
 msgid "Discard Changes and Reopen?"
 msgstr "Abandonner les modifications et rouvrir ?"
 
-#: verso/document/core.py:447
+#: verso/document/core.py:450
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -682,57 +682,57 @@ msgstr ""
 "Rouvrir « {title} » avec un autre encodage remplacera vos modifications non "
 "enregistrées par le fichier présent sur le disque."
 
-#: verso/document/core.py:449 verso/document/core.py:464
-#: verso/document/core.py:579 verso/window.py:317 verso/window.py:526
+#: verso/document/core.py:452 verso/document/core.py:467
+#: verso/document/core.py:582 verso/window.py:317 verso/window.py:526
 msgid "_Cancel"
 msgstr "_Annuler"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:453
 msgid "_Discard and Reopen"
 msgstr "A_bandonner et rouvrir"
 
-#: verso/document/core.py:461 verso/statusbar.py:128
+#: verso/document/core.py:464 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Encodage"
 
-#: verso/document/core.py:462 verso/statusbar.py:527
+#: verso/document/core.py:465 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Rouvrir avec l’encodage"
 
-#: verso/document/core.py:463
+#: verso/document/core.py:466
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Choisissez l’encodage dans lequel « {title} » a été écrit."
 
-#: verso/document/core.py:465
+#: verso/document/core.py:468
 msgid "_Reopen"
 msgstr "_Rouvrir"
 
-#: verso/document/core.py:502
+#: verso/document/core.py:505
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Le fichier est encore en cours de chargement. Réessayez d’enregistrer une "
 "fois le chargement terminé."
 
-#: verso/document/core.py:504
+#: verso/document/core.py:507
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "Seule une partie du fichier a pu être lue. Rechargez-le avant d’enregistrer."
 
-#: verso/document/core.py:506
+#: verso/document/core.py:509
 msgid "Reopen the file with its encoding before saving."
 msgstr "Rouvrez le fichier avec son encodage avant d’enregistrer."
 
-#: verso/document/core.py:534
+#: verso/document/core.py:537
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Impossible d’enregistrer le fichier : {error}"
 
-#: verso/document/core.py:575
+#: verso/document/core.py:578
 msgid "File Changed on Disk"
 msgstr "Fichier modifié sur le disque"
 
-#: verso/document/core.py:576
+#: verso/document/core.py:579
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -741,16 +741,16 @@ msgstr ""
 "« {title} » a été modifié par un autre programme après sa lecture par Verso. "
 "L’enregistrement remplace ces modifications par les vôtres."
 
-#: verso/document/core.py:580
+#: verso/document/core.py:583
 msgid "_Save Anyway"
 msgstr "_Enregistrer quand même"
 
-#: verso/document/core.py:641
+#: verso/document/core.py:644
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr ""
 "Le fichier a été supprimé ou déplacé. L’enregistrement l’écrit à nouveau."
 
-#: verso/document/core.py:971
+#: verso/document/core.py:1008
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
@@ -758,27 +758,27 @@ msgstr ""
 "{error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1081 verso/palette.py:159
+#: verso/document/core.py:1118 verso/palette.py:159
 msgid "Table"
 msgstr "Tableau"
 
-#: verso/document/core.py:1084 verso/preferences.py:204
+#: verso/document/core.py:1121 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Défilement machine à écrire"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Tout le texte"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Phrase actuelle"
 
-#: verso/document/core.py:1086 verso/preferences.py:206
+#: verso/document/core.py:1123 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Paragraphe actuel"
 
-#: verso/document/core.py:1090 verso/preferences.py:205
+#: verso/document/core.py:1127 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Concentration sur"
 
@@ -786,17 +786,17 @@ msgstr "Concentration sur"
 msgid "Formatting is available only for JSON files."
 msgstr "Le formatage n’est disponible que pour les fichiers JSON."
 
-#: verso/document/preview.py:278
+#: verso/document/preview.py:283
 #, python-brace-format
 msgid "Verso does not open this kind of link: {link}"
 msgstr "Verso n’ouvre pas ce type de lien : {link}"
 
-#: verso/document/preview.py:286
+#: verso/document/preview.py:291
 #, python-brace-format
 msgid "Could not open the link: {error}"
 msgstr "Impossible d’ouvrir le lien : {error}"
 
-#: verso/document/printing.py:152
+#: verso/document/printing.py:154
 msgid "Page %N of %Q"
 msgstr "Page %N sur %Q"
 
@@ -1334,7 +1334,7 @@ msgstr "Barre d’état"
 msgid "Word count, cursor position, language, indentation and encoding"
 msgstr "Nombre de mots, position du curseur, langage, indentation et encodage"
 
-#: verso/preferences.py:95 verso/outline.py:115 verso/outline.py:132
+#: verso/preferences.py:95 verso/outline.py:119 verso/outline.py:136
 msgid "Outline"
 msgstr "Plan"
 
@@ -1645,27 +1645,27 @@ msgid_plural "{count} / {goal} words"
 msgstr[0] "{count} / {goal} mot"
 msgstr[1] "{count} / {goal} mots"
 
-#: verso/outline.py:117 verso/outline.py:122
+#: verso/outline.py:121 verso/outline.py:126
 msgid "Search Headings"
 msgstr "Rechercher dans les titres"
 
-#: verso/outline.py:135
+#: verso/outline.py:139
 msgid "No Results"
 msgstr "Aucun résultat"
 
-#: verso/outline.py:147
+#: verso/outline.py:151
 msgid "No headings"
 msgstr "Aucun titre"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Up"
 msgstr "Monter la section"
 
-#: verso/outline.py:364
+#: verso/outline.py:383
 msgid "Move Section Down"
 msgstr "Descendre la section"
 
-#: verso/outline.py:371
+#: verso/outline.py:390
 msgid "Copy Link"
 msgstr "Copier le lien"
 

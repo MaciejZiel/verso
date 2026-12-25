@@ -756,12 +756,13 @@
   // A picture that cannot be shown (missing, or on the network, which the preview does not use).
   document.addEventListener("error", (event) => {
     const img = event.target;
-    if (!(img instanceof HTMLImageElement) || !img.closest(".markdown")) return;
+    if (!(img instanceof HTMLImageElement) || !img.closest(".markdown") || img.classList.contains("not-shown")) return;
     const source = img.getAttribute("src") || "";
     const label = el("span", "missing-image", img.alt || source.split(/[?#]/)[0].split("/").pop() || source);
     label.title = source;
-    if (img.dataset.line) label.dataset.line = img.dataset.line;
-    img.replaceWith(label);
+    // The picture stays, hidden: the HTML export takes it from here, and a browser can load it.
+    img.classList.add("not-shown");
+    img.before(label);
     measured = null;
   }, true);
 

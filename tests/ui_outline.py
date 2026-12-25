@@ -109,9 +109,10 @@ def steps(win):
     yield 400
     shown = [row.get_index() for row in outline._rows if row.get_child_visible()]
     check("search finds headings without accents", shown == [12], shown)
-    outline.search.emit("activate")
+    outline.search.set_text("rozdział 14")
+    outline.search.emit("activate")  # before the search caught up with the last key
     yield 500
-    check("Enter in the search goes to the heading", doc.buffer.get_iter_at_mark(doc.buffer.get_insert()).get_line() == outline.entries[12][3])
+    check("Enter in the search goes to the heading", doc.buffer.get_iter_at_mark(doc.buffer.get_insert()).get_line() == outline.entries[14][3])
     outline.search.emit("stop-search")
     yield 300
     check("Escape shows all headings again", all(row.get_child_visible() for row in outline._rows)
@@ -122,17 +123,33 @@ def steps(win):
     outline.focus_current()
     yield 100
     row = outline.list.get_focus_child()
+    at = current(doc)
     keys = next(c for c in outline.list.observe_controllers() if isinstance(c, Gtk.EventControllerKey) and c.get_name() == "verso-outline-keys")
     keys.emit("key-pressed", Gdk.KEY_Down, 0, Gdk.ModifierType.ALT_MASK)
     yield 500
     moved = text_of(doc)
-    check("Alt+Down moves the section", row is not None and moved.index("## Rozdział 13\n") < moved.index("## Rozdział 12\n") and len(moved) == len(before))
-    check("the outline follows the moved section", outline.entries[13][2] == "Rozdział 12" and current(doc) == 13, current(doc))
+    check("Alt+Down moves the section", row is not None and moved.index("## Rozdział 15\n") < moved.index("## Rozdział 14\n") and len(moved) == len(before))
+    check("the outline follows the moved section", outline.entries[15][2] == "Rozdział 14" and current(doc) == at + 1 == 15, current(doc))
     focus = outline.list.get_focus_child()
-    check("the moved section keeps the keyboard focus", focus is not None and focus.get_index() == 13)
-    doc.buffer.undo()
+    check("the moved section keeps the keyboard focus", focus is not None and focus.get_index() == 15)
+    keys.emit("key-pressed", Gdk.KEY_z, 0, Gdk.ModifierType.CONTROL_MASK)
     yield 500
-    check("one undo puts it back", text_of(doc) == before)
+    check("one Ctrl+Z in the outline puts it back", text_of(doc) == before and outline.list.get_focus_child() is not None)
+    doc.set_mode("preview")
+    yield 1200
+    outline.emit("move-section", 20, 1)
+    yield 1200
+    where = {}
+    doc.webview.evaluate_javascript(
+        "String(Math.round([...document.querySelectorAll('#content h2')].find((h) => h.textContent === 'Rozdział 20').getBoundingClientRect().top))",
+        -1, None, None, None, lambda w, r, _u: where.setdefault("top", w.evaluate_javascript_finish(r).to_string()), None)
+    yield 300
+    check("the preview shows the moved section", 0 <= float(where.get("top", -1)) < 60 and current(doc) == 21, (where, current(doc)))
+    keys.emit("key-pressed", Gdk.KEY_z, 0, Gdk.ModifierType.CONTROL_MASK)
+    yield 500
+    check("Ctrl+Z works in preview mode too", text_of(doc) == before)
+    doc.set_mode("edit")
+    yield 500
     check("the title cannot be moved", not outline.can_move(0, 1) and outline.can_move(1, 1) and not outline.can_move(1, -1))
 
     # table of contents
@@ -155,11 +172,24 @@ def steps(win):
     rows = list(outline._rows)
     end = doc.buffer.get_end_iter()
     doc.buffer.place_cursor(end)
+    doc.view.scroll_to_mark(doc.buffer.get_insert(), 0.0, False, 0.0, 0.0)
+    yield 1200
     doc.buffer.insert(end, "\n## Dopisany\n")
     doc.view.scroll_mark_onscreen(doc.buffer.get_insert())  # as typing does
-    yield 900
+    yield 1200
     check("typing a heading adds one row", outline._rows[:-1] == rows and len(outline._rows) == len(rows) + 1)
     check("the section being written is highlighted", current(doc) == SECTIONS + 1, current(doc))
+    side = outline._scroller.get_vadjustment()
+    bottom = sum(outline.list.row_span(outline._rows[-1]))
+    check("and scrolled into view", bottom <= side.get_value() + side.get_page_size() + 1, (bottom, side.get_value(), side.get_page_size()))
+    place = doc.buffer.get_iter_at_line(outline.entries[10][3] + 2)[1]
+    doc.buffer.place_cursor(place)
+    doc.view.scroll_to_mark(doc.buffer.get_insert(), 0.0, True, 0.0, 0.3)
+    yield 900
+    doc.buffer.insert(doc.buffer.get_iter_at_mark(doc.buffer.get_insert()), "Wiersz\n\n" * 30)
+    doc.view.scroll_mark_onscreen(doc.buffer.get_insert())
+    seen, _jump = yield from record(doc, 60)
+    check("pasted lines do not light up later sections", seen == [10], seen)
 
     # a narrow window
     win.set_default_size(520, 700)
@@ -168,6 +198,9 @@ def steps(win):
     win.lookup_action("outline").activate(None)
     yield 500
     check("F9 opens it over the text", doc.split_view.get_show_sidebar() and settings.get().get_boolean("show-outline"))
+    outline.emit("move-section", 4, 1)
+    yield 500
+    check("moving a section keeps it open", doc.split_view.get_show_sidebar() and outline.list.get_focus_child() is not None)
     outline.list.emit("row-activated", outline._rows[5])
     yield 500
     check("choosing a heading closes it", not doc.split_view.get_show_sidebar())
@@ -184,7 +217,25 @@ def steps(win):
         "document.querySelector('.missing-image').textContent + document.querySelectorAll('#content img').length", -1, None, None, None,
         lambda w, r, _u: found.setdefault("text", w.evaluate_javascript_finish(r).to_string()), None)
     yield 400
-    check("a missing picture shows its description", found.get("text") == "Opis zdjęcia0", found)
+    check("a missing picture shows its description", found.get("text") == "Opis zdjęcia1", found)
+    page = Path(FOLDER) / "page.html"
+    done = []
+    doc._write_html(Gio.File.new_for_path(str(page)), lambda *args: done.append(args))
+    yield 1500
+    html = page.read_text() if page.exists() else ""
+    body = html[html.find("<article"):]
+    check("the exported page keeps the picture", 'alt="Opis zdjęcia"' in body and "missing-image" not in body and "not-shown" not in body, body[:300])
+
+    # an unclosed code block would swallow the section put after it
+    doc.set_mode("edit")
+    doc.buffer.set_text("## A\n\na\n\n## B\n\n```\nkod")
+    yield 700
+    check("a section with an unclosed code block stays", not outline.can_move(1, -1) and not outline.can_move(0, 1))
+
+    # other files have no outline to swipe in
+    settings.get().set_boolean("show-outline", False)
+    yield 200
+    check("no swipe opens a hidden outline", not doc.split_view.get_enable_show_gesture())
     doc.buffer.set_modified(False)
     finished.append(True)
     app.quit()

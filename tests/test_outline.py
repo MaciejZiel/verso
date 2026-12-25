@@ -45,7 +45,7 @@ TEXT = "# Doc\n\nIntro\n\n## A\n\na\n\n### A1\n\na1\n\n## B\n\nb"
 
 
 def move(text, index, step):
-    edit = mdedit.move_section(text, md.outline(text), index, step)
+    edit = mdedit.move_section(text, *md.sections(text), index, step)
     if edit is None:
         return None
     start, end, replacement, offset = edit
@@ -83,7 +83,8 @@ def test_sections_with_underlined_headings_and_front_matter():
 
 
 def contents(text, offset=0):
-    edit = mdedit.table_of_contents(text, md.outline(text), offset, md.toc_marks(text))
+    line = md.line_after_block(text, text[:offset].count("\n"))
+    edit = mdedit.table_of_contents(text, md.outline(text), line, md.toc_marks(text))
     return None if edit is None else text[:edit[0]] + edit[2] + text[edit[1]:]
 
 
@@ -113,3 +114,28 @@ def test_marks_in_a_code_block_are_not_the_table_of_contents():
 def test_no_headings_no_table_of_contents():
     assert contents("text") is None
     assert contents("# Only the title\n") is None
+
+
+def test_a_moved_underlined_heading_does_not_join_the_text_above_it():
+    moved, offset = move("A\n---\ntext\n## B\n\nbody\n", 0, 1)
+    assert [entry[2] for entry in md.outline(moved)] == ["B", "A"]
+    assert moved[offset:].startswith("A\n---")
+
+
+def test_indented_headings_are_sections_too():
+    text = "## A\n\na\n\n ## B\n\nb\n\n## C\n\nc"
+    assert move(text, 2, -1)[0] == "## A\n\na\n\n## C\n\nc\n\n ## B\n\nb"
+
+
+@pytest.mark.parametrize(("text", "start"), [
+    ("---\ntitle: x\n---\n\n## A\n", "---\ntitle: x\n---\n\n<!-- toc -->"),
+    ("Title\n=====\n\n## A\n", "Title\n=====\n\n<!-- toc -->"),
+    ("```\ncode\n\nmore\n```\n## A\n", "```\ncode\n\nmore\n```\n\n<!-- toc -->"),
+    ("one\ntwo\n\n## A\n", "one\ntwo\n\n<!-- toc -->"),
+    ("- a\n- b\n\n## A\n", "- a\n- b\n\n<!-- toc -->"),
+])
+def test_a_table_of_contents_does_not_split_a_block(text, start):
+    result = contents(text)
+    assert result.startswith(start)
+    assert contents(result) is None  # found again, not inserted twice
+    assert "A" in [entry[2] for entry in md.outline(result)]

@@ -317,10 +317,6 @@ def unique_name(name, taken):
 
 # ---------- sections ----------
 
-_ATX = re.compile(r"#{1,6}(?:[ \t]|$)")
-_SETEXT_LINE = re.compile(r"(?:=+|-+)[ \t]*$")
-
-
 def _line_starts(text):
     starts = [0]
     for match in re.finditer("\n", text):
@@ -328,33 +324,14 @@ def _line_starts(text):
     return starts
 
 
-def _top_level(lines, line):
-    """Whether the heading on this line stands on its own, not inside a list or a quote."""
-    if line >= len(lines):
-        return False
-    if _ATX.match(lines[line]):
-        return True
-    first = lines[line][:1]
-    if not first or first in " \t>" or _ITEM.match(lines[line]):
-        return False
-    following = lines[line + 1:]
-    for text in following:  # a setext heading may have several lines above its underline
-        if not text.strip():
-            return False
-        if _SETEXT_LINE.match(text):
-            return True
-    return False
-
-
-def move_section(text, headings, index, step):
+def move_section(text, headings, top_level, index, step):
     """The edit that swaps a section (a heading and all under it) with the one before (step -1) or
     after it (1) under the same parent: (start, end, replacement, new offset of the heading), or None
-    when there is none. headings are md.outline's entries."""
-    lines = text.split("\n")
-    if not 0 <= index < len(headings) or not _top_level(lines, headings[index][3]):
+    when there is none. headings and top_level are from md.sections."""
+    if index not in top_level:
         return None
-    movable = [(level, line, i) for i, (level, _anchor, _title, line) in enumerate(headings) if _top_level(lines, line)]
-    position = next(p for p, item in enumerate(movable) if item[2] == index)
+    movable = [(headings[i][0], headings[i][3]) for i in sorted(top_level)]
+    position = sorted(top_level).index(index)
     level = movable[position][0]
 
     def following(p):
@@ -376,14 +353,16 @@ def move_section(text, headings, index, step):
     # The blank lines between sections stay where they are, also when the last one has none after it.
     upper_text, lower_text = upper.rstrip("\n"), lower.rstrip("\n")
     upper_gap, lower_gap = upper[len(upper_text):], lower[len(lower_text):]
+    if not upper_text.lstrip(" ").startswith("#"):
+        upper_gap = upper_gap.ljust(2, "\n")  # an underlined heading would join the paragraph above it
     replacement = lower_text + upper_gap + upper_text + lower_gap
     offset = a if step < 0 else a + len(lower_text) + len(upper_gap)
     return a, end, replacement, offset
 
 
-def table_of_contents(text, headings, offset, marks=None):
-    """The edit (start, end, replacement) that puts a list of links to the headings at the line of the
-    offset, or renews the one between marks (md.toc_marks); None when there is nothing to list or change.
+def table_of_contents(text, headings, line, marks=None):
+    """The edit (start, end, replacement) that puts a list of links to the headings at this line
+    (from md.line_after_block), or renews the one between marks (md.toc_marks); None when there is nothing to list or change.
     A single first-level heading is the title of the document and stays out."""
     titles = [entry for entry in headings if entry[0] == 1]
     if len(titles) == 1 and headings[0] is titles[0]:
@@ -405,11 +384,13 @@ def table_of_contents(text, headings, offset, marks=None):
         start = starts[first]
         end = starts[last + 1] - 1 if last + 1 < len(starts) else len(text)
         return None if text[start:end] == block else (start, end, block)
-    line = max(i for i, begin in enumerate(starts) if begin <= offset)
-    start = starts[line]
-    end = starts[line + 1] - 1 if line + 1 < len(starts) else len(text)
-    if text[start:end].strip():
-        start = end  # after the line with the cursor, which has text
+    if line < len(starts):
+        start = end = starts[line]
+        stop = starts[line + 1] - 1 if line + 1 < len(starts) else len(text)
+        if not text[start:stop].strip():
+            end = stop  # takes the place of the blank line
+    else:
+        start = end = len(text)
     before = text[:start]
     if before.strip():
         block = "\n" * (2 - min(2, len(before) - len(before.rstrip("\n")))) + block

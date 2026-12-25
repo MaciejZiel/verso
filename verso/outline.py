@@ -12,6 +12,7 @@ INDENT = 12
 FOLLOW_MS = 70  # time constant of the highlight and the list gliding after the section in view
 PIN_GAP_US = 400_000  # a chosen heading stays highlighted until the jump to it has stopped for this long
 PIN_MAX_US = 1_500_000
+SETTLE_FRAMES = 5
 SEARCH_FROM = 12  # headings; a shorter outline needs no search button
 
 
@@ -94,6 +95,8 @@ class Outline(Gtk.Box):
         "heading-activated": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
         # Move the section of this heading (its index) before the previous or after the next one (-1, 1).
         "move-section": (GObject.SignalFlags.RUN_FIRST, None, (int, int)),
+        # Ctrl+Z (False) or Ctrl+Shift+Z (True) was pressed in the list.
+        "undo": (GObject.SignalFlags.RUN_FIRST, None, (bool,)),
     }
 
     def __init__(self):
@@ -108,6 +111,7 @@ class Outline(Gtk.Box):
         self._tick = 0
         self._tick_time = 0
         self._follow = False  # the list still scrolls to the current row
+        self._settle = 0  # frames to wait for the layout after rows were added or shown
         self._query = ""
         self.can_move = lambda _index, _step: False  # set by the document
 
@@ -241,6 +245,7 @@ class Outline(Gtk.Box):
 
     def _start_follow(self):
         self._follow = True
+        self._settle = SETTLE_FRAMES
         if not self._tick and self.get_mapped():
             self._tick_time = 0
             self._tick = self.add_tick_callback(self._on_tick)
@@ -256,6 +261,9 @@ class Outline(Gtk.Box):
         span = self.list.row_span(self.list.get_selected_row())
         adjustment = self._scroller.get_vadjustment()
         page = adjustment.get_page_size()
+        self._settle -= 1
+        if (span is None or page <= 0) and self._settle > 0 and self.list.get_selected_row() is not None:
+            return GLib.SOURCE_CONTINUE
         if span is None or page <= 0:
             self._tick = 0
             self.list.pill = None
@@ -285,7 +293,10 @@ class Outline(Gtk.Box):
             target = follow_offset(value, page, adjustment.get_upper(), span[0], span[0] + span[1])
             if abs(target - value) < 0.5:
                 adjustment.set_value(target)
-                self._follow = False
+                if self._settle > 0:
+                    done = False  # the list may still be growing
+                else:
+                    self._follow = False
             else:
                 adjustment.set_value(value + (target - value) * step)
                 done = False
@@ -304,6 +315,13 @@ class Outline(Gtk.Box):
         index = row.get_index()
         self._set_current(index)
         self.emit("heading-activated", self._lines[index])
+
+    def choose_line(self, line):
+        """Highlights and focuses the heading at this line, as when it was chosen."""
+        now = GLib.get_monotonic_time()
+        self._pinned = (now, now)
+        self._set_current(bisect_right(self._lines, line) - 1)
+        self.focus_current()
 
     def focus_current(self):
         row = self.list.get_selected_row() or self.list.get_row_at_index(0)
@@ -337,8 +355,9 @@ class Outline(Gtk.Box):
         return not self._query or self._query in " ".join(fold(row.shown[1]).split())
 
     def _activate_first(self):
+        self._filter(self.search.get_text())  # "search-changed" comes a moment after the last key
         for row in self._rows:
-            if row.get_child_visible():
+            if self._row_matches(row):
                 self.list.emit("row-activated", row)
                 return
 
@@ -409,6 +428,9 @@ class Outline(Gtk.Box):
             step = -1 if keyval == Gdk.KEY_Up else 1
             if self.can_move(row.get_index(), step):
                 self.emit("move-section", row.get_index(), step)
+            return True
+        if keyval in (Gdk.KEY_z, Gdk.KEY_Z) and mods & ~Gdk.ModifierType.SHIFT_MASK == Gdk.ModifierType.CONTROL_MASK:
+            self.emit("undo", bool(mods & Gdk.ModifierType.SHIFT_MASK))
             return True
         if keyval == Gdk.KEY_Menu or (keyval == Gdk.KEY_F10 and mods == Gdk.ModifierType.SHIFT_MASK):
             y, height = self.list.row_span(row) or (0, 0)

@@ -171,6 +171,11 @@ class PreviewMixin:
             return  # the page is (re)loading; it asks for the current text once it is ready
         self._async_features, script, toc = result
         self._run_js(script)
+        if self._heading_after_render is not None:
+            self._run_js(f"window.verso.scrollToLine({self._heading_after_render})")
+            self._heading_after_render = None
+        if toc is None:
+            self._outline_stale = False  # the headings are unknown: the outline keeps the ones it has
         if toc is not None and self.outline_visible:
             # The render found the headings; an outline parse still waiting or running is older.
             if self._outline_timer:
