@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 19:55+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Czech\n"
@@ -134,22 +134,26 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Paleta příkazů se všemi příkazy a jejich klávesovými zkratkami"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "Osnova se otevírá a zavírá plynule, text přitom neposkakuje."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "Verso opens about twice as fast."
 msgstr "Verso se otevírá asi dvakrát rychleji."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
 msgstr "Opravené překlady a repozitář Flatpak, který sám přináší nové verze."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Paleta příkazů, rozdělený editor, upozornění v Markdownu a chytřejší "
 "vkládání."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -157,11 +161,11 @@ msgstr ""
 "Paleta příkazů (Ctrl+Shift+P) se všemi příkazy a nedávnými soubory a "
 "volitelné klávesové zkratky Vim"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Rozdělený editor: dva panely s kartami vedle sebe"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -169,15 +173,15 @@ msgstr ""
 "Osnova plynule sleduje text, lze v ní hledat a přesouvat celé oddíly nahoru "
 "nebo dolů"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Obsah, který Verso vloží a udržuje aktuální"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid "The interface in 21 languages"
 msgstr "Rozhraní ve 21 jazycích"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -185,7 +189,7 @@ msgstr ""
 "Upozornění v Markdownu a bloky callout z Obsidianu, kódy emoji, wiki odkazy "
 "mezi poznámkami a zvýrazněný text"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -194,7 +198,7 @@ msgstr ""
 "Markdown; z přetažených obrázků a souborů se stanou odkazy; příkaz Kopírovat "
 "jako formátovaný text pro e-mail a kancelářské aplikace"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -202,7 +206,7 @@ msgstr ""
 "Úryvky (Tab), doplňování slov (Ctrl+Mezerník) a jazyk kontroly pravopisu pro "
 "každý dokument, rozpoznaný z jeho textu"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -210,7 +214,7 @@ msgstr ""
 "Soustředěný režim ztlumí text kolem aktuální věty nebo odstavce, s "
 "posouváním jako u psacího stroje a cílovým počtem slov"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -218,11 +222,11 @@ msgstr ""
 "Datové stromy zobrazují cesty uzlů a filtrují podle cesty; tabulky CSV "
 "ukazují statistiky sloupců a lze je kopírovat jako tabulku Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Hledání v náhledu a statistiky dokumentu ve stavové liště"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -232,7 +236,7 @@ msgstr ""
 "provedených jiným programem se ukládání zeptá; binární a velmi velké soubory "
 "se otevřou až po potvrzení"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "First release."
 msgstr "První vydání."
 
@@ -617,37 +621,37 @@ msgstr "Obrázek nelze vložit: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Obrázek nelze zkopírovat: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:250
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nový dokument {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:250 verso/window.py:428
 msgid "New Document"
 msgstr "Nový dokument"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:256
 msgid "Draft"
 msgstr "Koncept"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:345
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Soubor nelze otevřít: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:376
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "Podařilo se přečíst jen část souboru, proto jej nelze upravovat: {error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:377 verso/document/core.py:391
 msgid "_Reload"
 msgstr "_Načíst znovu"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:386
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -656,19 +660,19 @@ msgstr ""
 "Některé znaky nejsou platné v kódování {encoding}, proto soubor nelze "
 "upravovat. Otevřete jej znovu s jeho kódováním."
 
-#: verso/document/core.py:386
+#: verso/document/core.py:388
 msgid "_Choose Encoding…"
 msgstr "_Zvolit kódování…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:391
 msgid "The file has changed on disk."
 msgstr "Soubor byl na disku změněn."
 
-#: verso/document/core.py:450
+#: verso/document/core.py:452
 msgid "Discard Changes and Reopen?"
 msgstr "Zahodit změny a znovu otevřít?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:453
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -677,54 +681,54 @@ msgstr ""
 "Opětovným otevřením „{title}“ s jiným kódováním nahradíte neuložené změny "
 "souborem z disku."
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:455 verso/document/core.py:470
+#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "_Zrušit"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:456
 msgid "_Discard and Reopen"
 msgstr "_Zahodit a znovu otevřít"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:467 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Kódování"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:468 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Znovu otevřít s kódováním"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:469
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Zvolte kódování, ve kterém byl soubor „{title}“ zapsán."
 
-#: verso/document/core.py:469
+#: verso/document/core.py:471
 msgid "_Reopen"
 msgstr "_Znovu otevřít"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "Soubor se stále načítá. Zkuste jej uložit znovu, až se načte."
 
-#: verso/document/core.py:508
+#: verso/document/core.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "Podařilo se přečíst jen část souboru. Před uložením jej načtěte znovu."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:512
 msgid "Reopen the file with its encoding before saving."
 msgstr "Před uložením soubor znovu otevřete s jeho kódováním."
 
-#: verso/document/core.py:538
+#: verso/document/core.py:540
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Soubor nelze uložit: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:581
 msgid "File Changed on Disk"
 msgstr "Soubor byl na disku změněn"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:582
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -733,41 +737,41 @@ msgstr ""
 "Soubor „{title}“ byl po načtení Versem změněn jiným programem. Uložením tyto "
 "změny nahradíte svými."
 
-#: verso/document/core.py:584
+#: verso/document/core.py:586
 msgid "_Save Anyway"
 msgstr "_Přesto uložit"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:647
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "Soubor byl smazán nebo přesunut. Uložením se zapíše znovu."
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1023
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Nelze uchovat zálohu neuložených změn: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1133 verso/palette.py:158
 msgid "Table"
 msgstr "Tabulka"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1136 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Posouvání jako u psacího stroje"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Celý text"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Aktuální věta"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Aktuální odstavec"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1142 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Zaměřit na"
 

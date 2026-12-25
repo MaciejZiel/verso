@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 19:55+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hungarian\n"
@@ -136,10 +136,14 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Parancspaletta az összes paranccsal és azok gyorsbillentyűivel"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "A vázlat simán nyílik és záródik, a szöveg közben nem ugrál."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "Verso opens about twice as fast."
 msgstr "A Verso nagyjából kétszer olyan gyorsan nyílik meg."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
@@ -147,13 +151,13 @@ msgstr ""
 "Javított fordítások, és egy Flatpak-tároló, amely automatikusan hozza az új "
 "verziókat."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Parancspaletta, osztott szerkesztő, Markdown figyelmeztető dobozok és "
 "okosabb beillesztés."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -161,11 +165,11 @@ msgstr ""
 "Parancspaletta (Ctrl+Shift+P) minden paranccsal és a legutóbbi fájlokkal, "
 "valamint választható Vim-billentyűparancsok"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Osztott szerkesztő: két lappanel egymás mellett"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -173,15 +177,15 @@ msgstr ""
 "A vázlat a szöveggel együtt siklik, kereshető, és teljes szakaszokat mozgat "
 "fel vagy le"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Tartalomjegyzék, amelyet a Verso beszúr és naprakészen tart"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid "The interface in 21 languages"
 msgstr "A felület 21 nyelven"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -189,7 +193,7 @@ msgstr ""
 "Markdown figyelmeztető dobozok és Obsidian-kiemelőblokkok, emoji-rövidkódok, "
 "wikihivatkozások a jegyzetek között és kiemelt szöveg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -198,7 +202,7 @@ msgstr ""
 "alakul; a behúzott képekből és fájlokból hivatkozás lesz; „Másolás formázott "
 "szövegként” a levelező- és irodai alkalmazásokhoz"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -206,7 +210,7 @@ msgstr ""
 "Kódrészletek (Tab), szókiegészítés (Ctrl+Szóköz), és minden dokumentumhoz a "
 "szövegéből felismert helyesírás-ellenőrzési nyelv"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -214,7 +218,7 @@ msgstr ""
 "A fókusz mód elhalványítja az aktuális mondat vagy bekezdés körüli szöveget, "
 "írógépszerű görgetéssel és szócéllal"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -223,11 +227,11 @@ msgstr ""
 "a CSV-táblázatok oszlopstatisztikát mutatnak, és Markdown-táblázatként "
 "másolhatók"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Keresés az előnézetben és dokumentumstatisztika az állapotsorban"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -237,7 +241,7 @@ msgstr ""
 "mielőtt felülírná egy másik program módosításait; a bináris és nagyon nagy "
 "fájlok csak rákérdezés után nyílnak meg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "First release."
 msgstr "Első kiadás."
 
@@ -626,38 +630,38 @@ msgstr "Nem sikerült beilleszteni a képet: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Nem sikerült átmásolni a képet: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:250
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Új dokumentum {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:250 verso/window.py:428
 msgid "New Document"
 msgstr "Új dokumentum"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:256
 msgid "Draft"
 msgstr "Piszkozat"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:345
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Nem sikerült megnyitni a fájlt: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:376
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "A fájlnak csak egy részét sikerült beolvasni, ezért nem szerkeszthető: "
 "{error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:377 verso/document/core.py:391
 msgid "_Reload"
 msgstr "Újra_töltés"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:386
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -666,19 +670,19 @@ msgstr ""
 "Egyes karakterek érvénytelenek a(z) {encoding} kódolásban, ezért a fájl nem "
 "szerkeszthető. Nyissa meg újra a saját kódolásával."
 
-#: verso/document/core.py:386
+#: verso/document/core.py:388
 msgid "_Choose Encoding…"
 msgstr "Kódolás _kiválasztása…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:391
 msgid "The file has changed on disk."
 msgstr "A fájl megváltozott a lemezen."
 
-#: verso/document/core.py:450
+#: verso/document/core.py:452
 msgid "Discard Changes and Reopen?"
 msgstr "Elveti a változtatásokat és újra megnyitja?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:453
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -687,57 +691,57 @@ msgstr ""
 "Ha a(z) „{title}” fájlt másik kódolással nyitja meg újra, a mentetlen "
 "változtatásai helyére a lemezen lévő fájl kerül."
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:455 verso/document/core.py:470
+#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "_Mégse"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:456
 msgid "_Discard and Reopen"
 msgstr "_Elvetés és újranyitás"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:467 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Kódolás"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:468 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Újranyitás kódolással"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:469
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Válassza ki azt a kódolást, amellyel a(z) „{title}” fájlt írták."
 
-#: verso/document/core.py:469
+#: verso/document/core.py:471
 msgid "_Reopen"
 msgstr "Új_ranyitás"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "A fájl betöltése még folyamatban van. Próbálja meg újra menteni, ha a "
 "betöltés befejeződött."
 
-#: verso/document/core.py:508
+#: verso/document/core.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "A fájlnak csak egy részét sikerült beolvasni. Mentés előtt töltse be újra."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:512
 msgid "Reopen the file with its encoding before saving."
 msgstr "Mentés előtt nyissa meg újra a fájlt a saját kódolásával."
 
-#: verso/document/core.py:538
+#: verso/document/core.py:540
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Nem sikerült menteni a fájlt: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:581
 msgid "File Changed on Disk"
 msgstr "A fájl megváltozott a lemezen"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:582
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -746,15 +750,15 @@ msgstr ""
 "A(z) „{title}” fájlt egy másik program módosította, miután a Verso "
 "beolvasta. Mentéskor az Ön változtatásai lépnek azok helyébe."
 
-#: verso/document/core.py:584
+#: verso/document/core.py:586
 msgid "_Save Anyway"
 msgstr "Mentés _mindenképp"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:647
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "A fájlt törölték vagy áthelyezték. Mentéskor újra létrejön."
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1023
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
@@ -762,27 +766,27 @@ msgstr ""
 "{error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1133 verso/palette.py:158
 msgid "Table"
 msgstr "Táblázat"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1136 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Írógépszerű görgetés"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Teljes szöveg"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Aktuális mondat"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Aktuális bekezdés"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1142 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Fókusz erre"
 

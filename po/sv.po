@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 19:55+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swedish\n"
@@ -134,10 +134,14 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Kommandopalett med alla kommandon och deras genvägar"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "Dispositionen öppnas och stängs mjukt, utan att texten hoppar."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "Verso opens about twice as fast."
 msgstr "Verso öppnas ungefär dubbelt så snabbt."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
@@ -145,13 +149,13 @@ msgstr ""
 "Rättade översättningar och ett Flatpak-förråd som hämtar nya versioner "
 "automatiskt."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "En kommandopalett, en delad redigerare, notisrutor i Markdown och smartare "
 "inklistring."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -159,11 +163,11 @@ msgstr ""
 "Kommandopalett (Ctrl+Shift+P) med alla kommandon och senaste filer, samt "
 "valfria Vim-tangentbindningar"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Delad redigerare: två paneler med flikar sida vid sida"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -171,15 +175,15 @@ msgstr ""
 "Dispositionen glider med i texten, går att söka i och flyttar hela avsnitt "
 "uppåt eller nedåt"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "En innehållsförteckning som Verso infogar och håller uppdaterad"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid "The interface in 21 languages"
 msgstr "Gränssnittet på 21 språk"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -187,7 +191,7 @@ msgstr ""
 "Notisrutor i Markdown och Obsidian-callouts, emojikoder, wikilänkar mellan "
 "anteckningar och färgmarkerad text"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -196,7 +200,7 @@ msgstr ""
 "släppta bilder och filer blir länkar; ”Kopiera som formaterad text” för e-"
 "post och kontorsprogram"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -204,7 +208,7 @@ msgstr ""
 "Kodsnuttar (Tab), ordkomplettering (Ctrl+Blanksteg) och ett stavningsspråk "
 "för varje dokument, identifierat från texten"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -212,7 +216,7 @@ msgstr ""
 "Fokusläget tonar ned texten runt aktuell mening eller aktuellt stycke, med "
 "skrivmaskinsrullning och ett ordmål"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -220,11 +224,11 @@ msgstr ""
 "Dataträd visar nodernas sökvägar och filtrerar på sökväg; CSV-tabeller visar "
 "kolumnstatistik och kan kopieras som Markdown-tabell"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Sök i förhandsgranskningen och dokumentstatistik i statusraden"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -234,7 +238,7 @@ msgstr ""
 "program skrivs över får du en fråga när du sparar; binära och mycket stora "
 "filer öppnas först efter en fråga"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "First release."
 msgstr "Första utgåvan."
 
@@ -623,36 +627,36 @@ msgstr "Kunde inte klistra in bilden: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Kunde inte kopiera bilden: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:250
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nytt dokument {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:250 verso/window.py:428
 msgid "New Document"
 msgstr "Nytt dokument"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:256
 msgid "Draft"
 msgstr "Utkast"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:345
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Kunde inte öppna filen: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:376
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "Endast en del av filen kunde läsas, så den kan inte redigeras: {error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:377 verso/document/core.py:391
 msgid "_Reload"
 msgstr "_Läs om"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:386
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -661,19 +665,19 @@ msgstr ""
 "Vissa tecken är inte giltig {encoding}, så filen kan inte redigeras. Öppna "
 "den igen med rätt teckenkodning."
 
-#: verso/document/core.py:386
+#: verso/document/core.py:388
 msgid "_Choose Encoding…"
 msgstr "_Välj teckenkodning…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:391
 msgid "The file has changed on disk."
 msgstr "Filen har ändrats på disken."
 
-#: verso/document/core.py:450
+#: verso/document/core.py:452
 msgid "Discard Changes and Reopen?"
 msgstr "Förkasta ändringar och öppna igen?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:453
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -682,54 +686,54 @@ msgstr ""
 "Om ”{title}” öppnas igen med en annan teckenkodning ersätts dina osparade "
 "ändringar med filen på disken."
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:455 verso/document/core.py:470
+#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "_Avbryt"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:456
 msgid "_Discard and Reopen"
 msgstr "_Förkasta och öppna igen"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:467 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Teckenkodning"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:468 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Öppna igen med teckenkodning"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:469
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Välj den teckenkodning som ”{title}” skrevs med."
 
-#: verso/document/core.py:469
+#: verso/document/core.py:471
 msgid "_Reopen"
 msgstr "_Öppna igen"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "Filen läses fortfarande in. Försök spara igen när den har lästs in."
 
-#: verso/document/core.py:508
+#: verso/document/core.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "Endast en del av filen kunde läsas. Läs om den innan du sparar."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:512
 msgid "Reopen the file with its encoding before saving."
 msgstr "Öppna filen igen med rätt teckenkodning innan du sparar."
 
-#: verso/document/core.py:538
+#: verso/document/core.py:540
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Kunde inte spara filen: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:581
 msgid "File Changed on Disk"
 msgstr "Filen har ändrats på disken"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:582
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -738,41 +742,41 @@ msgstr ""
 "”{title}” ändrades av ett annat program efter att Verso läste den. Om du "
 "sparar ersätts de ändringarna med dina."
 
-#: verso/document/core.py:584
+#: verso/document/core.py:586
 msgid "_Save Anyway"
 msgstr "_Spara ändå"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:647
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "Filen har tagits bort eller flyttats. När du sparar skrivs den igen."
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1023
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Kunde inte spara en säkerhetskopia av osparade ändringar: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1133 verso/palette.py:158
 msgid "Table"
 msgstr "Tabell"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1136 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Skrivmaskinsrullning"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Hela texten"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Aktuell mening"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Aktuellt stycke"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1142 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Fokusera på"
 

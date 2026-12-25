@@ -221,6 +221,30 @@ def steps(win):
     yield 600
     check("the button opens it again", doc.split_view.get_show_sidebar() and button.get_active())
 
+    # opening and closing lays the text out once, at its final width and place
+    doc.set_mode("split")
+    yield 900
+    for name in ("closing", "opening"):
+        places = []
+
+        def note(_clock):
+            boxes = [box.compute_bounds(win)[1] for box in (doc.editor_box, doc.preview_box)]
+            places.append(tuple(round(edge) for box in boxes for edge in (box.get_x(), box.get_width())))
+
+        frames = win.get_frame_clock().connect("after-paint", note)
+        button.emit("clicked")
+        yield 900
+        win.get_frame_clock().disconnect(frames)
+        check(f"{name} the outline does not lay the text out again and again", len(places) > 2 and len(set(places)) == 1,
+              list(dict.fromkeys(places)))
+        check(f"{name} it leaves nothing behind", doc.steady._width is None and doc.steady._old is None and not doc.steady._tick)
+    button.emit("clicked")
+    yield 60
+    button.emit("clicked")  # turned back half way
+    yield 900
+    check("F9 twice in a row ends open", doc.split_view.get_show_sidebar() and doc.steady._width is None
+          and doc.paned.get_width() == doc.steady.get_width())
+
     # a narrow window
     win.set_default_size(520, 700)
     yield 900

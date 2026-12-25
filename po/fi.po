@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 19:55+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -135,10 +135,14 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Komentopaletti, jossa ovat kaikki komennot ja niiden pikanäppäimet"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "Jäsennys avautuu ja sulkeutuu sulavasti ilman, että teksti hyppii."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "Verso opens about twice as fast."
 msgstr "Verso avautuu noin kaksi kertaa nopeammin."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
@@ -146,13 +150,13 @@ msgstr ""
 "Korjattuja käännöksiä ja Flatpak-ohjelmalähde, joka tuo uudet versiot "
 "automaattisesti."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Komentopaletti, jaettu muokkain, Markdownin huomautuslaatikot ja älykkäämpi "
 "liittäminen."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -160,11 +164,11 @@ msgstr ""
 "Komentopaletti (Ctrl+Shift+P), jossa ovat kaikki komennot ja viimeisimmät "
 "tiedostot, sekä valinnaiset Vim-näppäinkomennot"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Jaettu muokkain: kaksi välilehtiruutua vierekkäin"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -172,15 +176,15 @@ msgstr ""
 "Jäsennys liukuu tekstin mukana, siitä voi etsiä ja sillä voi siirtää "
 "kokonaisia osioita ylös tai alas"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Sisällysluettelo, jonka Verso lisää ja pitää ajan tasalla"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid "The interface in 21 languages"
 msgstr "Käyttöliittymä 21 kielellä"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -188,7 +192,7 @@ msgstr ""
 "Markdownin huomautuslaatikot ja Obsidianin callout-lohkot, emojikoodit, "
 "wikilinkit muistiinpanojen välillä ja korostettu teksti"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -197,7 +201,7 @@ msgstr ""
 "Markdowniksi; pudotetut kuvat ja tiedostot muuttuvat linkeiksi; ”Kopioi "
 "muotoiltuna tekstinä” sähköposti- ja toimisto-ohjelmia varten"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -205,7 +209,7 @@ msgstr ""
 "Koodinpätkät (Tab), sanojen täydennys (Ctrl+Välilyönti) ja jokaiselle "
 "asiakirjalle sen tekstistä tunnistettu oikeinkirjoituksen tarkistuksen kieli"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -213,7 +217,7 @@ msgstr ""
 "Keskittymistila himmentää nykyistä virkettä tai kappaletta ympäröivän "
 "tekstin, mukana kirjoituskonevieritys ja sanatavoite"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -221,11 +225,11 @@ msgstr ""
 "Datapuut näyttävät solmujen polut ja suodattavat polun mukaan; CSV-taulukot "
 "näyttävät saraketilastot ja kopioituvat Markdown-taulukkona"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Haku esikatselussa ja asiakirjan tilastot tilarivillä"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -235,7 +239,7 @@ msgstr ""
 "korvaa toisen ohjelman tekemät muutokset; binääritiedostot ja hyvin suuret "
 "tiedostot avataan vasta kysymyksen jälkeen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "First release."
 msgstr "Ensimmäinen julkaisu."
 
@@ -625,36 +629,36 @@ msgstr "Kuvan liittäminen epäonnistui: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Kuvan kopioiminen epäonnistui: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:250
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Uusi asiakirja {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:250 verso/window.py:428
 msgid "New Document"
 msgstr "Uusi asiakirja"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:256
 msgid "Draft"
 msgstr "Luonnos"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:345
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Tiedoston avaaminen epäonnistui: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:376
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "Tiedostosta voitiin lukea vain osa, joten sitä ei voi muokata: {error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:377 verso/document/core.py:391
 msgid "_Reload"
 msgstr "_Lataa uudelleen"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:386
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -663,19 +667,19 @@ msgstr ""
 "Jotkin merkit eivät ole kelvollisia merkistössä {encoding}, joten tiedostoa "
 "ei voi muokata. Avaa se uudelleen sen merkistökoodauksella."
 
-#: verso/document/core.py:386
+#: verso/document/core.py:388
 msgid "_Choose Encoding…"
 msgstr "_Valitse merkistökoodaus…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:391
 msgid "The file has changed on disk."
 msgstr "Tiedosto on muuttunut levyllä."
 
-#: verso/document/core.py:450
+#: verso/document/core.py:452
 msgid "Discard Changes and Reopen?"
 msgstr "Hylätäänkö muutokset ja avataan uudelleen?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:453
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -684,56 +688,56 @@ msgstr ""
 "Jos ”{title}” avataan uudelleen toisella merkistökoodauksella, "
 "tallentamattomat muutokset korvataan levyllä olevalla tiedostolla."
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:455 verso/document/core.py:470
+#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "_Peru"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:456
 msgid "_Discard and Reopen"
 msgstr "_Hylkää ja avaa uudelleen"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:467 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Merkistökoodaus"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:468 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Avaa uudelleen merkistökoodauksella"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:469
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Valitse merkistökoodaus, jolla ”{title}” on kirjoitettu."
 
-#: verso/document/core.py:469
+#: verso/document/core.py:471
 msgid "_Reopen"
 msgstr "_Avaa uudelleen"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Tiedostoa ladataan vielä. Yritä tallentaa uudelleen, kun se on latautunut."
 
-#: verso/document/core.py:508
+#: verso/document/core.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "Tiedostosta voitiin lukea vain osa. Lataa se uudelleen ennen tallentamista."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:512
 msgid "Reopen the file with its encoding before saving."
 msgstr "Avaa tiedosto uudelleen sen merkistökoodauksella ennen tallentamista."
 
-#: verso/document/core.py:538
+#: verso/document/core.py:540
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Tiedoston tallentaminen epäonnistui: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:581
 msgid "File Changed on Disk"
 msgstr "Tiedosto muuttunut levyllä"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:582
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -742,43 +746,43 @@ msgstr ""
 "Toinen ohjelma muutti tiedostoa ”{title}” sen jälkeen, kun Verso luki sen. "
 "Tallentaminen korvaa nuo muutokset omillasi."
 
-#: verso/document/core.py:584
+#: verso/document/core.py:586
 msgid "_Save Anyway"
 msgstr "_Tallenna silti"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:647
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr ""
 "Tiedosto on poistettu tai siirretty. Tallentaminen kirjoittaa sen uudelleen."
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1023
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr ""
 "Tallentamattomien muutosten varmuuskopion säilyttäminen epäonnistui: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1133 verso/palette.py:158
 msgid "Table"
 msgstr "Taulukko"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1136 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Kirjoituskonevieritys"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Koko teksti"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Nykyinen virke"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Nykyinen kappale"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1142 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Keskity kohteeseen"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 19:55+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -129,20 +129,24 @@ msgid "Command palette with every command and its shortcut"
 msgstr "सभी कमांड और उनके शॉर्टकट वाला कमांड पैलेट"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "रूपरेखा सहजता से खुलती और बंद होती है, पाठ इधर-उधर नहीं हिलता।"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "Verso opens about twice as fast."
 msgstr "Verso अब लगभग दोगुनी तेज़ी से खुलता है।"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
 msgstr "सुधारे गए अनुवाद, और एक Flatpak रिपॉज़िटरी जो नए संस्करण अपने आप लाती है।"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr "कमांड पैलेट, विभाजित संपादक, Markdown सूचना-बॉक्स और अधिक समझदार चिपकाना।"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -150,11 +154,11 @@ msgstr ""
 "सभी कमांड और हाल की फ़ाइलों वाला कमांड पैलेट (Ctrl+Shift+P), और वैकल्पिक Vim कुंजी "
 "बाइंडिंग"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid "Split editor: two panes of tabs side by side"
 msgstr "विभाजित संपादक: साथ-साथ टैब वाले दो पैनल"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -162,15 +166,15 @@ msgstr ""
 "रूपरेखा पाठ के साथ सहजता से चलती है, उसमें खोजा जा सकता है, और वह पूरे अनुभागों को ऊपर "
 "या नीचे ले जाती है"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "विषय-सूची, जिसे Verso डालता है और अद्यतन रखता है"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid "The interface in 21 languages"
 msgstr "21 भाषाओं में इंटरफ़ेस"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -178,7 +182,7 @@ msgstr ""
 "Markdown सूचना-बॉक्स और Obsidian कॉलआउट, इमोजी शॉर्टकोड, नोट्स के बीच विकी लिंक और "
 "हाइलाइट किया गया पाठ"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -186,7 +190,7 @@ msgstr ""
 "वेब पृष्ठों और ऑफ़िस दस्तावेज़ों से चिपकाया गया पाठ Markdown बन जाता है; छोड़ी गई छवियाँ "
 "और फ़ाइलें लिंक बन जाती हैं; मेल और ऑफ़िस ऐप के लिए “रिच टेक्स्ट के रूप में कॉपी करें”"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -194,7 +198,7 @@ msgstr ""
 "स्निपेट (Tab), शब्द पूर्णता (Ctrl+Space) और हर दस्तावेज़ के लिए वर्तनी जाँच की भाषा, जो "
 "उसके पाठ से पहचानी जाती है"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -202,7 +206,7 @@ msgstr ""
 "फ़ोकस मोड वर्तमान वाक्य या अनुच्छेद के आसपास के पाठ को धुंधला करता है, टाइपराइटर "
 "स्क्रॉलिंग और शब्द लक्ष्य के साथ"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -210,11 +214,11 @@ msgstr ""
 "डेटा ट्री नोड पथ दिखाते हैं और पथ से फ़िल्टर करते हैं; CSV तालिकाएँ स्तंभ आँकड़े दिखाती हैं और "
 "Markdown तालिका के रूप में कॉपी होती हैं"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "पूर्वावलोकन में खोज, और स्थिति पट्टी में दस्तावेज़ आँकड़े"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -223,7 +227,7 @@ msgstr ""
 "बड़ी फ़ाइलें अलग थ्रेड पर रेंडर होती हैं; किसी अन्य प्रोग्राम के बदलावों को अधिलेखित करने से "
 "पहले सहेजते समय पूछा जाता है; बाइनरी और बहुत बड़ी फ़ाइलें पूछने के बाद ही खुलती हैं"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "First release."
 msgstr "पहला संस्करण।"
 
@@ -603,37 +607,37 @@ msgstr "छवि चिपकाई नहीं जा सकी: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "छवि कॉपी नहीं की जा सकी: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:250
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "नया दस्तावेज़ {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:250 verso/window.py:428
 msgid "New Document"
 msgstr "नया दस्तावेज़"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:256
 msgid "Draft"
 msgstr "मसौदा"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:345
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:376
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका, इसलिए उसे संपादित नहीं किया जा सकता: {error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:377 verso/document/core.py:391
 msgid "_Reload"
 msgstr "फिर से लोड करें (_R)"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:386
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -642,19 +646,19 @@ msgstr ""
 "कुछ वर्ण {encoding} में मान्य नहीं हैं, इसलिए फ़ाइल संपादित नहीं की जा सकती। इसे इसकी "
 "एन्कोडिंग के साथ फिर से खोलें।"
 
-#: verso/document/core.py:386
+#: verso/document/core.py:388
 msgid "_Choose Encoding…"
 msgstr "एन्कोडिंग चुनें (_C)…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:391
 msgid "The file has changed on disk."
 msgstr "डिस्क पर फ़ाइल बदल गई है।"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:452
 msgid "Discard Changes and Reopen?"
 msgstr "बदलाव त्यागकर फिर से खोलें?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:453
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -663,54 +667,54 @@ msgstr ""
 "“{title}” को किसी अन्य एन्कोडिंग के साथ फिर से खोलने पर आपके सहेजे न गए बदलाव डिस्क पर "
 "मौजूद फ़ाइल से बदल जाएँगे।"
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:455 verso/document/core.py:470
+#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:456
 msgid "_Discard and Reopen"
 msgstr "त्यागें और फिर से खोलें (_D)"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:467 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "एन्कोडिंग"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:468 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "एन्कोडिंग के साथ फिर से खोलें"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:469
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "वह एन्कोडिंग चुनें जिसमें “{title}” लिखी गई थी।"
 
-#: verso/document/core.py:469
+#: verso/document/core.py:471
 msgid "_Reopen"
 msgstr "फिर से खोलें (_R)"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:508
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "फ़ाइल अभी लोड हो रही है। लोड होने के बाद फिर से सहेजकर देखें।"
 
-#: verso/document/core.py:508
+#: verso/document/core.py:510
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "फ़ाइल का केवल कुछ हिस्सा पढ़ा जा सका। सहेजने से पहले उसे फिर से लोड करें।"
 
-#: verso/document/core.py:510
+#: verso/document/core.py:512
 msgid "Reopen the file with its encoding before saving."
 msgstr "सहेजने से पहले फ़ाइल को उसकी एन्कोडिंग के साथ फिर से खोलें।"
 
-#: verso/document/core.py:538
+#: verso/document/core.py:540
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "फ़ाइल सहेजी नहीं जा सकी: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:581
 msgid "File Changed on Disk"
 msgstr "डिस्क पर फ़ाइल बदल गई"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:582
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -719,41 +723,41 @@ msgstr ""
 "Verso के पढ़ने के बाद “{title}” को किसी अन्य प्रोग्राम ने बदल दिया। सहेजने पर उन "
 "बदलावों की जगह आपके बदलाव आ जाएँगे।"
 
-#: verso/document/core.py:584
+#: verso/document/core.py:586
 msgid "_Save Anyway"
 msgstr "फिर भी सहेजें (_S)"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:647
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "फ़ाइल हटा दी गई या कहीं और ले जाई गई। सहेजने पर वह फिर से लिखी जाएगी।"
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1023
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "सहेजे न गए बदलावों का बैकअप नहीं रखा जा सका: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1133 verso/palette.py:158
 msgid "Table"
 msgstr "तालिका"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1136 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "टाइपराइटर स्क्रॉलिंग"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "पूरा पाठ"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "वर्तमान वाक्य"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1138 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "वर्तमान अनुच्छेद"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1142 verso/preferences.py:205
 msgid "Focus On"
 msgstr "इस पर फ़ोकस"
 

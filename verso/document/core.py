@@ -18,6 +18,7 @@ from .. import completion, editorconfig, md, mdedit, render, session, settings, 
 from ..outline import Outline, reading_offset  # noqa: E402
 from ..preferences import resolve_scheme  # noqa: E402
 from ..statusbar import COMMON_ENCODINGS, StatusBar  # noqa: E402
+from ..steady import Steady  # noqa: E402
 from .clipboard import ClipboardMixin  # noqa: E402
 from .editing import EditingMixin  # noqa: E402
 from .focusmode import FocusModeMixin  # noqa: E402
@@ -141,8 +142,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         outline_keys = Gtk.EventControllerKey()
         outline_keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == Gdk.KEY_Escape and self._leave_outline())
         self.outline.add_controller(outline_keys)
+        self.steady = Steady(self.paned)
         self.split_view = Adw.OverlaySplitView(
-            sidebar=self.outline, content=self.paned, show_sidebar=False, min_sidebar_width=180, max_sidebar_width=280
+            sidebar=self.outline, content=self.steady, show_sidebar=False, min_sidebar_width=180, max_sidebar_width=280
         )
         # In a narrow window the outline lies over the text, opened with F9, instead of squeezing it.
         width = Adw.BreakpointBin(child=self.split_view, width_request=200, height_request=100, hexpand=True, vexpand=True)
@@ -796,8 +798,20 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._apply_preview_options()
 
     def _show_outline_sidebar(self):
-        self.split_view.set_show_sidebar(self.outline_visible and not self.split_view.get_collapsed())
+        shown = self.outline_visible and not self.split_view.get_collapsed()
+        if shown != self.split_view.get_show_sidebar() and not self.split_view.get_collapsed():
+            width = self.split_view.get_width()
+            self.steady.hold(width - self._sidebar_width(width) if shown else width)
+        self.split_view.set_show_sidebar(shown)
         self.split_view.set_enable_show_gesture(self.outline_visible)
+
+    def _sidebar_width(self, width):
+        """The width Adw.OverlaySplitView gives the outline in a view this wide."""
+        view = self.split_view
+        low, high = (Adw.LengthUnit.to_px(view.get_sidebar_width_unit(), size, self.get_settings())
+                     for size in (view.get_min_sidebar_width(), view.get_max_sidebar_width()))
+        low = max(low, self.outline.measure(Gtk.Orientation.HORIZONTAL, -1)[0])
+        return round(max(low, min(high, width * view.get_sidebar_width_fraction())))
 
     def toggle_narrow_outline(self):
         """F9 in a narrow window with the outline turned on: opens or closes it over the text.

@@ -35,6 +35,7 @@ install_data(
   'settings.py',
   'spellcheck.py',
   'statusbar.py',
+  'steady.py',
   'tables.py',
   'window.py',
   'worker.py',
