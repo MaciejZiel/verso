@@ -1,5 +1,6 @@
 """Runs inside the installed snap (see check_snap.sh): what the confinement could break with files."""
 
+import base64
 import sys
 import time
 from pathlib import Path
@@ -27,27 +28,33 @@ def wait(condition, seconds=20):
 def steps(app):
     win = app.get_active_window()
     note = FOLDER / "note.md"
-    note.write_text("# Note\n\n![picture](picture.svg)\n\nText.\n")
+    note.write_text("# Note\n\n![vector](picture.svg)\n\n![pixels](picture.png)\n\nText.\n")
+    # 1 × 1 pixel
+    (FOLDER / "picture.png").write_bytes(base64.b64decode(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="))
     (FOLDER / "picture.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="red"/></svg>')
     doc = win.open_file(Gio.File.new_for_path(str(note)))
     yield from wait(lambda: not doc.loading)
     doc.set_mode("split")
 
-    def width():
+    def shown():
         doc.webview.evaluate_javascript(
-            "(document.querySelector('img') || {}).naturalWidth || 0", -1, None, None, None,
-            lambda view, result: answers.update(width=view.evaluate_javascript_finish(result).to_double()))
-        return answers.get("width") == 120
+            "[...document.querySelectorAll('.markdown img')].map((i) => `${i.naturalWidth}x${i.naturalHeight} ${i.className}`).join()",
+            -1, None, None, None,
+            lambda view, result: answers.update(pictures=view.evaluate_javascript_finish(result).to_string()))
+        return answers.get("pictures") == "120x80 ,1x1 "
 
     yield 2000
-    yield from wait(width)
-    check("a picture next to the file is shown", answers.get("width") == 120, answers)
+    yield from wait(shown, 10)
+    types = {f.name: Gio.File.new_for_path(str(f)).query_info("standard::content-type,standard::fast-content-type", 0, None)
+             .get_content_type() for f in FOLDER.iterdir()}
+    check("pictures next to the file are shown", answers.get("pictures") == "120x80 ,1x1 ", (answers, types))
 
-    doc.buffer.insert_at_cursor("Zażółć. ")
+    doc.buffer.insert(doc.buffer.get_end_iter(), "Zażółć.\n")
     win.save_document(doc)
     yield from wait(lambda: not doc.buffer.get_modified())
-    check("the file is saved", note.read_text().startswith("Zażółć. # Note"), note.read_text())
+    check("the file is saved", "Zażółć." in note.read_text(), note.read_text())
 
     doc.export_html(Gio.File.new_for_path(str(FOLDER / "note.html")), lambda ok: answers.update(html=ok))
     yield from wait(lambda: "html" in answers)
