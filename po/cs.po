@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Czech\n"
@@ -134,12 +134,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Paleta příkazů se všemi příkazy a jejich klávesovými zkratkami"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Opravené překlady a repozitář Flatpak, který sám přináší nové verze."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Paleta příkazů, rozdělený editor, upozornění v Markdownu a chytřejší "
 "vkládání."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -147,11 +153,11 @@ msgstr ""
 "Paleta příkazů (Ctrl+Shift+P) se všemi příkazy a nedávnými soubory a "
 "volitelné klávesové zkratky Vim"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Rozdělený editor: dva panely s kartami vedle sebe"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -159,15 +165,15 @@ msgstr ""
 "Osnova plynule sleduje text, lze v ní hledat a přesouvat celé oddíly nahoru "
 "nebo dolů"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Obsah, který Verso vloží a udržuje aktuální"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "Rozhraní ve 21 jazycích"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -175,7 +181,7 @@ msgstr ""
 "Upozornění v Markdownu a bloky callout z Obsidianu, kódy emoji, wiki odkazy "
 "mezi poznámkami a zvýrazněný text"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -184,7 +190,7 @@ msgstr ""
 "Markdown; z přetažených obrázků a souborů se stanou odkazy; příkaz Kopírovat "
 "jako formátovaný text pro e-mail a kancelářské aplikace"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -192,7 +198,7 @@ msgstr ""
 "Úryvky (Tab), doplňování slov (Ctrl+Mezerník) a jazyk kontroly pravopisu pro "
 "každý dokument, rozpoznaný z jeho textu"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -200,7 +206,7 @@ msgstr ""
 "Soustředěný režim ztlumí text kolem aktuální věty nebo odstavce, s "
 "posouváním jako u psacího stroje a cílovým počtem slov"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -208,11 +214,11 @@ msgstr ""
 "Datové stromy zobrazují cesty uzlů a filtrují podle cesty; tabulky CSV "
 "ukazují statistiky sloupců a lze je kopírovat jako tabulku Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Hledání v náhledu a statistiky dokumentu ve stavové liště"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -222,7 +228,7 @@ msgstr ""
 "provedených jiným programem se ukládání zeptá; binární a velmi velké soubory "
 "se otevřou až po potvrzení"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "První vydání."
 
@@ -240,14 +246,13 @@ msgstr "Okno maximalizováno"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:19
 msgid "Restore session"
-msgstr "Obnovit sezení"
+msgstr "Obnovit relaci"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:20
 msgid ""
 "Reopen the documents from the last session when Verso starts without files."
 msgstr ""
-"Znovu otevřít dokumenty z posledního sezení, když se Verso spustí bez "
-"souborů."
+"Znovu otevřít dokumenty z poslední relace, když se Verso spustí bez souborů."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:25
 msgid "Zoom level"
@@ -1371,11 +1376,11 @@ msgstr "Modální úpravy s normálním, vkládacím a příkazovým režimem"
 
 #: verso/preferences.py:123
 msgid "Session"
-msgstr "Sezení"
+msgstr "Relace"
 
 #: verso/preferences.py:124
 msgid "Restore Session"
-msgstr "Obnovit sezení"
+msgstr "Obnovit relaci"
 
 #: verso/preferences.py:124
 msgid "Reopen the documents from last time"

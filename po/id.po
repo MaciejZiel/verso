@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -135,12 +135,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Palet perintah dengan semua perintah dan pintasannya"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Terjemahan yang diperbaiki, dan repositori Flatpak yang membawa versi baru secara otomatis."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Palet perintah, penyunting terpisah, kotak peringatan Markdown, dan "
 "penempelan yang lebih pintar."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -148,11 +154,11 @@ msgstr ""
 "Palet perintah (Ctrl+Shift+P) dengan semua perintah dan berkas terkini, "
 "serta pintasan tombol Vim opsional"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Penyunting terpisah: dua panel tab berdampingan"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -160,15 +166,15 @@ msgstr ""
 "Kerangka meluncur mengikuti teks, dapat dicari, dan memindahkan seluruh "
 "bagian ke atas atau ke bawah"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Daftar isi yang disisipkan dan diperbarui oleh Verso"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "Antarmuka dalam 21 bahasa"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -176,7 +182,7 @@ msgstr ""
 "Kotak peringatan Markdown dan callout Obsidian, kode singkat emoji, tautan "
 "wiki antarcatatan, dan teks yang disorot"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -185,7 +191,7 @@ msgstr ""
 "Markdown; gambar dan berkas yang dijatuhkan menjadi tautan; Salin sebagai "
 "Teks Berformat untuk aplikasi surel dan perkantoran"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -193,7 +199,7 @@ msgstr ""
 "Cuplikan (Tab), pelengkapan kata (Ctrl+Spasi), dan bahasa pemeriksa ejaan "
 "untuk setiap dokumen, yang dideteksi dari teksnya"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -201,7 +207,7 @@ msgstr ""
 "Mode fokus meredupkan teks di sekitar kalimat atau paragraf saat ini, dengan "
 "pengguliran mesin tik dan target kata"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -209,11 +215,11 @@ msgstr ""
 "Pohon data menampilkan jalur simpul dan menyaring menurut jalur; tabel CSV "
 "menampilkan statistik kolom dan dapat disalin sebagai tabel Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Pencarian di pratinjau, dan statistik dokumen di bilah status"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -223,7 +229,7 @@ msgstr ""
 "menimpa perubahan yang dibuat program lain; berkas biner dan berkas sangat "
 "besar hanya dibuka setelah ditanyakan"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "Rilis pertama."
 

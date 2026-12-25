@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Arabic\n"
@@ -132,10 +132,16 @@ msgid "Command palette with every command and its shortcut"
 msgstr "لوحة الأوامر مع كل الأوامر واختصاراتها"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "ترجمات مصحَّحة، ومستودع Flatpak يجلب الإصدارات الجديدة تلقائيًا."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr "لوحة أوامر، ومحرر مقسوم، وتنبيهات ماركداون، ولصق أذكى."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -143,11 +149,11 @@ msgstr ""
 "لوحة أوامر (Ctrl+Shift+P) تضم كل الأوامر والملفات الأخيرة، واختصارات لوحة "
 "مفاتيح اختيارية بنمط Vim"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "محرر مقسوم: لوحتان من الألسنة جنبًا إلى جنب"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -155,15 +161,15 @@ msgstr ""
 "ينساب المخطط مع النص، ويمكن البحث فيه، وينقل أقسامًا كاملة إلى الأعلى أو "
 "الأسفل"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "جدول محتويات يُدرجه Verso ويُبقيه محدّثًا"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "الواجهة بإحدى وعشرين لغة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -171,7 +177,7 @@ msgstr ""
 "تنبيهات ماركداون ومربعات Obsidian، ورموز الإيموجي المختصرة، وروابط الويكي "
 "بين الملاحظات، والنص المُظلَّل"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -180,7 +186,7 @@ msgstr ""
 "الصور والملفات المُفلتة روابط؛ و«انسخ كنص منسق» لتطبيقات البريد والتطبيقات "
 "المكتبية"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -188,7 +194,7 @@ msgstr ""
 "المقتطفات (Tab)، وإكمال الكلمات (Ctrl+Space)، ولغة تدقيق إملائي لكل مستند "
 "تُكتشف من نصه"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -196,7 +202,7 @@ msgstr ""
 "يعتّم وضع التركيز النص المحيط بالجملة أو الفقرة الحالية، مع تمرير الآلة "
 "الكاتبة وهدف عدد الكلمات"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -204,11 +210,11 @@ msgstr ""
 "تعرض أشجار البيانات مسارات العُقد وترشّح بالمسار؛ وتعرض جداول CSV إحصاءات "
 "الأعمدة ويمكن نسخها كجدول ماركداون"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "البحث في المعاينة، وإحصاءات المستند في شريط الحالة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -217,7 +223,7 @@ msgstr ""
 "تُعرض الملفات الكبيرة في خيط منفصل؛ ويسأل الحفظ قبل الكتابة فوق تغييرات "
 "أجراها برنامج آخر؛ ولا تُفتح الملفات الثنائية والكبيرة جدًا إلا بعد سؤال"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "الإصدار الأول."
 
@@ -710,8 +716,8 @@ msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
 "replaces those changes with yours."
 msgstr ""
-"غيّر برنامج آخر «{title}» بعد أن قرأه Verso. سيؤدي الحفظ إلى استبدال تغييراتك "
-"بتلك التغييرات."
+"غيّر برنامج آخر «{title}» بعد أن قرأه Verso. سيؤدي الحفظ إلى استبدال تلك "
+"التغييرات بتغييراتك."
 
 #: verso/document/core.py:584
 msgid "_Save Anyway"

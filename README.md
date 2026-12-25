@@ -19,16 +19,15 @@ a list of links into the file and later brings it up to date.
 
 ## Install
 
-Download `verso.flatpak` from the [latest release](https://github.com/MaciejZiel/verso/releases/latest), then:
-
 ```
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user verso.flatpak
-flatpak run io.github.maciejziel.Verso
+flatpak install --user https://maciejziel.github.io/verso/verso.flatpakref
 ```
 
-The second line also downloads the GNOME 51 runtime from Flathub if you do not have it. The file is built
-for x86_64. It does not update itself: install the file of a newer release over it. To remove Verso, run
+or open [the same file](https://maciejziel.github.io/verso/) in GNOME Software. This also downloads the GNOME 51
+runtime from Flathub if you do not have it, and `flatpak update` brings new versions. Verso is built for x86_64.
+
+Each [release](https://github.com/MaciejZiel/verso/releases/latest) has the same build as a single file,
+`verso.flatpak`, for `flatpak install --user verso.flatpak`; that one does not update itself. To remove Verso, run
 `flatpak uninstall --user io.github.maciejziel.Verso`.
 
 ## Notes on how it works

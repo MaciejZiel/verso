@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Italian\n"
@@ -138,12 +138,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Tavolozza dei comandi con tutti i comandi e le loro scorciatoie"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Traduzioni corrette e un repository Flatpak che porta automaticamente le nuove versioni."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Una tavolozza dei comandi, un editor diviso, gli avvisi Markdown e un "
 "incollaggio più intelligente."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -151,11 +157,11 @@ msgstr ""
 "Tavolozza dei comandi (Ctrl+Maiusc+P) con tutti i comandi e i file recenti, "
 "e scorciatoie da tastiera di Vim facoltative"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Editor diviso: due riquadri di schede affiancati"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -163,15 +169,15 @@ msgstr ""
 "La struttura scorre fluida insieme al testo, permette la ricerca e sposta "
 "intere sezioni in su o in giù"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Un indice che Verso inserisce e tiene aggiornato"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "L'interfaccia in 21 lingue"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -179,7 +185,7 @@ msgstr ""
 "Avvisi Markdown e «callout» di Obsidian, codici emoji, collegamenti wiki tra "
 "le note e testo evidenziato"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -188,7 +194,7 @@ msgstr ""
 "immagini e file trascinati diventano collegamenti; «Copia come testo "
 "formattato» per le applicazioni di posta e d'ufficio"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -196,7 +202,7 @@ msgstr ""
 "Frammenti (Tab), completamento delle parole (Ctrl+Spazio) e una lingua per "
 "il controllo ortografico di ogni documento, rilevata dal suo testo"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -205,7 +211,7 @@ msgstr ""
 "paragrafo corrente, con scorrimento a macchina da scrivere e obiettivo di "
 "parole"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -214,12 +220,12 @@ msgstr ""
 "tabelle CSV mostrano statistiche delle colonne e si copiano come tabella "
 "Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr ""
 "Ricerca nell'anteprima e statistiche del documento nella barra di stato"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -229,7 +235,7 @@ msgstr ""
 "conferma prima di sovrascrivere le modifiche fatte da un altro programma; i "
 "file binari e molto grandi si aprono solo dopo una domanda"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "Prima versione."
 
@@ -354,7 +360,7 @@ msgstr "Scorrimento sincronizzato"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:113
 msgid "Scroll the editor and the preview together in the side by side view."
-msgstr "Scorre insieme l'editor e l'anteprima nella vista affiancata."
+msgstr "Fa scorrere insieme l'editor e l'anteprima nella vista affiancata."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:118
 msgid "Default view for Markdown files"
@@ -657,8 +663,8 @@ msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
 "Reopen it with its encoding."
 msgstr ""
-"Alcuni caratteri non sono {encoding} validi, quindi il file non può essere "
-"modificato. Riaprilo con la sua codifica."
+"Alcuni caratteri non sono validi in {encoding}, quindi il file non può "
+"essere modificato. Riaprilo con la sua codifica."
 
 #: verso/document/core.py:386
 msgid "_Choose Encoding…"

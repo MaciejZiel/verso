@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hungarian\n"
@@ -136,12 +136,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Parancspaletta az összes paranccsal és azok gyorsbillentyűivel"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Javított fordítások, és egy Flatpak-tároló, amely automatikusan hozza az új verziókat."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Parancspaletta, osztott szerkesztő, Markdown figyelmeztető dobozok és "
 "okosabb beillesztés."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -149,11 +155,11 @@ msgstr ""
 "Parancspaletta (Ctrl+Shift+P) minden paranccsal és a legutóbbi fájlokkal, "
 "valamint választható Vim-billentyűparancsok"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Osztott szerkesztő: két lappanel egymás mellett"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -161,15 +167,15 @@ msgstr ""
 "A vázlat a szöveggel együtt siklik, kereshető, és teljes szakaszokat mozgat "
 "fel vagy le"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Tartalomjegyzék, amelyet a Verso beszúr és naprakészen tart"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "A felület 21 nyelven"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -177,7 +183,7 @@ msgstr ""
 "Markdown figyelmeztető dobozok és Obsidian-kiemelőblokkok, emoji-rövidkódok, "
 "wikihivatkozások a jegyzetek között és kiemelt szöveg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -186,7 +192,7 @@ msgstr ""
 "alakul; a behúzott képekből és fájlokból hivatkozás lesz; „Másolás formázott "
 "szövegként” a levelező- és irodai alkalmazásokhoz"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -194,7 +200,7 @@ msgstr ""
 "Kódrészletek (Tab), szókiegészítés (Ctrl+Szóköz), és minden dokumentumhoz a "
 "szövegéből felismert helyesírás-ellenőrzési nyelv"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -202,7 +208,7 @@ msgstr ""
 "A fókusz mód elhalványítja az aktuális mondat vagy bekezdés körüli szöveget, "
 "írógépszerű görgetéssel és szócéllal"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -211,11 +217,11 @@ msgstr ""
 "a CSV-táblázatok oszlopstatisztikát mutatnak, és Markdown-táblázatként "
 "másolhatók"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Keresés az előnézetben és dokumentumstatisztika az állapotsorban"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -225,7 +231,7 @@ msgstr ""
 "mielőtt felülírná egy másik program módosításait; a bináris és nagyon nagy "
 "fájlok csak rákérdezés után nyílnak meg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "Első kiadás."
 
@@ -383,7 +389,7 @@ msgstr "Írógépszerű görgetés"
 
 #: data/io.github.maciejziel.Verso.gschema.xml:138
 msgid "Keep the line with the cursor in the middle of the editor while typing."
-msgstr "A kurzort tartalmazó sor a szerkesztő közepén tartása gépelés közben."
+msgstr "A kurzor sorának a szerkesztő közepén tartása gépelés közben."
 
 #: data/io.github.maciejziel.Verso.gschema.xml:143
 msgid "Text highlighted in focus mode"
