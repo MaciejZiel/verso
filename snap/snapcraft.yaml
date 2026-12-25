@@ -97,6 +97,8 @@ parts:
       - --prefix=/snap/verso/current/usr
       - --libdir=lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
       - --buildtype=release
+      # The SDK snap's copy of the C library headers repeats some declarations.
+      - -Dc_args=-Wno-error=redundant-decls
       - -Ddocs=false
       - -Dvapi=false
       - -Dsysprof=false
