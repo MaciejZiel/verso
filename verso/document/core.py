@@ -107,6 +107,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._heading_after_render = None  # line the preview scrolls to once it shows the changed text
         self._cursor_moved = 0  # monotonic µs; the outline follows the cursor until the text is scrolled
         self._outline_by_cursor = False
+        self._outline_wants_focus = False
         self._zoom = 1.0
         self._focus_mode = False
         self._focus_handler = 0
@@ -820,17 +821,37 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
 
     def _show_outline_sidebar(self, steady=True):
         shown = self.outline_visible and not self.split_view.get_collapsed()
+        if self.steady.waiting:
+            if shown != self.split_view.get_show_sidebar():
+                return  # it is on its way there
+            self.steady.settle()  # turned back before it started
         moves = shown != self.split_view.get_show_sidebar() and not self.split_view.get_collapsed()
-        self.split_view.set_show_sidebar(shown)
+
+        def move():
+            self.split_view.set_show_sidebar(shown)
+            focus, self._outline_wants_focus = self._outline_wants_focus, False
+            if shown and focus:
+                self.outline.focus_current()
+
         if moves and steady:
-            self.steady.hold(self._text_width)
+            panes = [pane for pane in (self.editor_box, self.preview_box) if pane.get_visible()]
+            self.steady.slide(lambda: self._text_width(shown), move, panes, self._measure_text)
+        else:
+            move()
         self.split_view.set_enable_show_gesture(self.outline_visible)
 
-    def _text_width(self):
-        """The width Adw.OverlaySplitView gives the text once the outline has finished moving."""
+    def _measure_text(self, pane, width, done):
+        """For Steady: where the text starts in a pane, once it is laid out for this width (None: now)."""
+        if pane is self.preview_box and self.webview is not None and self._preview_ready:
+            self.measure_preview(width, done)
+        else:
+            done(0)
+
+    def _text_width(self, outline):
+        """The width Adw.OverlaySplitView gives the text with or without the outline, once it has finished moving."""
         view = self.split_view
         width = view.get_width()
-        if view.get_collapsed() or not view.get_show_sidebar():
+        if view.get_collapsed() or not outline:
             return width
         low, high = (Adw.LengthUnit.to_px(view.get_sidebar_width_unit(), size, self.get_settings())
                      for size in (view.get_min_sidebar_width(), view.get_max_sidebar_width()))
@@ -978,7 +999,10 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def focus_outline(self):
         """Keyboard access to the sidebar: the highlighted heading (or the first) takes the focus."""
         if self.outline_visible:
-            self.outline.focus_current()
+            if self.steady.held and not self.split_view.get_show_sidebar():
+                self._outline_wants_focus = True  # it is about to slide in
+            else:
+                self.outline.focus_current()
 
     def _leave_outline(self):
         if self.split_view.get_collapsed():

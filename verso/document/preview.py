@@ -126,6 +126,27 @@ class PreviewMixin:
             }
             self._run_js(f"window.verso.setOptions({json.dumps(options)})")
 
+    def measure_preview(self, width, done):
+        """done(x): where the text starts in the preview, once the page is drawn `width` pixels wide (None: now).
+        WebKit draws in another process, some frames after the widget got its size."""
+        zoom = self.webview.get_zoom_level()
+
+        def finished(webview, result):
+            try:
+                done(webview.call_async_javascript_function_finish(result).to_double() * zoom)
+            except GLib.Error:
+                done(0)
+
+        self.webview.call_async_javascript_function(
+            """if (width > 0) {
+                 const frame = () => new Promise(requestAnimationFrame), end = performance.now() + 400;
+                 while (Math.abs(innerWidth - width) > 1 && performance.now() < end) await frame();
+                 await frame(); await frame();
+               }
+               const text = document.querySelector("#content");
+               return text ? text.getBoundingClientRect().left : 0;""",
+            -1, GLib.Variant("a{sv}", {"width": GLib.Variant("d", (width or 0) / zoom)}), "verso", None, None, finished)
+
     def _show_html(self, text):
         """HTML files are rendered as real pages, with JavaScript off (opening a file must not run code)."""
         if self._html_shown and self._preview_ready:
