@@ -24,31 +24,31 @@
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-split.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-split.png</image>
       <caption>Markdown with a live preview side by side</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-outline-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-outline-dark.png</image>
       <caption>Preview with the outline of headings, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/json-tree.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/json-tree.png</image>
       <caption>JSON as a collapsible, searchable tree</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/csv-table-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/csv-table-dark.png</image>
       <caption>CSV as a table you can sort and filter</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/focus-mode.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/focus-mode.png</image>
       <caption>Focus mode: only the text, full screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-alerts-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-alerts-dark.png</image>
       <caption>Alerts, math and diagrams in the preview, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/command-palette.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/command-palette.png</image>
       <caption>Command palette with every command and its shortcut</caption>
     </screenshot>
   </screenshots>

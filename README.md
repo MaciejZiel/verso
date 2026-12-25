@@ -17,13 +17,19 @@ Long documents get an outline (F9, or the button in the header bar) that follows
 searched, and moves whole sections with Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes
 a list of links into the file and later brings it up to date.
 
+File History (Ctrl+Alt+H) keeps a copy of a file each time you save it, shows what changed since and brings
+an earlier version back. The copies stay on your computer, and the preferences turn them off.
+
+Show Folder (Shift+F9) lists the text files of a folder you choose, and Ctrl+Shift+F searches in all of them.
+
+![The folder panel next to a preview](data/screenshots/folder-panel.png)
+
+The preview comes in six styles, and *Export as PDF* uses the same one, with page numbers and the
+margins you pick. In the preferences you can also set your own keyboard shortcuts, light or dark and the accent
+color, the fonts of the editor and the preview, and the line spacing. Focus mode (F11, Esc to leave) hides
+everything but the text.
+
 Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel zooms the text and the preview.
-
-File History (Ctrl+Alt+H) keeps a copy of a file each time you save it, shows what changed since and brings an earlier version back. The copies stay on your computer, and the preferences turn them off.
-
-Show Folder (Shift+F9) lists the text files of a folder you choose; Ctrl+Shift+F searches in all of them.
-
-In the preferences you can set your own keyboard shortcuts, choose light or dark and the accent color, the fonts of the editor and the preview, and the line spacing.
 
 ## Install
 
