@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (traditional)\n"
@@ -127,35 +127,41 @@ msgid "Command palette with every command and its shortcut"
 msgstr "指令面板，列出所有指令及其快捷鍵"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "修正了翻譯，並提供可自動取得新版本的 Flatpak 軟體庫。"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr "指令面板、分割編輯器、Markdown 提示區塊與更聰明的貼上。"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
 msgstr ""
 "指令面板（Ctrl+Shift+P）包含所有指令與最近的檔案，另有選用的 Vim 按鍵綁定"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "分割編輯器：兩個並排的分頁窗格"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
 msgstr "大綱隨文字平順移動、可供搜尋，並可將整個章節上移或下移"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "由 Verso 插入並保持更新的目錄"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "提供 21 種語言的介面"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -163,7 +169,7 @@ msgstr ""
 "Markdown 提示區塊與 Obsidian 標註區塊、表情符號短代碼、筆記之間的 Wiki 連結，"
 "以及螢光標示文字"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -171,20 +177,20 @@ msgstr ""
 "從網頁與辦公文件貼上的文字會轉為 Markdown；拖放的圖片與檔案會變成連結；「複製"
 "為格式化文字」可用於郵件與辦公應用程式"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
 msgstr ""
 "片段（Tab）、字詞補全（Ctrl+空白鍵），以及依內文偵測的各文件拼字檢查語言"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
 msgstr "專注模式會調暗目前句子或段落周圍的文字，並提供打字機式捲動與字數目標"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -192,11 +198,11 @@ msgstr ""
 "資料樹顯示節點路徑並可依路徑篩選；CSV 表格顯示欄位統計，並可複製為 Markdown "
 "表格"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "在預覽中尋找，以及狀態列中的文件統計"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -205,7 +211,7 @@ msgstr ""
 "大型檔案在工作執行緒中算繪；儲存時，覆寫其他程式所做的變更前會先詢問；二進位"
 "檔與超大檔案經詢問後才會開啟"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "首次發布。"
 
@@ -376,8 +382,8 @@ msgid ""
 "Suggest words from the open documents, and snippets in Markdown, while "
 "typing. Ctrl+Space shows the suggestions at any time."
 msgstr ""
-"輸入時建議已開啟文件中的字詞，在 Markdown 中還會建議程式碼片段。隨時可按 "
-"Ctrl+空白鍵 顯示建議。"
+"輸入時建議已開啟文件中的字詞，在 Markdown 中還會建議片段。隨時可按 Ctrl+空白"
+"鍵 顯示建議。"
 
 #: verso/app.py:29 verso/app.py:30 verso/app.py:31 verso/app.py:32
 #: verso/app.py:33 verso/app.py:34 verso/app.py:35

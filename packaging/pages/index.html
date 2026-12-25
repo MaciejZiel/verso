@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verso, a text editor for GNOME</title>
+<meta name="description" content="A text editor for GNOME that shows Markdown, JSON, CSV and more the way they look. Install it as a Flatpak with automatic updates.">
+<meta property="og:title" content="Verso, a text editor for GNOME">
+<meta property="og:description" content="Shows Markdown, JSON, CSV and more the way they look while you write.">
+<meta property="og:image" content="https://maciejziel.github.io/verso/markdown-split.png">
+<link rel="icon" href="io.github.maciejziel.Verso.svg">
+<style>
+:root { color-scheme: light dark; --bg: #fafafb; --fg: #2e3436; --muted: #5e6265; --code: #ebebed; --accent: #1a5fb4; --on-accent: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #222226; --fg: #f2f2f3; --muted: #b4b4b9; --code: #36363a; --accent: #99c1f1; --on-accent: #1d1d20; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 820px; padding: 48px 20px 64px; background: var(--bg); color: var(--fg); font: 17px/1.6 "Adwaita Sans", Cantarell, system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 20px; }
+header img { width: 96px; height: 96px; }
+h1 { margin: 0; font-size: 34px; line-height: 1.2; }
+h2 { margin: 40px 0 8px; font-size: 22px; }
+p { margin: 8px 0; max-width: 65ch; }
+header p { color: var(--muted); }
+.shot { display: block; width: 100%; height: auto; margin: 32px 0; border-radius: 14px; }
+.button { display: inline-block; margin: 8px 0; padding: 10px 22px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+pre { padding: 14px 16px; border-radius: 9px; background: var(--code); overflow-x: auto; font: 500 14px/1.6 "Adwaita Mono", ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+<img src="io.github.maciejziel.Verso.svg" alt="">
+<div><h1>Verso</h1><p>A text editor for GNOME that shows what your files look like while you write them.</p></div>
+</header>
+<img class="shot" src="markdown-split.png" width="980" height="720" alt="Verso with Markdown source on the left and the rendered page on the right">
+<h2>Install</h2>
+<p>You need Flatpak and a 64-bit Intel or AMD computer.</p>
+<p><a class="button" href="verso.flatpakref">Install Verso</a></p>
+<p>The button opens in GNOME Software or KDE Discover. In a terminal:</p>
+<pre>flatpak install --user https://maciejziel.github.io/verso/verso.flatpakref</pre>
+<p>New versions arrive with your other Flatpak updates.</p>
+<p><a href="https://github.com/MaciejZiel/verso">Source code, features and bug reports on GitHub</a></p>
+</body>
+</html>

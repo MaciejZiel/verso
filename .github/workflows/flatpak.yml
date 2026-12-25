@@ -63,10 +63,8 @@ jobs:
         run: npx --yes pyright@1.1.414
 
   ui-smoke:
-    # Drives a real window in a headless Mutter (tools/headless.sh). Not yet
-    # proven on GitHub's runners, so it reports without failing the workflow.
+    # Drives a real window in a headless Mutter (tools/headless.sh).
     runs-on: ubuntu-latest
-    continue-on-error: true
     container:
       image: fedora:43
       options: --privileged

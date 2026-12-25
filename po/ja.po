@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Japanese\n"
@@ -135,12 +135,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "すべてのコマンドとショートカットを表示するコマンドパレット"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "翻訳を修正し、新しいバージョンが自動的に届く Flatpak リポジトリを用意しました。"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "コマンドパレット、分割エディター、Markdown のアラート、より賢くなった貼り付"
 "け。"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -148,11 +154,11 @@ msgstr ""
 "すべてのコマンドと最近使ったファイルを呼び出せるコマンドパレット "
 "(Ctrl+Shift+P) と、オプションの Vim キーバインド"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "分割エディター: タブを持つ 2 つのペインを左右に並べて表示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -160,15 +166,15 @@ msgstr ""
 "アウトラインはテキストに合わせて滑らかに動き、検索でき、セクション全体を上下"
 "に移動できます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Verso が挿入して最新の状態に更新する目次"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "21 の言語に対応した画面表示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -176,7 +182,7 @@ msgstr ""
 "Markdown のアラートと Obsidian のコールアウト、絵文字ショートコード、ノート間"
 "の Wiki リンク、ハイライトされたテキスト"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -185,7 +191,7 @@ msgstr ""
 "プした画像やファイルはリンクになります。メールやオフィスアプリには「リッチテ"
 "キストとしてコピー」が使えます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -193,7 +199,7 @@ msgstr ""
 "スニペット (Tab)、単語補完 (Ctrl+Space)、本文から自動判定する文書ごとのスペル"
 "チェック言語"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -201,7 +207,7 @@ msgstr ""
 "集中モードは現在の文または段落の周りのテキストを薄く表示し、タイプライタース"
 "クロールと目標語数も使えます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -209,11 +215,11 @@ msgstr ""
 "データツリーはノードのパスを表示してパスで絞り込め、CSV の表は列の統計を表示"
 "して Markdown の表としてコピーできます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "プレビュー内の検索と、ステータスバーの文書の統計"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -223,7 +229,7 @@ msgstr ""
 "きする前には確認し、バイナリファイルや非常に大きなファイルは確認してから開き"
 "ます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "最初のリリースです。"
 
@@ -1041,7 +1047,7 @@ msgstr ""
 #: verso/render.py:592
 #, python-brace-format
 msgid "Line {line}, column {column}: "
-msgstr "{line} 行 {column} 列:"
+msgstr "{line} 行 {column} 列: "
 
 #: verso/render.py:657
 #, python-brace-format
@@ -1393,7 +1399,7 @@ msgstr "GitHub"
 
 #: verso/preferences.py:141 verso/statusbar.py:290
 msgid "Document"
-msgstr "ドキュメント"
+msgstr "文書"
 
 #: verso/preferences.py:141
 msgid "Reader"
@@ -1480,7 +1486,7 @@ msgstr "{minutes} 分"
 #. counts of big texts run on the worker thread
 #: verso/statusbar.py:107 verso/statusbar.py:261
 msgid "Document Statistics"
-msgstr "ドキュメントの統計"
+msgstr "文書の統計"
 
 #: verso/statusbar.py:115 verso/statusbar.py:268 verso/statusbar.py:271
 msgid "Word Goal"

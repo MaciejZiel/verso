@@ -1,0 +1,59 @@
+name: Flatpak repository
+
+# Publishes the verso.flatpak of a release as a signed Flatpak repository on GitHub Pages:
+# https://maciejziel.github.io/verso/. The same file that was tested and released, not a new build.
+on:
+  release:
+    types: [released]  # not pre-releases
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to publish
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - name: Install Flatpak and OSTree
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends flatpak ostree
+      - name: Download the released bundle
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern verso.flatpak
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the signed repository
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s' "$SIGNING_KEY" | gpg --batch --quiet --import
+          key=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')
+          tools/flatpak_repo.sh verso.flatpak site https://maciejziel.github.io/verso "$key"
+          rm -rf "$GNUPGHOME"
+        env:
+          SIGNING_KEY: ${{ secrets.FLATPAK_SIGNING_KEY }}
+      - name: The repository installs and its signature is valid
+        run: |
+          python3 -m http.server 8080 --directory site &
+          sed 's|^Url=.*|Url=http://127.0.0.1:8080/repo/|' site/verso.flatpakref > "$RUNNER_TEMP/test.flatpakref"
+          sleep 2
+          flatpak install --user --noninteractive --no-deps --no-related "$RUNNER_TEMP/test.flatpakref"
+          flatpak info --user io.github.maciejziel.Verso
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

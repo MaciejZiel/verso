@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Dutch\n"
@@ -136,12 +136,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Opdrachtenpalet met elke opdracht en de bijbehorende sneltoets"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Verbeterde vertalingen en een Flatpak-pakketbron die nieuwe versies automatisch levert."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Een opdrachtenpalet, een gesplitste editor, Markdown-meldingsblokken en "
 "slimmer plakken."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -149,11 +155,11 @@ msgstr ""
 "Opdrachtenpalet (Ctrl+Shift+P) met elke opdracht en recente bestanden, en "
 "optionele Vim-sneltoetsen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Gesplitste editor: twee panelen met tabbladen naast elkaar"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -161,15 +167,15 @@ msgstr ""
 "Het overzicht schuift vloeiend mee met de tekst, is doorzoekbaar en "
 "verplaatst hele secties omhoog of omlaag"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Een inhoudsopgave die Verso invoegt en actueel houdt"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "De interface in 21 talen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -177,7 +183,7 @@ msgstr ""
 "Markdown-meldingsblokken en Obsidian-callouts, emoji-shortcodes, "
 "wikikoppelingen tussen notities en gemarkeerde tekst"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -186,7 +192,7 @@ msgstr ""
 "gesleepte afbeeldingen en bestanden worden koppelingen; ‘Kopiëren als "
 "opgemaakte tekst’ voor e-mail en kantoorprogramma’s"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -194,7 +200,7 @@ msgstr ""
 "Fragmenten (Tab), woordaanvulling (Ctrl+Spatie) en per document een taal "
 "voor spellingcontrole, herkend aan de tekst"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -202,7 +208,7 @@ msgstr ""
 "Focusmodus dimt de tekst rond de huidige zin of alinea, met "
 "typemachinescrollen en een woorddoel"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -210,11 +216,11 @@ msgstr ""
 "Gegevensbomen tonen de paden van knooppunten en filteren op pad; CSV-"
 "tabellen tonen kolomstatistieken en zijn te kopiëren als Markdown-tabel"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Zoeken in het voorbeeld, en documentstatistieken in de statusbalk"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -224,7 +230,7 @@ msgstr ""
 "wordt eerst gevraagd of wijzigingen van een ander programma overschreven "
 "mogen worden; binaire en zeer grote bestanden openen pas na een vraag"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "Eerste uitgave."
 
@@ -1405,7 +1411,7 @@ msgstr "Document"
 
 #: verso/preferences.py:141
 msgid "Reader"
-msgstr "Lezer"
+msgstr "Leesweergave"
 
 #: verso/preferences.py:143
 msgid "Text Width"

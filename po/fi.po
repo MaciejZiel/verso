@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:59+0100\n"
+"POT-Creation-Date: 2026-12-25 18:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -135,12 +135,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Komentopaletti, jossa ovat kaikki komennot ja niiden pikanäppäimet"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid ""
+"Corrected translations, and a Flatpak repository that brings new versions by "
+"itself."
+msgstr "Korjattuja käännöksiä ja Flatpak-ohjelmalähde, joka tuo uudet versiot automaattisesti."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Komentopaletti, jaettu muokkain, Markdownin huomautuslaatikot ja älykkäämpi "
 "liittäminen."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -148,11 +154,11 @@ msgstr ""
 "Komentopaletti (Ctrl+Shift+P), jossa ovat kaikki komennot ja viimeisimmät "
 "tiedostot, sekä valinnaiset Vim-näppäinkomennot"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Jaettu muokkain: kaksi välilehtiruutua vierekkäin"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -160,15 +166,15 @@ msgstr ""
 "Jäsennys liukuu tekstin mukana, siitä voi etsiä ja sillä voi siirtää "
 "kokonaisia osioita ylös tai alas"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Sisällysluettelo, jonka Verso lisää ja pitää ajan tasalla"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:86
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
 msgid "The interface in 21 languages"
 msgstr "Käyttöliittymä 21 kielellä"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -176,7 +182,7 @@ msgstr ""
 "Markdownin huomautuslaatikot ja Obsidianin callout-lohkot, emojikoodit, "
 "wikilinkit muistiinpanojen välillä ja korostettu teksti"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -185,7 +191,7 @@ msgstr ""
 "Markdowniksi; pudotetut kuvat ja tiedostot muuttuvat linkeiksi; ”Kopioi "
 "muotoiltuna tekstinä” sähköposti- ja toimisto-ohjelmia varten"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -193,7 +199,7 @@ msgstr ""
 "Koodinpätkät (Tab), sanojen täydennys (Ctrl+Välilyönti) ja jokaiselle "
 "asiakirjalle sen tekstistä tunnistettu oikeinkirjoituksen tarkistuksen kieli"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -201,7 +207,7 @@ msgstr ""
 "Keskittymistila himmentää nykyistä virkettä tai kappaletta ympäröivän "
 "tekstin, mukana kirjoituskonevieritys ja sanatavoite"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -209,11 +215,11 @@ msgstr ""
 "Datapuut näyttävät solmujen polut ja suodattavat polun mukaan; CSV-taulukot "
 "näyttävät saraketilastot ja kopioituvat Markdown-taulukkona"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Haku esikatselussa ja asiakirjan tilastot tilarivillä"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -223,7 +229,7 @@ msgstr ""
 "korvaa toisen ohjelman tekemät muutokset; binääritiedostot ja hyvin suuret "
 "tiedostot avataan vasta kysymyksen jälkeen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "First release."
 msgstr "Ensimmäinen julkaisu."
 
