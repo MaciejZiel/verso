@@ -88,11 +88,36 @@ parts:
       python3 -m pip install --no-deps --require-hashes --only-binary :all: --ignore-installed --break-system-packages \
         --target "$CRAFT_PART_INSTALL/usr/lib/python3/dist-packages" -r requirements.txt
 
-  spelling:
+  # From source, as in the Flatpak: Ubuntu's package comes without translations.
+  libspelling:
+    source: https://download.gnome.org/sources/libspelling/0.4/libspelling-0.4.10.tar.xz
+    source-checksum: sha256/56e3f01a3a18b575beea4c34349f99cdaba316e1f7c271b1231f7bcf5d9af73b
+    plugin: meson
+    meson-parameters:
+      - --prefix=/snap/verso/current/usr
+      - --libdir=lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
+      - --buildtype=release
+      - -Ddocs=false
+      - -Dvapi=false
+      - -Dsysprof=false
+    build-packages:
+      - gettext
+      - libicu-dev
+    override-build: |
+      craftctl default
+      install -Dm644 "$CRAFT_PART_SRC/COPYING" "$CRAFT_PART_INSTALL/usr/share/doc/libspelling/COPYING"
+    organize:
+      snap/verso/current/usr/lib: usr/lib
+      snap/verso/current/usr/share/locale: usr/share/locale
+    stage:
+      - usr/lib/*/libspelling-1.so*
+      - usr/lib/*/girepository-1.0/Spelling-1.typelib
+      - usr/share/locale
+      - usr/share/doc/libspelling
+
+  dictionaries:
     plugin: nil
     stage-packages:
-      - gir1.2-spelling-1
-      - libspelling-1-2
       - hunspell-cs
       - hunspell-de-de
       - hunspell-es
@@ -104,9 +129,6 @@ parts:
       - hunspell-ru
       - hunspell-sv
       - hunspell-uk
-    # Everything else these packages bring is in the GNOME platform snap.
     stage:
-      - usr/lib/*/libspelling-1.so*
-      - usr/lib/*/girepository-1.0/Spelling-1.typelib
       - usr/share/hunspell
-      - usr/share/locale/*/LC_MESSAGES/libspelling*
+      - usr/share/doc/hunspell-*/copyright
