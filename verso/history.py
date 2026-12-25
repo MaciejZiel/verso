@@ -170,15 +170,16 @@ def compare(current, version):
     if current == version:
         return []
     old, new = ([line.rstrip("\r") for line in text.split("\n")] for text in (current, version))
-    lines = []
+    lines, last = [], 0
     for group in SequenceMatcher(None, old, new).get_grouped_opcodes(CONTEXT):
         if lines or group[0][1] > 0:
             lines.append(("…", ""))
+        last = group[-1][2]
         for tag, start, end, new_start, new_end in group:
             if tag == "equal":
                 lines += [(" ", line) for line in old[start:end]]
             else:
                 lines += [("-", line) for line in old[start:end]] + [("+", line) for line in new[new_start:new_end]]
-    if lines and group[-1][2] < len(old):
+    if lines and last < len(old):
         lines.append(("…", ""))
     return lines

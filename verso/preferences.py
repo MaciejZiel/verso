@@ -313,7 +313,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
     def _reset_shortcut(self, action):
         """Back to the built-in keys; a command that took one of them meanwhile loses it."""
-        changes = {action: None}
+        changes: dict[str, list[str] | None] = {action: None}
         for accel in shortcuts.DEFAULTS[action]:
             other = shortcuts.taken_by(accel, action)
             if other:

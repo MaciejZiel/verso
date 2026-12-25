@@ -24,9 +24,9 @@ Show Folder (Shift+F9) lists the text files of a folder you choose, and Ctrl+Shi
 
 ![The folder panel next to a preview](data/screenshots/folder-panel.png)
 
-The preview comes in six styles, and *Export as PDF* uses the same one, with page numbers and the
-margins you pick. The main menu switches between light and dark, and *Appearance* below
-it has the accent color, the colors of the text and the fonts. You can also set your own keyboard shortcuts. Focus mode (F11, Esc to leave) hides
+The preview comes in six styles, and *Export as PDF* uses the same one, with page numbers and the margins you
+pick. The main menu switches between light and dark, and *Appearance* below it has the accent color, the colors
+of the text and the fonts. You can also set your own keyboard shortcuts. Focus mode (F11, Esc to leave) hides
 everything but the text.
 
 Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel zooms the text and the preview.
