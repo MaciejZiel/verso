@@ -7,7 +7,7 @@ from gettext import ngettext
 
 from gi.repository import Gdk, GLib, GObject, Gtk, WebKit
 
-from .. import render
+from .. import render, shortcuts
 
 PREVIEW_FIND_MAX = 1000  # matches WebKit counts in the preview; more show as "1000+"
 
@@ -31,7 +31,8 @@ class SearchMixin:
         nav.append(prev_button)
         nav.append(next_button)
 
-        self.replace_toggle = Gtk.ToggleButton(icon_name="edit-find-replace-symbolic", tooltip_text=_("Replace (Ctrl+H)"))
+        self.replace_toggle = Gtk.ToggleButton(icon_name="edit-find-replace-symbolic")
+        shortcuts.hint(self.replace_toggle, _("Find and Replace"), "win.replace")
         self.case_toggle = Gtk.ToggleButton(label="Aa", tooltip_text=_("Match Case"))
         self.case_toggle.update_property([Gtk.AccessibleProperty.LABEL], [_("Match Case")])  # not "A a"
         self.case_toggle.connect("toggled", lambda b: self._set_case(b.get_active()))

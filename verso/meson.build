@@ -33,6 +33,7 @@ install_data(
   'render.py',
   'session.py',
   'settings.py',
+  'shortcuts.py',
   'spellcheck.py',
   'statusbar.py',
   'steady.py',

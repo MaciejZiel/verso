@@ -5,7 +5,7 @@ import json
 import math
 from gettext import gettext as _
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango, WebKit
 
 from .. import fonts, links, render, settings, worker
 
@@ -40,11 +40,22 @@ def _preview_background(dark):
 
 
 def _preview_accent(dark):
-    """The system accent colour for the page: as a fill (check boxes, the current heading) and in the
+    """The accent colour (the chosen one or the system's) for the page: as a fill (check boxes, the current heading) and in the
     shade that stays readable as text on the page's background (links)."""
     style = Adw.StyleManager.get_default()
-    return {"accent": style.get_accent_color_rgba().to_string(),
-            "link": style.get_accent_color().to_standalone_rgba(dark).to_string()}
+    own = settings.own_accent()
+    return {"accent": (own.to_rgba() if own is not None else style.get_accent_color_rgba()).to_string(),
+            "link": (own if own is not None else style.get_accent_color()).to_standalone_rgba(dark).to_string()}
+
+
+def _preview_font():
+    """(CSS font families, size in CSS pixels) chosen for the preview, or None for the font of its style."""
+    prefs = settings.get()
+    if prefs.get_boolean("preview-use-style-font"):
+        return None
+    desc = Pango.FontDescription.from_string(prefs.get_string("preview-font"))
+    family = (desc.get_family() or "Sans").split(",")[0].replace("\\", "").replace('"', "")
+    return f'"{family}", system-ui, sans-serif', round((desc.get_size() / Pango.SCALE or 11) * 4 / 3, 1)
 
 
 class PreviewMixin:
@@ -106,6 +117,7 @@ class PreviewMixin:
                 "width": prefs.get_string("preview-width"),
                 # The sidebar replaces the preview's own table of contents; focus mode shows neither.
                 "outline": self.outline_visible or self._focus_mode,
+                "font": _preview_font(),
             }
             self._run_js(f"window.verso.setOptions({json.dumps(options)})")
 

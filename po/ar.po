@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:03+0100\n"
+"POT-Creation-Date: 2026-12-25 21:06+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Arabic\n"
@@ -37,8 +37,8 @@ msgstr "حرّر ملفات ماركداون وJSON وغيرها من الملف
 msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "نص;محرر;markdown;ماركداون;json;معاينة;csv;yaml;ملاحظات;"
 
-#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:31
-#: verso/window.py:114
+#: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/shortcuts.py:19
+#: verso/window.py:116
 msgid "New Window"
 msgstr "نافذة جديدة"
 
@@ -132,32 +132,48 @@ msgid "Command palette with every command and its shortcut"
 msgstr "لوحة الأوامر مع كل الأوامر واختصاراتها"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Make Verso your own, in the preferences:"
+msgstr "خصّص Verso كما تريد من التفضيلات:"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+msgid "Set your own keyboard shortcuts"
+msgstr "عيّن اختصارات لوحة المفاتيح الخاصة بك"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "Choose light or dark and the accent color"
+msgstr "اختر المظهر الفاتح أو الداكن ولون التمييز"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:84
+msgid "Choose the font of the preview and the line spacing of the editor"
+msgstr "اختر خط المعاينة وتباعد الأسطر في المحرر"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "The outline opens and closes smoothly, without moving the text around."
 msgstr "يُفتح المخطط ويُغلق بسلاسة، من دون أن يتحرك النص."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid "Ctrl+Shift+T reopens the tab you closed last, at the same place"
 msgstr "يعيد Ctrl+Shift+T فتح آخر لسان أغلقته، في الموضع نفسه"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "التكبير والتصغير باستخدام Ctrl وعجلة الفأرة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid "Verso opens about twice as fast."
 msgstr "يُفتح Verso أسرع بنحو الضعف."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
 msgstr "ترجمات مصحَّحة، ومستودع Flatpak يجلب الإصدارات الجديدة تلقائيًا."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr "لوحة أوامر، ومحرر مقسوم، وتنبيهات ماركداون، ولصق أذكى."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:111
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -165,11 +181,11 @@ msgstr ""
 "لوحة أوامر (Ctrl+Shift+P) تضم كل الأوامر والملفات الأخيرة، واختصارات لوحة "
 "مفاتيح اختيارية بنمط Vim"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Split editor: two panes of tabs side by side"
 msgstr "محرر مقسوم: لوحتان من الألسنة جنبًا إلى جنب"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:113
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -177,15 +193,15 @@ msgstr ""
 "ينساب المخطط مع النص، ويمكن البحث فيه، وينقل أقسامًا كاملة إلى الأعلى أو "
 "الأسفل"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "جدول محتويات يُدرجه Verso ويُبقيه محدّثًا"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:115
 msgid "The interface in 21 languages"
 msgstr "الواجهة بإحدى وعشرين لغة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:116
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -193,7 +209,7 @@ msgstr ""
 "تنبيهات ماركداون ومربعات Obsidian، ورموز الإيموجي المختصرة، وروابط الويكي "
 "بين الملاحظات، والنص المُظلَّل"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:117
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -202,7 +218,7 @@ msgstr ""
 "الصور والملفات المُفلتة روابط؛ و«انسخ كنص منسق» لتطبيقات البريد والتطبيقات "
 "المكتبية"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:118
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -210,7 +226,7 @@ msgstr ""
 "المقتطفات (Tab)، وإكمال الكلمات (Ctrl+Space)، ولغة تدقيق إملائي لكل مستند "
 "تُكتشف من نصه"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:119
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -218,7 +234,7 @@ msgstr ""
 "يعتّم وضع التركيز النص المحيط بالجملة أو الفقرة الحالية، مع تمرير الآلة "
 "الكاتبة وهدف عدد الكلمات"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:110
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:120
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -226,11 +242,11 @@ msgstr ""
 "تعرض أشجار البيانات مسارات العُقد وترشّح بالمسار؛ وتعرض جداول CSV إحصاءات "
 "الأعمدة ويمكن نسخها كجدول ماركداون"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:111
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:121
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "البحث في المعاينة، وإحصاءات المستند في شريط الحالة"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:112
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:122
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -239,7 +255,7 @@ msgstr ""
 "تُعرض الملفات الكبيرة في خيط منفصل؛ ويسأل الحفظ قبل الكتابة فوق تغييرات "
 "أجراها برنامج آخر؛ ولا تُفتح الملفات الثنائية والكبيرة جدًا إلا بعد سؤال"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:118
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:128
 msgid "First release."
 msgstr "الإصدار الأول."
 
@@ -415,194 +431,221 @@ msgstr ""
 "اقترح أثناء الكتابة كلمات من المستندات المفتوحة، ومقتطفات في ماركداون. يعرض "
 "Ctrl+Space الاقتراحات في أي وقت."
 
-#: verso/app.py:29 verso/app.py:30 verso/app.py:31 verso/app.py:32
-#: verso/app.py:33 verso/app.py:34 verso/app.py:35 verso/app.py:36
-msgid "Files"
-msgstr "الملفات"
+#: data/io.github.maciejziel.Verso.gschema.xml:154 verso/preferences.py:58
+msgid "Color Scheme"
+msgstr "نظام الألوان"
 
-#: verso/app.py:29 verso/window.py:102 verso/palette.py:91
-msgid "Open"
-msgstr "افتح"
+#: data/io.github.maciejziel.Verso.gschema.xml:159 verso/preferences.py:230
+#: verso/preferences.py:232
+msgid "Accent Color"
+msgstr "لون التمييز"
 
-#: verso/app.py:30 verso/window.py:113
-msgid "New Tab"
-msgstr "لسان جديد"
+#: data/io.github.maciejziel.Verso.gschema.xml:164 verso/preferences.py:87
+msgid "Line Spacing"
+msgstr "تباعد الأسطر"
 
-#: verso/app.py:32 verso/window.py:115
-msgid "Save"
-msgstr "احفظ"
+#: data/io.github.maciejziel.Verso.gschema.xml:168 verso/preferences.py:150
+msgid "Use the Font of the Style"
+msgstr "استخدم خط النمط"
 
-#: verso/app.py:33 verso/window.py:432
-msgid "Save As"
-msgstr "احفظ باسم"
+#: data/io.github.maciejziel.Verso.gschema.xml:172 verso/preferences.py:152
+msgid "Preview Font"
+msgstr "خط المعاينة"
 
-#: verso/app.py:34
-msgid "Print"
-msgstr "اطبع"
+#: data/io.github.maciejziel.Verso.gschema.xml:176 verso/preferences.py:249
+msgid "Shortcuts"
+msgstr "الاختصارات"
 
-#: verso/app.py:35 verso/palette.py:92
-msgid "Close Tab"
-msgstr "أغلق اللسان"
-
-#: verso/app.py:36 verso/palette.py:93
-msgid "Reopen Closed Tab"
-msgstr "إعادة فتح اللسان المغلق"
-
-#: verso/app.py:37 verso/app.py:38 verso/app.py:39 verso/app.py:40
-#: verso/app.py:41 verso/app.py:42 verso/app.py:43 verso/app.py:44
-#: verso/app.py:45 verso/app.py:46 verso/app.py:47
-msgid "View"
-msgstr "العرض"
-
-#: verso/app.py:37 verso/window.py:137 verso/palette.py:178
-msgid "Command Palette"
-msgstr "لوحة الأوامر"
-
-#: verso/app.py:38 verso/palette.py:94
-msgid "Switch Between Edit and Preview"
-msgstr "بدّل بين التحرير والمعاينة"
-
-#. Not bound to the action: in a narrow window the outline can be on and still closed.
-#: verso/app.py:39 verso/window.py:51 verso/window.py:134
-msgid "Show Outline"
-msgstr "أظهر المخطط"
-
-#: verso/app.py:40 verso/window.py:130
-msgid "Focus Mode"
-msgstr "وضع التركيز"
-
-#: verso/app.py:41 verso/palette.py:99
-msgid "Zoom In"
-msgstr "كبّر"
-
-#: verso/app.py:42 verso/palette.py:100
-msgid "Zoom Out"
-msgstr "صغّر"
-
-#: verso/app.py:43 verso/palette.py:101
-msgid "Reset Zoom"
-msgstr "صفّر التكبير"
-
-#: verso/app.py:44 verso/palette.py:102
-msgid "Next Tab"
-msgstr "اللسان التالي"
-
-#: verso/app.py:45 verso/palette.py:103
-msgid "Previous Tab"
-msgstr "اللسان السابق"
-
-#: verso/app.py:46 verso/window.py:131
-msgid "Split View"
-msgstr "عرض مقسوم"
-
-#: verso/app.py:47 verso/palette.py:105
-msgid "Switch to Other Pane"
-msgstr "انتقل إلى اللوحة الأخرى"
-
-#: verso/app.py:48 verso/app.py:49 verso/app.py:50 verso/app.py:51
-#: verso/app.py:52 verso/app.py:53 verso/app.py:54 verso/app.py:55
-#: verso/preferences.py:112
-msgid "Editing"
-msgstr "التحرير"
-
-#: verso/app.py:48 verso/document/search.py:17
-msgid "Find"
-msgstr "ابحث"
-
-#: verso/app.py:49
-msgid "Find and Replace"
-msgstr "ابحث واستبدل"
-
-#: verso/app.py:50
-msgid "Go to Line"
-msgstr "اذهب إلى سطر"
-
-#: verso/app.py:51
-msgid "Format JSON or Markdown Table"
-msgstr "نسّق JSON أو جدول ماركداون"
-
-#: verso/app.py:52
-msgid "Undo"
-msgstr "تراجع"
-
-#: verso/app.py:53
-msgid "Redo"
-msgstr "أعد"
-
-#: verso/app.py:54 verso/document/clipboard.py:131
-msgid "Paste as Plain Text"
-msgstr "الصق كنص مجرد"
-
-#: verso/app.py:55
-msgid "Show Completion"
-msgstr "أظهر الإكمال"
-
-#: verso/app.py:56 verso/app.py:57 verso/app.py:58 verso/app.py:59
-#: verso/app.py:60 verso/app.py:61 verso/app.py:62 verso/preferences.py:151
-msgid "Markdown"
-msgstr "ماركداون"
-
-#: verso/app.py:56 verso/palette.py:95
-msgid "Bold"
-msgstr "عريض"
-
-#: verso/app.py:57 verso/palette.py:96
-msgid "Italic"
-msgstr "مائل"
-
-#: verso/app.py:58 verso/palette.py:97
-msgid "Code"
-msgstr "شفرة"
-
-#: verso/app.py:59 verso/palette.py:98
-msgid "Insert Link"
-msgstr "أدرج رابطًا"
-
-#: verso/app.py:60 verso/document/clipboard.py:132 verso/window.py:126
-msgid "Copy as Rich Text"
-msgstr "انسخ كنص منسق"
-
-#: verso/app.py:61
-msgid "Move Section Up or Down (in the Outline)"
-msgstr "انقل القسم إلى الأعلى أو الأسفل (في المخطط)"
-
-#: verso/app.py:62
-msgid "Expand Snippet"
-msgstr "وسّع المقتطف"
-
-#: verso/app.py:63 verso/app.py:64 verso/app.py:65
-msgid "General"
-msgstr "عام"
-
-#: verso/app.py:63 verso/window.py:138 verso/preferences.py:26
-msgid "Preferences"
-msgstr "التفضيلات"
-
-#: verso/app.py:64 verso/window.py:139
-msgid "Keyboard Shortcuts"
-msgstr "اختصارات لوحة المفاتيح"
-
-#: verso/app.py:65 verso/palette.py:107
-msgid "Quit"
-msgstr "أنهِ"
-
-#: verso/app.py:84
+#: verso/app.py:38
 msgid "Open a new window"
 msgstr "افتح نافذة جديدة"
 
-#: verso/app.py:289
+#: verso/app.py:261
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "التكبير: {percent}٪"
 
-#: verso/app.py:300
+#: verso/app.py:272
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr "محرر نصوص مع معاينة حية لماركداون وJSON وغيرها"
 
 #. Translators: your names, one per line, shown in About Verso → Credits.
-#: verso/app.py:305
+#: verso/app.py:277
 msgid "translator-credits"
 msgstr "translator-credits"
+
+#: verso/shortcuts.py:17 verso/shortcuts.py:18 verso/shortcuts.py:19
+#: verso/shortcuts.py:20 verso/shortcuts.py:21 verso/shortcuts.py:22
+#: verso/shortcuts.py:23 verso/shortcuts.py:24
+msgid "Files"
+msgstr "الملفات"
+
+#: verso/shortcuts.py:17 verso/window.py:104 verso/palette.py:91
+msgid "Open"
+msgstr "افتح"
+
+#: verso/shortcuts.py:18 verso/window.py:42 verso/window.py:115
+msgid "New Tab"
+msgstr "لسان جديد"
+
+#: verso/shortcuts.py:20 verso/window.py:117
+msgid "Save"
+msgstr "احفظ"
+
+#: verso/shortcuts.py:21 verso/window.py:445
+msgid "Save As"
+msgstr "احفظ باسم"
+
+#: verso/shortcuts.py:22
+msgid "Print"
+msgstr "اطبع"
+
+#: verso/shortcuts.py:23 verso/palette.py:92
+msgid "Close Tab"
+msgstr "أغلق اللسان"
+
+#: verso/shortcuts.py:24 verso/palette.py:93
+msgid "Reopen Closed Tab"
+msgstr "إعادة فتح اللسان المغلق"
+
+#: verso/shortcuts.py:25 verso/shortcuts.py:26 verso/shortcuts.py:27
+#: verso/shortcuts.py:28 verso/shortcuts.py:29 verso/shortcuts.py:30
+#: verso/shortcuts.py:31 verso/shortcuts.py:32 verso/shortcuts.py:33
+#: verso/shortcuts.py:34 verso/shortcuts.py:35
+msgid "View"
+msgstr "العرض"
+
+#: verso/shortcuts.py:25 verso/window.py:139 verso/palette.py:178
+msgid "Command Palette"
+msgstr "لوحة الأوامر"
+
+#: verso/shortcuts.py:26 verso/palette.py:94
+msgid "Switch Between Edit and Preview"
+msgstr "بدّل بين التحرير والمعاينة"
+
+#: verso/shortcuts.py:27 verso/window.py:53 verso/window.py:136
+msgid "Show Outline"
+msgstr "أظهر المخطط"
+
+#: verso/shortcuts.py:28 verso/window.py:132
+msgid "Focus Mode"
+msgstr "وضع التركيز"
+
+#: verso/shortcuts.py:29 verso/palette.py:99
+msgid "Zoom In"
+msgstr "كبّر"
+
+#: verso/shortcuts.py:30 verso/palette.py:100
+msgid "Zoom Out"
+msgstr "صغّر"
+
+#: verso/shortcuts.py:31 verso/palette.py:101
+msgid "Reset Zoom"
+msgstr "صفّر التكبير"
+
+#: verso/shortcuts.py:32 verso/palette.py:102
+msgid "Next Tab"
+msgstr "اللسان التالي"
+
+#: verso/shortcuts.py:33 verso/palette.py:103
+msgid "Previous Tab"
+msgstr "اللسان السابق"
+
+#: verso/shortcuts.py:34 verso/window.py:133
+msgid "Split View"
+msgstr "عرض مقسوم"
+
+#: verso/shortcuts.py:35 verso/palette.py:105
+msgid "Switch to Other Pane"
+msgstr "انتقل إلى اللوحة الأخرى"
+
+#: verso/shortcuts.py:36 verso/shortcuts.py:37 verso/shortcuts.py:38
+#: verso/shortcuts.py:39 verso/shortcuts.py:40 verso/shortcuts.py:41
+#: verso/shortcuts.py:42 verso/shortcuts.py:43 verso/preferences.py:116
+msgid "Editing"
+msgstr "التحرير"
+
+#: verso/shortcuts.py:36 verso/document/search.py:17
+msgid "Find"
+msgstr "ابحث"
+
+#: verso/shortcuts.py:37 verso/document/search.py:35
+msgid "Find and Replace"
+msgstr "ابحث واستبدل"
+
+#: verso/shortcuts.py:38 verso/statusbar.py:121
+msgid "Go to Line"
+msgstr "اذهب إلى سطر"
+
+#: verso/shortcuts.py:39
+msgid "Format JSON or Markdown Table"
+msgstr "نسّق JSON أو جدول ماركداون"
+
+#: verso/shortcuts.py:40
+msgid "Undo"
+msgstr "تراجع"
+
+#: verso/shortcuts.py:41
+msgid "Redo"
+msgstr "أعد"
+
+#: verso/shortcuts.py:42 verso/document/clipboard.py:131
+msgid "Paste as Plain Text"
+msgstr "الصق كنص مجرد"
+
+#: verso/shortcuts.py:43
+msgid "Show Completion"
+msgstr "أظهر الإكمال"
+
+#: verso/shortcuts.py:44 verso/shortcuts.py:45 verso/shortcuts.py:46
+#: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
+#: verso/shortcuts.py:50 verso/preferences.py:159
+msgid "Markdown"
+msgstr "ماركداون"
+
+#: verso/shortcuts.py:44 verso/palette.py:95
+msgid "Bold"
+msgstr "عريض"
+
+#: verso/shortcuts.py:45 verso/palette.py:96
+msgid "Italic"
+msgstr "مائل"
+
+#: verso/shortcuts.py:46 verso/palette.py:97
+msgid "Code"
+msgstr "شفرة"
+
+#: verso/shortcuts.py:47 verso/palette.py:98
+msgid "Insert Link"
+msgstr "أدرج رابطًا"
+
+#: verso/shortcuts.py:48 verso/document/clipboard.py:132 verso/window.py:128
+msgid "Copy as Rich Text"
+msgstr "انسخ كنص منسق"
+
+#: verso/shortcuts.py:49
+msgid "Move Section Up or Down (in the Outline)"
+msgstr "انقل القسم إلى الأعلى أو الأسفل (في المخطط)"
+
+#: verso/shortcuts.py:50
+msgid "Expand Snippet"
+msgstr "وسّع المقتطف"
+
+#: verso/shortcuts.py:51 verso/shortcuts.py:52 verso/shortcuts.py:53
+msgid "General"
+msgstr "عام"
+
+#: verso/shortcuts.py:51 verso/window.py:140 verso/preferences.py:26
+msgid "Preferences"
+msgstr "التفضيلات"
+
+#: verso/shortcuts.py:52 verso/window.py:141
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: verso/shortcuts.py:53 verso/palette.py:107
+msgid "Quit"
+msgstr "أنهِ"
 
 #: verso/document/clipboard.py:33 verso/document/clipboard.py:279
 msgid "Save the document first to paste images."
@@ -629,7 +672,7 @@ msgstr "تعذّر نسخ الصورة: {error}"
 msgid "New Document {number}"
 msgstr "مستند جديد {number}"
 
-#: verso/document/core.py:251 verso/window.py:433
+#: verso/document/core.py:251 verso/window.py:446
 msgid "New Document"
 msgstr "مستند جديد"
 
@@ -639,21 +682,21 @@ msgstr "مسودة"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:346
+#: verso/document/core.py:357
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "تعذّر فتح الملف: {error}"
 
-#: verso/document/core.py:379
+#: verso/document/core.py:395
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "لم يُقرأ سوى جزء من الملف، لذا لا يمكن تحريره: {error}"
 
-#: verso/document/core.py:380 verso/document/core.py:394
+#: verso/document/core.py:396 verso/document/core.py:410
 msgid "_Reload"
 msgstr "_أعد التحميل"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:405
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -662,19 +705,19 @@ msgstr ""
 "بعض المحارف غير صالحة في {encoding}، لذا لا يمكن تحرير الملف. أعد فتحه "
 "بترميزه."
 
-#: verso/document/core.py:391
+#: verso/document/core.py:407
 msgid "_Choose Encoding…"
 msgstr "_اختر الترميز…"
 
-#: verso/document/core.py:394
+#: verso/document/core.py:410
 msgid "The file has changed on disk."
 msgstr "تغيّر الملف على القرص."
 
-#: verso/document/core.py:455
+#: verso/document/core.py:471
 msgid "Discard Changes and Reopen?"
 msgstr "أأتجاهل التغييرات وأعيد الفتح؟"
 
-#: verso/document/core.py:456
+#: verso/document/core.py:472
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -683,54 +726,54 @@ msgstr ""
 "ستؤدي إعادة فتح «{title}» بترميز آخر إلى استبدال تغييراتك غير المحفوظة "
 "بالملف الموجود على القرص."
 
-#: verso/document/core.py:458 verso/document/core.py:473
-#: verso/document/core.py:588 verso/window.py:344 verso/window.py:573
+#: verso/document/core.py:474 verso/document/core.py:489
+#: verso/document/core.py:604 verso/window.py:357 verso/window.py:584
 msgid "_Cancel"
 msgstr "_ألغِ"
 
-#: verso/document/core.py:459
+#: verso/document/core.py:475
 msgid "_Discard and Reopen"
 msgstr "_تجاهل وأعد الفتح"
 
-#: verso/document/core.py:470 verso/statusbar.py:128
+#: verso/document/core.py:486 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "الترميز"
 
-#: verso/document/core.py:471 verso/statusbar.py:527
+#: verso/document/core.py:487 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "أعد الفتح بترميز"
 
-#: verso/document/core.py:472
+#: verso/document/core.py:488
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "اختر الترميز الذي كُتب به «{title}»."
 
-#: verso/document/core.py:474
+#: verso/document/core.py:490
 msgid "_Reopen"
 msgstr "_أعد الفتح"
 
-#: verso/document/core.py:511
+#: verso/document/core.py:527
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "لا يزال الملف قيد التحميل. جرّب الحفظ مجددًا بعد اكتمال تحميله."
 
-#: verso/document/core.py:513
+#: verso/document/core.py:529
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "لم يُقرأ سوى جزء من الملف. أعد تحميله قبل الحفظ."
 
-#: verso/document/core.py:515
+#: verso/document/core.py:531
 msgid "Reopen the file with its encoding before saving."
 msgstr "أعد فتح الملف بترميزه قبل الحفظ."
 
-#: verso/document/core.py:543
+#: verso/document/core.py:559
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "تعذّر حفظ الملف: {error}"
 
-#: verso/document/core.py:584
+#: verso/document/core.py:600
 msgid "File Changed on Disk"
 msgstr "تغيّر الملف على القرص"
 
-#: verso/document/core.py:585
+#: verso/document/core.py:601
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -739,41 +782,41 @@ msgstr ""
 "غيّر برنامج آخر «{title}» بعد أن قرأه Verso. سيؤدي الحفظ إلى استبدال تلك "
 "التغييرات بتغييراتك."
 
-#: verso/document/core.py:589
+#: verso/document/core.py:605
 msgid "_Save Anyway"
 msgstr "_احفظ رغم ذلك"
 
-#: verso/document/core.py:650
+#: verso/document/core.py:666
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "حُذف الملف أو نُقل. سيؤدي الحفظ إلى كتابته من جديد."
 
-#: verso/document/core.py:1029
+#: verso/document/core.py:1047
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "تعذّر الاحتفاظ بنسخة احتياطية من التغييرات غير المحفوظة: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1139 verso/palette.py:159
+#: verso/document/core.py:1157 verso/palette.py:159
 msgid "Table"
 msgstr "جدول"
 
-#: verso/document/core.py:1142 verso/preferences.py:204
+#: verso/document/core.py:1160 verso/preferences.py:298
 msgid "Typewriter Scrolling"
 msgstr "تمرير الآلة الكاتبة"
 
-#: verso/document/core.py:1144 verso/preferences.py:206
+#: verso/document/core.py:1162 verso/preferences.py:300
 msgid "Whole Text"
 msgstr "النص كله"
 
-#: verso/document/core.py:1144 verso/preferences.py:206
+#: verso/document/core.py:1162 verso/preferences.py:300
 msgid "Current Sentence"
 msgstr "الجملة الحالية"
 
-#: verso/document/core.py:1144 verso/preferences.py:206
+#: verso/document/core.py:1162 verso/preferences.py:300
 msgid "Current Paragraph"
 msgstr "الفقرة الحالية"
 
-#: verso/document/core.py:1148 verso/preferences.py:205
+#: verso/document/core.py:1166 verso/preferences.py:299
 msgid "Focus On"
 msgstr "ركّز على"
 
@@ -781,12 +824,12 @@ msgstr "ركّز على"
 msgid "Formatting is available only for JSON files."
 msgstr "التنسيق متاح لملفات JSON فقط."
 
-#: verso/document/preview.py:283
+#: verso/document/preview.py:295
 #, python-brace-format
 msgid "Verso does not open this kind of link: {link}"
 msgstr "لا يفتح Verso هذا النوع من الروابط: {link}"
 
-#: verso/document/preview.py:291
+#: verso/document/preview.py:303
 #, python-brace-format
 msgid "Could not open the link: {error}"
 msgstr "تعذّر فتح الرابط: {error}"
@@ -803,40 +846,36 @@ msgstr "التطابق السابق (Shift+Enter)"
 msgid "Next Match (Enter)"
 msgstr "التطابق التالي (Enter)"
 
-#: verso/document/search.py:34
-msgid "Replace (Ctrl+H)"
-msgstr "استبدل (Ctrl+H)"
-
-#: verso/document/search.py:35 verso/document/search.py:36
+#: verso/document/search.py:36 verso/document/search.py:37
 msgid "Match Case"
 msgstr "طابق حالة الأحرف"
 
-#: verso/document/search.py:38
+#: verso/document/search.py:39
 msgid "Close Search (Esc)"
 msgstr "أغلق البحث (Esc)"
 
-#: verso/document/search.py:45
+#: verso/document/search.py:46
 msgid "Replace with"
 msgstr "استبدل بـ"
 
-#: verso/document/search.py:47
+#: verso/document/search.py:48
 msgid "Replace"
 msgstr "استبدل"
 
-#: verso/document/search.py:49
+#: verso/document/search.py:50
 msgid "Replace All"
 msgstr "استبدل الكل"
 
-#: verso/document/search.py:170 verso/document/search.py:271
+#: verso/document/search.py:171 verso/document/search.py:272
 #, python-brace-format
 msgid "{position} of {total}"
 msgstr "{position} من {total}"
 
-#: verso/document/search.py:170 verso/document/search.py:268
+#: verso/document/search.py:171 verso/document/search.py:269
 msgid "No matches"
 msgstr "لا تطابقات"
 
-#: verso/document/search.py:185
+#: verso/document/search.py:186
 #, python-brace-format
 msgid "Replaced {count} match"
 msgid_plural "Replaced {count} matches"
@@ -1092,377 +1131,468 @@ msgstr "تنبيه"
 msgid "No file “{name}” found"
 msgstr "لم يُعثر على ملف «{name}»"
 
-#: verso/window.py:41
-msgid "New Tab (Ctrl+T)"
-msgstr "لسان جديد (Ctrl+T)"
-
-#: verso/window.py:79
+#: verso/window.py:81
 msgid "Search Recent Documents"
 msgstr "ابحث في المستندات الحديثة"
 
-#: verso/window.py:83
+#: verso/window.py:85
 msgid "No Recent Documents"
 msgstr "لا مستندات حديثة"
 
-#: verso/window.py:89
+#: verso/window.py:91
 msgid "Browse Files…"
 msgstr "تصفّح الملفات…"
 
-#: verso/window.py:99
-msgid "Open a File (Ctrl+O)"
-msgstr "افتح ملفًا (Ctrl+O)"
+#: verso/window.py:101
+msgid "Open a File"
+msgstr "افتح ملفًا"
 
-#: verso/window.py:116
+#: verso/window.py:118
 msgid "Save As…"
 msgstr "احفظ باسم…"
 
-#: verso/window.py:117
+#: verso/window.py:119
 msgid "Print…"
 msgstr "اطبع…"
 
-#: verso/window.py:118
+#: verso/window.py:120
 msgid "Export as PDF…"
 msgstr "صدّر بهيئة PDF…"
 
-#: verso/window.py:119
+#: verso/window.py:121
 msgid "Export as HTML…"
 msgstr "صدّر بهيئة HTML…"
 
-#: verso/window.py:122
+#: verso/window.py:124
 msgid "Find…"
 msgstr "ابحث…"
 
-#: verso/window.py:123
+#: verso/window.py:125
 msgid "Find and Replace…"
 msgstr "ابحث واستبدل…"
 
-#: verso/window.py:124
+#: verso/window.py:126
 msgid "Go to Line…"
 msgstr "اذهب إلى سطر…"
 
-#: verso/window.py:125
+#: verso/window.py:127
 msgid "Format"
 msgstr "نسّق"
 
-#: verso/window.py:127
+#: verso/window.py:129
 msgid "Insert or Update Table of Contents"
 msgstr "أدرج جدول المحتويات أو حدّثه"
 
-#: verso/window.py:132 verso/preferences.py:117
+#: verso/window.py:134 verso/preferences.py:121
 msgid "Check Spelling"
 msgstr "التدقيق الإملائي"
 
-#: verso/window.py:133 verso/preferences.py:116
+#: verso/window.py:135 verso/preferences.py:120
 msgid "Wrap Lines"
 msgstr "لف الأسطر"
 
-#: verso/window.py:140
+#: verso/window.py:142
 msgid "About Verso"
 msgstr "عن Verso"
 
 #. the command palette lists its items
-#: verso/window.py:143
+#: verso/window.py:145
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-#: verso/window.py:148 verso/preferences.py:48 verso/palette.py:154
+#: verso/window.py:156 verso/preferences.py:49 verso/palette.py:154
 msgid "Edit"
 msgstr "التحرير"
 
-#: verso/window.py:148
+#: verso/window.py:156
 msgid "Edit and Preview Side by Side"
 msgstr "التحرير والمعاينة جنبًا إلى جنب"
 
-#: verso/window.py:148 verso/preferences.py:48 verso/preferences.py:138
+#: verso/window.py:156 verso/preferences.py:49 verso/preferences.py:142
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "المعاينة"
 
-#: verso/window.py:149
+#: verso/window.py:158
 #, python-brace-format
-msgid "{mode} (Ctrl+E to switch)"
-msgstr "{mode} (‏Ctrl+E للتبديل)"
+msgid "{mode} ({key} to switch)"
+msgstr "{mode} (‏{key} للتبديل)"
 
-#: verso/window.py:248
+#: verso/window.py:261
 msgid "Focus mode. Press F11 to leave it."
 msgstr "وضع التركيز. اضغط F11 للخروج منه."
 
-#: verso/window.py:338
+#: verso/window.py:351
 msgid "Open Binary File?"
 msgstr "أأفتح ملفًا ثنائيًا؟"
 
-#: verso/window.py:339
+#: verso/window.py:352
 #, python-brace-format
 msgid "“{name}” does not look like text. Editing and saving it can damage it."
 msgstr "لا يبدو «{name}» نصًا. قد يؤدي تحريره وحفظه إلى إتلافه."
 
-#: verso/window.py:341
+#: verso/window.py:354
 msgid "Open Large File?"
 msgstr "أأفتح ملفًا كبيرًا؟"
 
-#: verso/window.py:342
+#: verso/window.py:355
 #, python-brace-format
 msgid "“{name}” is {size}. Verso may respond slowly while it is open."
 msgstr "حجم «{name}» هو {size}. قد يستجيب Verso ببطء ما دام مفتوحًا."
 
-#: verso/window.py:345
+#: verso/window.py:358
 msgid "_Open Anyway"
 msgstr "_افتح رغم ذلك"
 
-#: verso/window.py:353
+#: verso/window.py:366
 msgid "Open File"
 msgstr "افتح ملفًا"
 
-#: verso/window.py:355
+#: verso/window.py:368
 msgid "Text Files"
 msgstr "الملفات النصية"
 
-#: verso/window.py:360
+#: verso/window.py:373
 msgid "All Files"
 msgstr "كل الملفات"
 
-#: verso/window.py:382
+#: verso/window.py:395
 msgid "Export as PDF"
 msgstr "صدّر بهيئة PDF"
 
-#: verso/window.py:396 verso/window.py:417
+#: verso/window.py:409 verso/window.py:430
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "حُفظ باسم {name}"
 
-#: verso/window.py:396
+#: verso/window.py:409
 msgid "Could not export the PDF"
 msgstr "تعذّر تصدير PDF"
 
-#: verso/window.py:405
+#: verso/window.py:418
 msgid "Export as HTML"
 msgstr "صدّر بهيئة HTML"
 
-#: verso/window.py:417
+#: verso/window.py:430
 msgid "Could not export the HTML file"
 msgstr "تعذّر تصدير ملف HTML"
 
-#: verso/window.py:492
+#: verso/window.py:503
 msgid "No closed tab to reopen"
 msgstr "لا يوجد لسان مغلق لإعادة فتحه"
 
-#: verso/window.py:570
+#: verso/window.py:581
 msgid "Save Changes?"
 msgstr "أأحفظ التغييرات؟"
 
-#: verso/window.py:571
+#: verso/window.py:582
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr "ستُفقد التغييرات غير المحفوظة في «{title}» إن لم تحفظها."
 
-#: verso/window.py:574
+#: verso/window.py:585
 msgid "_Discard"
 msgstr "_تجاهل"
 
-#: verso/window.py:575
+#: verso/window.py:586
 msgid "_Save"
 msgstr "_احفظ"
 
-#: verso/window.py:757 verso/palette.py:104
+#: verso/window.py:768 verso/palette.py:104
 msgid "Move to Other Pane"
 msgstr "انقل إلى اللوحة الأخرى"
 
-#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:163 verso/palette.py:154
 msgid "Side by Side"
 msgstr "جنبًا إلى جنب"
 
-#: verso/preferences.py:54 verso/preferences.py:139
+#: verso/preferences.py:55 verso/preferences.py:143
 msgid "Appearance"
 msgstr "المظهر"
 
-#: verso/preferences.py:56 verso/preferences.py:140
-msgid "Style"
-msgstr "النمط"
+#: verso/preferences.py:57
+msgid "Colors"
+msgstr "الألوان"
 
-#: verso/preferences.py:74
+#: verso/preferences.py:59 verso/preferences.py:227
+msgid "Follow System"
+msgstr "حسب النظام"
+
+#: verso/preferences.py:59
+msgid "Light"
+msgstr "فاتح"
+
+#: verso/preferences.py:59
+msgid "Dark"
+msgstr "داكن"
+
+#: verso/preferences.py:64
+msgid "Editor Style"
+msgstr "نمط المحرر"
+
+#: verso/preferences.py:82
 msgid "Font"
 msgstr "الخط"
 
-#: verso/preferences.py:75
+#: verso/preferences.py:83
 msgid "Use System Font"
 msgstr "استخدم خط النظام"
 
-#: verso/preferences.py:77 verso/preferences.py:78
+#: verso/preferences.py:85
 msgid "Editor Font"
 msgstr "خط المحرر"
 
-#: verso/preferences.py:89
+#: verso/preferences.py:93
 msgid "Display"
 msgstr "العرض"
 
-#: verso/preferences.py:90
+#: verso/preferences.py:94
 msgid "Line Numbers"
 msgstr "أرقام الأسطر"
 
-#: verso/preferences.py:91
+#: verso/preferences.py:95
 msgid "Highlight Current Line"
 msgstr "أبرز السطر الحالي"
 
-#: verso/preferences.py:92
+#: verso/preferences.py:96
 msgid "Overview Map"
 msgstr "الخريطة العامة"
 
-#: verso/preferences.py:92
+#: verso/preferences.py:96
 msgid "A miniature of the document next to the scrollbar"
 msgstr "صورة مصغّرة للمستند بجانب شريط التمرير"
 
-#: verso/preferences.py:93
+#: verso/preferences.py:97
 msgid "Show Spaces and Tabs"
 msgstr "أظهر المسافات وعلامات الجدولة"
 
-#: verso/preferences.py:94
+#: verso/preferences.py:98
 msgid "Status Bar"
 msgstr "شريط الحالة"
 
-#: verso/preferences.py:94
+#: verso/preferences.py:98
 msgid "Word count, cursor position, language, indentation and encoding"
 msgstr "عدد الكلمات وموضع المؤشر واللغة والإزاحة والترميز"
 
-#: verso/preferences.py:95 verso/outline.py:119 verso/outline.py:136
+#: verso/preferences.py:99 verso/outline.py:119 verso/outline.py:136
 msgid "Outline"
 msgstr "المخطط"
 
-#: verso/preferences.py:95
-msgid "Sidebar with the headings of Markdown documents (F9)"
-msgstr "شريط جانبي بعناوين مستندات ماركداون (F9)"
+#: verso/preferences.py:99
+msgid "Sidebar with the headings of Markdown documents"
+msgstr "شريط جانبي بعناوين مستندات ماركداون"
 
-#: verso/preferences.py:96
+#: verso/preferences.py:100
 msgid "Right Margin"
 msgstr "الهامش الأيمن"
 
-#: verso/preferences.py:98
+#: verso/preferences.py:102
 msgid "Margin Position"
 msgstr "موضع الهامش"
 
-#: verso/preferences.py:104
+#: verso/preferences.py:108
 msgid "Behavior"
 msgstr "السلوك"
 
-#: verso/preferences.py:106 verso/statusbar.py:126
+#: verso/preferences.py:110 verso/statusbar.py:126
 msgid "Indentation"
 msgstr "الإزاحة"
 
-#: verso/preferences.py:107
+#: verso/preferences.py:111
 msgid "Tab Width"
 msgstr "عرض علامة الجدولة"
 
-#: verso/preferences.py:108
+#: verso/preferences.py:112
 msgid "Insert Spaces Instead of Tabs"
 msgstr "أدرج مسافات بدلًا من علامات الجدولة"
 
-#: verso/preferences.py:109
+#: verso/preferences.py:113
 msgid "Automatic Indentation"
 msgstr "الإزاحة التلقائية"
 
-#: verso/preferences.py:113
+#: verso/preferences.py:117
 msgid "Close Brackets and Quotes"
 msgstr "أغلق الأقواس وعلامات الاقتباس"
 
-#: verso/preferences.py:113
+#: verso/preferences.py:117
 msgid "Typing ( [ { \" ' inserts the closing character"
 msgstr "كتابة ( [ { \" ' تُدرج محرف الإغلاق"
 
-#: verso/preferences.py:114
+#: verso/preferences.py:118
 msgid "Word Completion"
 msgstr "إكمال الكلمات"
 
-#: verso/preferences.py:115
+#: verso/preferences.py:119
 msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr "اقترح الكلمات والمقتطفات أثناء الكتابة؛ يعرضها Ctrl+Space في أي وقت"
 
-#: verso/preferences.py:118 verso/palette.py:106
+#: verso/preferences.py:122 verso/palette.py:106
 msgid "Vim Keybindings"
 msgstr "اختصارات لوحة المفاتيح بنمط Vim"
 
-#: verso/preferences.py:118
+#: verso/preferences.py:122
 msgid "Modal editing with normal, insert and command modes"
 msgstr "تحرير متعدد الأوضاع: العادي والإدراج والأوامر"
 
-#: verso/preferences.py:123
+#: verso/preferences.py:127
 msgid "Session"
 msgstr "الجلسة"
 
-#: verso/preferences.py:124
+#: verso/preferences.py:128
 msgid "Restore Session"
 msgstr "استعادة الجلسة"
 
-#: verso/preferences.py:124
+#: verso/preferences.py:128
 msgid "Reopen the documents from last time"
 msgstr "أعد فتح مستندات المرة الماضية"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
+msgid "Style"
+msgstr "النمط"
+
+#: verso/preferences.py:145
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:141 verso/statusbar.py:290
+#: verso/preferences.py:145 verso/statusbar.py:290
 msgid "Document"
 msgstr "مستند"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:145
 msgid "Reader"
 msgstr "قارئ"
 
-#: verso/preferences.py:143
+#: verso/preferences.py:147
 msgid "Text Width"
 msgstr "عرض النص"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:148
 msgid "Narrow"
 msgstr "ضيق"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:148
 msgid "Normal"
 msgstr "عادي"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:148
 msgid "Wide"
 msgstr "عريض"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:148
 msgid "Full Width"
 msgstr "العرض الكامل"
 
-#: verso/preferences.py:148
+#: verso/preferences.py:156
 msgid "Default View"
 msgstr "العرض المبدئي"
 
-#: verso/preferences.py:149
-msgid "How files open; Ctrl+E switches at any time"
-msgstr "طريقة فتح الملفات؛ يبدّل Ctrl+E في أي وقت"
+#: verso/preferences.py:157
+#, python-brace-format
+msgid "How files open; {key} switches at any time"
+msgstr "طريقة فتح الملفات؛ يبدّل {key} في أي وقت"
 
-#: verso/preferences.py:152
+#: verso/preferences.py:160
 msgid "JSON and Data Files"
 msgstr "‏JSON وملفات البيانات"
 
-#: verso/preferences.py:153
+#: verso/preferences.py:161
 msgid "HTML and SVG"
 msgstr "‏HTML وSVG"
 
-#: verso/preferences.py:156
+#: verso/preferences.py:164
 msgid "Synchronized Scrolling"
 msgstr "التمرير المتزامن"
 
-#: verso/preferences.py:156
+#: verso/preferences.py:164
 msgid "The preview follows the editor and the other way round"
 msgstr "تتبع المعاينة المحرر والعكس"
 
-#: verso/preferences.py:203
+#: verso/preferences.py:227
+msgid "Blue"
+msgstr "أزرق"
+
+#: verso/preferences.py:227
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+#: verso/preferences.py:227
+msgid "Green"
+msgstr "أخضر"
+
+#: verso/preferences.py:227
+msgid "Yellow"
+msgstr "أصفر"
+
+#: verso/preferences.py:228
+msgid "Orange"
+msgstr "برتقالي"
+
+#: verso/preferences.py:228
+msgid "Red"
+msgstr "أحمر"
+
+#: verso/preferences.py:228
+msgid "Pink"
+msgstr "وردي"
+
+#: verso/preferences.py:228
+msgid "Purple"
+msgstr "بنفسجي"
+
+#: verso/preferences.py:228
+msgid "Slate"
+msgstr "أردوازي"
+
+#: verso/preferences.py:258
+msgid "Use the Default Shortcut"
+msgstr "استخدم الاختصار المبدئي"
+
+#: verso/preferences.py:261
+msgid "Off"
+msgstr "معطّل"
+
+#: verso/preferences.py:267
+msgid "Reset All Shortcuts"
+msgstr "أعد ضبط كل الاختصارات"
+
+#: verso/preferences.py:297
 msgid "Writing"
 msgstr "الكتابة"
 
-#: verso/preferences.py:204
+#: verso/preferences.py:298
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "يبقى السطر الذي فيه المؤشر في وسط المحرر"
 
-#: verso/preferences.py:208
-msgid "In focus mode (F11) the rest of the text is dimmed"
-msgstr "في وضع التركيز (F11) يُعتَّم باقي النص"
+#: verso/preferences.py:303
+#, python-brace-format
+msgid "In focus mode ({key}) the rest of the text is dimmed"
+msgstr "في وضع التركيز ({key}) يُعتَّم باقي النص"
+
+#: verso/preferences.py:312
+msgid "Set Shortcut"
+msgstr "عيّن الاختصار"
+
+#: verso/preferences.py:317
+msgid "Use It Here"
+msgstr "استخدمه هنا"
+
+#: verso/preferences.py:326
+msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
+msgstr "اضغط الاختصار الجديد. يعطّل Backspace الاختصار، ويلغي Esc التغيير."
+
+#: verso/preferences.py:355
+msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
+msgstr "يحتاج الاختصار إلى Ctrl أو Alt أو Super، أو إلى مفتاح وظيفي."
+
+#: verso/preferences.py:365
+#, python-brace-format
+msgid "Already used by “{command}”."
+msgstr "يستخدمه بالفعل «{command}»."
+
+#: verso/preferences.py:368
+msgid "The text editor needs this shortcut. Try another one."
+msgstr "يحتاج محرر النصوص إلى هذا الاختصار. جرّب اختصارًا آخر."
 
 #: verso/statusbar.py:25
 msgid "Unix and macOS (LF)"
@@ -1494,10 +1624,6 @@ msgstr "إحصاءات المستند"
 #: verso/statusbar.py:115 verso/statusbar.py:268 verso/statusbar.py:271
 msgid "Word Goal"
 msgstr "هدف عدد الكلمات"
-
-#: verso/statusbar.py:121
-msgid "Go to Line (Ctrl+L)"
-msgstr "اذهب إلى سطر (Ctrl+L)"
 
 #: verso/statusbar.py:123
 msgid "Syntax Highlighting"
@@ -1688,3 +1814,35 @@ msgstr "لا أوامر مطابقة"
 #: verso/palette.py:245
 msgid "On"
 msgstr "مفعّل"
+
+#, fuzzy
+#~ msgid "Whether Verso is light, dark, or follows the system."
+#~ msgstr "مخطط تلوين الصياغة؛ يتبع متغيره الفاتح أو الداكن نمط النظام."
+
+#, fuzzy
+#~ msgid "Line spacing"
+#~ msgstr "نهايات الأسطر"
+
+#, fuzzy
+#~ msgid "Font of the preview style"
+#~ msgstr "عرض نص المعاينة"
+
+#, fuzzy
+#~ msgid "Preview font"
+#~ msgstr "المعاينة"
+
+#, fuzzy
+#~ msgid "Own keyboard shortcuts"
+#~ msgstr "اختصارات لوحة المفاتيح"
+
+#~ msgid "Replace (Ctrl+H)"
+#~ msgstr "استبدل (Ctrl+H)"
+
+#~ msgid "New Tab (Ctrl+T)"
+#~ msgstr "لسان جديد (Ctrl+T)"
+
+#~ msgid "Open a File (Ctrl+O)"
+#~ msgstr "افتح ملفًا (Ctrl+O)"
+
+#~ msgid "Go to Line (Ctrl+L)"
+#~ msgstr "اذهب إلى سطر (Ctrl+L)"

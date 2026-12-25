@@ -677,7 +677,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def _on_setting_changed(self, _settings, key):
         if key == "style-scheme":
             self._apply_theme()
-        elif key in ("preview-theme", "preview-width"):
+        elif key == "accent-color":
+            self._apply_theme()
+        elif key in ("preview-theme", "preview-width", "preview-use-style-font", "preview-font"):
             self._apply_preview_options()
         elif key == "show-outline":
             self._update_outline()

@@ -1115,6 +1115,12 @@
       const html = document.documentElement;
       html.classList.remove("theme-github", "theme-document", "theme-reader", "width-narrow", "width-normal", "width-wide", "width-full");
       html.classList.add("theme-" + (options.theme || "github"), "width-" + (options.width || "normal"));
+      html.classList.toggle("own-font", !!options.font);
+      if (options.font) {
+        html.style.setProperty("--own-font", options.font[0]);
+        html.style.setProperty("--own-size", options.font[1] + "px");
+      }
+      measured = null;
     },
     setAccent(colors) {
       // The system accent colour; the style sheet falls back to Adwaita blue without it (exported pages).

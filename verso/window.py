@@ -5,7 +5,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import filecheck, render, settings
+from . import filecheck, render, settings, shortcuts
 from .document import Document
 
 TEXT_FILTER_SUFFIXES = ("*.md", "*.markdown", "*.json", "*.txt", "*.yaml", "*.yml", "*.py", "*.csv", "*.toml", "*.html", "*.css", "*.js")
@@ -38,7 +38,8 @@ class Window(Adw.ApplicationWindow):
         self.window_title = Adw.WindowTitle(title="Verso")
         header = Adw.HeaderBar(title_widget=self.window_title)
         header.pack_start(self._build_open_button())
-        new_tab = Gtk.Button(icon_name="tab-new-symbolic", tooltip_text=_("New Tab (Ctrl+T)"), action_name="win.new-tab")
+        new_tab = Gtk.Button(icon_name="tab-new-symbolic", action_name="win.new-tab")
+        shortcuts.hint(new_tab, _("New Tab"), "win.new-tab")
         header.pack_start(new_tab)
         # A narrow window keeps the room for the file name; New Tab is in the menu too.
         # (Below the size request the window would cut its content off.)
@@ -48,7 +49,8 @@ class Window(Adw.ApplicationWindow):
         narrow.add_setter(self.open_icon, "visible", True)
         self.add_breakpoint(narrow)
         # Not bound to the action: in a narrow window the outline can be on and still closed.
-        self.outline_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Outline") + " (F9)")
+        self.outline_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic")
+        shortcuts.hint(self.outline_button, _("Show Outline"), "win.outline")
         self.outline_button.connect("clicked", self._on_outline_button)
         header.pack_start(self.outline_button)
         header.pack_end(self._build_menu_button())
@@ -96,7 +98,7 @@ class Window(Adw.ApplicationWindow):
         self.open_popover = Gtk.Popover(child=box)
         self.open_popover.connect("show", lambda *_: self._fill_recent())
 
-        button = Gtk.MenuButton(popover=self.open_popover, tooltip_text=_("Open a File (Ctrl+O)"))
+        button = shortcuts.hint(Gtk.MenuButton(popover=self.open_popover), _("Open a File"), "win.open")
         # As in Text Editor: a label with the arrow on its right.
         label_box = Gtk.Box(spacing=6)
         self.open_label = Gtk.Label(label=_("Open"))
@@ -145,10 +147,21 @@ class Window(Adw.ApplicationWindow):
     def _build_mode_group(self):
         group = Adw.ToggleGroup(css_classes=["flat", "round"], valign=Gtk.Align.CENTER)
         for name, icon in (("edit", "document-edit-symbolic"), ("split", "view-dual-symbolic"), ("preview", "view-reveal-symbolic")):
-            tip = {"edit": _("Edit"), "split": _("Edit and Preview Side by Side"), "preview": _("Preview")}[name]
-            group.add(Adw.Toggle(name=name, icon_name=icon, tooltip=_("{mode} (Ctrl+E to switch)").format(mode=tip)))
+            group.add(Adw.Toggle(name=name, icon_name=icon, tooltip=self._mode_tooltip(name)))
         group.connect("notify::active-name", self._on_mode_toggled)
         return group
+
+    @staticmethod
+    def _mode_tooltip(name):
+        mode = {"edit": _("Edit"), "split": _("Edit and Preview Side by Side"), "preview": _("Preview")}[name]
+        key = shortcuts.label("win.toggle-view")
+        return _("{mode} ({key} to switch)").format(mode=mode, key=key) if key else mode
+
+    def refresh_key_hints(self):
+        """The shortcuts were changed: the tooltips name the new ones."""
+        shortcuts.refresh_hints(self)
+        for name in ("edit", "split", "preview"):
+            self.mode_group.get_toggle_by_name(name).set_tooltip(self._mode_tooltip(name))
 
     # ---------- actions ----------
 

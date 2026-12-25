@@ -297,6 +297,9 @@ html.theme-reader:not(.dark) { --bg: #fbf8f1; --soft: rgba(80, 60, 20, 0.05); --
 html.theme-reader .markdown h1, html.theme-reader .markdown h2 { border-bottom: 0; }
 html.theme-reader #toc { display: none; }
 
+/* The font chosen in the preferences, instead of the one of the style. */
+html.own-font body { font-family: var(--own-font); font-size: var(--own-size); }
+
 /* ---------- Printing ---------- */
 @media print {
   html, html.dark, html.theme-reader:not(.dark) {

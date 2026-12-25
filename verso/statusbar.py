@@ -7,7 +7,7 @@ from gettext import ngettext
 
 from gi.repository import Gio, GLib, Gtk, GtkSource, Pango
 
-from . import md, mdedit, render, spellcheck, worker
+from . import md, mdedit, render, shortcuts, spellcheck, worker
 
 COUNT_DELAY_MS = 300
 COUNT_LIMIT = 2_000_000  # characters; above this the word count would slow typing down
@@ -118,7 +118,7 @@ class StatusBar(Gtk.Box):
                                     valign=Gtk.Align.END, margin_end=18, margin_bottom=12, visible=False, can_target=False)
         self.append(Gtk.Box(hexpand=True))
 
-        self.position = _flat_button(_("Go to Line (Ctrl+L)"))
+        self.position = shortcuts.hint(_flat_button(""), _("Go to Line"), "win.goto-line")
         self.position.set_popover(self._goto_popover())
         self.language = _flat_button(_("Syntax Highlighting"))
         # Built on first use: ~150 rows per document would slow down restoring many tabs.

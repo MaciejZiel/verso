@@ -97,3 +97,6 @@ jobs:
       - name: UI test of the outline
         if: always()
         run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_outline.py
+      - name: Preferences window test
+        if: always()
+        run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_preferences.py

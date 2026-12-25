@@ -75,6 +75,16 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.3.0" date="2026-12-25">
+      <description>
+        <p>Make Verso your own, in the preferences:</p>
+        <ul>
+          <li>Set your own keyboard shortcuts</li>
+          <li>Choose light or dark and the accent color</li>
+          <li>Choose the font of the preview and the line spacing of the editor</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-25">
       <description>
         <p>The outline opens and closes smoothly, without moving the text around.</p>

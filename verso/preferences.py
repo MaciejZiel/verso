@@ -2,9 +2,9 @@
 
 from gettext import gettext as _
 
-from gi.repository import Adw, Gio, GObject, Gtk, GtkSource, Pango
+from gi.repository import Adw, Gdk, Gio, GObject, Gtk, GtkSource, Pango
 
-from . import settings
+from . import settings, shortcuts
 from .settings import MODES
 
 
@@ -28,6 +28,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.add(self._editor_page())
         self.add(self._behavior_page())
         self.add(self._preview_page())
+        self.add(self._shortcuts_page())
 
     # ---------- helpers ----------
 
@@ -53,7 +54,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
     def _editor_page(self):
         page = Adw.PreferencesPage(title=_("Appearance"), icon_name="applications-graphics-symbolic")
 
-        schemes = Adw.PreferencesGroup(title=_("Style"))
+        colors = Adw.PreferencesGroup(title=_("Colors"))
+        colors.add(self._choice_row("color-scheme", _("Color Scheme"), [
+            ("system", _("Follow System")), ("light", _("Light")), ("dark", _("Dark")),
+        ]))
+        colors.add(self._accent_row())
+        page.add(colors)
+
+        schemes = Adw.PreferencesGroup(title=_("Editor Style"))
         self.scheme_box = Gtk.FlowBox(
             selection_mode=Gtk.SelectionMode.NONE,
             homogeneous=True,
@@ -74,16 +82,12 @@ class PreferencesDialog(Adw.PreferencesDialog):
         font = Adw.PreferencesGroup(title=_("Font"))
         use_system = self._switch("use-system-font", _("Use System Font"))
         font.add(use_system)
-        font_row = Adw.ActionRow(title=_("Editor Font"))
-        dialog = Gtk.FontDialog(title=_("Editor Font"))
-        dialog.set_filter(self._monospace_filter())
-        self.font_button = Gtk.FontDialogButton(dialog=dialog, valign=Gtk.Align.CENTER, level=Gtk.FontLevel.FONT)
-        self.font_button.set_font_desc(Pango.FontDescription.from_string(self.prefs.get_string("custom-font")))
-        self.font_button.connect("notify::font-desc", self._on_font_chosen)
-        font_row.add_suffix(self.font_button)
-        font_row.set_activatable_widget(self.font_button)
-        use_system.bind_property("active", font_row, "sensitive", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
-        font.add(font_row)
+        font.add(self._font_row("custom-font", _("Editor Font"), use_system, self._monospace_filter()))
+        spacing = Adw.SpinRow.new_with_range(1.0, 2.5, 0.05)
+        spacing.set_title(_("Line Spacing"))
+        spacing.set_digits(2)
+        self.prefs.bind("line-height", spacing, "value", Gio.SettingsBindFlags.DEFAULT)
+        font.add(spacing)
         page.add(font)
 
         display = Adw.PreferencesGroup(title=_("Display"))
@@ -92,7 +96,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         display.add(self._switch("show-map", _("Overview Map"), _("A miniature of the document next to the scrollbar")))
         display.add(self._switch("show-whitespace", _("Show Spaces and Tabs")))
         display.add(self._switch("show-statusbar", _("Status Bar"), _("Word count, cursor position, language, indentation and encoding")))
-        display.add(self._switch("show-outline", _("Outline"), _("Sidebar with the headings of Markdown documents (F9)")))
+        display.add(self._switch("show-outline", _("Outline"), shortcuts.with_key(_("Sidebar with the headings of Markdown documents"), "win.outline")))
         margin = Adw.ExpanderRow(title=_("Right Margin"), show_enable_switch=True)
         self.prefs.bind("show-right-margin", margin, "enable-expansion", Gio.SettingsBindFlags.DEFAULT)
         margin.add_row(self._spin("right-margin-position", _("Margin Position"), 20, 250))
@@ -143,10 +147,14 @@ class PreferencesDialog(Adw.PreferencesDialog):
         look.add(self._choice_row("preview-width", _("Text Width"), [
             ("narrow", _("Narrow")), ("normal", _("Normal")), ("wide", _("Wide")), ("full", _("Full Width")),
         ]))
+        style_font = self._switch("preview-use-style-font", _("Use the Font of the Style"))
+        look.add(style_font)
+        look.add(self._font_row("preview-font", _("Preview Font"), style_font))
         page.add(look)
+        key = shortcuts.label("win.toggle-view")
         modes = Adw.PreferencesGroup(
             title=_("Default View"),
-            description=_("How files open; Ctrl+E switches at any time"),
+            description=_("How files open; {key} switches at any time").format(key=key) if key else "",
         )
         modes.add(self._mode_row("default-mode-markdown", _("Markdown")))
         modes.add(self._mode_row("default-mode-data", _("JSON and Data Files")))
@@ -192,10 +200,96 @@ class PreferencesDialog(Adw.PreferencesDialog):
     def _monospace_filter():
         return Gtk.CustomFilter.new(lambda family: isinstance(family, Pango.FontFamily) and family.is_monospace())
 
-    def _on_font_chosen(self, button, _pspec):
-        desc = button.get_font_desc()
-        if desc is not None:
-            self.prefs.set_string("custom-font", desc.to_string())
+    def _font_row(self, key, title, unless, font_filter=None):
+        """A font to choose while the switch `unless` is off."""
+        row = Adw.ActionRow(title=title)
+        dialog = Gtk.FontDialog(title=title)
+        if font_filter is not None:
+            dialog.set_filter(font_filter)
+        button = Gtk.FontDialogButton(dialog=dialog, valign=Gtk.Align.CENTER, level=Gtk.FontLevel.FONT)
+        button.set_font_desc(Pango.FontDescription.from_string(self.prefs.get_string(key)))
+
+        def chosen(*_args):
+            desc = button.get_font_desc()
+            if desc is not None:
+                self.prefs.set_string(key, desc.to_string())
+
+        button.connect("notify::font-desc", chosen)
+        row.add_suffix(button)
+        row.set_activatable_widget(button)
+        unless.bind_property("active", row, "sensitive", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
+        return row
+
+    # ---------- colours ----------
+
+    def _accent_row(self):
+        names = {
+            "system": _("Follow System"), "blue": _("Blue"), "teal": _("Teal"), "green": _("Green"), "yellow": _("Yellow"),
+            "orange": _("Orange"), "red": _("Red"), "pink": _("Pink"), "purple": _("Purple"), "slate": _("Slate"),
+        }
+        row = Adw.PreferencesRow(title=_("Accent Color"), activatable=False)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+        box.append(Gtk.Label(label=_("Accent Color"), xalign=0))
+        swatches = Adw.WrapBox(child_spacing=8, line_spacing=8)
+        current, first = self.prefs.get_string("accent-color"), None
+        for name, title in names.items():
+            swatch = Gtk.CheckButton(css_classes=["verso-accent", f"verso-accent-{name}"], tooltip_text=title, active=name == current)
+            swatch.update_property([Gtk.AccessibleProperty.LABEL], [title])
+            swatch.set_group(first)
+            first = first or swatch
+            swatch.connect("toggled", lambda s, name=name: s.get_active() and self.prefs.set_string("accent-color", name))
+            swatches.append(swatch)
+        box.append(swatches)
+        row.set_child(box)
+        return row
+
+    # ---------- shortcuts ----------
+
+    def _shortcuts_page(self):
+        page = Adw.PreferencesPage(title=_("Shortcuts"), icon_name="input-keyboard-symbolic")
+        self.shortcut_rows, groups = {}, {}
+        for section, title, _accels, action in shortcuts.SHORTCUTS:
+            if action is None:
+                continue
+            if section not in groups:
+                groups[section] = Adw.PreferencesGroup(title=_(section))
+                page.add(groups[section])
+            row = Adw.ActionRow(title=_(title), activatable=True)
+            row.reset = Gtk.Button(icon_name="edit-undo-symbolic", tooltip_text=_("Use the Default Shortcut"),
+                                   valign=Gtk.Align.CENTER, css_classes=["flat"])
+            row.reset.connect("clicked", lambda _b, action=action: self._reset_shortcut(action))
+            row.keys = Adw.ShortcutLabel(disabled_text=_("Off"), valign=Gtk.Align.CENTER)
+            row.add_suffix(row.reset)
+            row.add_suffix(row.keys)
+            row.connect("activated", lambda _r, action=action: ShortcutDialog(action).present(self))
+            self.shortcut_rows[action] = row
+            groups[section].add(row)
+        self.reset_all = Adw.ButtonRow(title=_("Reset All Shortcuts"))
+        self.reset_all.connect("activated", lambda _r: shortcuts.set_own(dict.fromkeys(shortcuts.DEFAULTS)))
+        group = Adw.PreferencesGroup()
+        group.add(self.reset_all)
+        page.add(group)
+        handler = self.prefs.connect("changed::shortcuts", lambda *_: self._show_shortcuts())
+        self.connect("closed", lambda *_: self.prefs.disconnect(handler))
+        self._show_shortcuts()
+        return page
+
+    def _show_shortcuts(self):
+        own = shortcuts.own()
+        for action, row in self.shortcut_rows.items():
+            accels = shortcuts.accels_for(action)
+            row.keys.set_accelerator(accels[0] if accels else "")
+            row.reset.set_visible(action in own)
+        self.reset_all.set_sensitive(bool(own))
+
+    def _reset_shortcut(self, action):
+        """Back to the built-in keys; a command that took one of them meanwhile loses it."""
+        changes = {action: None}
+        for accel in shortcuts.DEFAULTS[action]:
+            other = shortcuts.taken_by(accel, action)
+            if other:
+                changes[other] = shortcuts.without(other, accel)
+        shortcuts.set_own(changes)
 
     # ---------- writing ----------
 
@@ -205,6 +299,79 @@ class PreferencesDialog(Adw.PreferencesDialog):
         row = self._choice_row("focus-highlight", _("Focus On"), [
             ("none", _("Whole Text")), ("sentence", _("Current Sentence")), ("paragraph", _("Current Paragraph")),
         ])
-        row.set_subtitle(_("In focus mode (F11) the rest of the text is dimmed"))
+        key = shortcuts.label("win.focus-mode")
+        row.set_subtitle(_("In focus mode ({key}) the rest of the text is dimmed").format(key=key) if key else "")
         group.add(row)
         return group
+
+
+class ShortcutDialog(Adw.Dialog):
+    """Waits for the new shortcut of one command."""
+
+    def __init__(self, action):
+        super().__init__(title=_("Set Shortcut"), content_width=380, content_height=300)
+        self.action, self.accel = action, None
+        self.app = Gio.Application.get_default()
+        self.status = Adw.StatusPage(title=_(shortcuts.TITLES[action]), css_classes=["compact"])
+        self.keys = Adw.ShortcutLabel(halign=Gtk.Align.CENTER, visible=False)
+        self.take = Gtk.Button(label=_("Use It Here"), halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"], visible=False)
+        self.take.connect("clicked", lambda _b: self._set())
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        box.append(self.keys)
+        box.append(self.take)
+        self.status.set_child(box)
+        view = Adw.ToolbarView(content=self.status)
+        view.add_top_bar(Adw.HeaderBar())
+        self.set_child(view)
+        self._say(_("Press the new shortcut. Backspace turns the shortcut off, Esc cancels."))
+        keys = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        keys.connect("key-pressed", self._on_key)
+        self.add_controller(keys)
+        shortcuts.suspend(self.app)
+        self.connect("closed", lambda *_: shortcuts.apply(self.app))
+
+    def _say(self, text):
+        self.status.set_description(text)
+
+    def _on_key(self, controller, keyval, _code, state):
+        event = controller.get_current_event()
+        consumed = event.get_consumed_modifiers() if event is not None else Gdk.ModifierType(0)
+        return self.press(keyval, state, consumed)
+
+    def press(self, keyval, state, consumed=Gdk.ModifierType(0)):
+        plain = not state & Gtk.accelerator_get_default_mod_mask()
+        if plain and keyval == Gdk.KEY_Escape:
+            self.close()
+            return True
+        if plain and keyval == Gdk.KEY_BackSpace:
+            shortcuts.set_own({self.action: []})
+            self.close()
+            return True
+        if self.take.get_visible() and plain and keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_space, Gdk.KEY_Tab):
+            return False  # for the button
+        accel = shortcuts.from_key(keyval, state, consumed)
+        if accel is None:
+            if plain and Gdk.keyval_to_unicode(keyval):
+                self._say(_("A shortcut needs Ctrl, Alt or Super, or a function key."))
+            return True
+        other = shortcuts.taken_by(accel, self.action)
+        self.accel = accel
+        self.keys.set_accelerator(accel)
+        self.keys.set_visible(True)
+        self.take.set_visible(bool(other))
+        if other is None:
+            self._set()
+        elif other:
+            self._say(_("Already used by “{command}”.").format(command=_(shortcuts.TITLES[other])))
+            self.take.grab_focus()
+        else:
+            self._say(_("The text editor needs this shortcut. Try another one."))
+        return True
+
+    def _set(self):
+        changes = {self.action: [self.accel]}
+        other = shortcuts.taken_by(self.accel, self.action)
+        if other:
+            changes[other] = shortcuts.without(other, self.accel)
+        shortcuts.set_own(changes)
+        self.close()
