@@ -475,19 +475,17 @@ class Window(Adw.ApplicationWindow):
     def _remember_closed(self, doc):
         app = self.get_application()
         if app is not None and doc.file is not None:
-            app.closed_tabs.append((doc.file, doc.buffer.get_property("cursor-position")))
+            app.closed_tabs.append((doc.file, doc.place))
             del app.closed_tabs[:-20]
 
     def reopen_tab(self):
         """Ctrl+Shift+T: the file of the tab closed last, at the place where the cursor was."""
         closed = self.get_application().closed_tabs
         while closed:
-            file, offset = closed.pop()
+            file, place = closed.pop()
             if any(doc.file is not None and doc.file.equal(file) for doc in self.documents) or not file.query_exists(None):
                 continue  # open again already, or deleted
-            doc = self.open_file(file)
-            if doc is not None:
-                doc.open_at = offset
+            self.open_file(file, check=False).open_at = place  # opened before: no question about its size again
             return
         self.toast(_("No closed tab to reopen"))
 

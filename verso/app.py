@@ -79,7 +79,7 @@ class Application(Adw.Application):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
         GLib.set_application_name("Verso")
         self.zoom = 1.0
-        self.closed_tabs = []  # (file, cursor offset) of tabs closed in any window, the last one at the end
+        self.closed_tabs = []  # (file, Document.place) of tabs closed in any window, the last one at the end
         self._css = Gtk.CssProvider()
         self.add_main_option("new-window", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE, _("Open a new window"), None)
         self.connect("handle-local-options", self._on_local_options)

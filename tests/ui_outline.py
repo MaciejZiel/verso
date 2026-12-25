@@ -280,6 +280,27 @@ def steps(win):
     again = win.current
     check("Ctrl+Shift+T reopens the closed tab", len(win.documents) == count + 1 and again.file.get_path() == str(other))
     check("with the cursor where it was", again.buffer.get_iter_at_mark(again.buffer.get_insert()).get_line() == 40)
+    # the preview comes back to the line that was being read, though the cursor stayed at the top
+    again.buffer.place_cursor(again.buffer.get_start_iter())
+    again.set_mode("preview")
+    yield 1500
+    again.go_to_heading(60)
+    yield 600
+    place = again.place
+    read = place[1]
+    settings.get().set_string("default-mode-markdown", "preview")
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    win.lookup_action("reopen-tab").activate(None)
+    check("closing a tab that still loads keeps its place", win.current.loading and win.current.place == place, (win.current.place, place))
+    yield 2500
+    again = win.current
+    seen = []
+    again.webview.evaluate_javascript("window.scrollY", -1, None, None, None,
+                                      lambda view, result: seen.append(view.evaluate_javascript_finish(result).to_double()))
+    yield 300
+    check("the reopened preview is at the line read before", again.mode == "preview" and read > 0 and seen and seen[0] > 100, (read, seen))
+    settings.get().reset("default-mode-markdown")
     win.lookup_action("close-tab").activate(None)
     yield 400
     other.unlink()
@@ -404,6 +425,7 @@ app.connect("activate", start)
 GLib.timeout_add_seconds(150, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
 app.run([])
 check("no errors in callbacks", not errors, errors)
+sys.stdout.flush()
 for name, ok, detail in results:
     print("OK  " if ok else "FAIL", name, "" if ok else detail)
 if not finished:
