@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:36+0100\n"
+"POT-Creation-Date: 2026-12-25 17:59+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Japanese\n"
@@ -39,7 +39,7 @@ msgstr ""
 "ビュー;メモ;"
 
 #: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:31
-#: verso/window.py:92
+#: verso/window.py:110
 msgid "New Window"
 msgstr "新しいウィンドウ"
 
@@ -409,19 +409,19 @@ msgstr ""
 msgid "Files"
 msgstr "ファイル"
 
-#: verso/app.py:29 verso/window.py:84 verso/palette.py:91
+#: verso/app.py:29 verso/window.py:98 verso/palette.py:91
 msgid "Open"
 msgstr "開く"
 
-#: verso/app.py:30 verso/palette.py:92
+#: verso/app.py:30 verso/window.py:109
 msgid "New Tab"
 msgstr "新しいタブ"
 
-#: verso/app.py:32 verso/window.py:93
+#: verso/app.py:32 verso/window.py:111
 msgid "Save"
 msgstr "保存"
 
-#: verso/app.py:33 verso/window.py:405
+#: verso/app.py:33 verso/window.py:427
 msgid "Save As"
 msgstr "名前を付けて保存"
 
@@ -429,7 +429,7 @@ msgstr "名前を付けて保存"
 msgid "Print"
 msgstr "印刷"
 
-#: verso/app.py:35 verso/palette.py:93
+#: verso/app.py:35 verso/palette.py:92
 msgid "Close Tab"
 msgstr "タブを閉じる"
 
@@ -439,47 +439,48 @@ msgstr "タブを閉じる"
 msgid "View"
 msgstr "表示"
 
-#: verso/app.py:36 verso/window.py:115 verso/palette.py:178
+#: verso/app.py:36 verso/window.py:133 verso/palette.py:177
 msgid "Command Palette"
 msgstr "コマンドパレット"
 
-#: verso/app.py:37 verso/palette.py:94
+#: verso/app.py:37 verso/palette.py:93
 msgid "Switch Between Edit and Preview"
 msgstr "編集とプレビューを切り替える"
 
-#: verso/app.py:38 verso/window.py:112
+#. Not bound to the action: in a narrow window the outline can be on and still closed.
+#: verso/app.py:38 verso/window.py:51 verso/window.py:130
 msgid "Show Outline"
 msgstr "アウトラインを表示"
 
-#: verso/app.py:39 verso/window.py:108
+#: verso/app.py:39 verso/window.py:126
 msgid "Focus Mode"
 msgstr "集中モード"
 
-#: verso/app.py:40 verso/palette.py:99
+#: verso/app.py:40 verso/palette.py:98
 msgid "Zoom In"
 msgstr "拡大"
 
-#: verso/app.py:41 verso/palette.py:100
+#: verso/app.py:41 verso/palette.py:99
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: verso/app.py:42 verso/palette.py:101
+#: verso/app.py:42 verso/palette.py:100
 msgid "Reset Zoom"
 msgstr "ズームをリセット"
 
-#: verso/app.py:43 verso/palette.py:102
+#: verso/app.py:43 verso/palette.py:101
 msgid "Next Tab"
 msgstr "次のタブ"
 
-#: verso/app.py:44 verso/palette.py:103
+#: verso/app.py:44 verso/palette.py:102
 msgid "Previous Tab"
 msgstr "前のタブ"
 
-#: verso/app.py:45 verso/window.py:109
+#: verso/app.py:45 verso/window.py:127
 msgid "Split View"
 msgstr "分割表示"
 
-#: verso/app.py:46 verso/palette.py:105
+#: verso/app.py:46 verso/palette.py:104
 msgid "Switch to Other Pane"
 msgstr "もう一方のペインへ切り替え"
 
@@ -526,23 +527,23 @@ msgstr "補完候補を表示"
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:55 verso/palette.py:95
+#: verso/app.py:55 verso/palette.py:94
 msgid "Bold"
 msgstr "太字"
 
-#: verso/app.py:56 verso/palette.py:96
+#: verso/app.py:56 verso/palette.py:95
 msgid "Italic"
 msgstr "斜体"
 
-#: verso/app.py:57 verso/palette.py:97
+#: verso/app.py:57 verso/palette.py:96
 msgid "Code"
 msgstr "コード"
 
-#: verso/app.py:58 verso/palette.py:98
+#: verso/app.py:58 verso/palette.py:97
 msgid "Insert Link"
 msgstr "リンクを挿入"
 
-#: verso/app.py:59 verso/document/clipboard.py:132 verso/window.py:104
+#: verso/app.py:59 verso/document/clipboard.py:132 verso/window.py:122
 msgid "Copy as Rich Text"
 msgstr "リッチテキストとしてコピー"
 
@@ -558,15 +559,15 @@ msgstr "スニペットを展開"
 msgid "General"
 msgstr "全般"
 
-#: verso/app.py:62 verso/window.py:116 verso/preferences.py:26
+#: verso/app.py:62 verso/window.py:134 verso/preferences.py:26
 msgid "Preferences"
 msgstr "設定"
 
-#: verso/app.py:63 verso/window.py:117
+#: verso/app.py:63 verso/window.py:135
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: verso/app.py:64 verso/palette.py:107
+#: verso/app.py:64 verso/palette.py:106
 msgid "Quit"
 msgstr "終了"
 
@@ -610,36 +611,36 @@ msgstr "画像を貼り付けられませんでした: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "画像をコピーできませんでした: {error}"
 
-#: verso/document/core.py:247
+#: verso/document/core.py:248
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "新しい文書 {number}"
 
-#: verso/document/core.py:247 verso/window.py:406
+#: verso/document/core.py:248 verso/window.py:428
 msgid "New Document"
 msgstr "新しい文書"
 
-#: verso/document/core.py:253
+#: verso/document/core.py:254
 msgid "Draft"
 msgstr "下書き"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:342
+#: verso/document/core.py:343
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "ファイルを開けませんでした: {error}"
 
-#: verso/document/core.py:373
+#: verso/document/core.py:374
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "ファイルの一部しか読み込めなかったため、編集できません: {error}"
 
-#: verso/document/core.py:374 verso/document/core.py:388
+#: verso/document/core.py:375 verso/document/core.py:389
 msgid "_Reload"
 msgstr "再読み込み(_R)"
 
-#: verso/document/core.py:383
+#: verso/document/core.py:384
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -648,19 +649,19 @@ msgstr ""
 "一部の文字が {encoding} として無効なため、このファイルは編集できません。適切"
 "なエンコーディングで開き直してください。"
 
-#: verso/document/core.py:385
+#: verso/document/core.py:386
 msgid "_Choose Encoding…"
 msgstr "エンコーディングを選択(_E)…"
 
-#: verso/document/core.py:388
+#: verso/document/core.py:389
 msgid "The file has changed on disk."
 msgstr "ファイルがディスク上で変更されました。"
 
-#: verso/document/core.py:449
+#: verso/document/core.py:450
 msgid "Discard Changes and Reopen?"
 msgstr "変更を破棄して開き直しますか?"
 
-#: verso/document/core.py:450
+#: verso/document/core.py:451
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -669,57 +670,57 @@ msgstr ""
 "別のエンコーディングで「{title}」を開き直すと、未保存の変更はディスク上のファ"
 "イルの内容に置き換えられます。"
 
-#: verso/document/core.py:452 verso/document/core.py:467
-#: verso/document/core.py:582 verso/window.py:317 verso/window.py:526
+#: verso/document/core.py:453 verso/document/core.py:468
+#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
-#: verso/document/core.py:453
+#: verso/document/core.py:454
 msgid "_Discard and Reopen"
 msgstr "破棄して開き直す(_D)"
 
-#: verso/document/core.py:464 verso/statusbar.py:128
+#: verso/document/core.py:465 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "エンコーディング"
 
-#: verso/document/core.py:465 verso/statusbar.py:527
+#: verso/document/core.py:466 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "エンコーディングを指定して開き直す"
 
-#: verso/document/core.py:466
+#: verso/document/core.py:467
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "「{title}」が書かれたエンコーディングを選択してください。"
 
-#: verso/document/core.py:468
+#: verso/document/core.py:469
 msgid "_Reopen"
 msgstr "開き直す(_R)"
 
-#: verso/document/core.py:505
+#: verso/document/core.py:506
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "ファイルはまだ読み込み中です。読み込みが完了してから、もう一度保存してくださ"
 "い。"
 
-#: verso/document/core.py:507
+#: verso/document/core.py:508
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "ファイルの一部しか読み込めませんでした。保存する前に再読み込みしてください。"
 
-#: verso/document/core.py:509
+#: verso/document/core.py:510
 msgid "Reopen the file with its encoding before saving."
 msgstr "保存する前に、適切なエンコーディングでファイルを開き直してください。"
 
-#: verso/document/core.py:537
+#: verso/document/core.py:538
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "ファイルを保存できませんでした: {error}"
 
-#: verso/document/core.py:578
+#: verso/document/core.py:579
 msgid "File Changed on Disk"
 msgstr "ディスク上のファイルが変更されています"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:580
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -728,41 +729,41 @@ msgstr ""
 "「{title}」は Verso が読み込んだ後に別のプログラムによって変更されました。保"
 "存すると、その変更はあなたの内容で置き換えられます。"
 
-#: verso/document/core.py:583
+#: verso/document/core.py:584
 msgid "_Save Anyway"
 msgstr "このまま保存(_S)"
 
-#: verso/document/core.py:644
+#: verso/document/core.py:645
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "ファイルは削除または移動されました。保存するともう一度書き込まれます。"
 
-#: verso/document/core.py:1008
+#: verso/document/core.py:1009
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "未保存の変更のバックアップを保持できませんでした: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1118 verso/palette.py:159
+#: verso/document/core.py:1119 verso/palette.py:158
 msgid "Table"
 msgstr "表"
 
-#: verso/document/core.py:1121 verso/preferences.py:204
+#: verso/document/core.py:1122 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "タイプライタースクロール"
 
-#: verso/document/core.py:1123 verso/preferences.py:206
+#: verso/document/core.py:1124 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "テキスト全体"
 
-#: verso/document/core.py:1123 verso/preferences.py:206
+#: verso/document/core.py:1124 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "現在の文"
 
-#: verso/document/core.py:1123 verso/preferences.py:206
+#: verso/document/core.py:1124 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "現在の段落"
 
-#: verso/document/core.py:1127 verso/preferences.py:205
+#: verso/document/core.py:1128 verso/preferences.py:205
 msgid "Focus On"
 msgstr "強調する範囲"
 
@@ -1082,182 +1083,182 @@ msgstr "注意"
 msgid "No file “{name}” found"
 msgstr "ファイル「{name}」が見つかりません"
 
-#: verso/window.py:39
+#: verso/window.py:41
 msgid "New Tab (Ctrl+T)"
 msgstr "新しいタブ (Ctrl+T)"
 
-#: verso/window.py:61
+#: verso/window.py:75
 msgid "Search Recent Documents"
 msgstr "最近使った文書を検索"
 
-#: verso/window.py:65
+#: verso/window.py:79
 msgid "No Recent Documents"
 msgstr "最近使った文書はありません"
 
-#: verso/window.py:71
+#: verso/window.py:85
 msgid "Browse Files…"
 msgstr "ファイルを参照…"
 
-#: verso/window.py:81
+#: verso/window.py:95
 msgid "Open a File (Ctrl+O)"
 msgstr "ファイルを開く (Ctrl+O)"
 
-#: verso/window.py:94
+#: verso/window.py:112
 msgid "Save As…"
 msgstr "名前を付けて保存…"
 
-#: verso/window.py:95
+#: verso/window.py:113
 msgid "Print…"
 msgstr "印刷…"
 
-#: verso/window.py:96
+#: verso/window.py:114
 msgid "Export as PDF…"
 msgstr "PDF としてエクスポート…"
 
-#: verso/window.py:97
+#: verso/window.py:115
 msgid "Export as HTML…"
 msgstr "HTML としてエクスポート…"
 
-#: verso/window.py:100
+#: verso/window.py:118
 msgid "Find…"
 msgstr "検索…"
 
-#: verso/window.py:101
+#: verso/window.py:119
 msgid "Find and Replace…"
 msgstr "検索と置換…"
 
-#: verso/window.py:102
+#: verso/window.py:120
 msgid "Go to Line…"
 msgstr "指定行へ移動…"
 
-#: verso/window.py:103
+#: verso/window.py:121
 msgid "Format"
 msgstr "整形"
 
-#: verso/window.py:105
+#: verso/window.py:123
 msgid "Insert or Update Table of Contents"
 msgstr "目次を挿入または更新"
 
-#: verso/window.py:110 verso/preferences.py:117
+#: verso/window.py:128 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "スペルチェック"
 
-#: verso/window.py:111 verso/preferences.py:116
+#: verso/window.py:129 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "行の折り返し"
 
-#: verso/window.py:118
+#: verso/window.py:136
 msgid "About Verso"
 msgstr "Verso について"
 
 #. the command palette lists its items
-#: verso/window.py:121
+#: verso/window.py:139
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: verso/window.py:126 verso/preferences.py:48 verso/palette.py:154
+#: verso/window.py:144 verso/preferences.py:48 verso/palette.py:153
 msgid "Edit"
 msgstr "編集"
 
-#: verso/window.py:126
+#: verso/window.py:144
 msgid "Edit and Preview Side by Side"
 msgstr "編集とプレビューを並べて表示"
 
-#: verso/window.py:126 verso/preferences.py:48 verso/preferences.py:138
-#: verso/palette.py:154
+#: verso/window.py:144 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:153
 msgid "Preview"
 msgstr "プレビュー"
 
-#: verso/window.py:127
+#: verso/window.py:145
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (Ctrl+E で切り替え)"
 
-#: verso/window.py:221
+#: verso/window.py:243
 msgid "Focus mode. Press F11 to leave it."
 msgstr "集中モードです。F11 キーを押すと終了します。"
 
-#: verso/window.py:311
+#: verso/window.py:333
 msgid "Open Binary File?"
 msgstr "バイナリファイルを開きますか?"
 
-#: verso/window.py:312
+#: verso/window.py:334
 #, python-brace-format
 msgid "“{name}” does not look like text. Editing and saving it can damage it."
 msgstr ""
 "「{name}」はテキストではないようです。編集して保存すると、ファイルが壊れる可"
 "能性があります。"
 
-#: verso/window.py:314
+#: verso/window.py:336
 msgid "Open Large File?"
 msgstr "大きなファイルを開きますか?"
 
-#: verso/window.py:315
+#: verso/window.py:337
 #, python-brace-format
 msgid "“{name}” is {size}. Verso may respond slowly while it is open."
 msgstr ""
 "「{name}」のサイズは {size} です。開いている間、Verso の応答が遅くなる可能性"
 "があります。"
 
-#: verso/window.py:318
+#: verso/window.py:340
 msgid "_Open Anyway"
 msgstr "このまま開く(_O)"
 
-#: verso/window.py:326
+#: verso/window.py:348
 msgid "Open File"
 msgstr "ファイルを開く"
 
-#: verso/window.py:328
+#: verso/window.py:350
 msgid "Text Files"
 msgstr "テキストファイル"
 
-#: verso/window.py:333
+#: verso/window.py:355
 msgid "All Files"
 msgstr "すべてのファイル"
 
-#: verso/window.py:355
+#: verso/window.py:377
 msgid "Export as PDF"
 msgstr "PDF としてエクスポート"
 
-#: verso/window.py:369 verso/window.py:390
+#: verso/window.py:391 verso/window.py:412
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "{name} として保存しました"
 
-#: verso/window.py:369
+#: verso/window.py:391
 msgid "Could not export the PDF"
 msgstr "PDF をエクスポートできませんでした"
 
-#: verso/window.py:378
+#: verso/window.py:400
 msgid "Export as HTML"
 msgstr "HTML としてエクスポート"
 
-#: verso/window.py:390
+#: verso/window.py:412
 msgid "Could not export the HTML file"
 msgstr "HTML ファイルをエクスポートできませんでした"
 
-#: verso/window.py:523
+#: verso/window.py:545
 msgid "Save Changes?"
 msgstr "変更を保存しますか?"
 
-#: verso/window.py:524
+#: verso/window.py:546
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr "保存しないと、「{title}」への変更は失われます。"
 
-#: verso/window.py:527
+#: verso/window.py:549
 msgid "_Discard"
 msgstr "破棄(_D)"
 
-#: verso/window.py:528
+#: verso/window.py:550
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: verso/window.py:687 verso/palette.py:104
+#: verso/window.py:711 verso/palette.py:103
 msgid "Move to Other Pane"
 msgstr "もう一方のペインへ移動"
 
-#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:153
 msgid "Side by Side"
 msgstr "並べて表示"
 
@@ -1366,7 +1367,7 @@ msgid ""
 "Suggest words and snippets while typing; Ctrl+Space shows them at any time"
 msgstr "入力中に単語とスニペットを候補として表示 (Ctrl+Space でいつでも表示)"
 
-#: verso/preferences.py:118 verso/palette.py:106
+#: verso/preferences.py:118 verso/palette.py:105
 msgid "Vim Keybindings"
 msgstr "Vim キーバインド"
 
@@ -1642,19 +1643,19 @@ msgstr "セクションを下へ移動"
 msgid "Copy Link"
 msgstr "リンクをコピー"
 
-#: verso/palette.py:156
+#: verso/palette.py:155
 #, python-brace-format
 msgid "View: {mode}"
 msgstr "表示: {mode}"
 
-#: verso/palette.py:177
+#: verso/palette.py:176
 msgid "Search Commands and Recent Files"
 msgstr "コマンドと最近使ったファイルを検索"
 
-#: verso/palette.py:188
+#: verso/palette.py:187
 msgid "No Matching Commands"
 msgstr "一致するコマンドはありません"
 
-#: verso/palette.py:245
+#: verso/palette.py:244
 msgid "On"
 msgstr "オン"

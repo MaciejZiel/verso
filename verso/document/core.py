@@ -151,6 +151,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         width.add_breakpoint(narrow)
         self.append(width)
         self.split_view.connect("notify::collapsed", lambda *_: self._show_outline_sidebar())
+        self.split_view.connect("notify::show-sidebar", lambda *_: self.emit("state-changed"))  # the header button
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
         self._vim = None  # (key controller, Vim input method, status labels, lock controller) while Vim keybindings are on

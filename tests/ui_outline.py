@@ -40,17 +40,34 @@ def current(doc):
     return row.get_index() if row is not None else -1
 
 
+class Glide:
+    """The biggest move of the list in 16 ms of frame time. A busy computer draws fewer frames, and
+    the list then rightly moves further in each."""
+
+    def __init__(self, outline):
+        self.outline = outline
+        self.adjustment = outline._scroller.get_vadjustment()
+        self.jump = 0.0
+        self.place, self.frame = self.adjustment.get_value(), outline.get_frame_clock().get_frame_time()
+
+    def sample(self):
+        frame = self.outline.get_frame_clock().get_frame_time()
+        if frame == self.frame:
+            return
+        place = self.adjustment.get_value()
+        self.jump = max(self.jump, abs(place - self.place) / max(1.0, (frame - self.frame) / 16_000))
+        self.place, self.frame = place, frame
+
+
 def record(doc, ticks):
-    """Yields for some frames; returns the highlighted rows and the biggest move of the list in one."""
-    adjustment = doc.outline._scroller.get_vadjustment()
-    seen, jump, before = [current(doc)], 0.0, adjustment.get_value()
+    """Yields for some frames; returns the highlighted rows and the biggest move of the list."""
+    seen, glide = [current(doc)], Glide(doc.outline)
     for _ in range(ticks):
         yield 16
-        jump = max(jump, abs(adjustment.get_value() - before))
-        before = adjustment.get_value()
+        glide.sample()
         if current(doc) != seen[-1]:
             seen.append(current(doc))
-    return seen, jump
+    return seen, glide.jump
 
 
 def scroll_through(doc, preview):
@@ -66,18 +83,19 @@ def scroll_through(doc, preview):
         doc.webview.evaluate_javascript(
             "(() => { const f = () => { const y = scrollY; scrollBy(0, 40); if (scrollY !== y) requestAnimationFrame(f); }; f(); })()",
             -1, None, None, None, None, None)
-    heading = jump = 0
+    heading, glide = 0, Glide(doc.outline)
     row, place, still = current(doc), side.get_value(), 0
     for _ in range(2000):
         if not preview:
             editor.set_value(editor.get_value() + 40)
         yield 16
-        heading, jump = max(heading, abs(current(doc) - row)), max(jump, abs(side.get_value() - place))
+        heading = max(heading, abs(current(doc) - row))
+        glide.sample()
         still = still + 1 if (current(doc), side.get_value()) == (row, place) else 0
         row, place = current(doc), side.get_value()
         if still > 40 and row == SECTIONS:
             break
-    return heading, jump
+    return heading, glide.jump
 
 
 def steps(win):
@@ -191,10 +209,32 @@ def steps(win):
     seen, _jump = yield from record(doc, 60)
     check("pasted lines do not light up later sections", seen == [10], seen)
 
+    # the button in the header bar
+    window = doc.get_root()
+    button = window.outline_button
+    check("the header button shows that the outline is open", button.get_visible() and button.get_active())
+    button.emit("clicked")
+    yield 400
+    check("the button closes the outline", not doc.split_view.get_show_sidebar() and not button.get_active()
+          and not settings.get().get_boolean("show-outline"))
+    button.emit("clicked")
+    yield 600
+    check("the button opens it again", doc.split_view.get_show_sidebar() and button.get_active())
+
     # a narrow window
     win.set_default_size(520, 700)
     yield 900
     check("a narrow window hides the outline", doc.split_view.get_collapsed() and not doc.split_view.get_show_sidebar())
+    check("and the button says so", not button.get_active())
+    check("the file name gets the room of Open's label", window.open_icon.get_visible() and not window.open_label.get_visible())
+    needed = window.toolbar.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+    check("nothing is cut off in the smallest window", needed <= window.get_size_request()[0], needed)
+    button.emit("clicked")
+    yield 500
+    check("the button opens the outline over the text", doc.split_view.get_show_sidebar() and button.get_active())
+    button.emit("clicked")
+    yield 500
+    check("and closes it", not doc.split_view.get_show_sidebar() and not button.get_active())
     win.lookup_action("outline").activate(None)
     yield 500
     check("F9 opens it over the text", doc.split_view.get_show_sidebar() and settings.get().get_boolean("show-outline"))
@@ -224,6 +264,7 @@ def steps(win):
     yield 1500
     html = page.read_text() if page.exists() else ""
     body = html[html.find("<article"):]
+    check("the exported page has its own contents list", "exported" in html[:200] and 'id="toc"' in html)
     check("the exported page keeps the picture", 'alt="Opis zdjęcia"' in body and "missing-image" not in body and "not-shown" not in body, body[:300])
 
     # an unclosed code block would swallow the section put after it

@@ -20,6 +20,8 @@ class Window(Adw.ApplicationWindow):
             default_height=prefs.get_int("window-height"),
             maximized=prefs.get_boolean("window-maximized"),
             title="Verso",
+            width_request=480,  # breakpoints need a smallest size
+            height_request=294,
         )
         self.set_icon_name(app.get_application_id())
 
@@ -36,7 +38,19 @@ class Window(Adw.ApplicationWindow):
         self.window_title = Adw.WindowTitle(title="Verso")
         header = Adw.HeaderBar(title_widget=self.window_title)
         header.pack_start(self._build_open_button())
-        header.pack_start(Gtk.Button(icon_name="tab-new-symbolic", tooltip_text=_("New Tab (Ctrl+T)"), action_name="win.new-tab"))
+        new_tab = Gtk.Button(icon_name="tab-new-symbolic", tooltip_text=_("New Tab (Ctrl+T)"), action_name="win.new-tab")
+        header.pack_start(new_tab)
+        # A narrow window keeps the room for the file name; New Tab is in the menu too.
+        # (Below the size request the window would cut its content off.)
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 560sp"))
+        narrow.add_setter(new_tab, "visible", False)
+        narrow.add_setter(self.open_label, "visible", False)
+        narrow.add_setter(self.open_icon, "visible", True)
+        self.add_breakpoint(narrow)
+        # Not bound to the action: in a narrow window the outline can be on and still closed.
+        self.outline_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Outline") + " (F9)")
+        self.outline_button.connect("clicked", self._on_outline_button)
+        header.pack_start(self.outline_button)
         header.pack_end(self._build_menu_button())
         self.mode_group = self._build_mode_group()
         header.pack_end(self.mode_group)
@@ -81,7 +95,10 @@ class Window(Adw.ApplicationWindow):
         button = Gtk.MenuButton(popover=self.open_popover, tooltip_text=_("Open a File (Ctrl+O)"))
         # As in Text Editor: a label with the arrow on its right.
         label_box = Gtk.Box(spacing=6)
-        label_box.append(Gtk.Label(label=_("Open")))
+        self.open_label = Gtk.Label(label=_("Open"))
+        self.open_icon = Gtk.Image(icon_name="document-open-symbolic", visible=False)  # in a narrow window
+        label_box.append(self.open_label)
+        label_box.append(self.open_icon)
         label_box.append(Gtk.Image(icon_name="pan-down-symbolic"))
         button.set_child(label_box)
         return button
@@ -89,6 +106,7 @@ class Window(Adw.ApplicationWindow):
     def _build_menu_button(self):
         menu = Gio.Menu()
         section = Gio.Menu()
+        section.append(_("New Tab"), "win.new-tab")
         section.append(_("New Window"), "app.new-window")
         section.append(_("Save"), "win.save")
         section.append(_("Save As…"), "win.save-as")
@@ -192,6 +210,10 @@ class Window(Adw.ApplicationWindow):
     def _on_wrap(self, action, value):
         action.set_state(value)
         settings.get().set_boolean("wrap-lines", value.get_boolean())
+
+    def _on_outline_button(self, button):
+        self.outline_action.activate(None)
+        button.set_active(self.current is not None and self.current.split_view.get_show_sidebar())
 
     def _on_outline(self, action, value):
         if not value.get_boolean() and self.current and self.current.toggle_narrow_outline():
@@ -568,6 +590,8 @@ class Window(Adw.ApplicationWindow):
         self.window_title.set_subtitle(doc.subtitle)
         self.set_title(f"{doc.title} – Verso")
         self.mode_group.set_visible(doc.kind is not None)
+        self.outline_button.set_visible(doc.kind == "markdown")
+        self.outline_button.set_active(doc.split_view.get_show_sidebar())
         self._syncing_mode = True
         self.mode_group.set_active_name(doc.mode)
         self._syncing_mode = False

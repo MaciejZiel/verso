@@ -13,9 +13,9 @@ Mermaid diagrams, and the preview scrolls with the editor. JSON, YAML, TOML, XML
 collapsible tree you can search and filter by path; CSV files open as a sortable table. Everything else is
 a plain text editor built on GtkSourceView, with tabs, find and replace, spell checking and a split view.
 
-Long documents get an outline (F9) that follows the text, can be searched, and moves whole sections with
-Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes a list of links into the file and later
-brings it up to date.
+Long documents get an outline (F9, or the button in the header bar) that follows the text, can be
+searched, and moves whole sections with Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes
+a list of links into the file and later brings it up to date.
 
 ## Install
 
