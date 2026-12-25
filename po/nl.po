@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:55+0100\n"
+"POT-Creation-Date: 2026-12-25 20:03+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Dutch\n"
@@ -37,7 +37,7 @@ msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "tekst;editor;markdown;json;voorbeeld;csv;yaml;notities;"
 
 #: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:31
-#: verso/window.py:110
+#: verso/window.py:114
 msgid "New Window"
 msgstr "Nieuw venster"
 
@@ -139,11 +139,19 @@ msgstr "Opdrachtenpalet met elke opdracht en de bijbehorende sneltoets"
 msgid "The outline opens and closes smoothly, without moving the text around."
 msgstr "Het overzicht opent en sluit vloeiend, zonder dat de tekst verspringt."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+msgid "Ctrl+Shift+T reopens the tab you closed last, at the same place"
+msgstr "Ctrl+Shift+T heropent het laatst gesloten tabblad op dezelfde plek"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "Zoom with Ctrl and the mouse wheel"
+msgstr "Zoomen met Ctrl en het muiswiel"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid "Verso opens about twice as fast."
 msgstr "Verso opent ongeveer twee keer zo snel."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
@@ -151,13 +159,13 @@ msgstr ""
 "Verbeterde vertalingen en een Flatpak-pakketbron die nieuwe versies "
 "automatisch levert."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Een opdrachtenpalet, een gesplitste editor, Markdown-meldingsblokken en "
 "slimmer plakken."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -165,11 +173,11 @@ msgstr ""
 "Opdrachtenpalet (Ctrl+Shift+P) met elke opdracht en recente bestanden, en "
 "optionele Vim-sneltoetsen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Gesplitste editor: twee panelen met tabbladen naast elkaar"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -177,15 +185,15 @@ msgstr ""
 "Het overzicht schuift vloeiend mee met de tekst, is doorzoekbaar en "
 "verplaatst hele secties omhoog of omlaag"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Een inhoudsopgave die Verso invoegt en actueel houdt"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid "The interface in 21 languages"
 msgstr "De interface in 21 talen"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -193,7 +201,7 @@ msgstr ""
 "Markdown-meldingsblokken en Obsidian-callouts, emoji-shortcodes, "
 "wikikoppelingen tussen notities en gemarkeerde tekst"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -202,7 +210,7 @@ msgstr ""
 "gesleepte afbeeldingen en bestanden worden koppelingen; ‘Kopiëren als "
 "opgemaakte tekst’ voor e-mail en kantoorprogramma’s"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -210,7 +218,7 @@ msgstr ""
 "Fragmenten (Tab), woordaanvulling (Ctrl+Spatie) en per document een taal "
 "voor spellingcontrole, herkend aan de tekst"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -218,7 +226,7 @@ msgstr ""
 "Focusmodus dimt de tekst rond de huidige zin of alinea, met "
 "typemachinescrollen en een woorddoel"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:110
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -226,11 +234,11 @@ msgstr ""
 "Gegevensbomen tonen de paden van knooppunten en filteren op pad; CSV-"
 "tabellen tonen kolomstatistieken en zijn te kopiëren als Markdown-tabel"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:111
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Zoeken in het voorbeeld, en documentstatistieken in de statusbalk"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -240,7 +248,7 @@ msgstr ""
 "wordt eerst gevraagd of wijzigingen van een ander programma overschreven "
 "mogen worden; binaire en zeer grote bestanden openen pas na een vraag"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:114
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:118
 msgid "First release."
 msgstr "Eerste uitgave."
 
@@ -422,23 +430,23 @@ msgstr ""
 "fragmenten voorstellen. Ctrl+Spatie toont de suggesties op elk moment."
 
 #: verso/app.py:29 verso/app.py:30 verso/app.py:31 verso/app.py:32
-#: verso/app.py:33 verso/app.py:34 verso/app.py:35
+#: verso/app.py:33 verso/app.py:34 verso/app.py:35 verso/app.py:36
 msgid "Files"
 msgstr "Bestanden"
 
-#: verso/app.py:29 verso/window.py:98 verso/palette.py:91
+#: verso/app.py:29 verso/window.py:102 verso/palette.py:91
 msgid "Open"
 msgstr "Openen"
 
-#: verso/app.py:30 verso/window.py:109
+#: verso/app.py:30 verso/window.py:113
 msgid "New Tab"
 msgstr "Nieuw tabblad"
 
-#: verso/app.py:32 verso/window.py:111
+#: verso/app.py:32 verso/window.py:115
 msgid "Save"
 msgstr "Opslaan"
 
-#: verso/app.py:33 verso/window.py:427
+#: verso/app.py:33 verso/window.py:432
 msgid "Save As"
 msgstr "Opslaan als"
 
@@ -450,159 +458,163 @@ msgstr "Afdrukken"
 msgid "Close Tab"
 msgstr "Tabblad sluiten"
 
-#: verso/app.py:36 verso/app.py:37 verso/app.py:38 verso/app.py:39
-#: verso/app.py:40 verso/app.py:41 verso/app.py:42 verso/app.py:43
-#: verso/app.py:44 verso/app.py:45 verso/app.py:46
+#: verso/app.py:36 verso/palette.py:93
+msgid "Reopen Closed Tab"
+msgstr "Gesloten tabblad heropenen"
+
+#: verso/app.py:37 verso/app.py:38 verso/app.py:39 verso/app.py:40
+#: verso/app.py:41 verso/app.py:42 verso/app.py:43 verso/app.py:44
+#: verso/app.py:45 verso/app.py:46 verso/app.py:47
 msgid "View"
 msgstr "Beeld"
 
-#: verso/app.py:36 verso/window.py:133 verso/palette.py:177
+#: verso/app.py:37 verso/window.py:137 verso/palette.py:178
 msgid "Command Palette"
 msgstr "Opdrachtenpalet"
 
-#: verso/app.py:37 verso/palette.py:93
+#: verso/app.py:38 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
 msgstr "Wisselen tussen bewerken en voorbeeld"
 
 #. Not bound to the action: in a narrow window the outline can be on and still closed.
-#: verso/app.py:38 verso/window.py:51 verso/window.py:130
+#: verso/app.py:39 verso/window.py:51 verso/window.py:134
 msgid "Show Outline"
 msgstr "Overzicht tonen"
 
-#: verso/app.py:39 verso/window.py:126
+#: verso/app.py:40 verso/window.py:130
 msgid "Focus Mode"
 msgstr "Focusmodus"
 
-#: verso/app.py:40 verso/palette.py:98
+#: verso/app.py:41 verso/palette.py:99
 msgid "Zoom In"
 msgstr "Inzoomen"
 
-#: verso/app.py:41 verso/palette.py:99
+#: verso/app.py:42 verso/palette.py:100
 msgid "Zoom Out"
 msgstr "Uitzoomen"
 
-#: verso/app.py:42 verso/palette.py:100
+#: verso/app.py:43 verso/palette.py:101
 msgid "Reset Zoom"
 msgstr "Zoomniveau herstellen"
 
-#: verso/app.py:43 verso/palette.py:101
+#: verso/app.py:44 verso/palette.py:102
 msgid "Next Tab"
 msgstr "Volgend tabblad"
 
-#: verso/app.py:44 verso/palette.py:102
+#: verso/app.py:45 verso/palette.py:103
 msgid "Previous Tab"
 msgstr "Vorig tabblad"
 
-#: verso/app.py:45 verso/window.py:127
+#: verso/app.py:46 verso/window.py:131
 msgid "Split View"
 msgstr "Gesplitste weergave"
 
-#: verso/app.py:46 verso/palette.py:104
+#: verso/app.py:47 verso/palette.py:105
 msgid "Switch to Other Pane"
 msgstr "Naar het andere paneel wisselen"
 
-#: verso/app.py:47 verso/app.py:48 verso/app.py:49 verso/app.py:50
-#: verso/app.py:51 verso/app.py:52 verso/app.py:53 verso/app.py:54
+#: verso/app.py:48 verso/app.py:49 verso/app.py:50 verso/app.py:51
+#: verso/app.py:52 verso/app.py:53 verso/app.py:54 verso/app.py:55
 #: verso/preferences.py:112
 msgid "Editing"
 msgstr "Bewerken"
 
-#: verso/app.py:47 verso/document/search.py:17
+#: verso/app.py:48 verso/document/search.py:17
 msgid "Find"
 msgstr "Zoeken"
 
-#: verso/app.py:48
+#: verso/app.py:49
 msgid "Find and Replace"
 msgstr "Zoeken en vervangen"
 
-#: verso/app.py:49
+#: verso/app.py:50
 msgid "Go to Line"
 msgstr "Ga naar regel"
 
-#: verso/app.py:50
+#: verso/app.py:51
 msgid "Format JSON or Markdown Table"
 msgstr "JSON of Markdown-tabel opmaken"
 
-#: verso/app.py:51
+#: verso/app.py:52
 msgid "Undo"
 msgstr "Ongedaan maken"
 
-#: verso/app.py:52
+#: verso/app.py:53
 msgid "Redo"
 msgstr "Opnieuw"
 
-#: verso/app.py:53 verso/document/clipboard.py:131
+#: verso/app.py:54 verso/document/clipboard.py:131
 msgid "Paste as Plain Text"
 msgstr "Plakken als platte tekst"
 
-#: verso/app.py:54
+#: verso/app.py:55
 msgid "Show Completion"
 msgstr "Aanvullingen tonen"
 
-#: verso/app.py:55 verso/app.py:56 verso/app.py:57 verso/app.py:58
-#: verso/app.py:59 verso/app.py:60 verso/app.py:61 verso/preferences.py:151
+#: verso/app.py:56 verso/app.py:57 verso/app.py:58 verso/app.py:59
+#: verso/app.py:60 verso/app.py:61 verso/app.py:62 verso/preferences.py:151
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:55 verso/palette.py:94
+#: verso/app.py:56 verso/palette.py:95
 msgid "Bold"
 msgstr "Vet"
 
-#: verso/app.py:56 verso/palette.py:95
+#: verso/app.py:57 verso/palette.py:96
 msgid "Italic"
 msgstr "Cursief"
 
-#: verso/app.py:57 verso/palette.py:96
+#: verso/app.py:58 verso/palette.py:97
 msgid "Code"
 msgstr "Code"
 
-#: verso/app.py:58 verso/palette.py:97
+#: verso/app.py:59 verso/palette.py:98
 msgid "Insert Link"
 msgstr "Koppeling invoegen"
 
-#: verso/app.py:59 verso/document/clipboard.py:132 verso/window.py:122
+#: verso/app.py:60 verso/document/clipboard.py:132 verso/window.py:126
 msgid "Copy as Rich Text"
 msgstr "Kopiëren als opgemaakte tekst"
 
-#: verso/app.py:60
+#: verso/app.py:61
 msgid "Move Section Up or Down (in the Outline)"
 msgstr "Sectie omhoog of omlaag verplaatsen (in het overzicht)"
 
-#: verso/app.py:61
+#: verso/app.py:62
 msgid "Expand Snippet"
 msgstr "Fragment uitvouwen"
 
-#: verso/app.py:62 verso/app.py:63 verso/app.py:64
+#: verso/app.py:63 verso/app.py:64 verso/app.py:65
 msgid "General"
 msgstr "Algemeen"
 
-#: verso/app.py:62 verso/window.py:134 verso/preferences.py:26
+#: verso/app.py:63 verso/window.py:138 verso/preferences.py:26
 msgid "Preferences"
 msgstr "Voorkeuren"
 
-#: verso/app.py:63 verso/window.py:135
+#: verso/app.py:64 verso/window.py:139
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
-#: verso/app.py:64 verso/palette.py:106
+#: verso/app.py:65 verso/palette.py:107
 msgid "Quit"
 msgstr "Afsluiten"
 
-#: verso/app.py:82
+#: verso/app.py:84
 msgid "Open a new window"
 msgstr "Een nieuw venster openen"
 
-#: verso/app.py:287
+#: verso/app.py:289
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "Zoom: {percent}%"
 
-#: verso/app.py:298
+#: verso/app.py:300
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr "Teksteditor met live voorbeeld voor Markdown, JSON en meer"
 
 #. Translators: your names, one per line, shown in About Verso → Credits.
-#: verso/app.py:303
+#: verso/app.py:305
 msgid "translator-credits"
 msgstr "translator-credits"
 
@@ -628,38 +640,38 @@ msgstr "Kon de afbeelding niet plakken: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Kon de afbeelding niet kopiëren: {error}"
 
-#: verso/document/core.py:250
+#: verso/document/core.py:251
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nieuw document {number}"
 
-#: verso/document/core.py:250 verso/window.py:428
+#: verso/document/core.py:251 verso/window.py:433
 msgid "New Document"
 msgstr "Nieuw document"
 
-#: verso/document/core.py:256
+#: verso/document/core.py:257
 msgid "Draft"
 msgstr "Concept"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:345
+#: verso/document/core.py:346
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Kon het bestand niet openen: {error}"
 
-#: verso/document/core.py:376
+#: verso/document/core.py:379
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr ""
 "Slechts een deel van het bestand kon worden gelezen, dus het kan niet worden "
 "bewerkt: {error}"
 
-#: verso/document/core.py:377 verso/document/core.py:391
+#: verso/document/core.py:380 verso/document/core.py:394
 msgid "_Reload"
 msgstr "_Herladen"
 
-#: verso/document/core.py:386
+#: verso/document/core.py:389
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -668,19 +680,19 @@ msgstr ""
 "Sommige tekens zijn geen geldige {encoding}, dus het bestand kan niet worden "
 "bewerkt. Open het opnieuw met de juiste tekenset."
 
-#: verso/document/core.py:388
+#: verso/document/core.py:391
 msgid "_Choose Encoding…"
 msgstr "Tekenset _kiezen…"
 
-#: verso/document/core.py:391
+#: verso/document/core.py:394
 msgid "The file has changed on disk."
 msgstr "Het bestand is gewijzigd op de schijf."
 
-#: verso/document/core.py:452
+#: verso/document/core.py:455
 msgid "Discard Changes and Reopen?"
 msgstr "Wijzigingen verwerpen en opnieuw openen?"
 
-#: verso/document/core.py:453
+#: verso/document/core.py:456
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -689,58 +701,58 @@ msgstr ""
 "Als u ‘{title}’ opnieuw opent met een andere tekenset, worden uw niet-"
 "opgeslagen wijzigingen vervangen door het bestand op de schijf."
 
-#: verso/document/core.py:455 verso/document/core.py:470
-#: verso/document/core.py:585 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:458 verso/document/core.py:473
+#: verso/document/core.py:588 verso/window.py:344 verso/window.py:573
 msgid "_Cancel"
 msgstr "_Annuleren"
 
-#: verso/document/core.py:456
+#: verso/document/core.py:459
 msgid "_Discard and Reopen"
 msgstr "_Verwerpen en opnieuw openen"
 
-#: verso/document/core.py:467 verso/statusbar.py:128
+#: verso/document/core.py:470 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Tekenset"
 
-#: verso/document/core.py:468 verso/statusbar.py:527
+#: verso/document/core.py:471 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Opnieuw openen met tekenset"
 
-#: verso/document/core.py:469
+#: verso/document/core.py:472
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Kies de tekenset waarin ‘{title}’ is geschreven."
 
-#: verso/document/core.py:471
+#: verso/document/core.py:474
 msgid "_Reopen"
 msgstr "_Opnieuw openen"
 
-#: verso/document/core.py:508
+#: verso/document/core.py:511
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr ""
 "Het bestand wordt nog geladen. Probeer opnieuw op te slaan wanneer het "
 "geladen is."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:513
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr ""
 "Slechts een deel van het bestand kon worden gelezen. Herlaad het voordat u "
 "opslaat."
 
-#: verso/document/core.py:512
+#: verso/document/core.py:515
 msgid "Reopen the file with its encoding before saving."
 msgstr "Open het bestand opnieuw met de juiste tekenset voordat u opslaat."
 
-#: verso/document/core.py:540
+#: verso/document/core.py:543
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Kon het bestand niet opslaan: {error}"
 
-#: verso/document/core.py:581
+#: verso/document/core.py:584
 msgid "File Changed on Disk"
 msgstr "Bestand gewijzigd op de schijf"
 
-#: verso/document/core.py:582
+#: verso/document/core.py:585
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -749,43 +761,43 @@ msgstr ""
 "‘{title}’ is door een ander programma gewijzigd nadat Verso het had gelezen. "
 "Opslaan vervangt die wijzigingen door de uwe."
 
-#: verso/document/core.py:586
+#: verso/document/core.py:589
 msgid "_Save Anyway"
 msgstr "_Toch opslaan"
 
-#: verso/document/core.py:647
+#: verso/document/core.py:650
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr ""
 "Het bestand is verwijderd of verplaatst. Bij opslaan wordt het opnieuw "
 "weggeschreven."
 
-#: verso/document/core.py:1023
+#: verso/document/core.py:1029
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Kon geen reservekopie van niet-opgeslagen wijzigingen bewaren: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1133 verso/palette.py:158
+#: verso/document/core.py:1139 verso/palette.py:159
 msgid "Table"
 msgstr "Tabel"
 
-#: verso/document/core.py:1136 verso/preferences.py:204
+#: verso/document/core.py:1142 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Typemachinescrollen"
 
-#: verso/document/core.py:1138 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Hele tekst"
 
-#: verso/document/core.py:1138 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Huidige zin"
 
-#: verso/document/core.py:1138 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Huidige alinea"
 
-#: verso/document/core.py:1142 verso/preferences.py:205
+#: verso/document/core.py:1148 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Focus op"
 
@@ -1111,176 +1123,180 @@ msgstr "Geen bestand ‘{name}’ gevonden"
 msgid "New Tab (Ctrl+T)"
 msgstr "Nieuw tabblad (Ctrl+T)"
 
-#: verso/window.py:75
+#: verso/window.py:79
 msgid "Search Recent Documents"
 msgstr "Recente documenten doorzoeken"
 
-#: verso/window.py:79
+#: verso/window.py:83
 msgid "No Recent Documents"
 msgstr "Geen recente documenten"
 
-#: verso/window.py:85
+#: verso/window.py:89
 msgid "Browse Files…"
 msgstr "Bestanden doorbladeren…"
 
-#: verso/window.py:95
+#: verso/window.py:99
 msgid "Open a File (Ctrl+O)"
 msgstr "Een bestand openen (Ctrl+O)"
 
-#: verso/window.py:112
+#: verso/window.py:116
 msgid "Save As…"
 msgstr "Opslaan als…"
 
-#: verso/window.py:113
+#: verso/window.py:117
 msgid "Print…"
 msgstr "Afdrukken…"
 
-#: verso/window.py:114
+#: verso/window.py:118
 msgid "Export as PDF…"
 msgstr "Exporteren als PDF…"
 
-#: verso/window.py:115
+#: verso/window.py:119
 msgid "Export as HTML…"
 msgstr "Exporteren als HTML…"
 
-#: verso/window.py:118
+#: verso/window.py:122
 msgid "Find…"
 msgstr "Zoeken…"
 
-#: verso/window.py:119
+#: verso/window.py:123
 msgid "Find and Replace…"
 msgstr "Zoeken en vervangen…"
 
-#: verso/window.py:120
+#: verso/window.py:124
 msgid "Go to Line…"
 msgstr "Ga naar regel…"
 
-#: verso/window.py:121
+#: verso/window.py:125
 msgid "Format"
 msgstr "Opmaken"
 
-#: verso/window.py:123
+#: verso/window.py:127
 msgid "Insert or Update Table of Contents"
 msgstr "Inhoudsopgave invoegen of bijwerken"
 
-#: verso/window.py:128 verso/preferences.py:117
+#: verso/window.py:132 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "Spelling controleren"
 
-#: verso/window.py:129 verso/preferences.py:116
+#: verso/window.py:133 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "Regels afbreken"
 
-#: verso/window.py:136
+#: verso/window.py:140
 msgid "About Verso"
 msgstr "Over Verso"
 
 #. the command palette lists its items
-#: verso/window.py:139
+#: verso/window.py:143
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 
-#: verso/window.py:144 verso/preferences.py:48 verso/palette.py:153
+#: verso/window.py:148 verso/preferences.py:48 verso/palette.py:154
 msgid "Edit"
 msgstr "Bewerken"
 
-#: verso/window.py:144
+#: verso/window.py:148
 msgid "Edit and Preview Side by Side"
 msgstr "Bewerken en voorbeeld naast elkaar"
 
-#: verso/window.py:144 verso/preferences.py:48 verso/preferences.py:138
-#: verso/palette.py:153
+#: verso/window.py:148 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:154
 msgid "Preview"
 msgstr "Voorbeeld"
 
-#: verso/window.py:145
+#: verso/window.py:149
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (Ctrl+E om te wisselen)"
 
-#: verso/window.py:243
+#: verso/window.py:248
 msgid "Focus mode. Press F11 to leave it."
 msgstr "Focusmodus. Druk op F11 om deze te verlaten."
 
-#: verso/window.py:333
+#: verso/window.py:338
 msgid "Open Binary File?"
 msgstr "Binair bestand openen?"
 
-#: verso/window.py:334
+#: verso/window.py:339
 #, python-brace-format
 msgid "“{name}” does not look like text. Editing and saving it can damage it."
 msgstr ""
 "‘{name}’ lijkt geen tekst te zijn. Bewerken en opslaan kan het beschadigen."
 
-#: verso/window.py:336
+#: verso/window.py:341
 msgid "Open Large File?"
 msgstr "Groot bestand openen?"
 
-#: verso/window.py:337
+#: verso/window.py:342
 #, python-brace-format
 msgid "“{name}” is {size}. Verso may respond slowly while it is open."
 msgstr "‘{name}’ is {size}. Verso kan traag reageren zolang het geopend is."
 
-#: verso/window.py:340
+#: verso/window.py:345
 msgid "_Open Anyway"
 msgstr "Toch _openen"
 
-#: verso/window.py:348
+#: verso/window.py:353
 msgid "Open File"
 msgstr "Bestand openen"
 
-#: verso/window.py:350
+#: verso/window.py:355
 msgid "Text Files"
 msgstr "Tekstbestanden"
 
-#: verso/window.py:355
+#: verso/window.py:360
 msgid "All Files"
 msgstr "Alle bestanden"
 
-#: verso/window.py:377
+#: verso/window.py:382
 msgid "Export as PDF"
 msgstr "Exporteren als PDF"
 
-#: verso/window.py:391 verso/window.py:412
+#: verso/window.py:396 verso/window.py:417
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "Opgeslagen als {name}"
 
-#: verso/window.py:391
+#: verso/window.py:396
 msgid "Could not export the PDF"
 msgstr "Kon de PDF niet exporteren"
 
-#: verso/window.py:400
+#: verso/window.py:405
 msgid "Export as HTML"
 msgstr "Exporteren als HTML"
 
-#: verso/window.py:412
+#: verso/window.py:417
 msgid "Could not export the HTML file"
 msgstr "Kon het HTML-bestand niet exporteren"
 
-#: verso/window.py:545
+#: verso/window.py:492
+msgid "No closed tab to reopen"
+msgstr "Geen gesloten tabblad om te heropenen"
+
+#: verso/window.py:570
 msgid "Save Changes?"
 msgstr "Wijzigingen opslaan?"
 
-#: verso/window.py:546
+#: verso/window.py:571
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr ""
 "Niet-opgeslagen wijzigingen in ‘{title}’ gaan verloren als u ze niet opslaat."
 
-#: verso/window.py:549
+#: verso/window.py:574
 msgid "_Discard"
 msgstr "_Verwerpen"
 
-#: verso/window.py:550
+#: verso/window.py:575
 msgid "_Save"
 msgstr "_Opslaan"
 
-#: verso/window.py:711 verso/palette.py:103
+#: verso/window.py:757 verso/palette.py:104
 msgid "Move to Other Pane"
 msgstr "Naar het andere paneel verplaatsen"
 
-#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:153
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Naast elkaar"
 
@@ -1391,7 +1407,7 @@ msgstr ""
 "Woorden en fragmenten voorstellen tijdens het typen; Ctrl+Spatie toont ze op "
 "elk moment"
 
-#: verso/preferences.py:118 verso/palette.py:105
+#: verso/preferences.py:118 verso/palette.py:106
 msgid "Vim Keybindings"
 msgstr "Vim-sneltoetsen"
 
@@ -1671,19 +1687,19 @@ msgstr "Sectie omlaag verplaatsen"
 msgid "Copy Link"
 msgstr "Koppeling kopiëren"
 
-#: verso/palette.py:155
+#: verso/palette.py:156
 #, python-brace-format
 msgid "View: {mode}"
 msgstr "Beeld: {mode}"
 
-#: verso/palette.py:176
+#: verso/palette.py:177
 msgid "Search Commands and Recent Files"
 msgstr "Opdrachten en recente bestanden zoeken"
 
-#: verso/palette.py:187
+#: verso/palette.py:188
 msgid "No Matching Commands"
 msgstr "Geen overeenkomende opdrachten"
 
-#: verso/palette.py:244
+#: verso/palette.py:245
 msgid "On"
 msgstr "Aan"

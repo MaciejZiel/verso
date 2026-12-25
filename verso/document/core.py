@@ -85,6 +85,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._lossy = False  # some bytes did not fit the encoding and were replaced: read-only until reopened
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
+        self.open_at = 0  # where the cursor goes once the file is read: a reopened tab comes back to its place
         self._load_language = None  # the buffer's language, taken away while a load runs
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
         self._closed = False  # set by shutdown(); late async callbacks must leave the tab alone
@@ -152,7 +153,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         narrow.add_setter(self.split_view, "collapsed", True)
         width.add_breakpoint(narrow)
         self.append(width)
-        self.split_view.connect("notify::collapsed", lambda *_: self._show_outline_sidebar())
+        self.split_view.connect("notify::collapsed", lambda *_: self._show_outline_sidebar(steady=False))
         self.split_view.connect("notify::show-sidebar", lambda *_: self.emit("state-changed"))  # the header button
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
@@ -362,7 +363,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._detect_spell_language()
         if first_load:
             self.set_mode(self._default_mode())
-            self.buffer.place_cursor(self.buffer.get_start_iter())
+            self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(self.open_at, self.buffer.get_char_count())))
+            if self.open_at:
+                self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
         self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
@@ -797,21 +800,24 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             self._refresh_outline()
         self._apply_preview_options()
 
-    def _show_outline_sidebar(self):
+    def _show_outline_sidebar(self, steady=True):
         shown = self.outline_visible and not self.split_view.get_collapsed()
-        if shown != self.split_view.get_show_sidebar() and not self.split_view.get_collapsed():
-            width = self.split_view.get_width()
-            self.steady.hold(width - self._sidebar_width(width) if shown else width)
+        moves = shown != self.split_view.get_show_sidebar() and not self.split_view.get_collapsed()
         self.split_view.set_show_sidebar(shown)
+        if moves and steady:
+            self.steady.hold(self._text_width)
         self.split_view.set_enable_show_gesture(self.outline_visible)
 
-    def _sidebar_width(self, width):
-        """The width Adw.OverlaySplitView gives the outline in a view this wide."""
+    def _text_width(self):
+        """The width Adw.OverlaySplitView gives the text once the outline has finished moving."""
         view = self.split_view
+        width = view.get_width()
+        if view.get_collapsed() or not view.get_show_sidebar():
+            return width
         low, high = (Adw.LengthUnit.to_px(view.get_sidebar_width_unit(), size, self.get_settings())
                      for size in (view.get_min_sidebar_width(), view.get_max_sidebar_width()))
         low = max(low, self.outline.measure(Gtk.Orientation.HORIZONTAL, -1)[0])
-        return round(max(low, min(high, width * view.get_sidebar_width_fraction())))
+        return width - int(max(low, min(high, width * view.get_sidebar_width_fraction())))
 
     def toggle_narrow_outline(self):
         """F9 in a narrow window with the outline turned on: opens or closes it over the text.

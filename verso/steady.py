@@ -16,20 +16,27 @@ class Steady(Gtk.Widget):
         super().__init__(hexpand=True, vexpand=True, overflow=Gtk.Overflow.HIDDEN)
         self.child = child
         child.set_parent(self)
-        self._width = None  # the child's width while the panel moves; None: follow the allocation
+        self._target = None  # while the panel moves: a function giving the child's width once it has arrived
         self._old = None  # (picture, width, height) of the layout before
         self._opacity = 0.0
         self._start = 0
         self._tick = 0
         self.connect("unmap", lambda *_: self._finish())
 
-    def hold(self, width):
-        """Call before the panel starts to move; `width` is what the child has once it has arrived."""
-        if not self.get_mapped() or width <= 0 or width == self.get_width() or not Adw.get_enable_animations(self):
+    @property
+    def held(self):
+        return self._target is not None
+
+    def hold(self, target):
+        """Call when the panel starts to move. `target` gives the width the child ends up with; it is asked
+        again in every frame, because the window can change its size meanwhile (F11, maximizing)."""
+        if not self.get_mapped() or not Adw.get_enable_animations(self):
+            return
+        if self._target is None and abs(target() - self.get_width()) <= 1:
             return
         picture = Gtk.WidgetPaintable.new(self).get_current_image()
         self._old = (picture, self.get_width(), self.get_height())
-        self._width, self._opacity, self._start = width, 1.0, 0
+        self._target, self._opacity, self._start = target, 1.0, 0
         if not self._tick:
             self._tick = self.add_tick_callback(self._on_tick)
         self.queue_allocate()
@@ -39,7 +46,7 @@ class Steady(Gtk.Widget):
         self._start = self._start or now
         passed = now - self._start
         self._opacity = (1 - min(1.0, passed / FADE_US)) ** 2
-        if passed >= LIMIT_US or (passed >= FADE_US and self._width in (None, self.get_width())):
+        if passed >= LIMIT_US or (passed >= FADE_US and self._target() == self.get_width()):
             self._tick = 0  # returning False removes the callback
             self._finish()
             return False
@@ -50,7 +57,7 @@ class Steady(Gtk.Widget):
         if self._tick:
             self.remove_tick_callback(self._tick)
             self._tick = 0
-        self._width = self._old = None
+        self._target = self._old = None
         self.queue_allocate()
 
     def _left(self, width):
@@ -65,8 +72,8 @@ class Steady(Gtk.Widget):
 
     def do_size_allocate(self, width, height, baseline):
         wanted = width
-        if self._width is not None:
-            wanted = max(self._width, self.child.measure(Gtk.Orientation.HORIZONTAL, -1)[0])
+        if self._target is not None:
+            wanted = max(self._target(), self.child.measure(Gtk.Orientation.HORIZONTAL, -1)[0])
         self.child.allocate(wanted, height, baseline, Gsk.Transform().translate(Graphene.Point().init(self._left(wanted), 0)))
 
     def do_snapshot(self, snapshot):

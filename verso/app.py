@@ -14,7 +14,7 @@ from . import fonts, session, settings  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.1.3"  # the installed launcher sets the version from meson.build
+VERSION = "1.2.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 
 
@@ -33,6 +33,7 @@ SHORTCUTS = (
     (N_("Files"), N_("Save As"), ["<Control><Shift>s"], "win.save-as"),
     (N_("Files"), N_("Print"), ["<Control>p"], "win.print"),
     (N_("Files"), N_("Close Tab"), ["<Control>w"], "win.close-tab"),
+    (N_("Files"), N_("Reopen Closed Tab"), ["<Control><Shift>t"], "win.reopen-tab"),
     (N_("View"), N_("Command Palette"), ["<Control><Shift>p"], "win.command-palette"),
     (N_("View"), N_("Switch Between Edit and Preview"), ["<Control>e"], "win.toggle-view"),
     (N_("View"), N_("Show Outline"), ["F9"], "win.outline"),
@@ -78,6 +79,7 @@ class Application(Adw.Application):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
         GLib.set_application_name("Verso")
         self.zoom = 1.0
+        self.closed_tabs = []  # (file, cursor offset) of tabs closed in any window, the last one at the end
         self._css = Gtk.CssProvider()
         self.add_main_option("new-window", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE, _("Open a new window"), None)
         self.connect("handle-local-options", self._on_local_options)
@@ -284,7 +286,7 @@ class Application(Adw.Application):
             if isinstance(window, Window):
                 for doc in window.documents:
                     doc.set_zoom(self.zoom)
-                window.toast(_("Zoom: {percent}%").format(percent=round(self.zoom * 100)))
+                window.toast_zoom(_("Zoom: {percent}%").format(percent=round(self.zoom * 100)))
 
     # ---------- about and shortcuts ----------
 

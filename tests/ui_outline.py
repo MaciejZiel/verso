@@ -237,13 +237,81 @@ def steps(win):
         win.get_frame_clock().disconnect(frames)
         check(f"{name} the outline does not lay the text out again and again", len(places) > 2 and len(set(places)) == 1,
               list(dict.fromkeys(places)))
-        check(f"{name} it leaves nothing behind", doc.steady._width is None and doc.steady._old is None and not doc.steady._tick)
-    button.emit("clicked")
-    yield 60
-    button.emit("clicked")  # turned back half way
+        check(f"{name} it leaves nothing behind", not doc.steady.held and doc.steady._old is None and not doc.steady._tick)
+    for pause in (60, 0):  # turned back half way, and before the first frame
+        button.emit("clicked")
+        if pause:
+            yield pause
+        button.emit("clicked")
+        yield 400
+        check(f"F9 twice within {pause} ms ends open", doc.split_view.get_show_sidebar() and not doc.steady.held
+              and doc.paned.get_width() == doc.steady.get_width())
+    for width in (1001, 1002, 1003):  # a quarter of these is not a whole number
+        win.set_default_size(width, 700)
+        yield 500
+        button.emit("clicked")
+        yield 450
+        button.emit("clicked")
+        yield 60
+        early = doc.paned.get_width()
+        yield 500
+        check(f"the width is right from the start in a window {width} wide", early == doc.paned.get_width() == doc.steady.get_width(),
+              (early, doc.paned.get_width()))
+    win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("focus mode gives the text the whole new width", not doc.steady.held and doc.paned.get_width() == doc.steady.get_width())
+    win.lookup_action("focus-mode").activate(None)
     yield 900
-    check("F9 twice in a row ends open", doc.split_view.get_show_sidebar() and doc.steady._width is None
-          and doc.paned.get_width() == doc.steady.get_width())
+    check("and gives it back", not doc.steady.held and doc.paned.get_width() == doc.steady.get_width()
+          and doc.split_view.get_show_sidebar())
+
+    # a closed tab comes back at its place; zooming shows one toast
+    other = Path(FOLDER) / "other.md"
+    other.write_text(TEXT)
+    closing = win.open_file(Gio.File.new_for_path(str(other)))
+    while closing.loading:
+        yield 50
+    closing.buffer.place_cursor(closing.buffer.get_iter_at_line(40)[1])
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    count = len(win.documents)
+    win.lookup_action("reopen-tab").activate(None)
+    yield 600
+    again = win.current
+    check("Ctrl+Shift+T reopens the closed tab", len(win.documents) == count + 1 and again.file.get_path() == str(other))
+    check("with the cursor where it was", again.buffer.get_iter_at_mark(again.buffer.get_insert()).get_line() == 40)
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    other.unlink()
+    win.lookup_action("reopen-tab").activate(None)
+    yield 300
+    check("a deleted file is not reopened", len(win.documents) == count and win.current is doc)
+    win.lookup_action("zoom-in").activate(None)
+    toast = win._zoom_toast
+    win.lookup_action("zoom-in").activate(None)
+    check("zooming on changes the same toast", toast is not None and win._zoom_toast is toast)
+    win.lookup_action("zoom-reset").activate(None)
+
+    class Wheel:
+        def __init__(self, state, unit=Gdk.ScrollUnit.WHEEL):
+            self.get_current_event_state = lambda: state
+            self.get_unit = lambda: unit
+
+    control = Gdk.ModifierType.CONTROL_MASK
+    before = app.zoom
+    passed_on = not win._on_zoom_scroll(Wheel(Gdk.ModifierType(0)), 0, -1)
+    check("the wheel alone scrolls", passed_on and app.zoom == before)
+    win._on_zoom_scroll(Wheel(control), 0, -1)
+    larger = app.zoom
+    win._on_zoom_scroll(Wheel(control), 0, 1)
+    check("Ctrl and the wheel zoom in and out", larger > before == app.zoom, (before, larger, app.zoom))
+    pad = Wheel(control, Gdk.ScrollUnit.SURFACE)
+    win._on_zoom_scroll(pad, 0, -15)
+    small = app.zoom
+    win._on_zoom_scroll(pad, 0, -30)
+    check("a touchpad zooms by steps, not at every touch", small == before < app.zoom, (small, app.zoom))
+    win.lookup_action("zoom-reset").activate(None)
+    yield 300
 
     # a narrow window
     win.set_default_size(520, 700)
