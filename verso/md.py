@@ -654,6 +654,24 @@ def outline(text):
     return env.get("toc", [])
 
 
+_TOC_START = re.compile(r"\s*<!--\s*toc\s*-->\s*", re.I)
+_TOC_END = re.compile(r"\s*<!--\s*/toc\s*-->\s*", re.I)
+
+
+def toc_marks(text):
+    """(first line, last line) of the table of contents kept between <!-- toc --> and <!-- /toc -->, or None.
+    Only real comments count, not an example inside a code block."""
+    start = None
+    for token in _parser().parse(_split_front_matter(text)[1], {}):
+        if token.type != "html_block" or token.level or not token.map:
+            continue
+        if _TOC_START.fullmatch(token.content):
+            start = token.map[0]
+        elif start is not None and _TOC_END.fullmatch(token.content):
+            return start, token.map[0]
+    return None
+
+
 # ---------- copy as rich text ----------
 
 # Inline styles: mail clients and online editors drop <style> elements and classes.

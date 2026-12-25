@@ -57,6 +57,7 @@ SHORTCUTS = (
     (N_("Markdown"), N_("Code"), ["<Control>grave"], "win.code"),
     (N_("Markdown"), N_("Insert Link"), ["<Control>k"], "win.link"),
     (N_("Markdown"), N_("Copy as Rich Text"), ["<Control><Shift>c"], "win.copy-rich"),
+    (N_("Markdown"), N_("Move Section Up or Down (in the Outline)"), ["<Alt>Up", "<Alt>Down"], None),
     (N_("Markdown"), N_("Expand Snippet"), ["Tab"], None),
     (N_("General"), N_("Preferences"), ["<Control>comma"], "app.preferences"),
     (N_("General"), N_("Keyboard Shortcuts"), ["<Control>question"], "app.shortcuts"),
@@ -253,10 +254,21 @@ class Application(Adw.Application):
     def _apply_css(self):
         family, size = self._monospace_font()
         self._css.load_from_string(
-            f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; }}\n'
+            f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; line-height: 1.25; }}\n'
             ".verso-search { padding: 6px 8px; border-bottom: 1px solid alpha(currentColor, 0.12); }\n"
             ".verso-statusbar { border-top: 1px solid alpha(currentColor, 0.1); padding: 1px 4px; }\n"
-            ".verso-status-button > button { padding: 2px 8px; min-height: 22px; }"
+            ".verso-status-button > button { padding: 2px 8px; min-height: 22px; }\n"
+            "GtkSourceStyleSchemePreview { border-radius: 9px; box-shadow: 0 0 0 1px alpha(currentColor, 0.15); }\n"
+            "GtkSourceStyleSchemePreview.selected { box-shadow: 0 0 0 2px var(--accent-bg-color); }\n"
+            ".verso-outline-header { padding: 6px 6px 2px 6px; min-height: 34px; }\n"
+            ".verso-outline-search { margin: 4px 6px 6px 6px; }\n"
+            ".verso-outline list { padding: 0 6px 12px 6px; }\n"
+            ".verso-outline row { min-height: 22px; padding: 4px 12px; margin: 1px 0; border-radius: 6px; }\n"
+            # The list draws the highlight itself, so it can glide between rows (outline.py).
+            ".verso-outline row:selected:not(:hover):not(:active) { background: none; }\n"
+            ".verso-outline row label { color: alpha(currentColor, 0.7); transition: color 150ms ease-out; }\n"
+            ".verso-outline row.in-path label { color: currentColor; }\n"
+            ".verso-outline row:selected label { font-weight: 600; }"
         )
 
     def change_zoom(self, direction):

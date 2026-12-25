@@ -14,8 +14,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("GtkSource", "5")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource  # noqa: E402
 
-from .. import completion, editorconfig, md, render, session, settings, worker  # noqa: E402
-from ..outline import Outline  # noqa: E402
+from .. import completion, editorconfig, md, mdedit, render, session, settings, worker  # noqa: E402
+from ..outline import Outline, reading_offset  # noqa: E402
 from ..preferences import resolve_scheme  # noqa: E402
 from ..statusbar import COMMON_ENCODINGS, StatusBar  # noqa: E402
 from .clipboard import ClipboardMixin  # noqa: E402
@@ -29,6 +29,8 @@ from .table_editing import TablesMixin  # noqa: E402
 from .vim import VimMixin  # noqa: E402
 
 OUTLINE_DELAY_MS = 300
+NARROW = "max-width: 680sp"  # of one document
+CURSOR_SCROLL_US = 400_000  # a scroll this soon after a cursor move keeps the cursor in view
 AUTOSAVE_DELAY_MS = 1500
 DELETE_CHECK_MS = 500  # a file reported deleted is looked for again after this (some saves replace it)
 
@@ -98,7 +100,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         # Big texts render and parse on the worker thread; only the newest result is shown.
         self._preview_work = worker.Latest(self._on_preview_result)
         self._outline_work = worker.Latest(self._show_outline)
-        self._preview_line = 0.0  # top line of the preview, as reported by the page
+        self._preview_line = 0.0  # line being read in the preview, as reported by the page
+        self._cursor_moved = 0  # monotonic µs; the outline follows the cursor until the text is scrolled
+        self._outline_by_cursor = False
         self._zoom = 1.0
         self._focus_mode = False
         self._focus_handler = 0
@@ -129,13 +133,21 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.paned.set_shrink_end_child(False)
         self.outline = Outline()
         self.outline.connect("heading-activated", lambda _o, line: self.go_to_heading(line))
+        self.outline.connect("move-section", lambda _o, index, step: self.move_section(index, step))
+        self.outline.can_move = lambda index, step: self._section_move(index, step) is not None
         outline_keys = Gtk.EventControllerKey()
-        outline_keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == Gdk.KEY_Escape and self.focus_text())
+        outline_keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == Gdk.KEY_Escape and self._leave_outline())
         self.outline.add_controller(outline_keys)
         self.split_view = Adw.OverlaySplitView(
             sidebar=self.outline, content=self.paned, show_sidebar=False, min_sidebar_width=180, max_sidebar_width=280
         )
-        self.append(self.split_view)
+        # In a narrow window the outline lies over the text, opened with F9, instead of squeezing it.
+        width = Adw.BreakpointBin(child=self.split_view, width_request=200, height_request=100, hexpand=True, vexpand=True)
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse(NARROW))
+        narrow.add_setter(self.split_view, "collapsed", True)
+        width.add_breakpoint(narrow)
+        self.append(width)
+        self.split_view.connect("notify::collapsed", lambda *_: self._show_outline_sidebar())
         self.statusbar = StatusBar(self)
         self.append(self.statusbar)
         self._vim = None  # (key controller, Vim input method, status labels, lock controller) while Vim keybindings are on
@@ -179,6 +191,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.source_scroller = Gtk.ScrolledWindow(hexpand=True, vexpand=True)
         self.source_scroller.set_child(self.view)
         self.source_scroller.get_vadjustment().connect("value-changed", self._on_editor_scroll)
+        self.buffer.connect("notify::cursor-position", self._on_cursor_for_outline)
         self._scroll_lock_until = 0  # monotonic µs; ignore scroll echoes from the other side until then
         # The overview map is created only when enabled: an existing but hidden GtkSource.Map
         # clears the editor's selection shortly after it is made (breaks find next/previous).
@@ -772,10 +785,26 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
 
     def _update_outline(self):
         visible = self.outline_visible
-        self.split_view.set_show_sidebar(visible)
+        self._show_outline_sidebar()
         if visible:
             self._refresh_outline()
         self._apply_preview_options()
+
+    def _show_outline_sidebar(self):
+        self.split_view.set_show_sidebar(self.outline_visible and not self.split_view.get_collapsed())
+
+    def toggle_narrow_outline(self):
+        """F9 in a narrow window with the outline turned on: opens or closes it over the text.
+        False when the window has room for it, so there is nothing to open."""
+        if not self.outline_visible or not self.split_view.get_collapsed():
+            return False
+        shown = not self.split_view.get_show_sidebar()
+        self.split_view.set_show_sidebar(shown)
+        if shown:
+            self.focus_outline()
+        else:
+            self.focus_text()
+        return True
 
     def _schedule_outline(self):
         if self._outline_timer or not self.outline_visible:
@@ -802,30 +831,83 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.outline.set_entries(entries)
         self._update_outline_current()
 
-    def _update_outline_current(self):
-        """Highlights the section at the top of the editor, or of the preview when only the preview is shown."""
+    def _update_outline_current(self, scrolled=False):
+        """Highlights the section being read, or the one being written in after the cursor moved."""
         if not self.outline_visible:
             return
         if self.mode == "preview":
-            line = self.buffer.get_line_count() if self._preview_line < 0 else self._preview_line
-        else:
-            adjustment = self.source_scroller.get_vadjustment()
-            it, _top = self.view.get_line_at_y(int(adjustment.get_value()) + 8)
-            line = it.get_line()
-            if adjustment.get_value() + adjustment.get_page_size() >= adjustment.get_upper() - 1:
-                # At the end the last headings cannot reach the top: follow the cursor when it is in view.
-                cursor = self.buffer.get_iter_at_mark(self.buffer.get_insert())
-                cursor_y, _height = self.view.get_line_yrange(cursor)
-                if cursor_y >= adjustment.get_value():
-                    line = max(line, cursor.get_line())
-        self.outline.set_current_line(int(line))
+            self.outline.set_current_line(int(self._preview_line))
+            return
+        if scrolled and GLib.get_monotonic_time() - self._cursor_moved > CURSOR_SCROLL_US:
+            self._outline_by_cursor = False  # not a scroll that only keeps the cursor in view
+        adjustment = self.source_scroller.get_vadjustment()
+        value, page = adjustment.get_value(), adjustment.get_page_size()
+        end = adjustment.get_upper() - page
+        if self._outline_by_cursor or end < 1:
+            cursor = self.buffer.get_iter_at_mark(self.buffer.get_insert())
+            cursor_y, height = self.view.get_line_yrange(cursor)
+            if value - height <= cursor_y <= value + page:
+                self.outline.set_current_line(cursor.get_line())
+                return
+        it, _top = self.view.get_line_at_y(int(value + reading_offset(value, page, end)))
+        self.outline.set_current_line(it.get_line())
+
+    def _on_cursor_for_outline(self, *_):
+        self._cursor_moved = GLib.get_monotonic_time()
+        self._outline_by_cursor = True
+        self._update_outline_current()
+
+    def _section_move(self, index, step):
+        """The edit that moves a section (mdedit.move_section), or None when it cannot move there."""
+        if self._text_locked or not self.view.get_editable() or not 0 <= index < len(self.outline.entries):
+            return None
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        return mdedit.move_section(text, self.outline.entries, index, step)
+
+    def move_section(self, index, step):
+        """Swaps a heading and everything under it with the section before or after it, as one undo step."""
+        edit = self._section_move(index, step)
+        if edit is None:
+            return
+        in_outline = self.outline.list.get_focus_child() is not None
+        self._replace_range(*edit[:3])
+        self.buffer.place_cursor(self.buffer.get_iter_at_offset(edit[3]))
+        self._refresh_outline_now()
+        self.go_to_heading(self.buffer.get_iter_at_offset(edit[3]).get_line())
+        if in_outline:
+            self.outline.focus_current()
+
+    def insert_toc(self):
+        """Puts a table of contents at the cursor, or brings the one in the document up to date."""
+        if self.kind != "markdown" or self._text_locked or not self.view.get_editable():
+            return
+        text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+        offset = self.buffer.get_iter_at_mark(self.buffer.get_insert()).get_offset()
+        edit = mdedit.table_of_contents(text, md.outline(text), offset, md.toc_marks(text))
+        if edit is not None:
+            self._replace_range(*edit)
+
+    def _replace_range(self, start, end, text):
+        self.buffer.begin_user_action()
+        self.buffer.delete(self.buffer.get_iter_at_offset(start), self.buffer.get_iter_at_offset(end))
+        self.buffer.insert(self.buffer.get_iter_at_offset(start), text)
+        self.buffer.end_user_action()
+
+    def _refresh_outline_now(self):
+        if self.outline_visible:
+            self._outline_work.cancel()
+            text = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+            self._show_outline(md.outline(text))
 
     def focus_outline(self):
         """Keyboard access to the sidebar: the highlighted heading (or the first) takes the focus."""
         if self.outline_visible:
-            row = self.outline.list.get_selected_row() or self.outline.list.get_row_at_index(0)
-            if row is not None:
-                row.grab_focus()
+            self.outline.focus_current()
+
+    def _leave_outline(self):
+        if self.split_view.get_collapsed():
+            self.split_view.set_show_sidebar(False)
+        return self.focus_text()
 
     def focus_text(self):
         self._focus_main()
@@ -837,6 +919,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         (self.webview if self.mode == "preview" and self.webview is not None else self.view).grab_focus()
 
     def go_to_heading(self, line):
+        if self.split_view.get_collapsed():
+            self.split_view.set_show_sidebar(False)  # it covers the text
         if self.mode in ("edit", "split"):
             _found, it = self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))
             self.buffer.place_cursor(it)
@@ -844,7 +928,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             self.view.grab_focus()
         if self.mode == "preview" or (self.mode == "split" and not self._sync_active()):
             self._preview_line = float(line)  # the page does not report scrolls it was told to make
-            self._run_js(f"window.verso.scrollToLine({int(line)})")
+            self._run_js(f"window.verso.scrollToLine({int(line)}, true)")
         if self.mode == "preview":
             self._focus_main()
 

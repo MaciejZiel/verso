@@ -102,6 +102,7 @@ class Window(Adw.ApplicationWindow):
         section.append(_("Go to Line…"), "win.goto-line")
         section.append(_("Format"), "win.format-json")
         section.append(_("Copy as Rich Text"), "win.copy-rich")
+        section.append(_("Insert or Update Table of Contents"), "win.table-of-contents")
         menu.append_section(None, section)
         section = Gio.Menu()
         section.append(_("Focus Mode"), "win.focus-mode")
@@ -158,6 +159,7 @@ class Window(Adw.ApplicationWindow):
         add("code", lambda: self.current and self.current.wrap_selection("`"))
         add("link", lambda: self.current and self.current.insert_link())
         add("copy-rich", lambda: self.current and self.current.copy_rich_text())
+        add("table-of-contents", lambda: self.current and self.current.insert_toc())
         add("zoom-in", lambda: self.get_application().change_zoom(+1))
         add("zoom-out", lambda: self.get_application().change_zoom(-1))
         add("zoom-reset", lambda: self.get_application().change_zoom(0))
@@ -192,9 +194,12 @@ class Window(Adw.ApplicationWindow):
         settings.get().set_boolean("wrap-lines", value.get_boolean())
 
     def _on_outline(self, action, value):
+        if not value.get_boolean() and self.current and self.current.toggle_narrow_outline():
+            return
         action.set_state(value)
         settings.get().set_boolean("show-outline", value.get_boolean())
         if value.get_boolean() and self.current:
+            self.current.toggle_narrow_outline()
             self.current.focus_outline()  # F9 also brings keyboard users to the headings
         elif self.current and self.get_focus() is not None and self.get_focus().is_ancestor(self.current.outline):
             self.current.focus_text()  # the focused row is being hidden
@@ -571,6 +576,7 @@ class Window(Adw.ApplicationWindow):
         self.lookup_action("format-json").set_enabled((doc.kind == "json" and not jsonc) or doc.kind == "markdown")
         self.lookup_action("export-html").set_enabled(doc.kind == "markdown")
         self.lookup_action("copy-rich").set_enabled(doc.kind == "markdown")
+        self.lookup_action("table-of-contents").set_enabled(doc.kind == "markdown")
 
     def _on_mode_toggled(self, group, _pspec):
         if getattr(self, "_syncing_mode", False):

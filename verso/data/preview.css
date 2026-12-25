@@ -95,6 +95,11 @@ html.width-full #layout { justify-content: stretch; }
 .markdown hr { border: 0; height: 1px; background: var(--border); margin: 1.8em 0; }
 .markdown blockquote { margin-inline-start: 0; padding: .1em 1em; color: var(--muted); border-inline-start: 4px solid var(--border); }
 .markdown img { max-width: 100%; border-radius: 6px; }
+/* A picture that is missing or on the network: its description, instead of the engine's broken frame. */
+.markdown .missing-image {
+  display: inline-block; max-width: 100%; padding: 1px 8px; border: 1px dashed var(--border); border-radius: 6px;
+  color: var(--muted); font-size: 0.87em; line-height: 1.5; overflow-wrap: anywhere;
+}
 .markdown code {
   font-family: ui-monospace, "Ubuntu Sans Mono", "Adwaita Mono", "Source Code Pro", monospace;
   font-size: .88em; background: var(--code-bg); padding: .15em .4em; border-radius: 6px;

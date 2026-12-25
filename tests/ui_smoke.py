@@ -242,7 +242,7 @@ def steps(win):
     # outline (F9): the sections, the current one, jumping to a section
     win.lookup_action("outline").activate(None)
     yield 600
-    rows = md.outline.list.observe_children().get_n_items()
+    rows = len(md.outline._rows)
     check("outline shows headings", md.split_view.get_show_sidebar() and rows == 120)
     focus = win.get_focus()
     check("F9 moves keyboard focus to the outline", focus is not None and focus.is_ancestor(md.outline))
@@ -279,7 +279,7 @@ def steps(win):
     check("outline in preview mode", selected is not None and selected.get_index() in (69, 70))
     md.buffer.set_text(long_md + "# Koniec\n")
     yield 700
-    check("outline updates while typing", md.outline.list.observe_children().get_n_items() == 121)
+    check("outline updates while typing", len(md.outline._rows) == 121)
     win.lookup_action("outline").activate(None)
     yield 300
     check("outline hides", not md.split_view.get_show_sidebar())

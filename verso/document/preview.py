@@ -187,7 +187,7 @@ class PreviewMixin:
         self._scroll_lock_until = GLib.get_monotonic_time() + 150_000
 
     def _on_editor_scroll(self, adjustment):
-        self._update_outline_current()
+        self._update_outline_current(scrolled=True)
         if not self._sync_active() or GLib.get_monotonic_time() < self._scroll_lock_until:
             return
         y = adjustment.get_value()
@@ -213,7 +213,8 @@ class PreviewMixin:
         # Only a finite number: json.loads takes NaN and Infinity, and int() of them raises below.
         if not isinstance(line, (int, float)) or isinstance(line, bool) or not math.isfinite(line):
             return
-        self._preview_line = float(line)
+        reading = message.get("reading", line)
+        self._preview_line = float(reading) if isinstance(reading, (int, float)) and math.isfinite(reading) else float(line)
         if self.mode == "preview":
             self._update_outline_current()
         if not self._sync_active():

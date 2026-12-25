@@ -195,6 +195,7 @@
   }
 
   function highlightToc() {
+    if (document.documentElement.classList.contains("outline-shown")) return; // the sidebar shows the sections
     const links = document.querySelectorAll("#toc a");
     if (!links.length) return;
     let active = links[0];
@@ -752,10 +753,30 @@
     draw();
   }
 
+  // A picture that cannot be shown (missing, or on the network, which the preview does not use).
+  document.addEventListener("error", (event) => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.closest(".markdown")) return;
+    const source = img.getAttribute("src") || "";
+    const label = el("span", "missing-image", img.alt || source.split(/[?#]/)[0].split("/").pop() || source);
+    label.title = source;
+    if (img.dataset.line) label.dataset.line = img.dataset.line;
+    img.replaceWith(label);
+    measured = null;
+  }, true);
+
   // ---------- synchronized scrolling ----------
   // Blocks carry data-line (first source line). Positions between blocks are interpolated.
   let scrollLockUntil = 0;
+  // Measuring every block of a long document takes longer than a frame: done again only once the page changed.
+  let measured = null;
+  const forget = () => { measured = null; };
+  new ResizeObserver(forget).observe(root);
+  window.addEventListener("resize", forget);
+  document.addEventListener("load", forget, true); // pictures
+  document.addEventListener("toggle", forget, true); // folded callouts
   function lineBlocks() {
+    if (measured) return measured;
     const blocks = [];
     let last = -1;
     for (const node of document.querySelectorAll("#content [data-line]")) {
@@ -766,10 +787,27 @@
         last = line;
       }
     }
+    measured = blocks;
     return blocks;
   }
 
-  function scrollToLine(line) {
+  // The source line at a height of the page, between two blocks in proportion.
+  function lineAt(y) {
+    let prev = { line: 0, top: 0 };
+    let next = null;
+    for (const block of lineBlocks()) {
+      if (block.top <= y) prev = block;
+      else {
+        next = block;
+        break;
+      }
+    }
+    let line = prev.line;
+    if (next && next.top > prev.top) line += ((y - prev.top) / (next.top - prev.top)) * (next.line - prev.line);
+    return line;
+  }
+
+  function scrollToLine(line, glide) {
     if (current !== "markdown") return;
     scrollLockUntil = performance.now() + 150;
     const maxY = document.documentElement.scrollHeight - window.innerHeight;
@@ -792,7 +830,8 @@
     const nextLine = next ? next.line : prev.line + 1;
     const nextTop = next ? next.top : endTop;
     const ratio = nextLine > prev.line ? (line - prev.line) / (nextLine - prev.line) : 0;
-    window.scrollTo(0, Math.min(maxY, prev.top + ratio * (nextTop - prev.top) - 16));
+    const smooth = glide && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.min(maxY, prev.top + ratio * (nextTop - prev.top) - 16), behavior: smooth ? "smooth" : "instant" });
   }
 
   function reportScroll() {
@@ -800,25 +839,15 @@
     const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verso;
     if (!handler) return;
     const maxY = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= maxY - 1 && maxY > 0) {
-      handler.postMessage(JSON.stringify({ type: "scroll", line: -1 }));
-      return;
-    }
-    const y = window.scrollY + 16;
-    const blocks = lineBlocks();
-    let prev = { line: 0, top: 0 };
-    let next = null;
-    for (const block of blocks) {
-      if (block.top <= y) prev = block;
-      else {
-        next = block;
-        break;
-      }
-    }
-    let line = prev.line;
-    if (next && next.top > prev.top) line += ((y - prev.top) / (next.top - prev.top)) * (next.line - prev.line);
-    if (!Number.isFinite(line)) return;
-    handler.postMessage(JSON.stringify({ type: "scroll", line }));
+    const y = window.scrollY;
+    // The line being read, for the outline: at the top of the window, sinking to its bottom over the last
+    // page (as reading_offset in outline.py), so the last sections light up one by one.
+    const last = Math.min(window.innerHeight, maxY);
+    const share = last > 0 ? Math.max(0, Math.min(1, 1 - (maxY - y) / last)) : 0;
+    const reading = lineAt(y + 16 + share * Math.max(0, window.innerHeight - 32));
+    const line = maxY > 0 && y >= maxY - 1 ? -1 : lineAt(y + 16);
+    if (!Number.isFinite(line) || !Number.isFinite(reading)) return;
+    handler.postMessage(JSON.stringify({ type: "scroll", line, reading }));
   }
   window.addEventListener("scroll", () => requestAnimationFrame(reportScroll), { passive: true });
 
@@ -1082,6 +1111,7 @@
   window.verso = {
     scrollToLine,
     update(payload) {
+      measured = null;
       const y = window.scrollY;
       if (payload.kind === "markdown") renderMarkdown(payload);
       else if (payload.kind === "tree") renderTree(payload);
