@@ -1,5 +1,6 @@
 """The main window, laid out like GNOME Text Editor: an Open button, tabs and the main menu."""
 
+import os
 from gettext import gettext as _
 from pathlib import Path
 
@@ -490,7 +491,7 @@ class Window(Adw.ApplicationWindow):
         dialog.set_initial_name(doc.file.get_basename() if doc.file else _("New Document") + ".md")
         if doc.file and doc.file.get_parent():
             dialog.set_initial_folder(doc.file.get_parent())
-        elif settings.get().get_boolean("show-folder") and Path(settings.get().get_string("folder") or "/nowhere").is_dir():
+        elif settings.get().get_boolean("show-folder") and os.path.isdir(settings.get().get_string("folder")):
             dialog.set_initial_folder(Gio.File.new_for_path(settings.get().get_string("folder")))
 
         def done(d, result):
@@ -666,7 +667,7 @@ class Window(Adw.ApplicationWindow):
             return
         title = ("• " if doc.modified else "") + doc.title
         page.set_title(title)
-        page.set_tooltip(doc.file.get_path() if doc.file and doc.file.get_path() else doc.title)
+        page.set_tooltip(render.readable(doc.file.get_path()) if doc.file and doc.file.get_path() else doc.title)
         page.set_icon(Gio.ThemedIcon.new("text-x-generic-symbolic"))
         if doc is not self.current:
             return
@@ -734,7 +735,7 @@ class Window(Adw.ApplicationWindow):
     def _build_folder_split(self, content):
         self.folder_panel = None  # made when it is first shown
         self.folder_steady = Steady(content)
-        self.folder_split = Adw.OverlaySplitView(content=self.folder_steady, show_sidebar=False, min_sidebar_width=200,
+        self.folder_split = Adw.OverlaySplitView(content=self.folder_steady, show_sidebar=False, enable_show_gesture=False, min_sidebar_width=200,
                                                  max_sidebar_width=300, sidebar_width_fraction=0.2)
         self.folder_split.connect("notify::collapsed", lambda *_: self._show_folder(steady=False))
         self.folder_split.connect("notify::show-sidebar", lambda *_: self._sync_folder_button())
@@ -771,6 +772,8 @@ class Window(Adw.ApplicationWindow):
         settings.get().set_boolean("show-folder", shown)
         self._show_folder()
         if self.folder_split.get_collapsed():
+            if shown:
+                self._make_folder_panel()
             self.folder_split.set_show_sidebar(shown and not self.focus_mode)
         if not shown and self.current is not None and self.folder_panel is not None and (
                 self.get_focus() is not None and self.get_focus().is_ancestor(self.folder_panel)):
@@ -819,7 +822,7 @@ class Window(Adw.ApplicationWindow):
             self.folder_split.set_show_sidebar(False)  # it covers the text
         doc = self.open_file(Gio.File.new_for_path(str(path)))
         if doc is not None and match is not None:
-            doc.show_match(match.offset, match.length, match.line)
+            doc.show_match(match)
 
     def find_in_folder(self):
         if not self.folder_split.get_show_sidebar():

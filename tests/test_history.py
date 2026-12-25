@@ -31,7 +31,7 @@ def test_the_text_from_before_a_save_is_kept_once():
     history.add(URI, "newer")
     history.add(URI, "saved", when=5.0, before_save=True)  # already known
     history.add(URI, "from another program", when=6.0, before_save=True)
-    assert texts() == ["newer", "saved", "from another program"]
+    assert texts() == ["from another program", "newer", "saved"]  # it was in the file until now
 
 
 def test_unusual_text_survives():
@@ -86,9 +86,9 @@ def test_clear():
 
 
 def test_the_text_of_a_file_is_the_one_in_the_editor():
-    assert history.text_of_file("\ufeffa\r\nb\r\n".encode(), "UTF-8") == "\ufeffa\r\nb"
-    assert history.text_of_file("ż\n\n".encode("iso-8859-2"), "ISO-8859-2") == "ż\n"
-    assert history.text_of_file(b"\xff", "UTF-8") is None
+    assert history.text_of_file("\ufeffa\r\nb\r\n".encode(), []) == "\ufeffa\r\nb"
+    assert history.text_of_file("ż\n\n".encode("iso-8859-2"), ["ISO-8859-2"]) == "ż\n"
+    assert history.text_of_file(b"\xff", []) is None
 
 
 def apply(current, lines):
@@ -106,3 +106,26 @@ def test_compare():
     changed = [*long[:20], "new", *long[20:]]
     lines = history.compare("\n".join(long), "\n".join(changed))
     assert lines[0] == lines[-1] == ("…", "") and ("+", "new") in lines and len(lines) == 9
+
+
+def test_line_ends_alone_are_not_a_new_version():
+    history.add(URI, "a\nb")
+    history.add(URI, "a\r\nb", before_save=True)
+    assert len(history.versions(URI)) == 1
+
+
+def test_an_old_file_copied_back_is_kept_when_verso_saves_over_it():
+    old = time.time() - 3 * history.DAY
+    old -= old % 86400 - 50000
+    history.add(URI, "that day", when=old)
+    history.add(URI, "backup", when=old - 60, before_save=True)
+    history.add(URI, "saved now")
+    assert [history.read(v) for v in history.versions(URI)] == ["saved now", "backup", "that day"]
+
+
+def test_the_encoding_of_the_file_that_is_replaced():
+    text = "zażółć gęślą jaźń"
+    assert history.text_of_file(text.encode("cp1250"), ["UTF-8", "WINDOWS-1250"]) == text
+    assert history.text_of_file(text.encode(), ["ISO-8859-1"]) == text
+    assert history.text_of_file(text.encode("utf-16"), ["UTF-16", "ISO-8859-1"]) == text
+    assert history.text_of_file(b"\xff", ["US-ASCII"]) is None

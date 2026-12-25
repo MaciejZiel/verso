@@ -1,13 +1,14 @@
 """The folder panel: the text files of a folder as a tree, and a search in all of them."""
 
+import os
 import threading
+from difflib import SequenceMatcher
 from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango
 
-from . import folder, settings, shortcuts
-from .outline import changed_range
+from . import folder, render, settings, shortcuts
 
 SEARCH_DELAY_MS = 180
 RELIST_MS = 250  # many files can change at once (git checkout)
@@ -33,6 +34,8 @@ class FolderPanel(Gtk.Box):
         self.current = None  # path of the document in front
         self._lists = {}  # folder → (Gio.ListStore, Gio.FileMonitor, timer) of the folders shown
         self._search_timer = 0
+        self._searching = False  # the results shown are not yet for the text in the entry
+        self._open_found = False  # Enter was pressed meanwhile
         self._stop = threading.Event()
 
         self.name = Gtk.Label(xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END, css_classes=["heading"])
@@ -62,6 +65,10 @@ class FolderPanel(Gtk.Box):
         self.tree = Gtk.ListView(model=self.selection, factory=factory, single_click_activate=True, css_classes=["navigation-sidebar"])
         self.tree.update_property([Gtk.AccessibleProperty.LABEL], [_("Files")])
         self.tree.connect("activate", self._on_activated)
+        # A list opened with one click also selects the row under the pointer: mark the open file again.
+        pointer = Gtk.EventControllerMotion()
+        pointer.connect("leave", lambda *_: self.show_current(self.current, open_folders=False))
+        self.tree.add_controller(pointer)
 
         self.results = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["navigation-sidebar"])
         self.results.connect("row-activated", lambda _l, row: self.open_file(row.path, row.match))
@@ -88,7 +95,7 @@ class FolderPanel(Gtk.Box):
         for path in list(self._lists):
             self._forget(path)
         chosen = settings.get().get_string("folder")
-        self.root = Path(chosen) if chosen and Path(chosen).is_dir() else None
+        self.root = Path(chosen) if chosen and os.path.isdir(chosen) else None
         self.head.set_visible(self.root is not None)
         self.entry.set_visible(self.root is not None)
         self.entry.set_text("")
@@ -97,8 +104,8 @@ class FolderPanel(Gtk.Box):
             self.selection.set_model(None)
             self.stack.set_visible_child_name("none")
             return
-        self.name.set_label(self.root.name or str(self.root))
-        self.name.set_tooltip_text(str(self.root))
+        self.name.set_label(render.readable(self.root.name) or "/")
+        self.name.set_tooltip_text(chosen)
         self.selection.set_model(Gtk.TreeListModel.new(self._list(self.root), False, False, self._children))
         self.stack.set_visible_child_name("tree")
         self.show_current(self.current)
@@ -140,11 +147,11 @@ class FolderPanel(Gtk.Box):
             store = shown[0]
             old = [(item.path.name, item.is_folder) for item in store]
             new = folder.children(path)
-            start, old_end, new_end = changed_range(old, new)
-            if old_end > start or new_end > start:
-                kept = {(item.path.name, item.is_folder): item for item in list(store)[start:old_end]}
-                store.splice(start, old_end - start, [kept.get(entry) or FileItem(path / entry[0], entry[1]) for entry in new[start:new_end]])
-                self.show_current(self.current)
+            for tag, start, end, new_start, new_end in reversed(SequenceMatcher(None, old, new, autojunk=False).get_opcodes()):
+                if tag != "equal":
+                    store.splice(start, end - start, [FileItem(path / name, is_folder) for name, is_folder in new[new_start:new_end]])
+            if old != new:
+                self.show_current(self.current, open_folders=False)
         return GLib.SOURCE_REMOVE
 
     @staticmethod
@@ -163,8 +170,9 @@ class FolderPanel(Gtk.Box):
         item = row.get_item()
         cell.get_child().set_list_row(row)
         cell.icon.set_from_icon_name("folder-symbolic" if item.is_folder else "text-x-generic-symbolic")
-        cell.label.set_label(item.path.name)
-        cell.get_child().set_tooltip_text(item.path.name)
+        name = render.readable(item.path.name)
+        cell.label.set_label(name)
+        cell.get_child().set_tooltip_text(name)
 
     def _on_activated(self, _view, position):
         row = self.selection.get_item(position)
@@ -211,6 +219,8 @@ class FolderPanel(Gtk.Box):
 
     def _schedule_search(self):
         self._stop.set()  # the running search is for another text
+        self._searching = bool(self.entry.get_text().strip())
+        self._open_found = False
         if self._search_timer:
             GLib.source_remove(self._search_timer)
             self._search_timer = 0
@@ -234,8 +244,12 @@ class FolderPanel(Gtk.Box):
                 self.results.remove_all()
             for path, matches in batch:
                 self._add_result(path, matches)
+            if batch or done:
+                self._searching = False
             if batch:
                 self.stack.set_visible_child_name("results")
+                if self._open_found:
+                    self._open_first()
             elif done and self.results.get_row_at_index(0) is None:
                 self.stack.set_visible_child_name("nothing")
             return GLib.SOURCE_REMOVE
@@ -253,8 +267,8 @@ class FolderPanel(Gtk.Box):
         return GLib.SOURCE_REMOVE
 
     def _add_result(self, path, matches):
-        name = Gtk.Label(label=path.name, xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE, css_classes=["heading"])
-        self._add_row(name, path, matches[0] if matches else None, str(path.relative_to(self.root)))
+        name = Gtk.Label(label=render.readable(path.name), xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE, css_classes=["heading"])
+        self._add_row(name, path, matches[0] if matches else None, render.readable(path.relative_to(self.root)))
         for match in matches:
             before, found, after = (GLib.markup_escape_text(part) for part in (
                 match.text[:match.start], match.text[match.start:match.start + match.length], match.text[match.start + match.length:]))
@@ -268,6 +282,9 @@ class FolderPanel(Gtk.Box):
         self.results.append(row)
 
     def _open_first(self):
+        self._open_found = self._searching
+        if self._searching:
+            return  # opened when it is found
         row = self.results.get_row_at_index(0)
         if row is not None and self.stack.get_visible_child_name() == "results":
             self.open_file(row.path, row.match)

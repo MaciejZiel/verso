@@ -72,7 +72,13 @@ def own():
 
 
 def accels_for(action):
-    return own().get(action, DEFAULTS.get(action, []))
+    """The shortcuts of an action. A built-in one gives way to a shortcut the user chose for another action,
+    also when it is new in this version."""
+    chosen = own()
+    if action in chosen:
+        return chosen[action]
+    taken = {_parsed(accel) for accels in chosen.values() for accel in accels}
+    return [accel for accel in DEFAULTS.get(action, []) if _parsed(accel) not in taken]
 
 
 def set_own(changes):

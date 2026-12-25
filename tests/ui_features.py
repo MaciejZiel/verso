@@ -148,6 +148,15 @@ def steps(win):
     doc.set_mode("preview")
     yield 1200
     check("without a folder there is no button", not win.folder_button.get_visible() and win.folder_panel is None)
+    win.set_default_size(620, 700)
+    yield 700
+    win.lookup_action("folder").activate(None)
+    yield 700
+    check("opened for the first time in a narrow window it is not empty", win.folder_split.get_show_sidebar()
+          and win.folder_panel is not None and win.folder_panel.get_mapped())
+    win.lookup_action("folder").activate(None)
+    win.set_default_size(1280, 800)
+    yield 900
     win.lookup_action("folder").activate(None)
     yield 900
     panel = win.folder_panel
@@ -196,6 +205,61 @@ def steps(win):
     panel.entry.emit("stop-search")
     yield 300
     check("Esc brings the files back", panel.stack.get_visible_child_name() == "tree" and panel.entry.get_text() == "")
+
+    # places in files that are open and changed
+    doc.buffer.insert(doc.buffer.get_start_iter(), "A new paragraph, not saved yet.\n\n")
+    panel.entry.set_text("middle of May")
+    panel._open_first()
+    yield 900
+    bounds = doc.buffer.get_selection_bounds()
+    check("Enter waits for the results, and unsaved changes do not shift the place", win.current is doc and bounds
+          and doc.buffer.get_text(*bounds, True) == "middle of May", (win.current.title, bounds))
+    doc.buffer.undo()
+    panel.entry.set_text("tomatoes")
+    yield 800
+    row = next(r for r in iter_rows(panel.results) if r.path.name == "bread.md" and r.match)
+    gone = root / "gone.md"
+    panel.open_file(gone, row.match)
+    yield 700
+    empty = win.current
+    plain = win.open_file(Gio.File.new_for_path(str(root / "new.md")))
+    while plain.loading:
+        yield 50
+    check("a result that is gone leaves no selection for the next file", plain is empty and not plain.buffer.get_selection_bounds(),
+          (plain is empty, plain.buffer.get_selection_bounds()))
+    panel.entry.set_text("")
+
+    # the tree while files come and go
+    win.select_document(win.open_file(Gio.File.new_for_path(str(root / "garden.md"))))
+    (root / "Zoo").mkdir()
+    (root / "Zoo" / "lion.md").write_text("lion")
+    yield 800
+    rows = tree_rows(panel)
+    for name in ("Zoo", "Recipes"):
+        row = panel.selection.get_model().get_item(tree_rows(panel).index(name))
+        row.set_expanded(True)
+    (root / "Attic").mkdir()
+    (root / "zz.md").write_text("last")
+    (Path(os.fsdecode(os.fsencode(root) + b"/caf\xe9.md"))).write_text("coffee and tomatoes")
+    yield 900
+    rows = tree_rows(panel)
+    check("open folders stay open when files appear on both sides of them", "lion.md" in rows and "bread.md" in rows and "Attic" in rows
+          and "zz.md" in rows, [os.fsencode(r) for r in rows])
+    panel.entry.set_text("coffee")
+    yield 800
+    texts = [label.get_text() for label in label_texts(panel.results)]
+    check("a name that is not UTF-8 is found and shown", "caf\ufffd.md" in texts, texts)
+    panel.results.emit("row-activated", next(iter_rows(panel.results)))
+    yield 700
+    check("and opens", win.current.text == "coffee and tomatoes", win.current.text)
+    panel.entry.set_text("")
+    bread = win.open_file(Gio.File.new_for_path(str(root / "Recipes" / "bread.md")))
+    win.select_document(bread)
+    yield 300
+    panel.selection.get_model().get_item(tree_rows(panel).index("Recipes")).set_expanded(False)
+    (root / "zzz.md").write_text("")
+    yield 800
+    check("a folder closed by hand stays closed", "zzz.md" in tree_rows(panel) and "bread.md" not in tree_rows(panel))
 
     # the text glides with the panel
     win.select_document(doc)
@@ -300,7 +364,7 @@ def start(application):
 
 
 app.connect("activate", start)
-GLib.timeout_add_seconds(90, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
+GLib.timeout_add_seconds(95, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
 app.run([])
 check("no errors in callbacks", not errors, errors)
 for name, ok, detail in results:

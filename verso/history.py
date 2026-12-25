@@ -40,6 +40,8 @@ def _folder(uri):
 
 
 def digest(text):
+    """Tells versions apart; texts that differ only in their line ends are the same one."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:16]
 
 
@@ -86,12 +88,18 @@ def add(uri, text, when=None, before_save=False):
         return
     folder = _folder(uri)
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-    moment = time.time() if when is None else when
+    now = time.time()
+    # A file older than its newest version (a backup copied back) was the text until now. With its own time it
+    # could land among the old versions that kept() thins out, and be lost at once.
+    moment = now if when is None or (known and when <= known[0].time) else when
     fd, tmp = tempfile.mkstemp(dir=folder, prefix=".new.")  # readable by the owner only
     try:
         with os.fdopen(fd, "wb") as handle:
             handle.write(gzip.compress(text.encode("utf-8", "surrogatepass"), 6))
-        os.replace(tmp, folder / f"{int(moment * 1000):015d}-{mark}.gz")
+        stamp = int(moment * 1000)
+        if known and moment == now:
+            stamp = max(stamp, round(known[0].time * 1000) + 1)  # after the one saved in the same millisecond
+        os.replace(tmp, folder / f"{stamp:015d}-{mark}.gz")
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
@@ -141,12 +149,17 @@ def clear():
     shutil.rmtree(history_dir(), ignore_errors=True)
 
 
-def text_of_file(data, charset):
-    """The bytes of a file as the text in the editor, which leaves out only the last line end.
-    None when they do not fit the encoding."""
-    try:
-        text = data.decode(charset)
-    except (UnicodeDecodeError, LookupError):
+def text_of_file(data, charsets):
+    """The bytes of a file as the text in the editor, which leaves out only the last line end. Read as UTF-8 when
+    they are that, otherwise in the first of the charsets they fit; None when there is none."""
+    for charset in ("UTF-8", *charsets):
+        try:
+            text = data.decode(charset)
+        except (UnicodeDecodeError, LookupError):
+            continue
+        if "\0" not in text:  # UTF-16 read as something else
+            break
+    else:
         return None
     return text[:-2] if text.endswith("\r\n") else text[:-1] if text.endswith(("\n", "\r")) else text
 

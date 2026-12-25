@@ -5,7 +5,7 @@ import pytest
 
 gi.require_version("Gtk", "4.0")
 
-from verso import folder  # noqa: E402
+from verso import folder, render
 
 
 @pytest.fixture
@@ -62,3 +62,12 @@ def test_binary_big_and_other_encodings(tmp_path):
     (tmp_path / "b").write_bytes(b"x" * (folder.MAX_BYTES + 1))
     (tmp_path / "c").write_bytes("café".encode("cp1252"))
     assert [folder.read_text(tmp_path / n) for n in "abc"] == [None, None, "café"]
+
+
+def test_a_name_that_is_not_utf_8_can_be_shown(tmp_path):
+    import os
+
+    with open(os.fsencode(tmp_path) + b"/caf\xe9.md", "w") as handle:
+        handle.write("coffee")
+    [(path, _matches)] = folder.search(tmp_path, "coffee")
+    assert render.readable(path.name) == "caf\ufffd.md"

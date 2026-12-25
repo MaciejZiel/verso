@@ -63,6 +63,7 @@ class Steady(Gtk.Widget):
         self._begin = None  # moves the panel; None once it has been called
         self._panes = []  # [(widget, Part before, Part after), …]
         self._picture = None  # the old layout, as it was drawn
+        self._capture = None  # called with that picture after the next frame
         self._old_width = 0
         self._serial = 0
         self._start = self._tick = self._timer = 0
@@ -83,8 +84,9 @@ class Steady(Gtk.Widget):
 
     def slide(self, target, begin, panes, measure):
         """begin() makes the panel move; it is called once the child is laid out for its final width, target().
-        panes: the visible panes of the child, a pane inside another one after it. measure(pane, width, done) calls done(x) with the start of the text
-        in the pane, once the pane shows its text `width` pixels wide (None: as it is now)."""
+        panes: the visible panes of the child, a pane inside another one after it. measure(pane, width, done)
+        calls done(x) with the start of the text in the pane, once the pane shows its text `width` pixels wide
+        (None: as it is now)."""
         moving = self.held
         self._finish()  # calls the begin() of a slide that has not started
         if moving or not self.get_mapped() or not Adw.get_enable_animations(self) or abs(target() - self.get_width()) <= 1:
@@ -117,11 +119,16 @@ class Steady(Gtk.Widget):
     def _lay_out(self, serial, target, measure, panes, texts):
         if self._begin is None:
             return
+        # Taken while a frame is drawn: at other times GTK leaves out widgets that wait to be laid out again,
+        # and the picture of Gtk.WidgetPaintable is empty when the preview has just changed.
+        self._capture = lambda picture: self._lay_out_new(serial, target, measure, panes, texts, picture)
+        self.queue_draw()
+
+    def _lay_out_new(self, serial, target, measure, panes, texts, picture):
+        if serial != self._serial or self._begin is None:
+            return
         before = [self._part(pane, text) for pane, text in zip(panes, texts)]
-        # Drawn here: the picture of Gtk.WidgetPaintable is empty when the preview has just changed.
-        snapshot = Gtk.Snapshot()
-        self.snapshot_child(self.child, snapshot)
-        self._picture = snapshot.to_node()
+        self._picture = picture
         self._target = target
         self.do_size_allocate(self.get_width(), self.get_height(), -1)  # now, to know where the panes will be
         self.queue_allocate()
@@ -165,7 +172,7 @@ class Steady(Gtk.Widget):
         if self._tick:
             self.remove_tick_callback(self._tick)
             self._tick = 0
-        self._target, self._panes, self._picture = None, [], None
+        self._target, self._panes, self._picture, self._capture = None, [], None, None
         begin, self._begin = self._begin, None
         if begin is not None:
             begin()
@@ -190,7 +197,16 @@ class Steady(Gtk.Widget):
 
     def do_snapshot(self, snapshot):
         if not self._panes:
-            self.snapshot_child(self.child, snapshot)
+            if self._capture is None:
+                self.snapshot_child(self.child, snapshot)
+                return
+            capture, self._capture = self._capture, None
+            drawn = Gtk.Snapshot()
+            self.snapshot_child(self.child, drawn)
+            picture = drawn.to_node()
+            if picture is not None:
+                snapshot.append_node(picture)
+            GLib.idle_add(capture, picture, priority=GLib.PRIORITY_HIGH)  # not while drawing
             return
         width, final = self.get_width(), self.child.get_width()
         shown = blend((width - self._old_width) / (final - self._old_width)) if final != self._old_width else 1.0

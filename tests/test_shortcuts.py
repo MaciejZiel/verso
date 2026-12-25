@@ -114,3 +114,11 @@ def test_unknown_actions_in_the_setting_are_ignored(prefs):
 
 def test_another_action_loses_only_the_key_that_was_taken():
     assert shortcuts.without("win.zoom-in", "<Control>equal") == ["<Control>plus", "<Control>KP_Add"]
+
+
+def test_a_built_in_shortcut_gives_way_to_one_chosen_before_it_existed():
+    shortcuts.set_own({"win.focus-mode": ["<Shift><Control>f"]})
+    assert shortcuts.accels_for("win.find-in-folder") == []
+    assert shortcuts.accels_for("win.find") == ["<Control>f"]
+    shortcuts.set_own({"win.focus-mode": None})
+    assert shortcuts.accels_for("win.find-in-folder") == ["<Control><Shift>f"]

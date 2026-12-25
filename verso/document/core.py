@@ -86,7 +86,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._lossy = False  # some bytes did not fit the encoding and were replaced: read-only until reopened
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
-        self._match_length = 0
+        self._match = None  # the search result to select once the file is read
         self.open_at = (0, 0)  # the place to come back to once the file is read, see `place`
         self._load_language = None  # the buffer's language, taken away while a load runs
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
@@ -253,7 +253,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def title(self):
         if self.file is None:
             return _("New Document {number}").format(number=self.untitled_number) if self.untitled_number > 1 else _("New Document")
-        return self.file.get_basename()
+        return render.readable(self.file.get_basename())
 
     @property
     def subtitle(self):
@@ -263,7 +263,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         path = parent.get_path() if parent else None
         if not path:
             return self.file.get_uri()
-        return render.shorten_home(path)
+        return render.shorten_home(render.readable(path))
 
     @property
     def modified(self):
@@ -292,13 +292,21 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.buffer.place_cursor(self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))[1])
         self.view.scroll_to_mark(self.buffer.get_insert(), 0.1, False, 0.0, 0.0)
 
-    def show_match(self, offset, length, line):
-        """Goes to a place found by the search in the folder; a file still loading opens there."""
+    def show_match(self, match):
+        """Goes to a folder.Match; a file still loading opens there."""
         if self._loading:
-            self.open_at, self._match_length = (offset, line), length
+            self.open_at, self._match = (match.offset, match.line), match
             return
+        # The search read the file on disk: the text here may have changes that are not saved.
+        found, text, offset = match.text[match.start:match.start + match.length], self.text, match.offset
+        if text[offset:offset + len(found)] != found:
+            places = [place for place in (text.rfind(found, 0, offset), text.find(found, offset)) if place >= 0]
+            if not places:
+                return
+            offset = min(places, key=lambda place: abs(place - offset))
         start = self.buffer.get_iter_at_offset(offset)
-        self.buffer.select_range(self.buffer.get_iter_at_offset(offset + length), start)
+        line = start.get_line()
+        self.buffer.select_range(self.buffer.get_iter_at_offset(offset + len(found)), start)
         self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
         if self.kind == "markdown" and self.mode == "preview":
             self._preview_line = float(line)
@@ -379,7 +387,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                     self.file = previous
                     self.source_file.set_location(previous)
                 if pending is None:
-                    self.open_at = (0, 0)  # an empty tab is used again for the next file
+                    self.open_at, self._match = (0, 0), None  # an empty tab is used again for the next file
                     self.emit("state-changed")
                 if pending is None and previous is not None and previous.equal(file):
                     self._keep_incomplete(error)
@@ -407,15 +415,15 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         if first_load:
             self.set_mode(self._default_mode())
             offset, line = self.open_at
-            count = self.buffer.get_char_count()
-            self.buffer.select_range(self.buffer.get_iter_at_offset(min(offset + self._match_length, count)),
-                                     self.buffer.get_iter_at_offset(min(offset, count)))
+            self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
             if offset:
                 self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
             if line and self.kind == "markdown":
                 self._preview_line = float(line)
                 self._heading_after_render = line
-        self.open_at, self._match_length = (0, 0), 0
+        match, self.open_at, self._match = self._match, (0, 0), None
+        if match is not None and pending is None:
+            self.show_match(match)
         self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
@@ -639,8 +647,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             data = path.read_bytes() if stat.st_size <= history.MAX_BYTES else None
         except OSError:
             return  # a new file
-        encoding = self.source_file.get_encoding()
-        text = history.text_of_file(data, encoding.get_charset() if encoding else "UTF-8") if data else None
+        own = self.source_file.get_encoding()  # not always the one of a file it is saved over
+        charsets = [encoding.get_charset() for encoding in ([own] if own else []) + candidate_encodings()]
+        text = history.text_of_file(data, charsets) if data else None
         if text:
             history.add_later(target.get_uri(), text, when=stat.st_mtime, before_save=True)
 

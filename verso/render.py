@@ -3,6 +3,7 @@
 import html as html_lib
 from gettext import gettext as _
 import json
+import os
 import re
 import secrets
 from functools import cache
@@ -33,6 +34,12 @@ DATA_KINDS = TREE_KINDS | {"csv"}  # no spell checking or word count
 TABLE_ROW_LIMIT = 20_000  # the whole payload goes to the page on every edit; it draws only the rows in view
 TABLE_CELL_LIMIT = 300_000  # wide tables show fewer rows
 
+
+
+def readable(name):
+    """A file name or path to show; bytes that are not UTF-8 (files from old archives) become replacement
+    characters, because GTK takes no other text."""
+    return os.fsencode(name).decode("utf-8", "replace")
 
 
 def shorten_home(path, home=None):

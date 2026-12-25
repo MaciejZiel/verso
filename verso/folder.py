@@ -108,12 +108,13 @@ def matches_in(text, pattern):
 def search(root, query, stopped=lambda: False):
     """Yields (path, matches) for each file with the query in its name or text."""
     pattern = re.compile(re.escape(query), re.IGNORECASE)
-    total = 0
+    needle, total = query.lower(), 0
     for path in walk(root):
         if stopped() or total >= MAX_MATCHES:
             return
         text = read_text(path)
-        found = matches_in(text, pattern) if text is not None else []
+        # The plain search is many times faster than the pattern, and most files have no match.
+        found = matches_in(text, pattern) if text is not None and needle in text.lower() else []
         if found or pattern.search(path.name):
             total += max(1, len(found))
             yield path, found
