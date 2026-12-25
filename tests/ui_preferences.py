@@ -105,6 +105,39 @@ def steps(win):
     size_after = yield from page_value(doc, "getComputedStyle(document.body).fontSize")
     check("and gives it back", size_before == size_after, (size_before, size_after))
 
+    # the colours at the top of the main menu
+    def inside(widget, found):
+        child = widget.get_first_child()
+        while child is not None:
+            if isinstance(child, found):
+                yield child
+            yield from inside(child, found)
+            child = child.get_next_sibling()
+
+    menu_button = next(b for b in inside(win, Gtk.MenuButton) if b.get_primary())
+    menu = menu_button.get_popover()
+    menu_button.popup()
+    yield 700
+    themes = [b for b in inside(menu, Gtk.CheckButton) if b.has_css_class("verso-theme")]
+    check("the menu shows the colours in use", [b.get_active() for b in themes] == [False, True, False], [b.get_active() for b in themes])
+    picture(menu, "menu-light")
+    themes[2].activate()
+    yield 500
+    check("a click makes the window dark and leaves the menu open", prefs.get_string("color-scheme") == "dark" and style.get_dark()
+          and menu.get_mapped() and [b.get_active() for b in themes] == [False, False, True], prefs.get_string("color-scheme"))
+    picture(menu, "menu-dark")
+    prefs.set_string("color-scheme", "light")
+    yield 300
+    check("the menu follows the preferences", themes[1].get_active())
+    menu_button.popdown()
+    yield 300
+    win.get_application().activate_action("appearance", None)
+    yield 700
+    opened = win.get_visible_dialog()
+    check("Appearance opens the preferences there", isinstance(opened, PreferencesDialog) and opened.get_visible_page().get_title() in ("Appearance", "Wygląd"))
+    opened.force_close()
+    yield 400
+
     # the dialog
     dialog = PreferencesDialog()
     dialog.present(win)

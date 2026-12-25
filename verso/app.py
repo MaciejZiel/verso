@@ -24,6 +24,16 @@ ACCENT_CSS = (  # the swatches of the preferences
     ".verso-accent-system > radio { background: linear-gradient(135deg, #3584e4 50%, #d56199 50%); }\n"
     + "".join(f".verso-accent-{name} > radio {{ background: {getattr(Adw.AccentColor, name.upper()).to_rgba().to_string()}; }}\n" for name in ACCENTS)
 )
+THEME_CSS = """
+.verso-theme { padding: 0; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: inset 0 0 0 1px alpha(currentColor, 0.2); }
+.verso-theme:checked { box-shadow: inset 0 0 0 2px var(--accent-bg-color); }
+.verso-theme-system { background: linear-gradient(to bottom right, #fff 49.9%, #202020 50.1%); }
+.verso-theme-light { background: #fff; }
+.verso-theme-dark { background: #202020; }
+.verso-theme > radio { min-width: 12px; min-height: 12px; margin: 0; padding: 2px; border: none; box-shadow: none; background: none;
+  -gtk-icon-source: none; -gtk-icon-size: 12px; transform: translate(28px, 14px); }
+.verso-theme:checked > radio { color: var(--accent-fg-color); background: var(--accent-bg-color); -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); }
+"""  # the round buttons of the main menu
 COLOR_SCHEMES = {"system": Adw.ColorScheme.DEFAULT, "light": Adw.ColorScheme.FORCE_LIGHT, "dark": Adw.ColorScheme.FORCE_DARK}
 
 
@@ -68,10 +78,12 @@ class Application(Adw.Application):
             ("about", self._about),
             ("shortcuts", self._shortcuts),
             ("preferences", self._preferences),
+            ("appearance", self._preferences),  # their first page
         ):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", lambda *_a, cb=callback: cb())
             self.add_action(action)
+        self.add_action(settings.get().create_action("color-scheme"))
         shortcuts.apply(self)
 
     def do_activate(self):
@@ -229,7 +241,7 @@ class Application(Adw.Application):
         family, size = self._monospace_font()
         self._css.load_from_string(
             f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; line-height: {settings.get().get_double("line-height"):.2f}; }}\n'
-            f"{ACCENT_CSS}"
+            f"{ACCENT_CSS}{THEME_CSS}"
             ".verso-search { padding: 6px 8px; border-bottom: 1px solid alpha(currentColor, 0.12); }\n"
             ".verso-statusbar { border-top: 1px solid alpha(currentColor, 0.1); padding: 1px 4px; }\n"
             ".verso-status-button > button { padding: 2px 8px; min-height: 22px; }\n"

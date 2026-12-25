@@ -123,6 +123,12 @@ class Window(Adw.ApplicationWindow):
     def _build_menu_button(self):
         menu = Gio.Menu()
         section = Gio.Menu()
+        themes = Gio.MenuItem()
+        themes.set_attribute_value("custom", GLib.Variant("s", "themes"))
+        section.append_item(themes)
+        section.append(_("Appearance"), "app.appearance")
+        menu.append_section(None, section)
+        section = Gio.Menu()
         section.append(_("New Tab"), "win.new-tab")
         section.append(_("New Window"), "app.new-window")
         section.append(_("Save"), "win.save")
@@ -156,7 +162,22 @@ class Window(Adw.ApplicationWindow):
         section.append(_("About Verso"), "app.about")
         menu.append_section(None, section)
         self.main_menu = menu  # the command palette lists its items
-        return Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text=_("Main Menu"), primary=True)
+        popover = Gtk.PopoverMenu.new_from_model(menu)
+        popover.add_child(self._build_themes(), "themes")
+        return Gtk.MenuButton(icon_name="open-menu-symbolic", popover=popover, tooltip_text=_("Main Menu"), primary=True)
+
+    @staticmethod
+    def _build_themes():
+        """The colors of the window at the top of the menu, as in Text Editor."""
+        box = Gtk.Box(spacing=18, halign=Gtk.Align.CENTER, margin_top=6, margin_bottom=6)
+        first = None
+        for name, title in (("system", _("Follow System")), ("light", _("Light")), ("dark", _("Dark"))):
+            button = Gtk.CheckButton(action_name="app.color-scheme", action_target=GLib.Variant("s", name), tooltip_text=title,
+                                     focus_on_click=False, group=first, css_classes=["verso-theme", f"verso-theme-{name}"])
+            button.update_property([Gtk.AccessibleProperty.LABEL], [title])
+            first = first or button
+            box.append(button)
+        return box
 
     def _build_mode_group(self):
         group = Adw.ToggleGroup(css_classes=["flat", "round"], valign=Gtk.Align.CENTER)
