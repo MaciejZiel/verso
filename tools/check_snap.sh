@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Runs the installed snap in an invisible Weston and checks what the confinement could break.
+set -euo pipefail
+sudo apt-get install -y -q weston >/dev/null
+sudo loginctl enable-linger "$USER"
+export XDG_RUNTIME_DIR="/run/user/$(id -u)" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+until [ -S "$XDG_RUNTIME_DIR/bus" ]; do sleep 0.5; done
+weston --backend=headless --socket=wayland-7 --width=1280 --height=900 >weston.log 2>&1 &
+trap 'kill %1' EXIT
+until [ -S "$XDG_RUNTIME_DIR/wayland-7" ]; do sleep 0.5; done
+export WAYLAND_DISPLAY=wayland-7 GDK_BACKEND=wayland
+mkdir -p snap-check ~/verso-check
+cp tools/screenshot-samples/* ~/verso-check/
+
+echo "== modules and dictionaries"
+snap run --shell verso -c 'exec "$SNAP/snap/command-chain/desktop-launch" /usr/bin/python3 -c "
+import sys; sys.path.insert(1, \"/snap/verso/current/usr/share/verso\")
+import verso.app, yaml, linkify_it, mdit_py_plugins
+from gi.repository import Spelling, WebKit
+codes = [l.get_code() for l in Spelling.Provider.get_default().list_languages()]
+print(codes)
+assert any(c.startswith(\"pl\") for c in codes) and any(c.startswith(\"en\") for c in codes)
+"'
+
+echo "== the window"
+picture="$HOME/snap/verso/common/window.png"
+LANGUAGE=pl VERSO_SCREENSHOT="$picture" VERSO_MODE=split VERSO_DELAY=15000 \
+  timeout 90 snap run verso "$HOME/verso-check/trip-notes.md" 2>&1 | tee snap-check/run.log
+cp "$picture" snap-check/window.png
+sudo journalctl -k --no-pager | grep 'apparmor="DENIED".*snap.verso' | tail -40 >snap-check/denied.log || true
+cat snap-check/denied.log

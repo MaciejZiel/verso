@@ -6,3 +6,5 @@ build/
 _build/
 .flatpak-builder/
 repo/
+*.snap
+snap-check/
