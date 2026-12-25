@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:40+0100\n"
+"POT-Creation-Date: 2026-12-25 19:01+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -130,16 +130,22 @@ msgid "Command palette with every command and its shortcut"
 msgstr "모든 명령과 바로 가기 키를 보여 주는 명령 팔레트"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Verso opens about twice as fast."
+msgstr "Verso가 약 두 배 빠르게 열립니다."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
-msgstr "번역을 바로잡았고, 새 버전을 자동으로 받을 수 있는 Flatpak 저장소를 마련했습니다."
+msgstr ""
+"번역을 바로잡았고, 새 버전을 자동으로 받을 수 있는 Flatpak 저장소를 마련했습"
+"니다."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr "명령 팔레트, 분할 편집기, 마크다운 알림 상자, 더 똑똑해진 붙여 넣기."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -147,11 +153,11 @@ msgstr ""
 "모든 명령과 최근 파일을 담은 명령 팔레트(Ctrl+Shift+P)와 선택 사항인 Vim 키 "
 "바인딩"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Split editor: two panes of tabs side by side"
 msgstr "분할 편집기: 탭이 있는 두 분할 창을 나란히 표시"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -159,15 +165,15 @@ msgstr ""
 "개요가 텍스트를 따라 부드럽게 움직이고, 검색할 수 있으며, 섹션 전체를 위아래"
 "로 옮깁니다"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Verso가 삽입하고 최신 상태로 갱신하는 목차"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid "The interface in 21 languages"
 msgstr "21개 언어로 제공되는 인터페이스"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -175,7 +181,7 @@ msgstr ""
 "마크다운 알림 상자와 Obsidian 콜아웃, 이모지 단축 코드, 노트 사이의 위키 링"
 "크, 형광펜 강조 텍스트"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -184,7 +190,7 @@ msgstr ""
 "그림과 파일은 링크가 됩니다. 메일과 오피스 앱에는 ‘서식 있는 텍스트로 복사’"
 "를 사용합니다"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -192,7 +198,7 @@ msgstr ""
 "스니펫(Tab), 단어 자동 완성(Ctrl+Space), 본문에서 감지하는 문서별 맞춤법 검"
 "사 언어"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -200,7 +206,7 @@ msgstr ""
 "집중 모드는 현재 문장이나 단락 주변의 텍스트를 흐리게 표시하며, 타자기 스크롤"
 "과 목표 단어 수를 지원합니다"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -208,11 +214,11 @@ msgstr ""
 "데이터 트리는 노드 경로를 보여 주고 경로로 필터링하며, CSV 표는 열 통계를 보"
 "여 주고 마크다운 표로 복사합니다"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "미리 보기에서 찾기, 상태 표시줄의 문서 통계"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -222,7 +228,7 @@ msgstr ""
 "전에는 저장할 때 물어보고, 바이너리 파일과 매우 큰 파일은 확인한 뒤에만 엽니"
 "다"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "First release."
 msgstr "첫 릴리스."
 
@@ -872,41 +878,41 @@ msgstr "열 오른쪽 정렬"
 msgid "The file already exists: {name}"
 msgstr "파일이 이미 있습니다: {name}"
 
-#: verso/render.py:74 verso/render.py:622
+#: verso/render.py:75 verso/render.py:623
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "{line}번째 줄, {column}번째 열: {message}"
 
-#: verso/render.py:78
+#: verso/render.py:79
 msgid "The data is nested too deeply."
 msgstr "데이터가 너무 깊게 중첩되어 있습니다."
 
-#: verso/render.py:135
+#: verso/render.py:136
 msgid "NaN and Infinity are not valid JSON"
 msgstr "NaN과 Infinity는 올바른 JSON이 아닙니다"
 
-#: verso/render.py:215 verso/render.py:257
+#: verso/render.py:216 verso/render.py:258
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "{line}번째 줄: {text}"
 
-#: verso/render.py:219 verso/render.py:718
+#: verso/render.py:220 verso/render.py:719
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "잘못된 {format}입니다. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:222 verso/render.py:518
+#: verso/render.py:223 verso/render.py:519
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "{total}개 행 중 처음 {shown}개 표시"
 
-#: verso/render.py:252
+#: verso/render.py:253
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr "{line}번째 줄: [{name}] 섹션의 이름이 위에 있는 키의 이름과 같습니다."
 
-#: verso/render.py:287
+#: verso/render.py:288
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
@@ -915,131 +921,131 @@ msgstr ""
 "키 {key}이(가) 한 객체에 두 번 나타납니다. 서식을 지정하면 마지막 값만 남습니"
 "다."
 
-#: verso/render.py:290
+#: verso/render.py:291
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "잘못된 JSON입니다. {error}"
 
-#: verso/render.py:506
+#: verso/render.py:507
 msgid "Contents"
 msgstr "목차"
 
-#: verso/render.py:507
+#: verso/render.py:508
 msgid "Search keys and values…"
 msgstr "키와 값 검색…"
 
-#: verso/render.py:508
+#: verso/render.py:509
 msgid "Expand All"
 msgstr "모두 펼치기"
 
-#: verso/render.py:509
+#: verso/render.py:510
 msgid "Collapse All"
 msgstr "모두 접기"
 
-#: verso/render.py:510
+#: verso/render.py:511
 msgid "Raw"
 msgstr "원본"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:512
+#: verso/render.py:513
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "일치 항목: {count}"
 
-#: verso/render.py:513
+#: verso/render.py:514
 msgid "No preview for this file type."
 msgstr "이 파일 형식에 대한 미리 보기가 없습니다."
 
-#: verso/render.py:514
+#: verso/render.py:515
 msgid "Filter rows…"
 msgstr "행 필터…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:516
+#: verso/render.py:517
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "행: {count}"
 
-#: verso/render.py:519
+#: verso/render.py:520
 msgid "The file has no rows."
 msgstr "파일에 행이 없습니다."
 
-#: verso/render.py:520
+#: verso/render.py:521
 msgid "Copy Path"
 msgstr "경로 복사"
 
-#: verso/render.py:521
+#: verso/render.py:522
 msgid "Copy Value"
 msgstr "값 복사"
 
-#: verso/render.py:522
+#: verso/render.py:523
 msgid "Copied"
 msgstr "복사함"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
-#: verso/render.py:524
+#: verso/render.py:525
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
 msgstr "찾을 텍스트 또는 일치하는 노드만 표시할 $.items[*].name 같은 경로"
 
-#: verso/render.py:525
+#: verso/render.py:526
 msgid "Invalid path"
 msgstr "잘못된 경로"
 
-#: verso/render.py:526
+#: verso/render.py:527
 msgid "Copy Column"
 msgstr "열 복사"
 
-#: verso/render.py:527
+#: verso/render.py:528
 msgid "Copy as Markdown Table"
 msgstr "마크다운 표로 복사"
 
 #. Translators: statistics of a numeric column below the table preview.
-#: verso/render.py:529
+#: verso/render.py:530
 msgid "Count"
 msgstr "개수"
 
-#: verso/render.py:530
+#: verso/render.py:531
 msgid "Sum"
 msgstr "합계"
 
-#: verso/render.py:531
+#: verso/render.py:532
 msgid "Min"
 msgstr "최소"
 
-#: verso/render.py:532
+#: verso/render.py:533
 msgid "Max"
 msgstr "최대"
 
-#: verso/render.py:533
+#: verso/render.py:534
 msgid "Mean"
 msgstr "평균"
 
-#: verso/render.py:534
+#: verso/render.py:535
 msgid "Copy Link to Section"
 msgstr "섹션 링크 복사"
 
-#: verso/render.py:554
+#: verso/render.py:555
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr "문서가 너무 크거나 반복되는 별칭이 너무 많아 미리 볼 수 없습니다."
 
-#: verso/render.py:592
+#: verso/render.py:593
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "{line}번째 줄, {column}번째 열: "
 
-#: verso/render.py:657
+#: verso/render.py:658
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "표를 읽을 수 없습니다: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:677
+#: verso/render.py:678
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "주석과 끝 쉼표는 .jsonc 파일에서만 허용됩니다."
 
-#: verso/render.py:690
+#: verso/render.py:691
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "미리 보기를 만들 수 없습니다: {error}"

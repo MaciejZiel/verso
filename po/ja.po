@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:40+0100\n"
+"POT-Creation-Date: 2026-12-25 19:01+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Japanese\n"
@@ -135,18 +135,24 @@ msgid "Command palette with every command and its shortcut"
 msgstr "すべてのコマンドとショートカットを表示するコマンドパレット"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Verso opens about twice as fast."
+msgstr "Verso の起動が約 2 倍速くなりました。"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
-msgstr "翻訳を修正し、新しいバージョンが自動的に届く Flatpak リポジトリを用意しました。"
+msgstr ""
+"翻訳を修正し、新しいバージョンが自動的に届く Flatpak リポジトリを用意しまし"
+"た。"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "コマンドパレット、分割エディター、Markdown のアラート、より賢くなった貼り付"
 "け。"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -154,11 +160,11 @@ msgstr ""
 "すべてのコマンドと最近使ったファイルを呼び出せるコマンドパレット "
 "(Ctrl+Shift+P) と、オプションの Vim キーバインド"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Split editor: two panes of tabs side by side"
 msgstr "分割エディター: タブを持つ 2 つのペインを左右に並べて表示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -166,15 +172,15 @@ msgstr ""
 "アウトラインはテキストに合わせて滑らかに動き、検索でき、セクション全体を上下"
 "に移動できます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Verso が挿入して最新の状態に更新する目次"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid "The interface in 21 languages"
 msgstr "21 の言語に対応した画面表示"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -182,7 +188,7 @@ msgstr ""
 "Markdown のアラートと Obsidian のコールアウト、絵文字ショートコード、ノート間"
 "の Wiki リンク、ハイライトされたテキスト"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -191,7 +197,7 @@ msgstr ""
 "プした画像やファイルはリンクになります。メールやオフィスアプリには「リッチテ"
 "キストとしてコピー」が使えます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -199,7 +205,7 @@ msgstr ""
 "スニペット (Tab)、単語補完 (Ctrl+Space)、本文から自動判定する文書ごとのスペル"
 "チェック言語"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -207,7 +213,7 @@ msgstr ""
 "集中モードは現在の文または段落の周りのテキストを薄く表示し、タイプライタース"
 "クロールと目標語数も使えます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -215,11 +221,11 @@ msgstr ""
 "データツリーはノードのパスを表示してパスで絞り込め、CSV の表は列の統計を表示"
 "して Markdown の表としてコピーできます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "プレビュー内の検索と、ステータスバーの文書の統計"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -229,7 +235,7 @@ msgstr ""
 "きする前には確認し、バイナリファイルや非常に大きなファイルは確認してから開き"
 "ます"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "First release."
 msgstr "最初のリリースです。"
 
@@ -887,42 +893,42 @@ msgstr "列を右揃え"
 msgid "The file already exists: {name}"
 msgstr "ファイルはすでに存在します: {name}"
 
-#: verso/render.py:74 verso/render.py:622
+#: verso/render.py:75 verso/render.py:623
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "{line} 行 {column} 列: {message}"
 
-#: verso/render.py:78
+#: verso/render.py:79
 msgid "The data is nested too deeply."
 msgstr "データの入れ子が深すぎます。"
 
-#: verso/render.py:135
+#: verso/render.py:136
 msgid "NaN and Infinity are not valid JSON"
 msgstr "NaN と Infinity は有効な JSON ではありません"
 
-#: verso/render.py:215 verso/render.py:257
+#: verso/render.py:216 verso/render.py:258
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "{line} 行: {text}"
 
-#: verso/render.py:219 verso/render.py:718
+#: verso/render.py:220 verso/render.py:719
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "無効な {format} です。{error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:222 verso/render.py:518
+#: verso/render.py:223 verso/render.py:519
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "{total} 行中、最初の {shown} 行を表示しています"
 
-#: verso/render.py:252
+#: verso/render.py:253
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
 "{line} 行: セクション [{name}] の名前が、上にあるキーの名前と同じです。"
 
-#: verso/render.py:287
+#: verso/render.py:288
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
@@ -931,69 +937,69 @@ msgstr ""
 "キー {key} が 1 つのオブジェクト内に 2 回出現します。整形すると最後の値だけが"
 "残ります。"
 
-#: verso/render.py:290
+#: verso/render.py:291
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "無効な JSON です。{error}"
 
-#: verso/render.py:506
+#: verso/render.py:507
 msgid "Contents"
 msgstr "目次"
 
-#: verso/render.py:507
+#: verso/render.py:508
 msgid "Search keys and values…"
 msgstr "キーと値を検索…"
 
-#: verso/render.py:508
+#: verso/render.py:509
 msgid "Expand All"
 msgstr "すべて展開"
 
-#: verso/render.py:509
+#: verso/render.py:510
 msgid "Collapse All"
 msgstr "すべて折りたたむ"
 
-#: verso/render.py:510
+#: verso/render.py:511
 msgid "Raw"
 msgstr "生データ"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:512
+#: verso/render.py:513
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "一致: {count} 件"
 
-#: verso/render.py:513
+#: verso/render.py:514
 msgid "No preview for this file type."
 msgstr "このファイルの種類はプレビューできません。"
 
-#: verso/render.py:514
+#: verso/render.py:515
 msgid "Filter rows…"
 msgstr "行を絞り込む…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:516
+#: verso/render.py:517
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "行数: {count}"
 
-#: verso/render.py:519
+#: verso/render.py:520
 msgid "The file has no rows."
 msgstr "ファイルに行がありません。"
 
-#: verso/render.py:520
+#: verso/render.py:521
 msgid "Copy Path"
 msgstr "パスをコピー"
 
-#: verso/render.py:521
+#: verso/render.py:522
 msgid "Copy Value"
 msgstr "値をコピー"
 
-#: verso/render.py:522
+#: verso/render.py:523
 msgid "Copied"
 msgstr "コピーしました"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
-#: verso/render.py:524
+#: verso/render.py:525
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
@@ -1001,65 +1007,65 @@ msgstr ""
 "検索するテキスト、または一致するノードだけを表示する $.items[*].name のような"
 "パス"
 
-#: verso/render.py:525
+#: verso/render.py:526
 msgid "Invalid path"
 msgstr "無効なパス"
 
-#: verso/render.py:526
+#: verso/render.py:527
 msgid "Copy Column"
 msgstr "列をコピー"
 
-#: verso/render.py:527
+#: verso/render.py:528
 msgid "Copy as Markdown Table"
 msgstr "Markdown の表としてコピー"
 
 #. Translators: statistics of a numeric column below the table preview.
-#: verso/render.py:529
+#: verso/render.py:530
 msgid "Count"
 msgstr "個数"
 
-#: verso/render.py:530
+#: verso/render.py:531
 msgid "Sum"
 msgstr "合計"
 
-#: verso/render.py:531
+#: verso/render.py:532
 msgid "Min"
 msgstr "最小"
 
-#: verso/render.py:532
+#: verso/render.py:533
 msgid "Max"
 msgstr "最大"
 
-#: verso/render.py:533
+#: verso/render.py:534
 msgid "Mean"
 msgstr "平均"
 
-#: verso/render.py:534
+#: verso/render.py:535
 msgid "Copy Link to Section"
 msgstr "セクションへのリンクをコピー"
 
-#: verso/render.py:554
+#: verso/render.py:555
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "文書が大きすぎるか、繰り返されるエイリアスが多すぎるため、プレビューできませ"
 "ん。"
 
-#: verso/render.py:592
+#: verso/render.py:593
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "{line} 行 {column} 列: "
 
-#: verso/render.py:657
+#: verso/render.py:658
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "表を読み込めませんでした: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:677
+#: verso/render.py:678
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "コメントと末尾のカンマは .jsonc ファイルでのみ使用できます。"
 
-#: verso/render.py:690
+#: verso/render.py:691
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "プレビューを作成できませんでした: {error}"

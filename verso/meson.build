@@ -72,6 +72,8 @@ install_subdir(
   install_dir: moduledir / 'data',
 )
 
+meson.add_install_script(py, meson.project_source_root() / 'tools' / 'compile_installed.py', moduledir)
+
 # Every module in verso/ and every file in verso/data/ (outside vendor/) has to be in the lists above; a missing one breaks only the installed app.
 test(
   'install-list-complete',

@@ -75,6 +75,11 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.1.2" date="2026-12-25">
+      <description>
+        <p>Verso opens about twice as fast.</p>
+      </description>
+    </release>
     <release version="1.1.1" date="2026-12-25">
       <description>
         <p>Corrected translations, and a Flatpak repository that brings new versions by itself.</p>
