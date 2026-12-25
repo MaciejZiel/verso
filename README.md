@@ -19,6 +19,10 @@ a list of links into the file and later brings it up to date.
 
 Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel zooms the text and the preview.
 
+File History (Ctrl+Alt+H) keeps a copy of a file each time you save it, shows what changed since and brings an earlier version back. The copies stay on your computer, and the preferences turn them off.
+
+Show Folder (Shift+F9) lists the text files of a folder you choose; Ctrl+Shift+F searches in all of them.
+
 In the preferences you can set your own keyboard shortcuts, choose light or dark and the accent color, the fonts of the editor and the preview, and the line spacing.
 
 ## Install
@@ -93,9 +97,11 @@ meson setup _build && meson test -C _build         # desktop file, MetaInfo, sch
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_smoke.py
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_outline.py
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_preferences.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_features.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_keys.py
 ```
 
-The last two drive a real window in an invisible GNOME Shell: they type, paste, save, print to PDF and
+The ones named `ui_` drive a real window in an invisible GNOME Shell: they type, paste, save, print to PDF and
 read the preview's DOM. `tools/screenshots.sh` regenerates the screenshots the same way.
 
 ## Translations

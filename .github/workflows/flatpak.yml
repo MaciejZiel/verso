@@ -100,3 +100,9 @@ jobs:
       - name: Preferences window test
         if: always()
         run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_preferences.py
+      - name: History, folder and PDF window test
+        if: always()
+        run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_features.py
+      - name: Keyboard test
+        if: always()
+        run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_keys.py
