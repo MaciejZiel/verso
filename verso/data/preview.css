@@ -297,6 +297,49 @@ html.theme-reader:not(.dark) { --bg: #fbf8f1; --soft: rgba(80, 60, 20, 0.05); --
 html.theme-reader .markdown h1, html.theme-reader .markdown h2 { border-bottom: 0; }
 html.theme-reader #toc { display: none; }
 
+/* Book: old-style serif, paragraphs told apart by an indent instead of a gap. */
+html.theme-book.width-normal { --content-width: 660px; }
+html.theme-book body {
+  font: 18px/1.65 "Libertinus Serif", "EB Garamond", "Crimson Pro", "Palatino Linotype", "Noto Serif", "DejaVu Serif", Georgia, serif;
+  font-variant-numeric: oldstyle-nums;
+}
+html.theme-book .markdown h1, html.theme-book .markdown h2, html.theme-book .markdown h3 {
+  border-bottom: 0; padding-bottom: 0; font-weight: 600; text-align: center;
+}
+html.theme-book .markdown h1 { font-size: 2.1em; margin: 1.4em 0 1.6em; }
+html.theme-book .markdown h2 { font-size: 1.45em; margin: 2.4em 0 1.2em; }
+html.theme-book .markdown h3 { font-size: 1.1em; font-style: italic; }
+html.theme-book .markdown p { text-align: justify; hyphens: auto; }
+html.theme-book .markdown p + p { text-indent: 1.5em; margin-top: -1em; }
+html.theme-book .markdown blockquote { border: 0; padding: 0 2em; font-size: .95em; color: inherit; }
+html.theme-book .markdown hr { height: auto; background: none; text-align: center; }
+html.theme-book .markdown hr::before { content: "* * *"; letter-spacing: .4em; color: var(--muted); }
+
+/* Newspaper: a heavy headline between rules. */
+html.theme-newspaper body { font: 16px/1.55 "Noto Serif", "Source Serif 4", "DejaVu Serif", "Times New Roman", serif; }
+html.theme-newspaper .markdown h1 {
+  font-size: 2.9em; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; text-align: center;
+  padding: .35em 0 .4em; margin: 0 0 .7em; border-top: 4px double var(--fg); border-bottom: 1px solid var(--fg); text-wrap: balance;
+}
+html.theme-newspaper .markdown h1 + p { font-size: 1.2em; line-height: 1.45; }
+html.theme-newspaper .markdown h2 { font-size: 1.5em; font-weight: 800; line-height: 1.15; border-bottom: 0; padding-bottom: 0; }
+html.theme-newspaper .markdown h3 { font-size: 1.05em; text-transform: uppercase; letter-spacing: .04em; }
+html.theme-newspaper .markdown p { text-align: justify; hyphens: auto; }
+html.theme-newspaper .markdown blockquote {
+  border: 0; border-block: 1px solid var(--fg); color: inherit; font-size: 1.15em; font-style: italic; text-align: center; padding: .6em 1em;
+}
+
+/* Technical: compact, with numbered sections and ruled tables. */
+html.theme-technical body { font: 14px/1.55 "Inter", "Adwaita Sans", "Ubuntu Sans", "IBM Plex Sans", system-ui, sans-serif; }
+html.theme-technical .markdown { counter-reset: section; }
+html.theme-technical .markdown h1 { font-size: 1.9em; border-bottom: 2px solid var(--accent); }
+html.theme-technical .markdown h2 { font-size: 1.35em; counter-increment: section; counter-reset: part; }
+html.theme-technical .markdown h3 { font-size: 1.1em; counter-increment: part; }
+html.theme-technical .markdown h2::before { content: counter(section) ". "; color: var(--muted); font-variant-numeric: tabular-nums; }
+html.theme-technical .markdown h3::before { content: counter(section) "." counter(part) " "; color: var(--muted); font-variant-numeric: tabular-nums; }
+html.theme-technical .markdown pre, html.theme-technical .markdown .highlight pre { border: 1px solid var(--border); border-radius: 4px; }
+html.theme-technical .markdown code { border-radius: 3px; }
+
 /* The font chosen in the preferences, instead of the one of the style. */
 html.own-font body { font-family: var(--own-font); font-size: var(--own-size); font-weight: var(--own-weight); font-style: var(--own-style); }
 

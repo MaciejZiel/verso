@@ -239,6 +239,7 @@ class ClipboardMixin:
         ])
         ClipboardMixin._rich_copy = provider
         self.view.get_clipboard().set_content(provider)
+        self._toast(_("Copied as rich text"))
 
     def _accept_drop(self, _target, drop):
         """Files dropped onto Markdown text become links; elsewhere the window opens them."""

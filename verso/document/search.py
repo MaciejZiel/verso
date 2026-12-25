@@ -62,6 +62,8 @@ class SearchMixin:
         self.append(self.search_revealer)
 
     def show_search(self, replace=False):
+        if replace and self.mode == "preview":
+            self.set_mode("edit")  # the preview cannot be edited
         surface = self._surface_for_search()
         selection = self.buffer.get_selection_bounds()
         if selection and surface == "buffer":
@@ -90,6 +92,13 @@ class SearchMixin:
             self._on_search_changed(self.search_entry)
         self.search_entry.grab_focus()
         self.search_entry.select_region(0, -1)
+        self._entry_opened = surface == "preview"
+
+    def _select_entry_again(self):
+        """The match WebKit selects takes the primary selection, and with it the one in the entry: without
+        this the next word typed would be added to the old one."""
+        if self._entry_opened:
+            self.search_entry.select_region(0, -1)
 
     def hide_search(self):
         self.search_revealer.set_reveal_child(False)
@@ -109,6 +118,7 @@ class SearchMixin:
         return self._search_surface == "preview" and self.webview is not None and self.mode != "edit"
 
     def _on_search_changed(self, entry):
+        self._entry_opened = False
         text = entry.get_text()
         if self._search_in_preview():
             self._search_preview(text)
@@ -253,10 +263,12 @@ class SearchMixin:
         if count and not self._preview_match:
             self._preview_match = 1
         self._update_search_label()
+        GLib.idle_add(self._select_entry_again)
 
     def _on_preview_text_found(self, _finder, _count):
         if not self._preview_match:
             self._preview_match = 1
+        GLib.idle_add(self._select_entry_again)
 
     def _on_preview_text_not_found(self, _finder):
         self._preview_matches = self._preview_match = 0

@@ -20,6 +20,19 @@ class Part(NamedTuple):
     x: float
     width: float
     text: float
+    y: float = 0
+    height: float = 0
+
+
+def content_width(split, sidebar):
+    """The width Adw.OverlaySplitView gives its content with or without the sidebar, once that has finished moving."""
+    width = split.get_width()
+    if split.get_collapsed() or not sidebar:
+        return width
+    low, high = (Adw.LengthUnit.to_px(split.get_sidebar_width_unit(), size, split.get_settings())
+                 for size in (split.get_min_sidebar_width(), split.get_max_sidebar_width()))
+    low = max(low, split.get_sidebar().measure(Gtk.Orientation.HORIZONTAL, -1)[0])
+    return width - int(max(low, min(high, width * split.get_sidebar_width_fraction())))
 
 
 def place(old, new, old_width, new_width, width, rtl=False):
@@ -70,7 +83,7 @@ class Steady(Gtk.Widget):
 
     def slide(self, target, begin, panes, measure):
         """begin() makes the panel move; it is called once the child is laid out for its final width, target().
-        panes: the visible panes of the child. measure(pane, width, done) calls done(x) with the start of the text
+        panes: the visible panes of the child, a pane inside another one after it. measure(pane, width, done) calls done(x) with the start of the text
         in the pane, once the pane shows its text `width` pixels wide (None: as it is now)."""
         moving = self.held
         self._finish()  # calls the begin() of a slide that has not started
@@ -97,8 +110,9 @@ class Steady(Gtk.Widget):
 
     def _part(self, pane, text):
         found, bounds = pane.compute_bounds(self.child)
-        x, width = (bounds.get_x(), bounds.get_width()) if found else (0, self.child.get_width())
-        return Part(x, width, x + text)
+        if not found:
+            return Part(0, 0, 0)
+        return Part(bounds.get_x(), bounds.get_width(), bounds.get_x() + text, bounds.get_y(), bounds.get_height())
 
     def _lay_out(self, serial, target, measure, panes, texts):
         if self._begin is None:
@@ -178,7 +192,7 @@ class Steady(Gtk.Widget):
         if not self._panes:
             self.snapshot_child(self.child, snapshot)
             return
-        width, height, final = self.get_width(), self.get_height(), self.child.get_width()
+        width, final = self.get_width(), self.child.get_width()
         shown = blend((width - self._old_width) / (final - self._old_width)) if final != self._old_width else 1.0
         base = 0 if self._rtl else width - final  # where the child is
         scale = self.get_scale_factor()
@@ -187,9 +201,9 @@ class Steady(Gtk.Widget):
         for _pane, old, new in self._panes:
             left, right, text = place(old, new, self._old_width, final, width, self._rtl)
             text = round(text * scale) / scale  # letters between two pixels would shimmer
-            snapshot.push_clip(Graphene.Rect().init(left, 0, right - left, height))
+            snapshot.push_clip(Graphene.Rect().init(left, new.y, right - left, new.height))
             if self._picture is not None:
-                snapshot.push_clip(Graphene.Rect().init(text - (old.text - old.x), 0, old.width, height))
+                snapshot.push_clip(Graphene.Rect().init(text - (old.text - old.x), new.y, old.width, new.height))
                 snapshot.save()
                 snapshot.translate(Graphene.Point().init(text - old.text, 0))
                 snapshot.append_node(self._picture)
@@ -198,7 +212,7 @@ class Steady(Gtk.Widget):
             if shown > 0:
                 # Over the old layout, not under it: beside the new one, which is moved too, the old one stays solid.
                 snapshot.push_opacity(shown)
-                snapshot.push_clip(Graphene.Rect().init(text - (new.text - new.x), 0, new.width, height))
+                snapshot.push_clip(Graphene.Rect().init(text - (new.text - new.x), new.y, new.width, new.height))
                 snapshot.save()
                 snapshot.translate(Graphene.Point().init(text - (base + new.text), 0))
                 self.snapshot_child(self.child, snapshot)

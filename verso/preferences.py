@@ -4,7 +4,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, Gio, GObject, Gtk, GtkSource, Pango
 
-from . import settings, shortcuts
+from . import history, settings, shortcuts
 from .settings import MODES
 
 
@@ -127,7 +127,26 @@ class PreferencesDialog(Adw.PreferencesDialog):
         session = Adw.PreferencesGroup(title=_("Session"))
         session.add(self._switch("restore-session", _("Restore Session"), _("Reopen the documents from last time")))
         page.add(session)
+
+        versions = Adw.PreferencesGroup(title=_("File History"))
+        versions.add(self._switch("file-history", _("Keep Earlier Versions"),
+                                  _("A copy each time you save a file, stored only on this computer")))
+        delete = Adw.ButtonRow(title=_("Delete All Earlier Versions…"), css_classes=["destructive-action"])
+        delete.connect("activated", lambda *_: self._confirm_clear_history())
+        versions.add(delete)
+        page.add(versions)
         return page
+
+    def _confirm_clear_history(self):
+        dialog = Adw.AlertDialog(heading=_("Delete All Earlier Versions?"),
+                                 body=_("Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."))
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("delete", _("_Delete"))
+        dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, response: response == "delete" and history.clear())
+        dialog.present(self)
 
     def _choice_row(self, key, title, choices):
         """ComboRow over a GSettings <choices> key; choices is a list of (value, label)."""
@@ -143,6 +162,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         look = Adw.PreferencesGroup(title=_("Appearance"))
         look.add(self._choice_row("preview-theme", _("Style"), [
             ("github", _("GitHub")), ("document", _("Document")), ("reader", _("Reader")),
+            ("book", _("Book")), ("newspaper", _("Newspaper")), ("technical", _("Technical")),
         ]))
         look.add(self._choice_row("preview-width", _("Text Width"), [
             ("narrow", _("Narrow")), ("normal", _("Normal")), ("wide", _("Wide")), ("full", _("Full Width")),
@@ -160,6 +180,12 @@ class PreferencesDialog(Adw.PreferencesDialog):
         modes.add(self._mode_row("default-mode-data", _("JSON and Data Files")))
         modes.add(self._mode_row("default-mode-web", _("HTML and SVG")))
         page.add(modes)
+        pages = Adw.PreferencesGroup(title=_("Printing and PDF"))
+        pages.add(self._choice_row("page-margins", _("Page Margins"), [
+            ("narrow", _("Narrow")), ("normal", _("Normal")), ("wide", _("Wide")),
+        ]))
+        pages.add(self._switch("page-numbers", _("Page Numbers"), _("At the bottom of exported PDF files")))
+        page.add(pages)
         split = Adw.PreferencesGroup(title=_("Side by Side"))
         split.add(self._switch("sync-scroll", _("Synchronized Scrolling"), _("The preview follows the editor and the other way round")))
         page.add(split)

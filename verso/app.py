@@ -10,7 +10,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango  # noqa: E402
 
-from . import fonts, session, settings, shortcuts  # noqa: E402
+from . import fonts, history, session, settings, shortcuts  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
@@ -52,6 +52,7 @@ class Application(Adw.Application):
         Gtk.Window.set_default_icon_name(APP_ID)
         self.zoom = settings.get().get_double("zoom")
         settings.get().connect("changed::shortcuts", lambda *_: self._on_shortcuts_changed())
+        GLib.timeout_add_seconds(60, lambda: history.limit_total_later() and False)
         for key in ("color-scheme", "accent-color"):
             settings.get().connect(f"changed::{key}", lambda *_: self._apply_colors())
         Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self._apply_colors())
@@ -234,6 +235,8 @@ class Application(Adw.Application):
             ".verso-status-button > button { padding: 2px 8px; min-height: 22px; }\n"
             "GtkSourceStyleSchemePreview { border-radius: 9px; box-shadow: 0 0 0 1px alpha(currentColor, 0.15); }\n"
             "GtkSourceStyleSchemePreview.selected { box-shadow: 0 0 0 2px var(--accent-bg-color); }\n"
+            ".verso-match { color: alpha(currentColor, 0.75); font-size: 0.92em; }\n"
+            ".verso-folder row { min-height: 24px; }\n"
             ".verso-outline-header { padding: 6px 6px 2px 6px; min-height: 34px; }\n"
             ".verso-outline-search { margin: 4px 6px 6px 6px; }\n"
             ".verso-outline list { padding: 0 6px 12px 6px; }\n"

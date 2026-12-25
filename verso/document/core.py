@@ -6,6 +6,7 @@ Document.__init__."""
 
 import json
 from gettext import gettext as _
+from pathlib import Path
 
 import gi
 
@@ -14,11 +15,11 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("GtkSource", "5")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource  # noqa: E402
 
-from .. import completion, editorconfig, md, mdedit, render, session, settings, worker  # noqa: E402
+from .. import completion, editorconfig, history, md, mdedit, render, session, settings, worker  # noqa: E402
 from ..outline import Outline, reading_offset  # noqa: E402
 from ..preferences import resolve_scheme  # noqa: E402
 from ..statusbar import COMMON_ENCODINGS, StatusBar  # noqa: E402
-from ..steady import Steady  # noqa: E402
+from ..steady import Steady, content_width  # noqa: E402
 from .clipboard import ClipboardMixin  # noqa: E402
 from .editing import EditingMixin  # noqa: E402
 from .focusmode import FocusModeMixin  # noqa: E402
@@ -85,6 +86,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._lossy = False  # some bytes did not fit the encoding and were replaced: read-only until reopened
         self._load_cancellable = None
         self._next_load = None  # (file, encoding) asked for while another load was running
+        self._match_length = 0
         self.open_at = (0, 0)  # the place to come back to once the file is read, see `place`
         self._load_language = None  # the buffer's language, taken away while a load runs
         self._loads = 0  # loads started so far: a clipboard answer can tell the text was reloaded meanwhile
@@ -113,6 +115,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._focus_handler = 0
         self._focus_layout = None  # (width, character width) the margins were computed for
         self.word_goal = 0  # words the writer aims for in this document; 0: none (kept in the session)
+        self._entry_opened = False  # the find bar was just opened: its text is selected, to be typed over
         self._search_surface = "buffer"  # where the find bar searches: "buffer" or "preview"
         self._preview_matches = 0  # matches of the find bar's text in the preview (WebKit find)
         self._preview_match = 0  # which of them is selected, 1-based; 0 = none
@@ -275,6 +278,34 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         return self._loading or self._incomplete or self._lossy
 
     @property
+    def text_locked(self):
+        return self._text_locked or not self.view.get_editable()
+
+    @property
+    def text(self):
+        return self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
+
+    def replace_text(self, text):
+        """Another text for the whole document, as one step that can be undone; the cursor stays on its line."""
+        line = self.buffer.get_iter_at_mark(self.buffer.get_insert()).get_line()
+        self._replace_range(0, self.buffer.get_char_count(), text)
+        self.buffer.place_cursor(self.buffer.get_iter_at_line(min(line, self.buffer.get_line_count() - 1))[1])
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.1, False, 0.0, 0.0)
+
+    def show_match(self, offset, length, line):
+        """Goes to a place found by the search in the folder; a file still loading opens there."""
+        if self._loading:
+            self.open_at, self._match_length = (offset, line), length
+            return
+        start = self.buffer.get_iter_at_offset(offset)
+        self.buffer.select_range(self.buffer.get_iter_at_offset(offset + length), start)
+        self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
+        if self.kind == "markdown" and self.mode == "preview":
+            self._preview_line = float(line)
+            self._heading_after_render = line
+            self._schedule_preview(immediate=True)
+
+    @property
     def loading(self):
         return self._loading
 
@@ -376,13 +407,15 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         if first_load:
             self.set_mode(self._default_mode())
             offset, line = self.open_at
-            self.buffer.place_cursor(self.buffer.get_iter_at_offset(min(offset, self.buffer.get_char_count())))
+            count = self.buffer.get_char_count()
+            self.buffer.select_range(self.buffer.get_iter_at_offset(min(offset + self._match_length, count)),
+                                     self.buffer.get_iter_at_offset(min(offset, count)))
             if offset:
                 self.view.scroll_to_mark(self.buffer.get_insert(), 0.0, True, 0.0, 0.3)
             if line and self.kind == "markdown":
                 self._preview_line = float(line)
                 self._heading_after_render = line
-        self.open_at = (0, 0)
+        self.open_at, self._match_length = (0, 0), 0
         self._watch_file()
         self._schedule_preview(immediate=True)
         self.emit("state-changed")
@@ -544,6 +577,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         saver.set_newline_type(self.newline_type)
         if overwrite:
             saver.set_flags(GtkSource.FileSaverFlags.IGNORE_MODIFICATION_TIME)
+        self._keep_version_on_disk(target)
+        saved_text = self.text if self._keeps_history(target) else None
         serial = self._change_serial
         renamed = self.file is None or not target.equal(self.file)
         self._saving = True
@@ -565,6 +600,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             self._save_encoding = None
             self._save_newline = None
             self.file = target
+            if saved_text is not None:
+                history.add_later(target.get_uri(), saved_text)
             # Text typed while saving did not reach the file, so the document stays modified (and keeps its draft).
             typed_meanwhile = self._change_serial != serial
             self.buffer.set_modified(typed_meanwhile)
@@ -587,6 +624,25 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                 callback(True)
 
         saver.save_async(GLib.PRIORITY_DEFAULT, None, None, None, done, None)
+
+    @staticmethod
+    def _keeps_history(target):
+        return settings.get().get_boolean("file-history") and target.get_path() is not None
+
+    def _keep_version_on_disk(self, target):
+        """The file as it is before Verso writes to it: the start of its history, or what another program wrote."""
+        if not self._keeps_history(target):
+            return
+        path = Path(target.get_path())
+        try:
+            stat = path.stat()
+            data = path.read_bytes() if stat.st_size <= history.MAX_BYTES else None
+        except OSError:
+            return  # a new file
+        encoding = self.source_file.get_encoding()
+        text = history.text_of_file(data, encoding.get_charset() if encoding else "UTF-8") if data else None
+        if text:
+            history.add_later(target.get_uri(), text, when=stat.st_mtime, before_save=True)
 
     def _changed_on_disk(self):
         """The file on disk is not the one this text was read from or last saved to (its etag changed).
@@ -834,29 +890,21 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                 self.outline.focus_current()
 
         if moves and steady:
-            panes = [pane for pane in (self.editor_box, self.preview_box) if pane.get_visible()]
-            self.steady.slide(lambda: self._text_width(shown), move, panes, self._measure_text)
+            panes = self.text_panes()
+            self.steady.slide(lambda: content_width(self.split_view, shown), move, panes, self.measure_text)
         else:
             move()
         self.split_view.set_enable_show_gesture(self.outline_visible)
 
-    def _measure_text(self, pane, width, done):
+    def text_panes(self):
+        return [pane for pane in (self.editor_box, self.preview_box) if pane.get_visible()]
+
+    def measure_text(self, pane, width, done):
         """For Steady: where the text starts in a pane, once it is laid out for this width (None: now)."""
         if pane is self.preview_box and self.webview is not None and self._preview_ready:
             self.measure_preview(width, done)
         else:
             done(0)
-
-    def _text_width(self, outline):
-        """The width Adw.OverlaySplitView gives the text with or without the outline, once it has finished moving."""
-        view = self.split_view
-        width = view.get_width()
-        if view.get_collapsed() or not outline:
-            return width
-        low, high = (Adw.LengthUnit.to_px(view.get_sidebar_width_unit(), size, self.get_settings())
-                     for size in (view.get_min_sidebar_width(), view.get_max_sidebar_width()))
-        low = max(low, self.outline.measure(Gtk.Orientation.HORIZONTAL, -1)[0])
-        return width - int(max(low, min(high, width * view.get_sidebar_width_fraction())))
 
     def toggle_narrow_outline(self):
         """F9 in a narrow window with the outline turned on: opens or closes it over the text.
@@ -983,6 +1031,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         edit = mdedit.table_of_contents(text, md.outline(text), line, md.toc_marks(text))
         if edit is not None:
             self._replace_range(*edit)
+        else:
+            self._toast(_("Nothing to change in the table of contents"))
 
     def _replace_range(self, start, end, text):
         self.buffer.begin_user_action()
@@ -1164,6 +1214,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             self.webview = None  # waiting prints and exports see the tab is gone
 
     # ---------- helpers ----------
+
+    def toast(self, message):
+        self._toast(message)
 
     def _toast(self, message):
         window = self.get_root()

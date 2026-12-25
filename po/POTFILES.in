@@ -14,6 +14,8 @@ verso/document/vim.py
 verso/render.py
 verso/md.py
 verso/window.py
+verso/folderpanel.py
+verso/historydialog.py
 verso/preferences.py
 verso/statusbar.py
 verso/outline.py
