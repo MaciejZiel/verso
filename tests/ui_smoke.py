@@ -263,7 +263,7 @@ def steps(win):
     cursor = md.buffer.get_iter_at_mark(md.buffer.get_insert())
     js_top = {}
     md.webview.evaluate_javascript(
-        "[document.documentElement.classList.contains('outline-shown'), [...document.querySelectorAll('#content h2')].find(e => e.getBoundingClientRect().bottom > 0).textContent].join('|')",
+        "[getComputedStyle(document.getElementById('toc')).display === 'none', [...document.querySelectorAll('#content h2')].find(e => e.getBoundingClientRect().bottom > 0).textContent].join('|')",
         -1, None, None, None, lambda w, r, _u: js_top.setdefault("v", w.evaluate_javascript_finish(r).to_string()), None)
     yield 300
     check("outline jumps editor to heading", cursor.get_line() == 40)

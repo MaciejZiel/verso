@@ -763,8 +763,7 @@ def export_page(title, classes, content, toc, math=False):
     the preview rendered them (KaTeX fonts embedded when there is math), no scripts."""
     css = (DATA_DIR / "preview.css").read_text(encoding="utf-8")
     styles = f"{css}\n{_pygments_css()}" + (f"\n{_katex_css_inline()}" if math else "")
-    kept = " ".join(c for c in classes.split() if c not in ("dark", "outline-shown"))  # light, with its own contents
-    toc = toc.replace(' class="active"', "")
+    kept = " ".join([*(c for c in classes.split() if c != "dark"), "exported"])  # light, with its own contents
     # The "#" before headings stays a link to the section, but nothing copies it there: no "Copy Link" tooltip.
     content = _ANCHOR_TITLE.sub(r"\1", content)
     return (

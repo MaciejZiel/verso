@@ -31,7 +31,7 @@ shoot() {
 
 # The file loads asynchronously and then switches to the default view, which may come after VERSO_MODE:
 # the view is also set as the default for Markdown, and KaTeX gets time to typeset.
-VERSO_DELAY=5000 shoot markdown-split trip-notes.md split 0 "default-mode-markdown='split'"
+VERSO_DELAY="${VERSO_DELAY:-5000}" shoot markdown-split trip-notes.md split 0 "default-mode-markdown='split'"
 shoot markdown-outline-dark trip-notes.md preview 1 "show-outline=true"
 shoot json-tree weather.json preview 0
 shoot csv-table-dark cities.csv preview 1

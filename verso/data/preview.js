@@ -109,7 +109,7 @@
       const content = el("article", "markdown");
       content.id = "content";
       const toc = el("nav");
-      toc.id = "toc";
+      toc.id = "toc"; // only for exported pages; in the window the outline sidebar lists the headings
       layout.append(content, toc);
       root.append(layout);
     }
@@ -136,7 +136,6 @@
         a.style.paddingInlineStart = 6 + (level - minLevel) * 12 + "px";
         toc.append(a);
       }
-      highlightToc();
     }
   }
 
@@ -193,19 +192,6 @@
       heading.prepend(anchor);
     }
   }
-
-  function highlightToc() {
-    if (document.documentElement.classList.contains("outline-shown")) return; // the sidebar shows the sections
-    const links = document.querySelectorAll("#toc a");
-    if (!links.length) return;
-    let active = links[0];
-    for (const link of links) {
-      const heading = document.getElementById(link.dataset.target);
-      if (heading && heading.getBoundingClientRect().top < 120) active = link;
-    }
-    links.forEach((link) => link.classList.toggle("active", link === active));
-  }
-  window.addEventListener("scroll", () => requestAnimationFrame(highlightToc), { passive: true });
 
   // Links inside the document (footnotes, [text](#heading), the TOC) scroll the page instead of navigating.
   document.addEventListener("click", (event) => {
@@ -1129,7 +1115,6 @@
       const html = document.documentElement;
       html.classList.remove("theme-github", "theme-document", "theme-reader", "width-narrow", "width-normal", "width-wide", "width-full");
       html.classList.add("theme-" + (options.theme || "github"), "width-" + (options.width || "normal"));
-      html.classList.toggle("outline-shown", !!options.outline);
     },
     setAccent(colors) {
       // The system accent colour; the style sheet falls back to Adwaita blue without it (exported pages).

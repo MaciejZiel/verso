@@ -89,7 +89,6 @@ def other_actions():
     """Actions that have a shortcut but no menu item, with the names the shortcuts window uses."""
     return (
         ("win.open", _("Open")),
-        ("win.new-tab", _("New Tab")),
         ("win.close-tab", _("Close Tab")),
         ("win.toggle-view", _("Switch Between Edit and Preview")),
         ("win.bold", _("Bold")),
