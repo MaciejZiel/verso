@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -99,7 +99,8 @@ msgstr "Mode fokus dengan pengguliran mesin tik dan target kata"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
 msgid "Earlier versions of every file, and a search in a whole folder of notes"
-msgstr "Versi sebelumnya dari setiap berkas dan pencarian di seluruh folder catatan"
+msgstr ""
+"Versi sebelumnya dari setiap berkas dan pencarian di seluruh folder catatan"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
 msgid ""
@@ -139,12 +140,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Palet perintah dengan semua perintah dan pintasannya"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
-msgstr "Versi sebelumnya dari berkas Anda, folder untuk catatan, dan pencetakan yang lebih baik."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
+msgstr ""
+"Versi sebelumnya dari berkas Anda, folder untuk catatan, dan pencetakan yang "
+"lebih baik."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
-msgstr "Riwayat Berkas menunjukkan apa yang berubah dalam berkas dan mengembalikan versi sebelumnya"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
+msgstr ""
+"Riwayat Berkas menunjukkan apa yang berubah dalam berkas dan mengembalikan "
+"versi sebelumnya"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
 msgid "A folder panel (Shift+F9) with a search in all files"
@@ -489,11 +496,11 @@ msgstr "Pilih Folder"
 msgid "Show Folder"
 msgstr "Tampilkan Folder"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "Margin Halaman"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "Nomor Halaman"
 
@@ -501,8 +508,8 @@ msgstr "Nomor Halaman"
 msgid "Color Scheme"
 msgstr "Skema Warna"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "Warna Aksen"
 
@@ -510,15 +517,15 @@ msgstr "Warna Aksen"
 msgid "Line Spacing"
 msgstr "Jarak Baris"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "Gunakan Fonta dari Gaya"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "Fonta Pratinjau"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "Pintasan"
 
@@ -676,7 +683,7 @@ msgstr "Tampilkan Pelengkapan"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -811,7 +818,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_Batal"
 
@@ -889,24 +896,23 @@ msgstr "Tidak dapat menyimpan cadangan perubahan yang belum disimpan: {error}"
 msgid "Table"
 msgstr "Tabel"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "Pengguliran Mesin Tik"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "Seluruh Teks"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "Kalimat Saat Ini"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "Paragraf Saat Ini"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "Fokus Pada"
 
@@ -1312,7 +1318,7 @@ msgstr "Sunting"
 msgid "Edit and Preview Side by Side"
 msgstr "Sunting dan Pratinjau Berdampingan"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "Pratinjau"
@@ -1460,29 +1466,42 @@ msgstr "_Pulihkan"
 msgid "Changes"
 msgstr "Perubahan"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "Versi Ini"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "Tidak Ada Versi Sebelumnya"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "Verso menyimpan salinan setiap kali Anda menyimpan berkas ini. Salinan hanya ada di komputer ini."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"Verso menyimpan salinan setiap kali Anda menyimpan berkas ini. Salinan hanya "
+"ada di komputer ini."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "Pemulihan mengembalikan baris hijau (+{added}) dan menghapus yang merah (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"Pemulihan mengembalikan baris hijau (+{added}) dan menghapus yang merah (−"
+"{removed})."
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
-msgstr "Versi yang dipulihkan: {time}. Simpan untuk mempertahankannya, atau urungkan."
+msgstr ""
+"Versi yang dipulihkan: {time}. Simpan untuk mempertahankannya, atau urungkan."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Berdampingan"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "Penampilan"
 
@@ -1490,7 +1509,7 @@ msgstr "Penampilan"
 msgid "Colors"
 msgstr "Warna"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "Ikuti Sistem"
 
@@ -1629,186 +1648,202 @@ msgstr "Buka kembali dokumen dari terakhir kali"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "Salinan setiap kali Anda menyimpan berkas, hanya di komputer ini"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "Hapus Semua Versi Sebelumnya…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "Hapus Semua Versi Sebelumnya?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "Berkas Anda tetap seperti sekarang, tetapi Anda tidak bisa lagi kembali ke isi sebelumnya. Ini tidak dapat diurungkan."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"Berkas Anda tetap seperti sekarang, tetapi Anda tidak bisa lagi kembali ke "
+"isi sebelumnya. Ini tidak dapat diurungkan."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_Hapus"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "Gaya"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "Dokumen"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "Pembaca"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "Buku"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "Koran"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "Teknis"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "Lebar Teks"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "Sempit"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "Normal"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "Lebar"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "Lebar Penuh"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "Tampilan Bawaan"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "Cara berkas dibuka; {key} beralih kapan saja"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON dan Berkas Data"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML dan SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "Pencetakan dan PDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "Kecil"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "Sedang"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "Besar"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "Di bagian bawah berkas PDF yang diekspor"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "Pengguliran Tersinkron"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "Pratinjau mengikuti penyunting dan sebaliknya"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "Biru"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "Biru kehijauan"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "Hijau"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "Kuning"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "Jingga"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "Merah"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "Merah muda"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "Ungu"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "Abu-abu kebiruan"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "Gunakan Pintasan Baku"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "Mati"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "Atur Ulang Semua Pintasan"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "Penulisan"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "Baris kursor tetap di tengah penyunting"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "Dalam mode fokus ({key}), sisa teks diredupkan"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "Atur Pintasan"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "Gunakan di Sini"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr "Tekan pintasan baru. Backspace mematikan pintasan, Esc membatalkan."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "Pintasan memerlukan Ctrl, Alt, atau Super, atau tombol fungsi."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "Sudah dipakai oleh “{command}”."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "Penyunting teks memerlukan pintasan ini. Coba yang lain."
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Arabic\n"
@@ -136,11 +136,13 @@ msgid "Command palette with every command and its shortcut"
 msgstr "لوحة الأوامر مع كل الأوامر واختصاراتها"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
 msgstr "الإصدارات السابقة من ملفاتك، ومجلد لملاحظاتك، وطباعة أفضل."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
 msgstr "يعرض سجل الملف ما تغيّر فيه ويعيد إصدارًا سابقًا"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
@@ -473,11 +475,11 @@ msgstr "اختر مجلدًا"
 msgid "Show Folder"
 msgstr "أظهر المجلد"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "هوامش الصفحة"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "أرقام الصفحات"
 
@@ -485,8 +487,8 @@ msgstr "أرقام الصفحات"
 msgid "Color Scheme"
 msgstr "نظام الألوان"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "لون التمييز"
 
@@ -494,15 +496,15 @@ msgstr "لون التمييز"
 msgid "Line Spacing"
 msgstr "تباعد الأسطر"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "استخدم خط النمط"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "خط المعاينة"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "الاختصارات"
 
@@ -659,7 +661,7 @@ msgstr "أظهر الإكمال"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "ماركداون"
 
@@ -792,7 +794,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_ألغِ"
 
@@ -869,24 +871,23 @@ msgstr "تعذّر الاحتفاظ بنسخة احتياطية من التغي�
 msgid "Table"
 msgstr "جدول"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "تمرير الآلة الكاتبة"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "النص كله"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "الجملة الحالية"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "الفقرة الحالية"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "ركّز على"
 
@@ -1290,7 +1291,7 @@ msgstr "التحرير"
 msgid "Edit and Preview Side by Side"
 msgstr "التحرير والمعاينة جنبًا إلى جنب"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "المعاينة"
@@ -1433,17 +1434,27 @@ msgstr "ا_ستعد"
 msgid "Changes"
 msgstr "التغييرات"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "هذا الإصدار"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "لا توجد إصدارات سابقة"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "يحتفظ Verso بنسخة في كل مرة تحفظ فيها هذا الملف. النسخ محفوظة على هذا الحاسوب فقط."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"يحتفظ Verso بنسخة في كل مرة تحفظ فيها هذا الملف. النسخ محفوظة على هذا "
+"الحاسوب فقط."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
 msgstr "تعيد الاستعادة الأسطر الخضراء (+{added}) وتزيل الحمراء (−{removed})."
 
 #: verso/historydialog.py:155
@@ -1451,11 +1462,11 @@ msgstr "تعيد الاستعادة الأسطر الخضراء (+{added}) وت�
 msgid "Restored the version from {time}. Save to keep it, or undo."
 msgstr "الإصدار المستعاد: {time}. احفظ للإبقاء عليه، أو تراجع."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "جنبًا إلى جنب"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "المظهر"
 
@@ -1463,7 +1474,7 @@ msgstr "المظهر"
 msgid "Colors"
 msgstr "الألوان"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "حسب النظام"
 
@@ -1600,186 +1611,202 @@ msgstr "أعد فتح مستندات المرة الماضية"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "نسخة في كل مرة تحفظ فيها ملفًا، على هذا الحاسوب فقط"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "احذف كل الإصدارات السابقة…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "أتريد حذف كل الإصدارات السابقة؟"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "تبقى ملفاتك كما هي، لكن لن يمكنك الرجوع إلى ما كانت عليه. لا يمكن التراجع عن هذا."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"تبقى ملفاتك كما هي، لكن لن يمكنك الرجوع إلى ما كانت عليه. لا يمكن التراجع عن "
+"هذا."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "ا_حذف"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "النمط"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "مستند"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "قارئ"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "كتاب"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "جريدة"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "تقني"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "عرض النص"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "ضيق"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "عادي"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "عريض"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "العرض الكامل"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "العرض المبدئي"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "طريقة فتح الملفات؛ يبدّل {key} في أي وقت"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "‏JSON وملفات البيانات"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "‏HTML وSVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "الطباعة وPDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "صغيرة"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "متوسطة"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "كبيرة"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "أسفل ملفات PDF المصدّرة"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "التمرير المتزامن"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "تتبع المعاينة المحرر والعكس"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "أزرق"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "أزرق مخضر"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "أخضر"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "أصفر"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "برتقالي"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "أحمر"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "وردي"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "بنفسجي"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "أردوازي"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "استخدم الاختصار المبدئي"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "معطّل"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "أعد ضبط كل الاختصارات"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "الكتابة"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "يبقى السطر الذي فيه المؤشر في وسط المحرر"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "في وضع التركيز ({key}) يُعتَّم باقي النص"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "عيّن الاختصار"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "استخدمه هنا"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr "اضغط الاختصار الجديد. يعطّل Backspace الاختصار، ويلغي Esc التغيير."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "يحتاج الاختصار إلى Ctrl أو Alt أو Super، أو إلى مفتاح وظيفي."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "يستخدمه بالفعل «{command}»."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "يحتاج محرر النصوص إلى هذا الاختصار. جرّب اختصارًا آخر."
 

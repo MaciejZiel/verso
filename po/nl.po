@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Dutch\n"
@@ -140,12 +140,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Opdrachtenpalet met elke opdracht en de bijbehorende sneltoets"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
-msgstr "Eerdere versies van je bestanden, een map voor je notities en beter afdrukken."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
+msgstr ""
+"Eerdere versies van je bestanden, een map voor je notities en beter "
+"afdrukken."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
-msgstr "De bestandsgeschiedenis toont wat er in een bestand is veranderd en brengt een eerdere versie terug"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
+msgstr ""
+"De bestandsgeschiedenis toont wat er in een bestand is veranderd en brengt "
+"een eerdere versie terug"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
 msgid "A folder panel (Shift+F9) with a search in all files"
@@ -487,11 +493,11 @@ msgstr "Map kiezen"
 msgid "Show Folder"
 msgstr "Map tonen"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "Paginamarges"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "Paginanummers"
 
@@ -499,8 +505,8 @@ msgstr "Paginanummers"
 msgid "Color Scheme"
 msgstr "Kleurenschema"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "Accentkleur"
 
@@ -508,15 +514,15 @@ msgstr "Accentkleur"
 msgid "Line Spacing"
 msgstr "Regelafstand"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "Lettertype van de stijl gebruiken"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "Lettertype van het voorbeeld"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "Sneltoetsen"
 
@@ -673,7 +679,7 @@ msgstr "Aanvullingen tonen"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -810,7 +816,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_Annuleren"
 
@@ -893,24 +899,23 @@ msgstr "Kon geen reservekopie van niet-opgeslagen wijzigingen bewaren: {error}"
 msgid "Table"
 msgstr "Tabel"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "Typemachinescrollen"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "Hele tekst"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "Huidige zin"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "Huidige alinea"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "Focus op"
 
@@ -1317,7 +1322,7 @@ msgstr "Bewerken"
 msgid "Edit and Preview Side by Side"
 msgstr "Bewerken en voorbeeld naast elkaar"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "Voorbeeld"
@@ -1462,29 +1467,42 @@ msgstr "_Herstellen"
 msgid "Changes"
 msgstr "Wijzigingen"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "Deze versie"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "Geen eerdere versies"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "Verso bewaart een kopie telkens als je dit bestand opslaat. De kopieën staan alleen op deze computer."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"Verso bewaart een kopie telkens als je dit bestand opslaat. De kopieën staan "
+"alleen op deze computer."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "Herstellen brengt de groene regels terug (+{added}) en verwijdert de rode (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"Herstellen brengt de groene regels terug (+{added}) en verwijdert de rode (−"
+"{removed})."
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
-msgstr "Versie hersteld: {time}. Sla op om deze te houden, of maak het ongedaan."
+msgstr ""
+"Versie hersteld: {time}. Sla op om deze te houden, of maak het ongedaan."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Naast elkaar"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "Uiterlijk"
 
@@ -1492,7 +1510,7 @@ msgstr "Uiterlijk"
 msgid "Colors"
 msgstr "Kleuren"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "Systeem volgen"
 
@@ -1631,188 +1649,204 @@ msgstr "De documenten van de vorige keer opnieuw openen"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "Een kopie telkens als je een bestand opslaat, alleen op deze computer"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "Alle eerdere versies verwijderen…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "Alle eerdere versies verwijderen?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "Je bestanden blijven zoals ze zijn, maar je kunt niet meer terug naar hoe ze waren. Dit kan niet ongedaan worden gemaakt."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"Je bestanden blijven zoals ze zijn, maar je kunt niet meer terug naar hoe ze "
+"waren. Dit kan niet ongedaan worden gemaakt."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_Verwijderen"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "Stijl"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "Document"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "Leesweergave"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "Boek"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "Krant"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "Technisch"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "Tekstbreedte"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "Smal"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "Normaal"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "Breed"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "Volledige breedte"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "Standaardweergave"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "Hoe bestanden worden geopend; {key} wisselt op elk moment"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON en gegevensbestanden"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML en SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "Afdrukken en pdf"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "Klein"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "Gemiddeld"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "Groot"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "Onderaan geëxporteerde pdf-bestanden"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "Gesynchroniseerd scrollen"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "Het voorbeeld volgt de editor en andersom"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "Blauw"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "Blauwgroen"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "Groen"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "Geel"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "Oranje"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "Rood"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "Roze"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "Paars"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "Leisteen"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "Standaardsneltoets gebruiken"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "Uit"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "Alle sneltoetsen herstellen"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "Schrijven"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "De regel met de cursor blijft in het midden van de editor"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "In focusmodus ({key}) wordt de rest van de tekst gedimd"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "Sneltoets instellen"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "Hier gebruiken"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr ""
 "Druk op de nieuwe sneltoets. Backspace schakelt de sneltoets uit, Esc "
 "annuleert."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "Een sneltoets heeft Ctrl, Alt of Super nodig, of een functietoets."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "Al in gebruik door ‘{command}’."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "De teksteditor heeft deze sneltoets nodig. Probeer een andere."
 

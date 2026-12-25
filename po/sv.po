@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swedish\n"
@@ -99,7 +99,8 @@ msgstr "Fokusläge med skrivmaskinsrullning och ett ordmål"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:20
 msgid "Earlier versions of every file, and a search in a whole folder of notes"
-msgstr "Tidigare versioner av varje fil och sökning i en hel mapp med anteckningar"
+msgstr ""
+"Tidigare versioner av varje fil och sökning i en hel mapp med anteckningar"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:21
 msgid ""
@@ -138,12 +139,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Kommandopalett med alla kommandon och deras genvägar"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
-msgstr "Tidigare versioner av dina filer, en mapp för dina anteckningar och bättre utskrift."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
+msgstr ""
+"Tidigare versioner av dina filer, en mapp för dina anteckningar och bättre "
+"utskrift."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
-msgstr "Filhistoriken visar vad som ändrats i en fil och tar tillbaka en tidigare version"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
+msgstr ""
+"Filhistoriken visar vad som ändrats i en fil och tar tillbaka en tidigare "
+"version"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
 msgid "A folder panel (Shift+F9) with a search in all files"
@@ -486,11 +493,11 @@ msgstr "Välj mapp"
 msgid "Show Folder"
 msgstr "Visa mapp"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "Sidmarginaler"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "Sidnummer"
 
@@ -498,8 +505,8 @@ msgstr "Sidnummer"
 msgid "Color Scheme"
 msgstr "Färgschema"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "Accentfärg"
 
@@ -507,15 +514,15 @@ msgstr "Accentfärg"
 msgid "Line Spacing"
 msgstr "Radavstånd"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "Använd stilens typsnitt"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "Förhandsvisningens typsnitt"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "Genvägar"
 
@@ -673,7 +680,7 @@ msgstr "Visa förslag"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -807,7 +814,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_Avbryt"
 
@@ -884,24 +891,23 @@ msgstr "Kunde inte spara en säkerhetskopia av osparade ändringar: {error}"
 msgid "Table"
 msgstr "Tabell"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "Skrivmaskinsrullning"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "Hela texten"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "Aktuell mening"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "Aktuellt stycke"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "Fokusera på"
 
@@ -1307,7 +1313,7 @@ msgstr "Redigera"
 msgid "Edit and Preview Side by Side"
 msgstr "Redigera och förhandsgranska sida vid sida"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "Förhandsgranska"
@@ -1451,29 +1457,41 @@ msgstr "_Återställ"
 msgid "Changes"
 msgstr "Ändringar"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "Den här versionen"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "Inga tidigare versioner"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "Verso behåller en kopia varje gång du sparar filen. Kopiorna finns bara på den här datorn."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"Verso behåller en kopia varje gång du sparar filen. Kopiorna finns bara på "
+"den här datorn."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "Återställning tar tillbaka de gröna raderna (+{added}) och tar bort de röda (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"Återställning tar tillbaka de gröna raderna (+{added}) och tar bort de röda "
+"(−{removed})."
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
 msgstr "Återställde versionen: {time}. Spara för att behålla den, eller ångra."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Sida vid sida"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "Utseende"
 
@@ -1481,7 +1499,7 @@ msgstr "Utseende"
 msgid "Colors"
 msgstr "Färger"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "Följ systemet"
 
@@ -1620,186 +1638,202 @@ msgstr "Öppna dokumenten från förra gången igen"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "En kopia varje gång du sparar en fil, bara på den här datorn"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "Ta bort alla tidigare versioner…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "Ta bort alla tidigare versioner?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "Dina filer förblir som de är, men du kan inte längre gå tillbaka till hur de var. Detta kan inte ångras."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"Dina filer förblir som de är, men du kan inte längre gå tillbaka till hur de "
+"var. Detta kan inte ångras."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_Ta bort"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "Stil"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "Dokument"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "Läsläge"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "Bok"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "Tidning"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "Teknisk"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "Textbredd"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "Smal"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "Normal"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "Bred"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "Full bredd"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "Standardvy"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "Hur filer öppnas; {key} växlar när som helst"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON och datafiler"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML och SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "Utskrift och PDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "Små"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "Medelstora"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "Stora"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "Längst ner i exporterade PDF-filer"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "Synkroniserad rullning"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "Förhandsgranskningen följer redigeraren och tvärtom"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "Blå"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "Blågrön"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "Grön"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "Gul"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "Orange"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "Röd"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "Rosa"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "Lila"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "Skiffer"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "Använd standardgenvägen"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "Av"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "Återställ alla genvägar"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "Skrivande"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "Raden med markören stannar i mitten av redigeraren"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "I fokusläge ({key}) tonas resten av texten ned"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "Ställ in genväg"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "Använd här"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr "Tryck på den nya genvägen. Backsteg stänger av genvägen, Esc avbryter."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "En genväg behöver Ctrl, Alt eller Super, eller en funktionstangent."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "Används redan av ”{command}”."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "Textredigeraren behöver den här genvägen. Prova en annan."
 

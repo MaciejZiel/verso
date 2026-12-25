@@ -326,8 +326,10 @@ html.theme-newspaper .markdown h2 { font-size: 1.5em; font-weight: 800; line-hei
 html.theme-newspaper .markdown h3 { font-size: 1.05em; text-transform: uppercase; letter-spacing: .04em; }
 html.theme-newspaper .markdown p { text-align: justify; hyphens: auto; }
 html.theme-newspaper .markdown blockquote {
-  border: 0; border-block: 1px solid var(--fg); color: inherit; font-size: 1.15em; font-style: italic; text-align: center; padding: .6em 1em;
+  border: 0; border-block: 1px solid var(--fg); color: inherit; font-size: 1.15em; font-style: italic; padding: .6em 1em;
 }
+html.theme-newspaper .markdown blockquote p { text-align: center; }
+html.theme-newspaper .markdown blockquote > :last-child, html.theme-book .markdown blockquote > :last-child { margin-bottom: 0; }
 
 /* Technical: compact, with numbered sections and ruled tables. */
 html.theme-technical body { font: 14px/1.55 "Inter", "Adwaita Sans", "Ubuntu Sans", "IBM Plex Sans", system-ui, sans-serif; }

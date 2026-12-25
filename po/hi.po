@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -133,11 +133,13 @@ msgid "Command palette with every command and its shortcut"
 msgstr "सभी कमांड और उनके शॉर्टकट वाला कमांड पैलेट"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
 msgstr "आपकी फ़ाइलों के पिछले संस्करण, नोट के लिए एक फ़ोल्डर और बेहतर प्रिंट।"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
 msgstr "फ़ाइल का इतिहास दिखाता है कि फ़ाइल में क्या बदला और पिछला संस्करण वापस लाता है"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
@@ -468,11 +470,11 @@ msgstr "फ़ोल्डर चुनें"
 msgid "Show Folder"
 msgstr "फ़ोल्डर दिखाएँ"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "पृष्ठ के हाशिये"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "पृष्ठ संख्याएँ"
 
@@ -480,8 +482,8 @@ msgstr "पृष्ठ संख्याएँ"
 msgid "Color Scheme"
 msgstr "रंग योजना"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "एक्सेंट रंग"
 
@@ -489,15 +491,15 @@ msgstr "एक्सेंट रंग"
 msgid "Line Spacing"
 msgstr "पंक्तियों की दूरी"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "शैली का फ़ॉन्ट इस्तेमाल करें"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "पूर्वावलोकन का फ़ॉन्ट"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "शॉर्टकट"
 
@@ -654,7 +656,7 @@ msgstr "पूर्णता दिखाएँ"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -788,7 +790,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
@@ -865,24 +867,23 @@ msgstr "सहेजे न गए बदलावों का बैकअप 
 msgid "Table"
 msgstr "तालिका"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "टाइपराइटर स्क्रॉलिंग"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "पूरा पाठ"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "वर्तमान वाक्य"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "वर्तमान अनुच्छेद"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "इस पर फ़ोकस"
 
@@ -1281,7 +1282,7 @@ msgstr "संपादन"
 msgid "Edit and Preview Side by Side"
 msgstr "संपादन और पूर्वावलोकन साथ-साथ"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "पूर्वावलोकन"
@@ -1424,29 +1425,41 @@ msgstr "_पुनर्स्थापित करें"
 msgid "Changes"
 msgstr "बदलाव"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "यह संस्करण"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "कोई पिछला संस्करण नहीं"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "इस फ़ाइल को हर बार सहेजने पर Verso एक प्रति रखता है। प्रतियाँ केवल इसी कंप्यूटर पर रहती हैं।"
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"इस फ़ाइल को हर बार सहेजने पर Verso एक प्रति रखता है। प्रतियाँ केवल इसी कंप्यूटर पर रहती "
+"हैं।"
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "पुनर्स्थापना हरी पंक्तियाँ (+{added}) वापस लाती है और लाल पंक्तियाँ (−{removed}) हटाती है।"
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"पुनर्स्थापना हरी पंक्तियाँ (+{added}) वापस लाती है और लाल पंक्तियाँ (−{removed}) हटाती "
+"है।"
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
 msgstr "पुनर्स्थापित संस्करण: {time}। इसे रखने के लिए सहेजें, या पूर्ववत करें।"
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "साथ-साथ"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "रूप-रंग"
 
@@ -1454,7 +1467,7 @@ msgstr "रूप-रंग"
 msgid "Colors"
 msgstr "रंग"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "सिस्टम के अनुसार"
 
@@ -1591,186 +1604,202 @@ msgstr "पिछली बार के दस्तावेज़ फिर �
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "फ़ाइल को हर बार सहेजने पर एक प्रति, केवल इसी कंप्यूटर पर"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "सभी पिछले संस्करण मिटाएँ…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "सभी पिछले संस्करण मिटाएँ?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "आपकी फ़ाइलें जैसी हैं वैसी ही रहेंगी, लेकिन आप उनकी पिछली स्थिति पर नहीं लौट पाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"आपकी फ़ाइलें जैसी हैं वैसी ही रहेंगी, लेकिन आप उनकी पिछली स्थिति पर नहीं लौट पाएँगे। इसे "
+"पूर्ववत नहीं किया जा सकता।"
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_मिटाएँ"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "शैली"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "दस्तावेज़"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "रीडर"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "किताब"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "अख़बार"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "तकनीकी"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "पाठ की चौड़ाई"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "संकरा"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "सामान्य"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "चौड़ा"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "पूरी चौड़ाई"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "डिफ़ॉल्ट दृश्य"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "फ़ाइलें कैसे खुलती हैं; {key} कभी भी स्विच करता है"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON और डेटा फ़ाइलें"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML और SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "प्रिंट और PDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "छोटे"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "मध्यम"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "बड़े"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "निर्यात की गई PDF फ़ाइलों में सबसे नीचे"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "समकालिक स्क्रॉलिंग"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "पूर्वावलोकन संपादक का अनुसरण करता है और संपादक पूर्वावलोकन का"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "नीला"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "हरा-नीला"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "हरा"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "पीला"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "नारंगी"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "लाल"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "गुलाबी"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "बैंगनी"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "स्लेटी"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "डिफ़ॉल्ट शॉर्टकट इस्तेमाल करें"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "बंद"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "सभी शॉर्टकट रीसेट करें"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "लेखन"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "कर्सर वाली पंक्ति संपादक के बीच में रहती है"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "फ़ोकस मोड ({key}) में बाकी पाठ धुंधला हो जाता है"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "शॉर्टकट सेट करें"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "यहाँ इस्तेमाल करें"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr "नया शॉर्टकट दबाएँ। Backspace शॉर्टकट बंद करता है, Esc रद्द करता है।"
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "शॉर्टकट में Ctrl, Alt या Super, या कोई फ़ंक्शन कुंजी होनी चाहिए।"
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "“{command}” इसे पहले से इस्तेमाल करता है।"
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "टेक्स्ट संपादक को इस शॉर्टकट की ज़रूरत है। कोई दूसरा आज़माएँ।"
 

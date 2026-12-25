@@ -131,10 +131,13 @@ class PreferencesDialog(Adw.PreferencesDialog):
         versions = Adw.PreferencesGroup(title=_("File History"))
         versions.add(self._switch("file-history", _("Keep Earlier Versions"),
                                   _("A copy each time you save a file, stored only on this computer")))
-        delete = Adw.ButtonRow(title=_("Delete All Earlier Versions…"), css_classes=["destructive-action"])
-        delete.connect("activated", lambda *_: self._confirm_clear_history())
-        versions.add(delete)
         page.add(versions)
+        delete = Adw.ButtonRow(title=_("Delete All Earlier Versions…"))
+        delete.add_css_class("destructive-action")
+        delete.connect("activated", lambda *_: self._confirm_clear_history())
+        clearing = Adw.PreferencesGroup()
+        clearing.add(delete)
+        page.add(clearing)
         return page
 
     def _confirm_clear_history(self):
@@ -182,7 +185,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         page.add(modes)
         pages = Adw.PreferencesGroup(title=_("Printing and PDF"))
         pages.add(self._choice_row("page-margins", _("Page Margins"), [
-            ("narrow", _("Narrow")), ("normal", _("Normal")), ("wide", _("Wide")),
+            ("narrow", _("Small")), ("normal", _("Medium")), ("wide", _("Large")),
         ]))
         pages.add(self._switch("page-numbers", _("Page Numbers"), _("At the bottom of exported PDF files")))
         page.add(pages)

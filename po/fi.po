@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -139,12 +139,17 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Komentopaletti, jossa ovat kaikki komennot ja niiden pikanäppäimet"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
-msgstr "Tiedostojen aiemmat versiot, kansio muistiinpanoille ja parempi tulostus."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
+msgstr ""
+"Tiedostojen aiemmat versiot, kansio muistiinpanoille ja parempi tulostus."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
-msgstr "Tiedoston historia näyttää, mikä tiedostossa muuttui, ja palauttaa aiemman version"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
+msgstr ""
+"Tiedoston historia näyttää, mikä tiedostossa muuttui, ja palauttaa aiemman "
+"version"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
 msgid "A folder panel (Shift+F9) with a search in all files"
@@ -487,11 +492,11 @@ msgstr "Valitse kansio"
 msgid "Show Folder"
 msgstr "Näytä kansio"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "Sivun reunukset"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "Sivunumerot"
 
@@ -499,8 +504,8 @@ msgstr "Sivunumerot"
 msgid "Color Scheme"
 msgstr "Väriteema"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "Korostusväri"
 
@@ -508,15 +513,15 @@ msgstr "Korostusväri"
 msgid "Line Spacing"
 msgstr "Riviväli"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "Käytä tyylin fonttia"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "Esikatselun fontti"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "Pikanäppäimet"
 
@@ -675,7 +680,7 @@ msgstr "Näytä täydennykset"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -809,7 +814,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_Peru"
 
@@ -890,24 +895,23 @@ msgstr ""
 msgid "Table"
 msgstr "Taulukko"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "Kirjoituskonevieritys"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "Koko teksti"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "Nykyinen virke"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "Nykyinen kappale"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "Keskity kohteeseen"
 
@@ -1312,7 +1316,7 @@ msgstr "Muokkaa"
 msgid "Edit and Preview Side by Side"
 msgstr "Muokkaus ja esikatselu rinnakkain"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "Esikatselu"
@@ -1461,29 +1465,41 @@ msgstr "_Palauta"
 msgid "Changes"
 msgstr "Muutokset"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "Tämä versio"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "Ei aiempia versioita"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "Verso säilyttää kopion aina, kun tallennat tämän tiedoston. Kopiot ovat vain tällä tietokoneella."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"Verso säilyttää kopion aina, kun tallennat tämän tiedoston. Kopiot ovat vain "
+"tällä tietokoneella."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "Palautus tuo takaisin vihreät rivit (+{added}) ja poistaa punaiset (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"Palautus tuo takaisin vihreät rivit (+{added}) ja poistaa punaiset (−"
+"{removed})."
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
 msgstr "Palautettu versio: {time}. Säilytä se tallentamalla tai kumoa."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Rinnakkain"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "Ulkoasu"
 
@@ -1491,7 +1507,7 @@ msgstr "Ulkoasu"
 msgid "Colors"
 msgstr "Värit"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "Järjestelmän mukaan"
 
@@ -1630,188 +1646,204 @@ msgstr "Avaa edellisen kerran asiakirjat uudelleen"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "Kopio aina, kun tallennat tiedoston, vain tällä tietokoneella"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "Poista kaikki aiemmat versiot…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "Poistetaanko kaikki aiemmat versiot?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "Tiedostosi pysyvät ennallaan, mutta et voi enää palata niiden aiempaan sisältöön. Tätä ei voi kumota."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"Tiedostosi pysyvät ennallaan, mutta et voi enää palata niiden aiempaan "
+"sisältöön. Tätä ei voi kumota."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_Poista"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "Tyyli"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "Asiakirja"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "Lukija"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "Kirja"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "Sanomalehti"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "Tekninen"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "Tekstin leveys"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "Kapea"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "Tavallinen"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "Leveä"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "Koko leveys"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "Oletusnäkymä"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "Miten tiedostot avautuvat; {key} vaihtaa milloin tahansa"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON- ja datatiedostot"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML ja SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "Tulostus ja PDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "Pienet"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "Keskikokoiset"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "Suuret"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "Vietyjen PDF-tiedostojen alareunassa"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "Synkronoitu vieritys"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "Esikatselu seuraa muokkainta ja päinvastoin"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "Sininen"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "Sinivihreä"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "Vihreä"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "Keltainen"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "Oranssi"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "Punainen"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "Pinkki"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "Violetti"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "Liuskekivi"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "Käytä oletuspikanäppäintä"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "Pois"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "Palauta kaikki pikanäppäimet"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "Kirjoittaminen"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "Kohdistimen rivi pysyy muokkaimen keskellä"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "Keskittymistilassa ({key}) muu teksti himmennetään"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "Aseta pikanäppäin"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "Käytä tässä"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr ""
 "Paina uutta pikanäppäintä. Askelpalautin poistaa pikanäppäimen käytöstä, Esc "
 "peruu."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "Pikanäppäimessä on oltava Ctrl, Alt tai Super tai funktionäppäin."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "Jo käytössä: ”{command}”."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "Tekstimuokkain tarvitsee tätä pikanäppäintä. Kokeile toista."
 

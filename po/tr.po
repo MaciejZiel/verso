@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:38+0100\n"
+"POT-Creation-Date: 2026-12-25 21:40+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -139,12 +139,18 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Tüm komutları ve kısayollarını içeren komut paleti"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:81
-msgid "Earlier versions of your files, a folder for your notes and better printing."
-msgstr "Dosyalarınızın önceki sürümleri, notlarınız için bir klasör ve daha iyi yazdırma."
+msgid ""
+"Earlier versions of your files, a folder for your notes and better printing."
+msgstr ""
+"Dosyalarınızın önceki sürümleri, notlarınız için bir klasör ve daha iyi "
+"yazdırma."
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:83
-msgid "File History shows what changed in a file and brings back an earlier version"
-msgstr "Dosya Geçmişi bir dosyada neyin değiştiğini gösterir ve önceki bir sürümü geri getirir"
+msgid ""
+"File History shows what changed in a file and brings back an earlier version"
+msgstr ""
+"Dosya Geçmişi bir dosyada neyin değiştiğini gösterir ve önceki bir sürümü "
+"geri getirir"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:84
 msgid "A folder panel (Shift+F9) with a search in all files"
@@ -484,11 +490,11 @@ msgstr "Klasör Seç"
 msgid "Show Folder"
 msgstr "Klasörü Göster"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:184
+#: data/io.github.maciejziel.Verso.gschema.xml:166 verso/preferences.py:187
 msgid "Page Margins"
 msgstr "Sayfa Kenar Boşlukları"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:187
+#: data/io.github.maciejziel.Verso.gschema.xml:170 verso/preferences.py:190
 msgid "Page Numbers"
 msgstr "Sayfa Numaraları"
 
@@ -496,8 +502,8 @@ msgstr "Sayfa Numaraları"
 msgid "Color Scheme"
 msgstr "Renk Şeması"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:256
-#: verso/preferences.py:258
+#: data/io.github.maciejziel.Verso.gschema.xml:180 verso/preferences.py:259
+#: verso/preferences.py:261
 msgid "Accent Color"
 msgstr "Vurgu Rengi"
 
@@ -505,15 +511,15 @@ msgstr "Vurgu Rengi"
 msgid "Line Spacing"
 msgstr "Satır Aralığı"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:170
+#: data/io.github.maciejziel.Verso.gschema.xml:189 verso/preferences.py:173
 msgid "Use the Font of the Style"
 msgstr "Stilin Yazı Tipini Kullan"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:172
+#: data/io.github.maciejziel.Verso.gschema.xml:193 verso/preferences.py:175
 msgid "Preview Font"
 msgstr "Önizleme Yazı Tipi"
 
-#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:275
+#: data/io.github.maciejziel.Verso.gschema.xml:197 verso/preferences.py:278
 msgid "Shortcuts"
 msgstr "Kısayollar"
 
@@ -671,7 +677,7 @@ msgstr "Tamamlamayı Göster"
 
 #: verso/shortcuts.py:47 verso/shortcuts.py:48 verso/shortcuts.py:49
 #: verso/shortcuts.py:50 verso/shortcuts.py:51 verso/shortcuts.py:52
-#: verso/shortcuts.py:53 verso/preferences.py:179
+#: verso/shortcuts.py:53 verso/preferences.py:182
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -806,7 +812,7 @@ msgstr ""
 
 #: verso/document/core.py:508 verso/document/core.py:523
 #: verso/document/core.py:661 verso/window.py:401 verso/window.py:632
-#: verso/preferences.py:143
+#: verso/preferences.py:146
 msgid "_Cancel"
 msgstr "_İptal"
 
@@ -885,24 +891,23 @@ msgstr "Kaydedilmemiş değişikliklerin yedeği tutulamadı: {error}"
 msgid "Table"
 msgstr "Tablo"
 
-#: verso/document/core.py:1237 verso/preferences.py:324
+#: verso/document/core.py:1237 verso/preferences.py:327
 msgid "Typewriter Scrolling"
 msgstr "Daktilo Kaydırması"
 
-#: verso/document/core.py:1239 verso/historydialog.py:63
-#: verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Whole Text"
 msgstr "Metnin Tamamı"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Sentence"
 msgstr "Geçerli Cümle"
 
-#: verso/document/core.py:1239 verso/preferences.py:326
+#: verso/document/core.py:1239 verso/preferences.py:329
 msgid "Current Paragraph"
 msgstr "Geçerli Paragraf"
 
-#: verso/document/core.py:1243 verso/preferences.py:325
+#: verso/document/core.py:1243 verso/preferences.py:328
 msgid "Focus On"
 msgstr "Odaklanılan"
 
@@ -1308,7 +1313,7 @@ msgstr "Düzenle"
 msgid "Edit and Preview Side by Side"
 msgstr "Düzenleme ve Ön İzleme Yan Yana"
 
-#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:161
+#: verso/window.py:169 verso/preferences.py:49 verso/preferences.py:164
 #: verso/palette.py:154
 msgid "Preview"
 msgstr "Ön İzleme"
@@ -1455,29 +1460,41 @@ msgstr "_Geri Yükle"
 msgid "Changes"
 msgstr "Değişiklikler"
 
+#: verso/historydialog.py:63
+msgid "This Version"
+msgstr "Bu Sürüm"
+
 #: verso/historydialog.py:83
 msgid "No Earlier Versions"
 msgstr "Önceki Sürüm Yok"
 
 #: verso/historydialog.py:84
-msgid "Verso keeps a copy each time you save this file. Copies are stored only on this computer."
-msgstr "Verso bu dosyayı her kaydettiğinizde bir kopya saklar. Kopyalar yalnızca bu bilgisayardadır."
+msgid ""
+"Verso keeps a copy each time you save this file. Copies are stored only on "
+"this computer."
+msgstr ""
+"Verso bu dosyayı her kaydettiğinizde bir kopya saklar. Kopyalar yalnızca bu "
+"bilgisayardadır."
 
 #: verso/historydialog.py:138
 #, python-brace-format
-msgid "Restoring brings back the green lines (+{added}) and removes the red ones (−{removed})."
-msgstr "Geri yükleme yeşil satırları geri getirir (+{added}) ve kırmızıları kaldırır (−{removed})."
+msgid ""
+"Restoring brings back the green lines (+{added}) and removes the red ones (−"
+"{removed})."
+msgstr ""
+"Geri yükleme yeşil satırları geri getirir (+{added}) ve kırmızıları kaldırır "
+"(−{removed})."
 
 #: verso/historydialog.py:155
 #, python-brace-format
 msgid "Restored the version from {time}. Save to keep it, or undo."
 msgstr "Geri yüklenen sürüm: {time}. Tutmak için kaydedin ya da geri alın."
 
-#: verso/preferences.py:49 verso/preferences.py:189 verso/palette.py:154
+#: verso/preferences.py:49 verso/preferences.py:192 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Yan Yana"
 
-#: verso/preferences.py:55 verso/preferences.py:162
+#: verso/preferences.py:55 verso/preferences.py:165
 msgid "Appearance"
 msgstr "Görünüm"
 
@@ -1485,7 +1502,7 @@ msgstr "Görünüm"
 msgid "Colors"
 msgstr "Renkler"
 
-#: verso/preferences.py:59 verso/preferences.py:253
+#: verso/preferences.py:59 verso/preferences.py:256
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
@@ -1623,186 +1640,202 @@ msgstr "Önceki seferdeki belgeleri yeniden aç"
 msgid "A copy each time you save a file, stored only on this computer"
 msgstr "Bir dosyayı her kaydettiğinizde, yalnızca bu bilgisayarda bir kopya"
 
-#: verso/preferences.py:134
+#: verso/preferences.py:135
 msgid "Delete All Earlier Versions…"
 msgstr "Tüm Önceki Sürümleri Sil…"
 
-#: verso/preferences.py:141
+#: verso/preferences.py:144
 msgid "Delete All Earlier Versions?"
 msgstr "Tüm Önceki Sürümler Silinsin mi?"
 
-#: verso/preferences.py:142
-msgid "Your files stay as they are, but you can no longer go back to how they were. This cannot be undone."
-msgstr "Dosyalarınız olduğu gibi kalır, ancak artık önceki hâllerine dönemezsiniz. Bu işlem geri alınamaz."
+#: verso/preferences.py:145
+msgid ""
+"Your files stay as they are, but you can no longer go back to how they were. "
+"This cannot be undone."
+msgstr ""
+"Dosyalarınız olduğu gibi kalır, ancak artık önceki hâllerine dönemezsiniz. "
+"Bu işlem geri alınamaz."
 
-#: verso/preferences.py:144
+#: verso/preferences.py:147
 msgid "_Delete"
 msgstr "_Sil"
 
-#: verso/preferences.py:163
+#: verso/preferences.py:166
 msgid "Style"
 msgstr "Biçem"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "GitHub"
 msgstr "GitHub"
 
-#: verso/preferences.py:164 verso/statusbar.py:290
+#: verso/preferences.py:167 verso/statusbar.py:290
 msgid "Document"
 msgstr "Belge"
 
-#: verso/preferences.py:164
+#: verso/preferences.py:167
 msgid "Reader"
 msgstr "Okuma Kipi"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Book"
 msgstr "Kitap"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Newspaper"
 msgstr "Gazete"
 
-#: verso/preferences.py:165
+#: verso/preferences.py:168
 msgid "Technical"
 msgstr "Teknik"
 
-#: verso/preferences.py:167
+#: verso/preferences.py:170
 msgid "Text Width"
 msgstr "Metin Genişliği"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Narrow"
 msgstr "Dar"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Normal"
 msgstr "Olağan"
 
-#: verso/preferences.py:168 verso/preferences.py:185
+#: verso/preferences.py:171
 msgid "Wide"
 msgstr "Geniş"
 
-#: verso/preferences.py:168
+#: verso/preferences.py:171
 msgid "Full Width"
 msgstr "Tam Genişlik"
 
-#: verso/preferences.py:176
+#: verso/preferences.py:179
 msgid "Default View"
 msgstr "Öntanımlı Görünüm"
 
-#: verso/preferences.py:177
+#: verso/preferences.py:180
 #, python-brace-format
 msgid "How files open; {key} switches at any time"
 msgstr "Dosyaların nasıl açılacağı; {key} her zaman geçiş yapar"
 
-#: verso/preferences.py:180
+#: verso/preferences.py:183
 msgid "JSON and Data Files"
 msgstr "JSON ve Veri Dosyaları"
 
-#: verso/preferences.py:181
+#: verso/preferences.py:184
 msgid "HTML and SVG"
 msgstr "HTML ve SVG"
 
-#: verso/preferences.py:183
+#: verso/preferences.py:186
 msgid "Printing and PDF"
 msgstr "Yazdırma ve PDF"
 
-#: verso/preferences.py:187
+#: verso/preferences.py:188
+msgid "Small"
+msgstr "Küçük"
+
+#: verso/preferences.py:188
+msgid "Medium"
+msgstr "Orta"
+
+#: verso/preferences.py:188
+msgid "Large"
+msgstr "Büyük"
+
+#: verso/preferences.py:190
 msgid "At the bottom of exported PDF files"
 msgstr "Dışa aktarılan PDF dosyalarının altında"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "Synchronized Scrolling"
 msgstr "Eşzamanlı Kaydırma"
 
-#: verso/preferences.py:190
+#: verso/preferences.py:193
 msgid "The preview follows the editor and the other way round"
 msgstr "Ön izleme düzenleyiciyi izler, düzenleyici de ön izlemeyi"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Blue"
 msgstr "Mavi"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Teal"
 msgstr "Camgöbeği"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Green"
 msgstr "Yeşil"
 
-#: verso/preferences.py:253
+#: verso/preferences.py:256
 msgid "Yellow"
 msgstr "Sarı"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Orange"
 msgstr "Turuncu"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Red"
 msgstr "Kırmızı"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Pink"
 msgstr "Pembe"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Purple"
 msgstr "Mor"
 
-#: verso/preferences.py:254
+#: verso/preferences.py:257
 msgid "Slate"
 msgstr "Arduvaz"
 
-#: verso/preferences.py:284
+#: verso/preferences.py:287
 msgid "Use the Default Shortcut"
 msgstr "Öntanımlı Kısayolu Kullan"
 
-#: verso/preferences.py:287
+#: verso/preferences.py:290
 msgid "Off"
 msgstr "Kapalı"
 
-#: verso/preferences.py:293
+#: verso/preferences.py:296
 msgid "Reset All Shortcuts"
 msgstr "Tüm Kısayolları Sıfırla"
 
-#: verso/preferences.py:323
+#: verso/preferences.py:326
 msgid "Writing"
 msgstr "Yazma"
 
-#: verso/preferences.py:324
+#: verso/preferences.py:327
 msgid "Keep the line with the cursor in the middle of the editor"
 msgstr "İmlecin bulunduğu satır düzenleyicinin ortasında kalır"
 
-#: verso/preferences.py:329
+#: verso/preferences.py:332
 #, python-brace-format
 msgid "In focus mode ({key}) the rest of the text is dimmed"
 msgstr "Odak kipinde ({key}) metnin geri kalanı soluklaştırılır"
 
-#: verso/preferences.py:338
+#: verso/preferences.py:341
 msgid "Set Shortcut"
 msgstr "Kısayol Belirle"
 
-#: verso/preferences.py:343
+#: verso/preferences.py:346
 msgid "Use It Here"
 msgstr "Burada Kullan"
 
-#: verso/preferences.py:352
+#: verso/preferences.py:355
 msgid "Press the new shortcut. Backspace turns the shortcut off, Esc cancels."
 msgstr "Yeni kısayola basın. Backspace kısayolu kapatır, Esc iptal eder."
 
-#: verso/preferences.py:383
+#: verso/preferences.py:386
 msgid "A shortcut needs Ctrl, Alt or Super, or a function key."
 msgstr "Kısayolda Ctrl, Alt veya Super ya da bir işlev tuşu olmalıdır."
 
-#: verso/preferences.py:393
+#: verso/preferences.py:396
 #, python-brace-format
 msgid "Already used by “{command}”."
 msgstr "“{command}” tarafından zaten kullanılıyor."
 
-#: verso/preferences.py:396
+#: verso/preferences.py:399
 msgid "The text editor needs this shortcut. Try another one."
 msgstr "Metin düzenleyicinin bu kısayola ihtiyacı var. Başka bir tane deneyin."
 

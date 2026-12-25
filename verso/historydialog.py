@@ -42,7 +42,7 @@ class HistoryDialog(Adw.Dialog):
         side = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=self.list, hscrollbar_policy=Gtk.PolicyType.NEVER))
         side.add_top_bar(Adw.HeaderBar(title_widget=Adw.WindowTitle(title=_("File History"), subtitle=doc.title)))
 
-        self.buffer = GtkSource.Buffer()
+        self.buffer = GtkSource.Buffer(style_scheme=doc.buffer.get_style_scheme(), highlight_syntax=False)
         self.buffer.create_tag("+", paragraph_background="rgba(38,162,105,0.18)")
         self.buffer.create_tag("-", paragraph_background="rgba(224,27,36,0.15)")
         self.buffer.create_tag("…", justification=Gtk.Justification.CENTER, scale=1.1)
@@ -60,7 +60,7 @@ class HistoryDialog(Adw.Dialog):
         self.restore.connect("clicked", lambda *_: self._restore())
         self.modes = Adw.ToggleGroup(valign=Gtk.Align.CENTER, css_classes=["round"])
         self.modes.add(Adw.Toggle(name="changes", label=_("Changes")))
-        self.modes.add(Adw.Toggle(name="text", label=_("Whole Text")))
+        self.modes.add(Adw.Toggle(name="text", label=_("This Version")))
         self.modes.connect("notify::active-name", lambda *_: self._request())
         header = Adw.HeaderBar(title_widget=self.modes)
         header.pack_end(self.restore)
