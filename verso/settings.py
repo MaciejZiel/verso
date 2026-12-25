@@ -1,6 +1,6 @@
 """Shared Gio.Settings instance for the application schema."""
 
-from gi.repository import Gio
+from gi.repository import Adw, Gio
 
 APP_ID = "io.github.maciejziel.Verso"
 MODES = ("edit", "split", "preview")  # also the <choices> of the default-mode-* keys
@@ -20,6 +20,12 @@ def get():
             raise RuntimeError(f"GSettings schema {APP_ID} is not installed; run Verso via bin/verso or install it with Meson.")
         _settings = Gio.Settings.new(APP_ID)
     return _settings
+
+
+def own_accent():
+    """The Adw.AccentColor chosen in the preferences, or None to follow the system."""
+    name = get().get_string("accent-color")
+    return None if name == "system" else getattr(Adw.AccentColor, name.upper())
 
 
 def default_mode_key(kind):

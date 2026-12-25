@@ -225,19 +225,22 @@ def steps(win):
     doc.set_mode("split")
     yield 900
     for name in ("closing", "opening"):
-        places = []
+        places, edges = [], []
 
         def note(_clock):
             boxes = [box.compute_bounds(win)[1] for box in (doc.editor_box, doc.preview_box)]
             places.append(tuple(round(edge) for box in boxes for edge in (box.get_x(), box.get_width())))
+            edges.append((doc.steady.compute_bounds(win)[1].get_x(), places[-1]))
 
         frames = win.get_frame_clock().connect("after-paint", note)
         button.emit("clicked")
         yield 900
         win.get_frame_clock().disconnect(frames)
-        check(f"{name} the outline does not lay the text out again and again", len(places) > 2 and len(set(places)) == 1,
+        check(f"{name} the outline does not lay the text out again and again", len(places) > 2 and len(set(places)) <= 2,
               list(dict.fromkeys(places)))
-        check(f"{name} it leaves nothing behind", not doc.steady.held and doc.steady._old is None and not doc.steady._tick)
+        moving = [place for (edge, place), (after, _place) in zip(edges, edges[1:]) if edge != after]
+        check(f"{name} the panel waits for the new layout", moving and set(moving[1:]) == {places[-1]}, moving[:4])
+        check(f"{name} it leaves nothing behind", not doc.steady.held and doc.steady._picture is None and not doc.steady._tick)
     for pause in (60, 0):  # turned back half way, and before the first frame
         button.emit("clicked")
         if pause:

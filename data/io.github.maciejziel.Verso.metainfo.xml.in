@@ -17,37 +17,38 @@
       <li>CSV and TSV files as a table you can sort and filter</li>
       <li>Shortcuts for Markdown formatting, list continuation, table editing and snippets</li>
       <li>Focus mode with typewriter scrolling and a word goal</li>
+      <li>Earlier versions of every file, and a search in a whole folder of notes</li>
       <li>Tabs, a split view, find and replace, spell checking, printing and export to PDF or HTML</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.maciejziel.Verso.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-split.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-split.png</image>
       <caption>Markdown with a live preview side by side</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-outline-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-outline-dark.png</image>
       <caption>Preview with the outline of headings, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/json-tree.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/json-tree.png</image>
       <caption>JSON as a collapsible, searchable tree</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/csv-table-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/csv-table-dark.png</image>
       <caption>CSV as a table you can sort and filter</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/focus-mode.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/focus-mode.png</image>
       <caption>Focus mode: only the text, full screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/markdown-alerts-dark.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/markdown-alerts-dark.png</image>
       <caption>Alerts, math and diagrams in the preview, in dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.1.0/data/screenshots/command-palette.png</image>
+      <image>https://raw.githubusercontent.com/MaciejZiel/verso/v1.4.0/data/screenshots/command-palette.png</image>
       <caption>Command palette with every command and its shortcut</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +76,28 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.4.0" date="2026-12-25">
+      <description>
+        <p>Earlier versions of your files, a folder for your notes and better printing.</p>
+        <ul>
+          <li>File History shows what changed in a file and brings back an earlier version</li>
+          <li>A folder panel (Shift+F9) with a search in all files</li>
+          <li>Three new preview styles: book, newspaper and technical</li>
+          <li>PDF files with page numbers and the margins you choose</li>
+          <li>Esc leaves focus mode</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-12-25">
+      <description>
+        <p>Make Verso your own, in the preferences:</p>
+        <ul>
+          <li>Set your own keyboard shortcuts</li>
+          <li>Choose light or dark and the accent color</li>
+          <li>Choose the font of the preview and the line spacing of the editor</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-25">
       <description>
         <p>The outline opens and closes smoothly, without moving the text around.</p>

@@ -1,12 +1,14 @@
 """The main window, laid out like GNOME Text Editor: an Open button, tabs and the main menu."""
 
+import os
 from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import filecheck, render, settings
+from . import filecheck, render, settings, shortcuts
 from .document import Document
+from .steady import Steady, content_width
 
 TEXT_FILTER_SUFFIXES = ("*.md", "*.markdown", "*.json", "*.txt", "*.yaml", "*.yml", "*.py", "*.csv", "*.toml", "*.html", "*.css", "*.js")
 
@@ -26,6 +28,7 @@ class Window(Adw.ApplicationWindow):
         self.set_icon_name(app.get_application_id())
 
         self.tab_view = Adw.TabView()
+        self._keep_text_keys(self.tab_view)
         self.tab_view.connect("notify::selected-page", self._on_page_selected)
         self.tab_view.connect("close-page", self._on_close_page)
         self.tab_view.connect("notify::n-pages", self._on_pages_changed)
@@ -38,7 +41,8 @@ class Window(Adw.ApplicationWindow):
         self.window_title = Adw.WindowTitle(title="Verso")
         header = Adw.HeaderBar(title_widget=self.window_title)
         header.pack_start(self._build_open_button())
-        new_tab = Gtk.Button(icon_name="tab-new-symbolic", tooltip_text=_("New Tab (Ctrl+T)"), action_name="win.new-tab")
+        new_tab = Gtk.Button(icon_name="tab-new-symbolic", action_name="win.new-tab")
+        shortcuts.hint(new_tab, _("New Tab"), "win.new-tab")
         header.pack_start(new_tab)
         # A narrow window keeps the room for the file name; New Tab is in the menu too.
         # (Below the size request the window would cut its content off.)
@@ -46,16 +50,25 @@ class Window(Adw.ApplicationWindow):
         narrow.add_setter(new_tab, "visible", False)
         narrow.add_setter(self.open_label, "visible", False)
         narrow.add_setter(self.open_icon, "visible", True)
-        self.add_breakpoint(narrow)
         # Not bound to the action: in a narrow window the outline can be on and still closed.
-        self.outline_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic", tooltip_text=_("Show Outline") + " (F9)")
+        self.outline_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic")
+        shortcuts.hint(self.outline_button, _("Show Outline"), "win.outline")
         self.outline_button.connect("clicked", self._on_outline_button)
+        self.folder_button = Gtk.ToggleButton(icon_name="folder-symbolic")
+        shortcuts.hint(self.folder_button, _("Show Folder"), "win.folder")
+        self.folder_button.connect("clicked", self._on_folder_button)
+        header.pack_start(self.folder_button)
         header.pack_start(self.outline_button)
         header.pack_end(self._build_menu_button())
         self.mode_group = self._build_mode_group()
         header.pack_end(self.mode_group)
 
-        self.toasts = Adw.ToastOverlay(child=self._build_panes())
+        self.toasts = Adw.ToastOverlay(child=self._build_folder_split(self._build_panes()))
+        # Only the last breakpoint that fits applies, so the narrow one has the setter of the wider one too.
+        medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 860sp"))
+        for breakpoint in (medium, narrow):
+            breakpoint.add_setter(self.folder_split, "collapsed", True)
+            self.add_breakpoint(breakpoint)
         self._zoom_toast, self._zoom_part = None, 0.0
         wheel = Gtk.EventControllerScroll(flags=Gtk.EventControllerScrollFlags.VERTICAL, propagation_phase=Gtk.PropagationPhase.CAPTURE)
         wheel.connect("scroll", self._on_zoom_scroll)
@@ -96,7 +109,7 @@ class Window(Adw.ApplicationWindow):
         self.open_popover = Gtk.Popover(child=box)
         self.open_popover.connect("show", lambda *_: self._fill_recent())
 
-        button = Gtk.MenuButton(popover=self.open_popover, tooltip_text=_("Open a File (Ctrl+O)"))
+        button = shortcuts.hint(Gtk.MenuButton(popover=self.open_popover), _("Open a File"), "win.open")
         # As in Text Editor: a label with the arrow on its right.
         label_box = Gtk.Box(spacing=6)
         self.open_label = Gtk.Label(label=_("Open"))
@@ -110,10 +123,17 @@ class Window(Adw.ApplicationWindow):
     def _build_menu_button(self):
         menu = Gio.Menu()
         section = Gio.Menu()
+        themes = Gio.MenuItem()
+        themes.set_attribute_value("custom", GLib.Variant("s", "themes"))
+        section.append_item(themes)
+        section.append(_("Appearance"), "app.appearance")
+        menu.append_section(None, section)
+        section = Gio.Menu()
         section.append(_("New Tab"), "win.new-tab")
         section.append(_("New Window"), "app.new-window")
         section.append(_("Save"), "win.save")
         section.append(_("Save As…"), "win.save-as")
+        section.append(_("File History…"), "win.history")
         section.append(_("Print…"), "win.print")
         section.append(_("Export as PDF…"), "win.export-pdf")
         section.append(_("Export as HTML…"), "win.export-html")
@@ -121,6 +141,7 @@ class Window(Adw.ApplicationWindow):
         section = Gio.Menu()
         section.append(_("Find…"), "win.find")
         section.append(_("Find and Replace…"), "win.replace")
+        section.append(_("Search in All Files…"), "win.find-in-folder")
         section.append(_("Go to Line…"), "win.goto-line")
         section.append(_("Format"), "win.format-json")
         section.append(_("Copy as Rich Text"), "win.copy-rich")
@@ -132,6 +153,7 @@ class Window(Adw.ApplicationWindow):
         section.append(_("Check Spelling"), "win.spellcheck")
         section.append(_("Wrap Lines"), "win.wrap")
         section.append(_("Show Outline"), "win.outline")
+        section.append(_("Show Folder"), "win.folder")
         menu.append_section(None, section)
         section = Gio.Menu()
         section.append(_("Command Palette"), "win.command-palette")
@@ -140,15 +162,41 @@ class Window(Adw.ApplicationWindow):
         section.append(_("About Verso"), "app.about")
         menu.append_section(None, section)
         self.main_menu = menu  # the command palette lists its items
-        return Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text=_("Main Menu"), primary=True)
+        popover = Gtk.PopoverMenu.new_from_model(menu)
+        popover.add_child(self._build_themes(), "themes")
+        return Gtk.MenuButton(icon_name="open-menu-symbolic", popover=popover, tooltip_text=_("Main Menu"), primary=True)
+
+    @staticmethod
+    def _build_themes():
+        """The colors of the window at the top of the menu, as in Text Editor."""
+        box = Gtk.Box(spacing=18, halign=Gtk.Align.CENTER, margin_top=6, margin_bottom=6)
+        first = None
+        for name, title in (("system", _("Follow System")), ("light", _("Light")), ("dark", _("Dark"))):
+            button = Gtk.CheckButton(action_name="app.color-scheme", action_target=GLib.Variant("s", name), tooltip_text=title,
+                                     focus_on_click=False, group=first, css_classes=["verso-theme", f"verso-theme-{name}"])
+            button.update_property([Gtk.AccessibleProperty.LABEL], [title])
+            first = first or button
+            box.append(button)
+        return box
 
     def _build_mode_group(self):
         group = Adw.ToggleGroup(css_classes=["flat", "round"], valign=Gtk.Align.CENTER)
         for name, icon in (("edit", "document-edit-symbolic"), ("split", "view-dual-symbolic"), ("preview", "view-reveal-symbolic")):
-            tip = {"edit": _("Edit"), "split": _("Edit and Preview Side by Side"), "preview": _("Preview")}[name]
-            group.add(Adw.Toggle(name=name, icon_name=icon, tooltip=_("{mode} (Ctrl+E to switch)").format(mode=tip)))
+            group.add(Adw.Toggle(name=name, icon_name=icon, tooltip=self._mode_tooltip(name)))
         group.connect("notify::active-name", self._on_mode_toggled)
         return group
+
+    @staticmethod
+    def _mode_tooltip(name):
+        mode = {"edit": _("Edit"), "split": _("Edit and Preview Side by Side"), "preview": _("Preview")}[name]
+        key = shortcuts.label("win.toggle-view")
+        return _("{mode} ({key} to switch)").format(mode=mode, key=key) if key else mode
+
+    def refresh_key_hints(self):
+        """The shortcuts were changed: the tooltips name the new ones."""
+        shortcuts.refresh_hints(self)
+        for name in ("edit", "split", "preview"):
+            self.mode_group.get_toggle_by_name(name).set_tooltip(self._mode_tooltip(name))
 
     # ---------- actions ----------
 
@@ -175,6 +223,7 @@ class Window(Adw.ApplicationWindow):
         add("format-json", lambda: self.current and self.current.format_document())
         add("goto-line", lambda: self.current and self.current.show_goto())
         add("print", lambda: self.current and self.current.print_document())
+        self.history_action = add("history", self.show_history)
         add("export-pdf", self.export_pdf)
         add("export-html", self.export_html)
         add("bold", lambda: self.current and self.current.wrap_selection("**"))
@@ -191,8 +240,16 @@ class Window(Adw.ApplicationWindow):
         self.spell_action = add("spellcheck", self._on_spellcheck, state=settings.get().get_boolean("spellcheck"))
         self.wrap_action = add("wrap", self._on_wrap, state=settings.get().get_boolean("wrap-lines"))
         self.outline_action = add("outline", self._on_outline, state=settings.get().get_boolean("show-outline"))
+        self.folder_action = add("folder", self._on_folder, state=settings.get().get_boolean("show-folder"))
+        add("find-in-folder", self.find_in_folder)
         self.focus_action = add("focus-mode", self._on_focus_mode, state=False)
         self.connect("notify::fullscreened", self._on_fullscreened)
+        # After the find bar, a list of completions and Vim keybindings had a chance to use Esc, but before
+        # the toast overlay, which closes a toast with it: the one that says to press Esc here.
+        for widget in (self.folder_split, self):
+            escape = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.BUBBLE)
+            escape.connect("key-pressed", self._on_escape)
+            widget.add_controller(escape)
         self._install_split_actions()
         self._install_palette()
         # Keep the menu checkmarks in sync when the Preferences dialog changes the same settings.
@@ -200,7 +257,16 @@ class Window(Adw.ApplicationWindow):
             settings.get().connect("changed::wrap-lines", lambda s, k: self.wrap_action.set_state(GLib.Variant.new_boolean(s.get_boolean(k)))),
             settings.get().connect("changed::spellcheck", lambda s, k: self.spell_action.set_state(GLib.Variant.new_boolean(s.get_boolean(k)))),
             settings.get().connect("changed::show-outline", lambda s, k: self.outline_action.set_state(GLib.Variant.new_boolean(s.get_boolean(k)))),
+            settings.get().connect("changed::show-folder", lambda *_: self._on_show_folder_changed()),
+            settings.get().connect("changed::folder", lambda *_: self._sync_folder_button()),
         ]
+        self._show_folder(steady=False)
+
+    @staticmethod
+    def _keep_text_keys(view):
+        """Ctrl+Home and Ctrl+End (and with Shift) go to the ends of the text; the tab view would switch and move tabs."""
+        keys = Adw.TabViewShortcuts
+        view.remove_shortcuts(keys.CONTROL_HOME | keys.CONTROL_END | keys.CONTROL_SHIFT_HOME | keys.CONTROL_SHIFT_END)
 
     def _wrap_tabs(self, forward):
         n = self.active_view.get_n_pages()
@@ -243,13 +309,26 @@ class Window(Adw.ApplicationWindow):
         self._sync_pane_bars()
         for doc in self.documents:
             doc.set_focus_mode(active)
+        self._show_folder(steady=False)
         if active:
             self.fullscreen()
-            self.toast(_("Focus mode. Press F11 to leave it."))
+            key = shortcuts.allow_leaving_focus_mode(self.get_application())
+            if not settings.get().get_boolean("vim-mode"):  # where Esc leaves the insert mode
+                key = Gtk.accelerator_get_label(Gdk.KEY_Escape, Gdk.ModifierType(0))
+            self._focus_toast = Adw.Toast(title=_("Focus mode. Press {key} to leave it.").format(key=key), timeout=3)
+            self.toasts.add_toast(self._focus_toast)
         else:
+            self._focus_toast.dismiss()
+            shortcuts.apply(self.get_application())
             self.unfullscreen()
         if self.current:
             self.current.focus_text()
+
+    def _on_escape(self, _controller, keyval, _code, _state):
+        if keyval != Gdk.KEY_Escape or not self.focus_mode:
+            return False
+        self.focus_action.change_state(GLib.Variant.new_boolean(False))
+        return True
 
     def _on_fullscreened(self, *_):
         # Leaving full screen another way (the window manager, a gesture) leaves focus mode too.
@@ -433,6 +512,8 @@ class Window(Adw.ApplicationWindow):
         dialog.set_initial_name(doc.file.get_basename() if doc.file else _("New Document") + ".md")
         if doc.file and doc.file.get_parent():
             dialog.set_initial_folder(doc.file.get_parent())
+        elif settings.get().get_boolean("show-folder") and os.path.isdir(settings.get().get_string("folder")):
+            dialog.set_initial_folder(Gio.File.new_for_path(settings.get().get_string("folder")))
 
         def done(d, result):
             try:
@@ -541,6 +622,8 @@ class Window(Adw.ApplicationWindow):
         for handler in self._settings_handlers:
             settings.get().disconnect(handler)
         self._settings_handlers = []
+        if self.folder_panel is not None:
+            self.folder_panel.shutdown()
         for doc in self.documents:
             doc.shutdown()
 
@@ -605,7 +688,7 @@ class Window(Adw.ApplicationWindow):
             return
         title = ("• " if doc.modified else "") + doc.title
         page.set_title(title)
-        page.set_tooltip(doc.file.get_path() if doc.file and doc.file.get_path() else doc.title)
+        page.set_tooltip(render.readable(doc.file.get_path()) if doc.file and doc.file.get_path() else doc.title)
         page.set_icon(Gio.ThemedIcon.new("text-x-generic-symbolic"))
         if doc is not self.current:
             return
@@ -621,6 +704,8 @@ class Window(Adw.ApplicationWindow):
         # Formatting goes through strict JSON and would drop the comments of JSONC files.
         jsonc = doc.file is not None and render.json_allows_comments(doc.file.get_basename())
         self.lookup_action("format-json").set_enabled((doc.kind == "json" and not jsonc) or doc.kind == "markdown")
+        self.history_action.set_enabled(doc.file is not None and doc.file.get_path() is not None)
+        self._show_in_folder(doc)
         self.lookup_action("export-html").set_enabled(doc.kind == "markdown")
         self.lookup_action("copy-rich").set_enabled(doc.kind == "markdown")
         self.lookup_action("table-of-contents").set_enabled(doc.kind == "markdown")
@@ -656,6 +741,132 @@ class Window(Adw.ApplicationWindow):
             self.get_application().change_zoom(-1 if self._zoom_part > 0 else 1)
             self._zoom_part = 0.0
         return True
+
+    # ---------- file history ----------
+
+    def show_history(self):
+        doc = self.current
+        if doc is not None and doc.file is not None:
+            from .historydialog import HistoryDialog
+
+            HistoryDialog(doc).present(self)
+
+    # ---------- folder panel ----------
+
+    def _build_folder_split(self, content):
+        self.folder_panel = None  # made when it is first shown
+        self.folder_steady = Steady(content)
+        self.folder_split = Adw.OverlaySplitView(content=self.folder_steady, show_sidebar=False, enable_show_gesture=False, min_sidebar_width=200,
+                                                 max_sidebar_width=300, sidebar_width_fraction=0.2)
+        self.folder_split.connect("notify::collapsed", lambda *_: self._show_folder(steady=False))
+        self.folder_split.connect("notify::show-sidebar", lambda *_: self._sync_folder_button())
+        return self.folder_split
+
+    def _make_folder_panel(self):
+        if self.folder_panel is None:
+            from .folderpanel import FolderPanel
+
+            self.folder_panel = FolderPanel(self._open_from_folder, self.choose_folder, self.new_document, self._leave_folder)
+            self.folder_split.set_sidebar(self.folder_panel)
+            if self.current is not None:
+                self._show_in_folder(self.current)
+        return self.folder_panel
+
+    def _leave_folder(self):
+        if self.folder_split.get_collapsed():
+            self.folder_split.set_show_sidebar(False)
+        return self.current is not None and self.current.focus_text()
+
+    def _on_folder_button(self, _button):
+        self.folder_action.activate(None)
+        self._sync_folder_button()
+
+    def _sync_folder_button(self):
+        self.folder_button.set_active(self.folder_split.get_show_sidebar())
+        self.folder_button.set_visible(bool(settings.get().get_string("folder")) or self.folder_split.get_show_sidebar())
+
+    def _on_folder(self, action, value):
+        shown = value.get_boolean()
+        if not shown and self.folder_split.get_collapsed() and not self.folder_split.get_show_sidebar():
+            shown = True  # turned on, but closed in a narrow window: open it
+        action.set_state(GLib.Variant.new_boolean(shown))
+        settings.get().set_boolean("show-folder", shown)
+        self._show_folder()
+        if self.folder_split.get_collapsed():
+            if shown:
+                self._make_folder_panel()
+            self.folder_split.set_show_sidebar(shown and not self.focus_mode)
+        if not shown and self.current is not None and self.folder_panel is not None and (
+                self.get_focus() is not None and self.get_focus().is_ancestor(self.folder_panel)):
+            self.current.focus_text()
+
+    def _on_show_folder_changed(self):
+        self.folder_action.set_state(GLib.Variant.new_boolean(settings.get().get_boolean("show-folder")))
+        self._show_folder()
+
+    def _show_folder(self, steady=True):
+        """Shows or hides the panel as the settings say; over the text of a narrow window only when asked for."""
+        split = self.folder_split
+        shown = settings.get().get_boolean("show-folder") and not self.focus_mode and not split.get_collapsed()
+        if shown:
+            self._make_folder_panel()
+        if self.folder_steady.waiting:
+            if shown != split.get_show_sidebar():
+                return  # it is on its way there
+            self.folder_steady.settle()
+        if steady and shown != split.get_show_sidebar() and not split.get_collapsed():
+            panes = [self.panes]
+            for doc in (self.current, self.other_current):
+                if doc is not None:
+                    panes += ([doc.outline] if doc.split_view.get_show_sidebar() else []) + doc.text_panes()
+            self.folder_steady.slide(lambda: content_width(split, shown), lambda: split.set_show_sidebar(shown), panes, self._measure_pane)
+        else:
+            split.set_show_sidebar(shown)
+        self._sync_folder_button()
+
+    def _measure_pane(self, pane, width, done):
+        for doc in (self.current, self.other_current):
+            if doc is not None and pane in (doc.editor_box, doc.preview_box):
+                doc.measure_text(pane, width, done)
+                return
+        # Bars go with the edge that does not move: most of what is in them is there.
+        done(pane.get_width() if pane is self.panes else 0)
+
+    def _show_in_folder(self, doc):
+        path = doc.file.get_path() if doc.file is not None else None
+        path = Path(path) if path else None
+        if self.folder_panel is not None and self.folder_panel.current != path:
+            self.folder_panel.show_current(path)
+
+    def _open_from_folder(self, path, match):
+        if self.folder_split.get_collapsed():
+            self.folder_split.set_show_sidebar(False)  # it covers the text
+        doc = self.open_file(Gio.File.new_for_path(str(path)))
+        if doc is not None and match is not None:
+            doc.show_match(match)
+
+    def find_in_folder(self):
+        if not self.folder_split.get_show_sidebar():
+            self.folder_steady.settle()
+            self.folder_action.change_state(GLib.Variant.new_boolean(True))
+            self.folder_steady.settle()  # the entry can take the focus only once it is shown
+        self._make_folder_panel().focus_search()
+
+    def choose_folder(self):
+        dialog = Gtk.FileDialog(title=_("Choose Folder"))
+        chosen = settings.get().get_string("folder")
+        if chosen:
+            dialog.set_initial_folder(Gio.File.new_for_path(chosen))
+
+        def done(d, result):
+            try:
+                target = d.select_folder_finish(result)
+            except GLib.Error:
+                return
+            if target.get_path():
+                settings.get().set_string("folder", target.get_path())
+
+        dialog.select_folder(self, None, done)
 
     # ---------- recent files ----------
 
@@ -731,6 +942,7 @@ class Window(Adw.ApplicationWindow):
     def _build_panes(self):
         """Two tab panes side by side; the second one stays hidden until the split view is turned on."""
         self.split_view = Adw.TabView(vexpand=True)
+        self._keep_text_keys(self.split_view)
         self.split_view.connect("notify::selected-page", self._on_page_selected)
         self.split_view.connect("close-page", self._on_close_page)
         self.split_view.connect("notify::n-pages", self._on_pages_changed)

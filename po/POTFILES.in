@@ -2,6 +2,7 @@ data/io.github.maciejziel.Verso.desktop.in.in
 data/io.github.maciejziel.Verso.metainfo.xml.in
 data/io.github.maciejziel.Verso.gschema.xml
 verso/app.py
+verso/shortcuts.py
 verso/document/clipboard.py
 verso/document/core.py
 verso/document/editing.py
@@ -13,6 +14,8 @@ verso/document/vim.py
 verso/render.py
 verso/md.py
 verso/window.py
+verso/folderpanel.py
+verso/historydialog.py
 verso/preferences.py
 verso/statusbar.py
 verso/outline.py

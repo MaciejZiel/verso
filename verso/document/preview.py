@@ -5,7 +5,7 @@ import json
 import math
 from gettext import gettext as _
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango, WebKit
 
 from .. import fonts, links, render, settings, worker
 
@@ -40,11 +40,27 @@ def _preview_background(dark):
 
 
 def _preview_accent(dark):
-    """The system accent colour for the page: as a fill (check boxes, the current heading) and in the
+    """The accent colour (the chosen one or the system's) for the page: as a fill (check boxes, the current heading) and in the
     shade that stays readable as text on the page's background (links)."""
     style = Adw.StyleManager.get_default()
-    return {"accent": style.get_accent_color_rgba().to_string(),
-            "link": style.get_accent_color().to_standalone_rgba(dark).to_string()}
+    own = settings.own_accent()
+    return {"accent": (own.to_rgba() if own is not None else style.get_accent_color_rgba()).to_string(),
+            "link": (own if own is not None else style.get_accent_color()).to_standalone_rgba(dark).to_string()}
+
+
+def preview_font():
+    """The CSS variables of the font chosen for the preview, or None for the font of its style."""
+    prefs = settings.get()
+    if prefs.get_boolean("preview-use-style-font"):
+        return None
+    desc = Pango.FontDescription.from_string(prefs.get_string("preview-font"))
+    family = (desc.get_family() or "Sans").split(",")[0].replace("\\", "").replace('"', "")
+    return {
+        "--own-font": f'"{family}", system-ui, sans-serif',
+        "--own-size": f"{round((desc.get_size() / Pango.SCALE or 11) * 4 / 3, 1)}px",
+        "--own-weight": str(int(desc.get_weight())),
+        "--own-style": desc.get_style().value_nick,
+    }
 
 
 class PreviewMixin:
@@ -106,8 +122,30 @@ class PreviewMixin:
                 "width": prefs.get_string("preview-width"),
                 # The sidebar replaces the preview's own table of contents; focus mode shows neither.
                 "outline": self.outline_visible or self._focus_mode,
+                "font": preview_font(),
             }
             self._run_js(f"window.verso.setOptions({json.dumps(options)})")
+
+    def measure_preview(self, width, done):
+        """done(x): where the text starts in the preview, once the page is drawn `width` pixels wide (None: now).
+        WebKit draws in another process, some frames after the widget got its size."""
+        zoom = self.webview.get_zoom_level()
+
+        def finished(webview, result):
+            try:
+                done(webview.call_async_javascript_function_finish(result).to_double() * zoom)
+            except GLib.Error:
+                done(0)
+
+        self.webview.call_async_javascript_function(
+            """if (width > 0) {
+                 const frame = () => new Promise(requestAnimationFrame), end = performance.now() + 400;
+                 while (Math.abs(innerWidth - width) > 1 && performance.now() < end) await frame();
+                 await frame(); await frame();
+               }
+               const text = document.querySelector("#content");
+               return text ? text.getBoundingClientRect().left : 0;""",
+            -1, GLib.Variant("a{sv}", {"width": GLib.Variant("d", (width or 0) / zoom)}), "verso", None, None, finished)
 
     def _show_html(self, text):
         """HTML files are rendered as real pages, with JavaScript off (opening a file must not run code)."""

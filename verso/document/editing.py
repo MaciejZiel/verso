@@ -201,6 +201,7 @@ class EditingMixin:
             self._toast(error)
             return
         if formatted == text:
+            self._toast(_("Already formatted"))
             return
         # set_text cannot be undone; a delete and an insert in one user action undo with one Ctrl+Z.
         self.buffer.begin_user_action()

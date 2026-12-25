@@ -10,68 +10,31 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango  # noqa: E402
 
-from . import fonts, session, settings  # noqa: E402
+from . import fonts, history, session, settings, shortcuts  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.2.0"  # the installed launcher sets the version from meson.build
+VERSION = "1.4.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
-
-
-def N_(message):
-    """Marks a string for translation where it is defined; it is translated where it is shown."""
-    return message
-
-
-# Every keyboard shortcut, in the order of the Keyboard Shortcuts window: (section, title, accelerators,
-# action). The first accelerator is the one shown; action None marks keys a widget handles itself.
-SHORTCUTS = (
-    (N_("Files"), N_("Open"), ["<Control>o"], "win.open"),
-    (N_("Files"), N_("New Tab"), ["<Control>t", "<Control>n"], "win.new-tab"),
-    (N_("Files"), N_("New Window"), ["<Control><Shift>n"], "app.new-window"),
-    (N_("Files"), N_("Save"), ["<Control>s"], "win.save"),
-    (N_("Files"), N_("Save As"), ["<Control><Shift>s"], "win.save-as"),
-    (N_("Files"), N_("Print"), ["<Control>p"], "win.print"),
-    (N_("Files"), N_("Close Tab"), ["<Control>w"], "win.close-tab"),
-    (N_("Files"), N_("Reopen Closed Tab"), ["<Control><Shift>t"], "win.reopen-tab"),
-    (N_("View"), N_("Command Palette"), ["<Control><Shift>p"], "win.command-palette"),
-    (N_("View"), N_("Switch Between Edit and Preview"), ["<Control>e"], "win.toggle-view"),
-    (N_("View"), N_("Show Outline"), ["F9"], "win.outline"),
-    (N_("View"), N_("Focus Mode"), ["F11"], "win.focus-mode"),
-    (N_("View"), N_("Zoom In"), ["<Control>plus", "<Control>equal", "<Control>KP_Add"], "win.zoom-in"),
-    (N_("View"), N_("Zoom Out"), ["<Control>minus", "<Control>KP_Subtract"], "win.zoom-out"),
-    (N_("View"), N_("Reset Zoom"), ["<Control>0", "<Control>KP_0"], "win.zoom-reset"),
-    (N_("View"), N_("Next Tab"), ["<Control>Page_Down", "<Control>Tab"], "win.next-tab"),
-    (N_("View"), N_("Previous Tab"), ["<Control>Page_Up", "<Control><Shift>Tab"], "win.prev-tab"),
-    (N_("View"), N_("Split View"), ["<Control><Alt>backslash"], "win.split-view"),
-    (N_("View"), N_("Switch to Other Pane"), ["F6"], "win.focus-other-pane"),
-    (N_("Editing"), N_("Find"), ["<Control>f"], "win.find"),
-    (N_("Editing"), N_("Find and Replace"), ["<Control>h"], "win.replace"),
-    (N_("Editing"), N_("Go to Line"), ["<Control>l"], "win.goto-line"),
-    (N_("Editing"), N_("Format JSON or Markdown Table"), ["<Control><Shift>i"], "win.format-json"),
-    (N_("Editing"), N_("Undo"), ["<Control>z"], None),
-    (N_("Editing"), N_("Redo"), ["<Control><Shift>z"], None),
-    (N_("Editing"), N_("Paste as Plain Text"), ["<Control><Shift>v"], None),
-    (N_("Editing"), N_("Show Completion"), ["<Control>space"], None),
-    (N_("Markdown"), N_("Bold"), ["<Control>b"], "win.bold"),
-    (N_("Markdown"), N_("Italic"), ["<Control>i"], "win.italic"),
-    (N_("Markdown"), N_("Code"), ["<Control>grave"], "win.code"),
-    (N_("Markdown"), N_("Insert Link"), ["<Control>k"], "win.link"),
-    (N_("Markdown"), N_("Copy as Rich Text"), ["<Control><Shift>c"], "win.copy-rich"),
-    (N_("Markdown"), N_("Move Section Up or Down (in the Outline)"), ["<Alt>Up", "<Alt>Down"], None),
-    (N_("Markdown"), N_("Expand Snippet"), ["Tab"], None),
-    (N_("General"), N_("Preferences"), ["<Control>comma"], "app.preferences"),
-    (N_("General"), N_("Keyboard Shortcuts"), ["<Control>question"], "app.shortcuts"),
-    (N_("General"), N_("Quit"), ["<Control>q"], "app.quit"),
+ACCENTS = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "slate")
+ACCENT_CSS = (  # the swatches of the preferences
+    ".verso-accent { padding: 3px; border-radius: 99px; }\n"
+    ".verso-accent > radio { min-width: 22px; min-height: 22px; margin: 0; border: none; box-shadow: none; -gtk-icon-size: 16px; color: white; }\n"
+    ".verso-accent:checked { box-shadow: inset 0 0 0 2px alpha(currentColor, 0.45); }\n"
+    ".verso-accent-system > radio { background: linear-gradient(135deg, #3584e4 50%, #d56199 50%); }\n"
+    + "".join(f".verso-accent-{name} > radio {{ background: {getattr(Adw.AccentColor, name.upper()).to_rgba().to_string()}; }}\n" for name in ACCENTS)
 )
-
-
-def shortcut_sections():
-    """[(section, [(title, accelerator), …]), …] for the Keyboard Shortcuts window, from SHORTCUTS."""
-    sections = {}
-    for section, title, accels, _action in SHORTCUTS:
-        sections.setdefault(section, []).append((title, accels[0]))
-    return list(sections.items())
+THEME_CSS = """
+.verso-theme { padding: 0; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: inset 0 0 0 1px alpha(currentColor, 0.2); }
+.verso-theme:checked { box-shadow: inset 0 0 0 2px var(--accent-bg-color); }
+.verso-theme-system { background: linear-gradient(to bottom right, #fff 49.9%, #202020 50.1%); }
+.verso-theme-light { background: #fff; }
+.verso-theme-dark { background: #202020; }
+.verso-theme > radio { min-width: 12px; min-height: 12px; margin: 0; padding: 2px; border: none; box-shadow: none; background: none;
+  -gtk-icon-source: none; -gtk-icon-size: 12px; transform: translate(28px, 14px); }
+.verso-theme:checked > radio { color: var(--accent-fg-color); background: var(--accent-bg-color); -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); }
+"""  # the round buttons of the main menu
+COLOR_SCHEMES = {"system": Adw.ColorScheme.DEFAULT, "light": Adw.ColorScheme.FORCE_LIGHT, "dark": Adw.ColorScheme.FORCE_DARK}
 
 
 class Application(Adw.Application):
@@ -81,6 +44,7 @@ class Application(Adw.Application):
         self.zoom = 1.0
         self.closed_tabs = []  # (file, Document.place) of tabs closed in any window, the last one at the end
         self._css = Gtk.CssProvider()
+        self._accent_css = Gtk.CssProvider()
         self.add_main_option("new-window", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE, _("Open a new window"), None)
         self.connect("handle-local-options", self._on_local_options)
 
@@ -97,13 +61,16 @@ class Application(Adw.Application):
         Adw.Application.do_startup(self)
         Gtk.Window.set_default_icon_name(APP_ID)
         self.zoom = settings.get().get_double("zoom")
-        for key in ("use-system-font", "custom-font"):
+        settings.get().connect("changed::shortcuts", lambda *_: self._on_shortcuts_changed())
+        GLib.timeout_add_seconds(60, lambda: history.limit_total_later() and False)
+        for key in ("color-scheme", "accent-color"):
+            settings.get().connect(f"changed::{key}", lambda *_: self._apply_colors())
+        Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self._apply_colors())
+        self._apply_colors()
+        for key in ("use-system-font", "custom-font", "line-height"):
             settings.get().connect(f"changed::{key}", lambda *_: self._apply_css())
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(),
-            self._css,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-        )
+        for provider in (self._css, self._accent_css):
+            Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self._apply_css()
         for name, callback in (
             ("new-window", self._new_window),
@@ -111,13 +78,13 @@ class Application(Adw.Application):
             ("about", self._about),
             ("shortcuts", self._shortcuts),
             ("preferences", self._preferences),
+            ("appearance", self._preferences),  # their first page
         ):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", lambda *_a, cb=callback: cb())
             self.add_action(action)
-        for _section, _title, accels, action in SHORTCUTS:
-            if action:
-                self.set_accels_for_action(action, accels)
+        self.add_action(settings.get().create_action("color-scheme"))
+        shortcuts.apply(self)
 
     def do_activate(self):
         first_window = self.get_active_window() is None
@@ -236,6 +203,23 @@ class Application(Adw.Application):
 
     # ---------- appearance ----------
 
+    def _on_shortcuts_changed(self):
+        shortcuts.apply(self)
+        for window in self.get_windows():
+            if isinstance(window, Window):
+                window.refresh_key_hints()
+
+    def _apply_colors(self):
+        Adw.StyleManager.get_default().set_color_scheme(COLOR_SCHEMES[settings.get().get_string("color-scheme")])
+        accent = settings.own_accent()
+        css = ""
+        if accent is not None:
+            fill = accent.to_rgba().to_string()
+            text = accent.to_standalone_rgba(Adw.StyleManager.get_default().get_dark()).to_string()  # readable on the background
+            css = (f":root {{ --accent-bg-color: {fill}; --accent-color: {text}; }}\n"
+                   f"@define-color accent_bg_color {fill};\n@define-color accent_color {text};")
+        self._accent_css.load_from_string(css)
+
     def _preferences(self):
         from .preferences import PreferencesDialog
 
@@ -256,12 +240,15 @@ class Application(Adw.Application):
     def _apply_css(self):
         family, size = self._monospace_font()
         self._css.load_from_string(
-            f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; line-height: 1.25; }}\n'
+            f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; line-height: {settings.get().get_double("line-height"):.2f}; }}\n'
+            f"{ACCENT_CSS}{THEME_CSS}"
             ".verso-search { padding: 6px 8px; border-bottom: 1px solid alpha(currentColor, 0.12); }\n"
             ".verso-statusbar { border-top: 1px solid alpha(currentColor, 0.1); padding: 1px 4px; }\n"
             ".verso-status-button > button { padding: 2px 8px; min-height: 22px; }\n"
             "GtkSourceStyleSchemePreview { border-radius: 9px; box-shadow: 0 0 0 1px alpha(currentColor, 0.15); }\n"
             "GtkSourceStyleSchemePreview.selected { box-shadow: 0 0 0 2px var(--accent-bg-color); }\n"
+            ".verso-match { color: alpha(currentColor, 0.75); font-size: 0.92em; }\n"
+            ".verso-folder row { min-height: 24px; }\n"
             ".verso-outline-header { padding: 6px 6px 2px 6px; min-height: 34px; }\n"
             ".verso-outline-search { margin: 4px 6px 6px 6px; }\n"
             ".verso-outline list { padding: 0 6px 12px 6px; }\n"
@@ -309,7 +296,7 @@ class Application(Adw.Application):
 
     def _shortcuts(self):
         dialog = Adw.ShortcutsDialog()
-        for section_title, items in shortcut_sections():
+        for section_title, items in shortcuts.shortcut_sections():
             section = Adw.ShortcutsSection(title=_(section_title))
             for title, accel in items:
                 section.add(Adw.ShortcutsItem(title=_(title), accelerator=accel))

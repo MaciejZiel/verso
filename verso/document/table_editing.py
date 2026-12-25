@@ -53,6 +53,8 @@ class TablesMixin:
             text = buffer.get_text(it, end, True)
             it.set_line_offset(mdedit.column_of(text, *cell) if cell else min(column, len(text)))
             buffer.place_cursor(it)
+        else:
+            self._toast(_("Already formatted"))
 
     def _build_tables(self):
         """Table editing in Markdown: Tab and Shift+Tab between cells, Enter adds a row, and the

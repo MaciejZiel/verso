@@ -19,6 +19,7 @@ shoot() {
     echo "[io/github/maciejziel/Verso]"
     echo "spellcheck=false"
     echo "restore-session=false"
+    [ "$dark" = 1 ] && echo "color-scheme='dark'" || echo "color-scheme='light'"
     printf '%s\n' "$@"
   } >"$work/config/glib-2.0/settings/keyfile"
   "$root/tools/headless.sh" env -C "$root" \
@@ -39,3 +40,4 @@ shoot csv-table-dark cities.csv preview 1
 VERSO_ACTION=win.focus-mode VERSO_DELAY=9000 shoot focus-mode trip-notes.md edit 0 "focus-highlight='none'"
 shoot markdown-alerts-dark sourdough.md preview 1
 VERSO_ACTION=win.command-palette VERSO_ACTION_DELAY=2000 shoot command-palette trip-notes.md split 0 "default-mode-markdown='split'"
+shoot folder-panel sourdough.md preview 0 "folder='$work/home/Documents'" "show-folder=true"

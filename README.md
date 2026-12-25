@@ -17,6 +17,18 @@ Long documents get an outline (F9, or the button in the header bar) that follows
 searched, and moves whole sections with Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes
 a list of links into the file and later brings it up to date.
 
+File History (Ctrl+Alt+H) keeps a copy of a file each time you save it, shows what changed since and brings
+an earlier version back. The copies stay on your computer, and the preferences turn them off.
+
+Show Folder (Shift+F9) lists the text files of a folder you choose, and Ctrl+Shift+F searches in all of them.
+
+![The folder panel next to a preview](data/screenshots/folder-panel.png)
+
+The preview comes in six styles, and *Export as PDF* uses the same one, with page numbers and the margins you
+pick. The main menu switches between light and dark, and *Appearance* below it has the accent color, the colors
+of the text and the fonts. You can also set your own keyboard shortcuts. Focus mode (F11, Esc to leave) hides
+everything but the text.
+
 Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel zooms the text and the preview.
 
 ## Install
@@ -90,9 +102,12 @@ python3 -m pytest tests -q                         # unit tests
 meson setup _build && meson test -C _build         # desktop file, MetaInfo, schema, install list
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_smoke.py
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_outline.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_preferences.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_features.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_keys.py
 ```
 
-The last two drive a real window in an invisible GNOME Shell: they type, paste, save, print to PDF and
+The ones named `ui_` drive a real window in an invisible GNOME Shell: they type, paste, save, print to PDF and
 read the preview's DOM. `tools/screenshots.sh` regenerates the screenshots the same way.
 
 ## Translations

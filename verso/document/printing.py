@@ -7,7 +7,11 @@ from gettext import gettext as _
 
 from gi.repository import Gio, GLib, Gtk, GtkSource, WebKit
 
-from .. import render, settings
+from .. import pdfpages, render, settings
+from .preview import preview_font
+
+
+PAGE_MARGINS = {"narrow": 13, "normal": 20, "wide": 32}  # millimetres; the page number needs 13
 
 
 class PrintingMixin:
@@ -71,7 +75,7 @@ class PrintingMixin:
             except (GLib.Error, ValueError):
                 on_done(False)
                 return
-            page = render.export_page(self.title.rsplit(".", 1)[0], data["classes"], data["content"], data["toc"], data["math"])
+            page = render.export_page(self.title.rsplit(".", 1)[0], data["classes"], data["content"], data["toc"], data["math"], preview_font())
             target.replace_contents_bytes_async(
                 GLib.Bytes.new(page.encode("utf-8")), None, False, Gio.FileCreateFlags.REPLACE_DESTINATION, None, written
             )
@@ -119,8 +123,28 @@ class PrintingMixin:
             print_settings.set(Gtk.PRINT_SETTINGS_OUTPUT_URI, export_file.get_uri())
         return print_settings
 
+    @staticmethod
+    def _page_setup():
+        setup = Gtk.PageSetup()  # the paper size of the locale
+        margin = PAGE_MARGINS[settings.get().get_string("page-margins")]
+        for side in ("top", "bottom", "left", "right"):
+            getattr(setup, f"set_{side}_margin")(margin, Gtk.Unit.MM)
+        return setup
+
+    @staticmethod
+    def _number_pages(file):
+        """Page numbers, which WebKit cannot print; the PDF stays without them if anything is in the way."""
+        if not settings.get().get_boolean("page-numbers"):
+            return
+        try:
+            _ok, data, _etag = file.load_contents(None)
+            file.replace_contents(pdfpages.number_pages(data), None, False, Gio.FileCreateFlags.NONE, None)
+        except (GLib.Error, pdfpages.Unsupported):
+            pass
+
     def _print_preview(self, window, export_file, on_done):
         operation = WebKit.PrintOperation.new(self.webview)
+        operation.set_page_setup(self._page_setup())
         if export_file is None:
             operation.set_print_settings(self._print_settings(None))
             operation.run_dialog(window)
@@ -132,6 +156,7 @@ class PrintingMixin:
             # No usable file printer: let the print dialog do it ("Print to File" is offered there).
             state["failed"] = True
             dialog_operation = WebKit.PrintOperation.new(self.webview)
+            dialog_operation.set_page_setup(self._page_setup())
             dialog_operation.set_print_settings(self._print_settings(export_file))
             if on_done is not None:
                 on_done(None)
@@ -140,6 +165,7 @@ class PrintingMixin:
         def finished(_op):
             # WebKit emits "finished" after "failed" too; report success only when nothing failed.
             if not state["failed"] and on_done is not None:
+                self._number_pages(export_file)
                 on_done(export_file.query_exists(None))
 
         operation.connect("failed", failed)

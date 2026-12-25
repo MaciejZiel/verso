@@ -98,7 +98,7 @@
     </key>
     <!-- Preview -->
     <key name="preview-theme" type="s">
-      <choices><choice value="github"/><choice value="document"/><choice value="reader"/></choices>
+      <choices><choice value="github"/><choice value="document"/><choice value="reader"/><choice value="book"/><choice value="newspaper"/><choice value="technical"/></choices>
       <default>'github'</default>
       <summary>Preview style</summary>
     </key>
@@ -147,6 +147,54 @@
       <default>false</default>
       <summary>Word completion</summary>
       <description>Suggest words from the open documents, and snippets in Markdown, while typing. Ctrl+Space shows the suggestions at any time.</description>
+    </key>
+    <key name="file-history" type="b">
+      <default>true</default>
+      <summary>Keep Earlier Versions</summary>
+    </key>
+    <key name="folder" type="s">
+      <default>''</default>
+      <summary>Choose Folder</summary>
+    </key>
+    <key name="show-folder" type="b">
+      <default>false</default>
+      <summary>Show Folder</summary>
+    </key>
+    <key name="page-margins" type="s">
+      <choices><choice value="narrow"/><choice value="normal"/><choice value="wide"/></choices>
+      <default>'normal'</default>
+      <summary>Page Margins</summary>
+    </key>
+    <key name="page-numbers" type="b">
+      <default>true</default>
+      <summary>Page Numbers</summary>
+    </key>
+    <key name="color-scheme" type="s">
+      <choices><choice value="system"/><choice value="light"/><choice value="dark"/></choices>
+      <default>'system'</default>
+      <summary>Color Scheme</summary>
+    </key>
+    <key name="accent-color" type="s">
+      <choices><choice value="system"/><choice value="blue"/><choice value="teal"/><choice value="green"/><choice value="yellow"/><choice value="orange"/><choice value="red"/><choice value="pink"/><choice value="purple"/><choice value="slate"/></choices>
+      <default>'system'</default>
+      <summary>Accent Color</summary>
+    </key>
+    <key name="line-height" type="d">
+      <range min="1.0" max="2.5"/>
+      <default>1.25</default>
+      <summary>Line Spacing</summary>
+    </key>
+    <key name="preview-use-style-font" type="b">
+      <default>true</default>
+      <summary>Use the Font of the Style</summary>
+    </key>
+    <key name="preview-font" type="s">
+      <default>'Sans 12'</default>
+      <summary>Preview Font</summary>
+    </key>
+    <key name="shortcuts" type="a{sas}">
+      <default>{}</default>
+      <summary>Shortcuts</summary>
     </key>
   </schema>
 </schemalist>
