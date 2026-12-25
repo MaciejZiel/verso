@@ -36,9 +36,18 @@ apps:
     plugs:
       - home
       - removable-media
+    slots:
+      - app-name
     environment:
       PYTHONPATH: $SNAP/usr/lib/python3/dist-packages:$SNAP/gnome-platform/usr/lib/python3/dist-packages
       GI_TYPELIB_PATH: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/girepository-1.0:$SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/girepository-1.0
+
+slots:
+  # The name a running Verso answers to, so that a second file opens in the same window.
+  app-name:
+    interface: dbus
+    bus: session
+    name: io.github.maciejziel.Verso
 
 layout:
   # Enchant looks for its spell checkers only here.
