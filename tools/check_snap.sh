@@ -28,5 +28,16 @@ picture="$HOME/snap/verso/common/window.png"
 LANGUAGE=pl VERSO_SCREENSHOT="$picture" VERSO_MODE=split VERSO_DELAY=15000 \
   timeout 90 snap run verso "$HOME/verso-check/trip-notes.md" 2>&1 | tee snap-check/run.log
 cp "$picture" snap-check/window.png
+
+echo "== files"
+cp tools/check_snap_files.py ~/verso-check/
+snap run --shell verso -c 'exec "$SNAP/snap/command-chain/desktop-launch" "$SNAP/gnome-platform/usr/bin/python3" \
+  "$SNAP_REAL_HOME/verso-check/check_snap_files.py" "$SNAP_REAL_HOME/verso-check"' >snap-check/files.log 2>&1 &
+check=$!
+until grep -q READY snap-check/files.log || ! kill -0 "$check" 2>/dev/null; do sleep 1; done
+timeout 30 snap run verso "$HOME/verso-check/cities.csv" || true
+wait "$check" && passed=yes || passed=no
+grep -v '^$' snap-check/files.log
 sudo journalctl -k --no-pager | grep 'apparmor="DENIED".*snap.verso' | tail -40 >snap-check/denied.log || true
 cat snap-check/denied.log
+[ "$passed" = yes ]
