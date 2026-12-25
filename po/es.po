@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:40+0100\n"
+"POT-Creation-Date: 2026-12-25 19:01+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Spanish\n"
@@ -137,18 +137,24 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Paleta de comandos con todos los comandos y sus atajos"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Verso opens about twice as fast."
+msgstr "Verso se abre aproximadamente el doble de rápido."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
-msgstr "Traducciones corregidas y un repositorio Flatpak que trae las versiones nuevas automáticamente."
+msgstr ""
+"Traducciones corregidas y un repositorio Flatpak que trae las versiones "
+"nuevas automáticamente."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Una paleta de comandos, un editor dividido, avisos de Markdown y un pegado "
 "más inteligente."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -156,11 +162,11 @@ msgstr ""
 "Paleta de comandos (Ctrl+Mayús+P) con todos los comandos y archivos "
 "recientes, y atajos de teclado de Vim opcionales"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Editor dividido: dos paneles de pestañas en paralelo"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -168,15 +174,15 @@ msgstr ""
 "El esquema se desliza junto con el texto, permite buscar y mueve secciones "
 "enteras arriba o abajo"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Un índice que Verso inserta y mantiene actualizado"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid "The interface in 21 languages"
 msgstr "La interfaz en 21 idiomas"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -184,7 +190,7 @@ msgstr ""
 "Avisos de Markdown y «callouts» de Obsidian, códigos de emoji, enlaces wiki "
 "entre notas y texto resaltado"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -193,7 +199,7 @@ msgstr ""
 "Markdown; las imágenes y los archivos soltados se convierten en enlaces; "
 "«Copiar como texto enriquecido» para aplicaciones de correo y ofimática"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -201,7 +207,7 @@ msgstr ""
 "Fragmentos (Tab), completado de palabras (Ctrl+Espacio) y un idioma de "
 "corrección ortográfica para cada documento, detectado a partir de su texto"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -209,7 +215,7 @@ msgstr ""
 "El modo de concentración atenúa el texto que rodea la oración o el párrafo "
 "actual, con desplazamiento de máquina de escribir y objetivo de palabras"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -217,13 +223,13 @@ msgstr ""
 "Los árboles de datos muestran las rutas de los nodos y filtran por ruta; las "
 "tablas CSV muestran estadísticas de columnas y se copian como tabla Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr ""
 "Búsqueda en la vista previa y estadísticas del documento en la barra de "
 "estado"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -233,7 +239,7 @@ msgstr ""
 "antes de sobrescribir los cambios hechos por otro programa; los archivos "
 "binarios y muy grandes solo se abren tras una pregunta"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "First release."
 msgstr "Primera versión."
 
@@ -899,43 +905,43 @@ msgstr "Alinear columna a la derecha"
 msgid "The file already exists: {name}"
 msgstr "El archivo ya existe: {name}"
 
-#: verso/render.py:74 verso/render.py:622
+#: verso/render.py:75 verso/render.py:623
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Línea {line}, columna {column}: {message}"
 
-#: verso/render.py:78
+#: verso/render.py:79
 msgid "The data is nested too deeply."
 msgstr "Los datos están anidados a demasiada profundidad."
 
-#: verso/render.py:135
+#: verso/render.py:136
 msgid "NaN and Infinity are not valid JSON"
 msgstr "NaN e Infinity no son JSON válido"
 
-#: verso/render.py:215 verso/render.py:257
+#: verso/render.py:216 verso/render.py:258
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "Línea {line}: {text}"
 
-#: verso/render.py:219 verso/render.py:718
+#: verso/render.py:220 verso/render.py:719
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "{format} no válido. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:222 verso/render.py:518
+#: verso/render.py:223 verso/render.py:519
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Mostrando las primeras {shown} de {total} filas"
 
-#: verso/render.py:252
+#: verso/render.py:253
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
 "Línea {line}: la sección [{name}] tiene el nombre de una clave definida más "
 "arriba."
 
-#: verso/render.py:287
+#: verso/render.py:288
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
@@ -944,69 +950,69 @@ msgstr ""
 "La clave {key} aparece dos veces en un mismo objeto; al formatear solo se "
 "conservaría el último valor."
 
-#: verso/render.py:290
+#: verso/render.py:291
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "JSON no válido. {error}"
 
-#: verso/render.py:506
+#: verso/render.py:507
 msgid "Contents"
 msgstr "Contenido"
 
-#: verso/render.py:507
+#: verso/render.py:508
 msgid "Search keys and values…"
 msgstr "Buscar en claves y valores…"
 
-#: verso/render.py:508
+#: verso/render.py:509
 msgid "Expand All"
 msgstr "Expandir todo"
 
-#: verso/render.py:509
+#: verso/render.py:510
 msgid "Collapse All"
 msgstr "Contraer todo"
 
-#: verso/render.py:510
+#: verso/render.py:511
 msgid "Raw"
 msgstr "Sin formato"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:512
+#: verso/render.py:513
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Coincidencias: {count}"
 
-#: verso/render.py:513
+#: verso/render.py:514
 msgid "No preview for this file type."
 msgstr "No hay vista previa para este tipo de archivo."
 
-#: verso/render.py:514
+#: verso/render.py:515
 msgid "Filter rows…"
 msgstr "Filtrar filas…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:516
+#: verso/render.py:517
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Filas: {count}"
 
-#: verso/render.py:519
+#: verso/render.py:520
 msgid "The file has no rows."
 msgstr "El archivo no tiene filas."
 
-#: verso/render.py:520
+#: verso/render.py:521
 msgid "Copy Path"
 msgstr "Copiar ruta"
 
-#: verso/render.py:521
+#: verso/render.py:522
 msgid "Copy Value"
 msgstr "Copiar valor"
 
-#: verso/render.py:522
+#: verso/render.py:523
 msgid "Copied"
 msgstr "Copiado"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
-#: verso/render.py:524
+#: verso/render.py:525
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
@@ -1014,66 +1020,66 @@ msgstr ""
 "Texto que buscar, o una ruta como $.items[*].name para mostrar solo los "
 "nodos coincidentes"
 
-#: verso/render.py:525
+#: verso/render.py:526
 msgid "Invalid path"
 msgstr "Ruta no válida"
 
-#: verso/render.py:526
+#: verso/render.py:527
 msgid "Copy Column"
 msgstr "Copiar columna"
 
-#: verso/render.py:527
+#: verso/render.py:528
 msgid "Copy as Markdown Table"
 msgstr "Copiar como tabla Markdown"
 
 #. Translators: statistics of a numeric column below the table preview.
-#: verso/render.py:529
+#: verso/render.py:530
 msgid "Count"
 msgstr "Recuento"
 
-#: verso/render.py:530
+#: verso/render.py:531
 msgid "Sum"
 msgstr "Suma"
 
-#: verso/render.py:531
+#: verso/render.py:532
 msgid "Min"
 msgstr "Mín."
 
-#: verso/render.py:532
+#: verso/render.py:533
 msgid "Max"
 msgstr "Máx."
 
-#: verso/render.py:533
+#: verso/render.py:534
 msgid "Mean"
 msgstr "Media"
 
-#: verso/render.py:534
+#: verso/render.py:535
 msgid "Copy Link to Section"
 msgstr "Copiar enlace a la sección"
 
-#: verso/render.py:554
+#: verso/render.py:555
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "El documento es demasiado grande o tiene demasiados alias repetidos para "
 "mostrar una vista previa."
 
-#: verso/render.py:592
+#: verso/render.py:593
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Línea {line}, columna {column}: "
 
-#: verso/render.py:657
+#: verso/render.py:658
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "No se pudo leer la tabla: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:677
+#: verso/render.py:678
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr ""
 "Los comentarios y las comas finales solo se permiten en archivos .jsonc."
 
-#: verso/render.py:690
+#: verso/render.py:691
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "No se pudo crear la vista previa: {error}"

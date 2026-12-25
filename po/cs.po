@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:40+0100\n"
+"POT-Creation-Date: 2026-12-25 19:01+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Czech\n"
@@ -134,18 +134,22 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Paleta příkazů se všemi příkazy a jejich klávesovými zkratkami"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Verso opens about twice as fast."
+msgstr "Verso se otevírá asi dvakrát rychleji."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
 msgstr "Opravené překlady a repozitář Flatpak, který sám přináší nové verze."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Paleta příkazů, rozdělený editor, upozornění v Markdownu a chytřejší "
 "vkládání."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -153,11 +157,11 @@ msgstr ""
 "Paleta příkazů (Ctrl+Shift+P) se všemi příkazy a nedávnými soubory a "
 "volitelné klávesové zkratky Vim"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Rozdělený editor: dva panely s kartami vedle sebe"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -165,15 +169,15 @@ msgstr ""
 "Osnova plynule sleduje text, lze v ní hledat a přesouvat celé oddíly nahoru "
 "nebo dolů"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Obsah, který Verso vloží a udržuje aktuální"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid "The interface in 21 languages"
 msgstr "Rozhraní ve 21 jazycích"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -181,7 +185,7 @@ msgstr ""
 "Upozornění v Markdownu a bloky callout z Obsidianu, kódy emoji, wiki odkazy "
 "mezi poznámkami a zvýrazněný text"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -190,7 +194,7 @@ msgstr ""
 "Markdown; z přetažených obrázků a souborů se stanou odkazy; příkaz Kopírovat "
 "jako formátovaný text pro e-mail a kancelářské aplikace"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -198,7 +202,7 @@ msgstr ""
 "Úryvky (Tab), doplňování slov (Ctrl+Mezerník) a jazyk kontroly pravopisu pro "
 "každý dokument, rozpoznaný z jeho textu"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -206,7 +210,7 @@ msgstr ""
 "Soustředěný režim ztlumí text kolem aktuální věty nebo odstavce, s "
 "posouváním jako u psacího stroje a cílovým počtem slov"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -214,11 +218,11 @@ msgstr ""
 "Datové stromy zobrazují cesty uzlů a filtrují podle cesty; tabulky CSV "
 "ukazují statistiky sloupců a lze je kopírovat jako tabulku Markdown"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Hledání v náhledu a statistiky dokumentu ve stavové liště"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -228,7 +232,7 @@ msgstr ""
 "provedených jiným programem se ukládání zeptá; binární a velmi velké soubory "
 "se otevřou až po potvrzení"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "First release."
 msgstr "První vydání."
 
@@ -883,41 +887,41 @@ msgstr "Zarovnat sloupec vpravo"
 msgid "The file already exists: {name}"
 msgstr "Soubor již existuje: {name}"
 
-#: verso/render.py:74 verso/render.py:622
+#: verso/render.py:75 verso/render.py:623
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "Řádek {line}, sloupec {column}: {message}"
 
-#: verso/render.py:78
+#: verso/render.py:79
 msgid "The data is nested too deeply."
 msgstr "Data jsou vnořena příliš hluboko."
 
-#: verso/render.py:135
+#: verso/render.py:136
 msgid "NaN and Infinity are not valid JSON"
 msgstr "NaN a Infinity nejsou platný JSON"
 
-#: verso/render.py:215 verso/render.py:257
+#: verso/render.py:216 verso/render.py:258
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "Řádek {line}: {text}"
 
-#: verso/render.py:219 verso/render.py:718
+#: verso/render.py:220 verso/render.py:719
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "Neplatný {format}. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:222 verso/render.py:518
+#: verso/render.py:223 verso/render.py:519
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Zobrazeno prvních {shown} z {total} řádků"
 
-#: verso/render.py:252
+#: verso/render.py:253
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr "Řádek {line}: sekce [{name}] má název klíče uvedeného výše."
 
-#: verso/render.py:287
+#: verso/render.py:288
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
@@ -926,69 +930,69 @@ msgstr ""
 "Klíč {key} se v jednom objektu vyskytuje dvakrát; formátování by zachovalo "
 "jen poslední hodnotu."
 
-#: verso/render.py:290
+#: verso/render.py:291
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "Neplatný JSON. {error}"
 
-#: verso/render.py:506
+#: verso/render.py:507
 msgid "Contents"
 msgstr "Obsah"
 
-#: verso/render.py:507
+#: verso/render.py:508
 msgid "Search keys and values…"
 msgstr "Hledat v klíčích a hodnotách…"
 
-#: verso/render.py:508
+#: verso/render.py:509
 msgid "Expand All"
 msgstr "Rozbalit vše"
 
-#: verso/render.py:509
+#: verso/render.py:510
 msgid "Collapse All"
 msgstr "Sbalit vše"
 
-#: verso/render.py:510
+#: verso/render.py:511
 msgid "Raw"
 msgstr "Nezpracovaný"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:512
+#: verso/render.py:513
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Shody: {count}"
 
-#: verso/render.py:513
+#: verso/render.py:514
 msgid "No preview for this file type."
 msgstr "Pro tento typ souboru není náhled k dispozici."
 
-#: verso/render.py:514
+#: verso/render.py:515
 msgid "Filter rows…"
 msgstr "Filtrovat řádky…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:516
+#: verso/render.py:517
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Řádky: {count}"
 
-#: verso/render.py:519
+#: verso/render.py:520
 msgid "The file has no rows."
 msgstr "Soubor neobsahuje žádné řádky."
 
-#: verso/render.py:520
+#: verso/render.py:521
 msgid "Copy Path"
 msgstr "Kopírovat cestu"
 
-#: verso/render.py:521
+#: verso/render.py:522
 msgid "Copy Value"
 msgstr "Kopírovat hodnotu"
 
-#: verso/render.py:522
+#: verso/render.py:523
 msgid "Copied"
 msgstr "Zkopírováno"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
-#: verso/render.py:524
+#: verso/render.py:525
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
@@ -996,65 +1000,65 @@ msgstr ""
 "Text k vyhledání nebo cesta, např. $.items[*].name, pro zobrazení jen "
 "odpovídajících uzlů"
 
-#: verso/render.py:525
+#: verso/render.py:526
 msgid "Invalid path"
 msgstr "Neplatná cesta"
 
-#: verso/render.py:526
+#: verso/render.py:527
 msgid "Copy Column"
 msgstr "Kopírovat sloupec"
 
-#: verso/render.py:527
+#: verso/render.py:528
 msgid "Copy as Markdown Table"
 msgstr "Kopírovat jako tabulku Markdown"
 
 #. Translators: statistics of a numeric column below the table preview.
-#: verso/render.py:529
+#: verso/render.py:530
 msgid "Count"
 msgstr "Počet"
 
-#: verso/render.py:530
+#: verso/render.py:531
 msgid "Sum"
 msgstr "Součet"
 
-#: verso/render.py:531
+#: verso/render.py:532
 msgid "Min"
 msgstr "Min."
 
-#: verso/render.py:532
+#: verso/render.py:533
 msgid "Max"
 msgstr "Max."
 
-#: verso/render.py:533
+#: verso/render.py:534
 msgid "Mean"
 msgstr "Průměr"
 
-#: verso/render.py:534
+#: verso/render.py:535
 msgid "Copy Link to Section"
 msgstr "Kopírovat odkaz na oddíl"
 
-#: verso/render.py:554
+#: verso/render.py:555
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "Dokument je příliš velký nebo obsahuje příliš mnoho opakovaných aliasů, než "
 "aby jej šlo zobrazit."
 
-#: verso/render.py:592
+#: verso/render.py:593
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "Řádek {line}, sloupec {column}: "
 
-#: verso/render.py:657
+#: verso/render.py:658
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Tabulku nelze přečíst: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:677
+#: verso/render.py:678
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Komentáře a koncové čárky jsou povoleny pouze v souborech .jsonc."
 
-#: verso/render.py:690
+#: verso/render.py:691
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "Náhled nelze vytvořit: {error}"

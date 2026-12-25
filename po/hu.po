@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:40+0100\n"
+"POT-Creation-Date: 2026-12-25 19:01+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hungarian\n"
@@ -136,18 +136,24 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Parancspaletta az összes paranccsal és azok gyorsbillentyűivel"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "Verso opens about twice as fast."
+msgstr "A Verso nagyjából kétszer olyan gyorsan nyílik meg."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
-msgstr "Javított fordítások, és egy Flatpak-tároló, amely automatikusan hozza az új verziókat."
+msgstr ""
+"Javított fordítások, és egy Flatpak-tároló, amely automatikusan hozza az új "
+"verziókat."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "Parancspaletta, osztott szerkesztő, Markdown figyelmeztető dobozok és "
 "okosabb beillesztés."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:87
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -155,11 +161,11 @@ msgstr ""
 "Parancspaletta (Ctrl+Shift+P) minden paranccsal és a legutóbbi fájlokkal, "
 "valamint választható Vim-billentyűparancsok"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:88
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Osztott szerkesztő: két lappanel egymás mellett"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -167,15 +173,15 @@ msgstr ""
 "A vázlat a szöveggel együtt siklik, kereshető, és teljes szakaszokat mozgat "
 "fel vagy le"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "Tartalomjegyzék, amelyet a Verso beszúr és naprakészen tart"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:91
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
 msgid "The interface in 21 languages"
 msgstr "A felület 21 nyelven"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -183,7 +189,7 @@ msgstr ""
 "Markdown figyelmeztető dobozok és Obsidian-kiemelőblokkok, emoji-rövidkódok, "
 "wikihivatkozások a jegyzetek között és kiemelt szöveg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -192,7 +198,7 @@ msgstr ""
 "alakul; a behúzott képekből és fájlokból hivatkozás lesz; „Másolás formázott "
 "szövegként” a levelező- és irodai alkalmazásokhoz"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -200,7 +206,7 @@ msgstr ""
 "Kódrészletek (Tab), szókiegészítés (Ctrl+Szóköz), és minden dokumentumhoz a "
 "szövegéből felismert helyesírás-ellenőrzési nyelv"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -208,7 +214,7 @@ msgstr ""
 "A fókusz mód elhalványítja az aktuális mondat vagy bekezdés körüli szöveget, "
 "írógépszerű görgetéssel és szócéllal"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -217,11 +223,11 @@ msgstr ""
 "a CSV-táblázatok oszlopstatisztikát mutatnak, és Markdown-táblázatként "
 "másolhatók"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Keresés az előnézetben és dokumentumstatisztika az állapotsorban"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -231,7 +237,7 @@ msgstr ""
 "mielőtt felülírná egy másik program módosításait; a bináris és nagyon nagy "
 "fájlok csak rákérdezés után nyílnak meg"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid "First release."
 msgstr "Első kiadás."
 
@@ -895,43 +901,43 @@ msgstr "Oszlop jobbra igazítása"
 msgid "The file already exists: {name}"
 msgstr "A fájl már létezik: {name}"
 
-#: verso/render.py:74 verso/render.py:622
+#: verso/render.py:75 verso/render.py:623
 #, python-brace-format
 msgid "Line {line}, column {column}: {message}"
 msgstr "{line}. sor, {column}. oszlop: {message}"
 
-#: verso/render.py:78
+#: verso/render.py:79
 msgid "The data is nested too deeply."
 msgstr "Az adatok túl mélyen vannak egymásba ágyazva."
 
-#: verso/render.py:135
+#: verso/render.py:136
 msgid "NaN and Infinity are not valid JSON"
 msgstr "A NaN és az Infinity nem érvényes JSON"
 
-#: verso/render.py:215 verso/render.py:257
+#: verso/render.py:216 verso/render.py:258
 #, python-brace-format
 msgid "Line {line}: {text}"
 msgstr "{line}. sor: {text}"
 
-#: verso/render.py:219 verso/render.py:718
+#: verso/render.py:220 verso/render.py:719
 #, python-brace-format
 msgid "Invalid {format}. {error}"
 msgstr "Érvénytelen {format}. {error}"
 
 #. Translators: the table preview shows only the start of very long files.
-#: verso/render.py:222 verso/render.py:518
+#: verso/render.py:223 verso/render.py:519
 #, python-brace-format
 msgid "Showing the first {shown} of {total} rows"
 msgstr "Az első {shown} sor megjelenítése a(z) {total} sorból"
 
-#: verso/render.py:252
+#: verso/render.py:253
 #, python-brace-format
 msgid "Line {line}: the section [{name}] has the name of a key above it."
 msgstr ""
 "{line}. sor: a(z) [{name}] szakasz neve megegyezik egy fentebbi kulcs "
 "nevével."
 
-#: verso/render.py:287
+#: verso/render.py:288
 #, python-brace-format
 msgid ""
 "The key {key} appears twice in one object; formatting would keep only the "
@@ -940,69 +946,69 @@ msgstr ""
 "A(z) {key} kulcs kétszer szerepel egy objektumban; a formázás csak az utolsó "
 "értéket tartaná meg."
 
-#: verso/render.py:290
+#: verso/render.py:291
 #, python-brace-format
 msgid "Invalid JSON. {error}"
 msgstr "Érvénytelen JSON. {error}"
 
-#: verso/render.py:506
+#: verso/render.py:507
 msgid "Contents"
 msgstr "Tartalom"
 
-#: verso/render.py:507
+#: verso/render.py:508
 msgid "Search keys and values…"
 msgstr "Keresés kulcsokban és értékekben…"
 
-#: verso/render.py:508
+#: verso/render.py:509
 msgid "Expand All"
 msgstr "Összes kibontása"
 
-#: verso/render.py:509
+#: verso/render.py:510
 msgid "Collapse All"
 msgstr "Összes összecsukása"
 
-#: verso/render.py:510
+#: verso/render.py:511
 msgid "Raw"
 msgstr "Nyers"
 
 #. Translators: count of search results in the JSON preview, e.g. "Matches: 3".
-#: verso/render.py:512
+#: verso/render.py:513
 #, python-brace-format
 msgid "Matches: {count}"
 msgstr "Találatok: {count}"
 
-#: verso/render.py:513
+#: verso/render.py:514
 msgid "No preview for this file type."
 msgstr "Ehhez a fájltípushoz nincs előnézet."
 
-#: verso/render.py:514
+#: verso/render.py:515
 msgid "Filter rows…"
 msgstr "Sorok szűrése…"
 
 #. Translators: e.g. "Rows: 120"
-#: verso/render.py:516
+#: verso/render.py:517
 #, python-brace-format
 msgid "Rows: {count}"
 msgstr "Sorok: {count}"
 
-#: verso/render.py:519
+#: verso/render.py:520
 msgid "The file has no rows."
 msgstr "A fájl nem tartalmaz sorokat."
 
-#: verso/render.py:520
+#: verso/render.py:521
 msgid "Copy Path"
 msgstr "Útvonal másolása"
 
-#: verso/render.py:521
+#: verso/render.py:522
 msgid "Copy Value"
 msgstr "Érték másolása"
 
-#: verso/render.py:522
+#: verso/render.py:523
 msgid "Copied"
 msgstr "Másolva"
 
 #. Translators: tooltip of the search box above a JSON/YAML/XML tree.
-#: verso/render.py:524
+#: verso/render.py:525
 msgid ""
 "Text to find, or a path such as $.items[*].name to show only the matching "
 "nodes"
@@ -1010,64 +1016,64 @@ msgstr ""
 "Keresendő szöveg vagy egy útvonal, például $.items[*].name, hogy csak az "
 "egyező csomópontok jelenjenek meg"
 
-#: verso/render.py:525
+#: verso/render.py:526
 msgid "Invalid path"
 msgstr "Érvénytelen útvonal"
 
-#: verso/render.py:526
+#: verso/render.py:527
 msgid "Copy Column"
 msgstr "Oszlop másolása"
 
-#: verso/render.py:527
+#: verso/render.py:528
 msgid "Copy as Markdown Table"
 msgstr "Másolás Markdown-táblázatként"
 
 #. Translators: statistics of a numeric column below the table preview.
-#: verso/render.py:529
+#: verso/render.py:530
 msgid "Count"
 msgstr "Darab"
 
-#: verso/render.py:530
+#: verso/render.py:531
 msgid "Sum"
 msgstr "Összeg"
 
-#: verso/render.py:531
+#: verso/render.py:532
 msgid "Min"
 msgstr "Min."
 
-#: verso/render.py:532
+#: verso/render.py:533
 msgid "Max"
 msgstr "Max."
 
-#: verso/render.py:533
+#: verso/render.py:534
 msgid "Mean"
 msgstr "Átlag"
 
-#: verso/render.py:534
+#: verso/render.py:535
 msgid "Copy Link to Section"
 msgstr "Hivatkozás másolása a szakaszra"
 
-#: verso/render.py:554
+#: verso/render.py:555
 msgid "The document is too large or has too many repeated aliases to preview."
 msgstr ""
 "A dokumentum túl nagy vagy túl sok ismétlődő aliast tartalmaz az előnézethez."
 
-#: verso/render.py:592
+#: verso/render.py:593
 #, python-brace-format
 msgid "Line {line}, column {column}: "
 msgstr "{line}. sor, {column}. oszlop: "
 
-#: verso/render.py:657
+#: verso/render.py:658
 #, python-brace-format
 msgid "Could not read the table: {error}"
 msgstr "Nem sikerült beolvasni a táblázatot: {error}"
 
 #. Valid JSONC: say why it is still an error here.
-#: verso/render.py:677
+#: verso/render.py:678
 msgid "Comments and trailing commas are allowed only in .jsonc files."
 msgstr "Megjegyzések és záró vesszők csak .jsonc fájlokban engedélyezettek."
 
-#: verso/render.py:690
+#: verso/render.py:691
 #, python-brace-format
 msgid "Could not make the preview: {error}"
 msgstr "Nem sikerült létrehozni az előnézetet: {error}"

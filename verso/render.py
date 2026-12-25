@@ -8,6 +8,7 @@ import secrets
 from functools import cache
 from pathlib import Path
 
+from gi.repository import GLib
 from pygments.formatters import HtmlFormatter
 
 from . import md
@@ -801,7 +802,8 @@ def build_page():
         "default-src 'none'; img-src file: data:; media-src file: data:; style-src 'unsafe-inline' file:; "
         f"font-src file: data:; script-src 'nonce-{nonce}' file:; base-uri 'none'; form-action 'none'"
     )
-    vendor = json.dumps((DATA_DIR / "vendor").as_uri() + "/")
+    # Not Path.as_uri(): it imports urllib.request, about 50 ms at the first preview.
+    vendor = json.dumps(GLib.filename_to_uri(str(DATA_DIR / "vendor")) + "/")
     return (
         "<!doctype html><html><head><meta charset='utf-8'>"
         f'<meta http-equiv="Content-Security-Policy" content="{csp}">'

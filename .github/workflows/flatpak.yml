@@ -26,6 +26,13 @@ jobs:
           flatpak install --user --noninteractive --no-deps --bundle verso.flatpak
           files="$(flatpak info --user --show-location io.github.maciejziel.Verso)/files/share"
           for language in $(cat po/LINGUAS); do test -s "$files/locale/$language/LC_MESSAGES/verso.mo" || { echo "no $language"; exit 1; }; done
+      - name: The code is compiled, or every start is about a second slower
+        run: |
+          package="$(flatpak info --user --show-location io.github.maciejziel.Verso)/files/share/verso/verso"
+          sources=$(find "$package" -name "*.py" | wc -l)
+          compiled=$(find "$package" -name "*.pyc" | wc -l)
+          echo "$sources modules, $compiled compiled"
+          test "$sources" -gt 0 && test "$sources" -eq "$compiled"
 
   lint-manifests:
     runs-on: ubuntu-latest
