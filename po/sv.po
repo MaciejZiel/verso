@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  verso\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:01+0100\n"
+"POT-Creation-Date: 2026-12-25 20:03+0100\n"
 "PO-Revision-Date: 2026-11-05 19:50+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swedish\n"
@@ -37,7 +37,7 @@ msgid "text;editor;markdown;json;preview;csv;yaml;notes;"
 msgstr "text;redigerare;markdown;json;förhandsgranskning;csv;yaml;anteckningar;"
 
 #: data/io.github.maciejziel.Verso.desktop.in.in:18 verso/app.py:31
-#: verso/window.py:110
+#: verso/window.py:114
 msgid "New Window"
 msgstr "Nytt fönster"
 
@@ -134,10 +134,22 @@ msgid "Command palette with every command and its shortcut"
 msgstr "Kommandopalett med alla kommandon och deras genvägar"
 
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:80
+msgid "The outline opens and closes smoothly, without moving the text around."
+msgstr "Dispositionen öppnas och stängs mjukt, utan att texten hoppar."
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:82
+msgid "Ctrl+Shift+T reopens the tab you closed last, at the same place"
+msgstr "Ctrl+Skift+T öppnar den senast stängda fliken igen på samma ställe"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:83
+msgid "Zoom with Ctrl and the mouse wheel"
+msgstr "Zooma med Ctrl och mushjulet"
+
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:89
 msgid "Verso opens about twice as fast."
 msgstr "Verso öppnas ungefär dubbelt så snabbt."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:85
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
 msgid ""
 "Corrected translations, and a Flatpak repository that brings new versions by "
 "itself."
@@ -145,13 +157,13 @@ msgstr ""
 "Rättade översättningar och ett Flatpak-förråd som hämtar nya versioner "
 "automatiskt."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:90
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
 msgid "A command palette, a split editor, Markdown alerts and smarter pasting."
 msgstr ""
 "En kommandopalett, en delad redigerare, notisrutor i Markdown och smartare "
 "inklistring."
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:92
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
 msgid ""
 "Command palette (Ctrl+Shift+P) with every command and recent file, and "
 "optional Vim keybindings"
@@ -159,11 +171,11 @@ msgstr ""
 "Kommandopalett (Ctrl+Shift+P) med alla kommandon och senaste filer, samt "
 "valfria Vim-tangentbindningar"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:93
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
 msgid "Split editor: two panes of tabs side by side"
 msgstr "Delad redigerare: två paneler med flikar sida vid sida"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:94
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
 msgid ""
 "The outline glides along with the text, can be searched, and moves whole "
 "sections up or down"
@@ -171,15 +183,15 @@ msgstr ""
 "Dispositionen glider med i texten, går att söka i och flyttar hela avsnitt "
 "uppåt eller nedåt"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:95
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:104
 msgid "A table of contents that Verso inserts and brings up to date"
 msgstr "En innehållsförteckning som Verso infogar och håller uppdaterad"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:96
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:105
 msgid "The interface in 21 languages"
 msgstr "Gränssnittet på 21 språk"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:97
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:106
 msgid ""
 "Markdown alerts and Obsidian callouts, emoji shortcodes, wiki links between "
 "notes and highlighted text"
@@ -187,7 +199,7 @@ msgstr ""
 "Notisrutor i Markdown och Obsidian-callouts, emojikoder, wikilänkar mellan "
 "anteckningar och färgmarkerad text"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:98
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:107
 msgid ""
 "Text pasted from web pages and office documents becomes Markdown; dropped "
 "images and files become links; Copy as Rich Text for mail and office apps"
@@ -196,7 +208,7 @@ msgstr ""
 "släppta bilder och filer blir länkar; ”Kopiera som formaterad text” för e-"
 "post och kontorsprogram"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:99
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:108
 msgid ""
 "Snippets (Tab), word completion (Ctrl+Space) and a spell checking language "
 "for each document, detected from its text"
@@ -204,7 +216,7 @@ msgstr ""
 "Kodsnuttar (Tab), ordkomplettering (Ctrl+Blanksteg) och ett stavningsspråk "
 "för varje dokument, identifierat från texten"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:100
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
 msgid ""
 "Focus mode dims the text around the current sentence or paragraph, with "
 "typewriter scrolling and a word goal"
@@ -212,7 +224,7 @@ msgstr ""
 "Fokusläget tonar ned texten runt aktuell mening eller aktuellt stycke, med "
 "skrivmaskinsrullning och ett ordmål"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:101
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:110
 msgid ""
 "Data trees show node paths and filter by path; CSV tables show column "
 "statistics and copy as a Markdown table"
@@ -220,11 +232,11 @@ msgstr ""
 "Dataträd visar nodernas sökvägar och filtrerar på sökväg; CSV-tabeller visar "
 "kolumnstatistik och kan kopieras som Markdown-tabell"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:102
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:111
 msgid "Find in the preview, and document statistics in the status bar"
 msgstr "Sök i förhandsgranskningen och dokumentstatistik i statusraden"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:103
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid ""
 "Large files render on a worker thread; saving asks before overwriting "
 "changes made by another program; binary and very large files open only after "
@@ -234,7 +246,7 @@ msgstr ""
 "program skrivs över får du en fråga när du sparar; binära och mycket stora "
 "filer öppnas först efter en fråga"
 
-#: data/io.github.maciejziel.Verso.metainfo.xml.in:109
+#: data/io.github.maciejziel.Verso.metainfo.xml.in:118
 msgid "First release."
 msgstr "Första utgåvan."
 
@@ -417,23 +429,23 @@ msgstr ""
 "skriver. Ctrl+Blanksteg visar förslagen när som helst."
 
 #: verso/app.py:29 verso/app.py:30 verso/app.py:31 verso/app.py:32
-#: verso/app.py:33 verso/app.py:34 verso/app.py:35
+#: verso/app.py:33 verso/app.py:34 verso/app.py:35 verso/app.py:36
 msgid "Files"
 msgstr "Filer"
 
-#: verso/app.py:29 verso/window.py:98 verso/palette.py:91
+#: verso/app.py:29 verso/window.py:102 verso/palette.py:91
 msgid "Open"
 msgstr "Öppna"
 
-#: verso/app.py:30 verso/window.py:109
+#: verso/app.py:30 verso/window.py:113
 msgid "New Tab"
 msgstr "Ny flik"
 
-#: verso/app.py:32 verso/window.py:111
+#: verso/app.py:32 verso/window.py:115
 msgid "Save"
 msgstr "Spara"
 
-#: verso/app.py:33 verso/window.py:427
+#: verso/app.py:33 verso/window.py:432
 msgid "Save As"
 msgstr "Spara som"
 
@@ -445,160 +457,164 @@ msgstr "Skriv ut"
 msgid "Close Tab"
 msgstr "Stäng flik"
 
-#: verso/app.py:36 verso/app.py:37 verso/app.py:38 verso/app.py:39
-#: verso/app.py:40 verso/app.py:41 verso/app.py:42 verso/app.py:43
-#: verso/app.py:44 verso/app.py:45 verso/app.py:46
+#: verso/app.py:36 verso/palette.py:93
+msgid "Reopen Closed Tab"
+msgstr "Öppna stängd flik igen"
+
+#: verso/app.py:37 verso/app.py:38 verso/app.py:39 verso/app.py:40
+#: verso/app.py:41 verso/app.py:42 verso/app.py:43 verso/app.py:44
+#: verso/app.py:45 verso/app.py:46 verso/app.py:47
 msgid "View"
 msgstr "Visa"
 
-#: verso/app.py:36 verso/window.py:133 verso/palette.py:177
+#: verso/app.py:37 verso/window.py:137 verso/palette.py:178
 msgid "Command Palette"
 msgstr "Kommandopalett"
 
-#: verso/app.py:37 verso/palette.py:93
+#: verso/app.py:38 verso/palette.py:94
 msgid "Switch Between Edit and Preview"
 msgstr "Växla mellan redigering och förhandsgranskning"
 
 #. Not bound to the action: in a narrow window the outline can be on and still closed.
-#: verso/app.py:38 verso/window.py:51 verso/window.py:130
+#: verso/app.py:39 verso/window.py:51 verso/window.py:134
 msgid "Show Outline"
 msgstr "Visa disposition"
 
-#: verso/app.py:39 verso/window.py:126
+#: verso/app.py:40 verso/window.py:130
 msgid "Focus Mode"
 msgstr "Fokusläge"
 
-#: verso/app.py:40 verso/palette.py:98
+#: verso/app.py:41 verso/palette.py:99
 msgid "Zoom In"
 msgstr "Zooma in"
 
-#: verso/app.py:41 verso/palette.py:99
+#: verso/app.py:42 verso/palette.py:100
 msgid "Zoom Out"
 msgstr "Zooma ut"
 
-#: verso/app.py:42 verso/palette.py:100
+#: verso/app.py:43 verso/palette.py:101
 msgid "Reset Zoom"
 msgstr "Återställ zoom"
 
-#: verso/app.py:43 verso/palette.py:101
+#: verso/app.py:44 verso/palette.py:102
 msgid "Next Tab"
 msgstr "Nästa flik"
 
-#: verso/app.py:44 verso/palette.py:102
+#: verso/app.py:45 verso/palette.py:103
 msgid "Previous Tab"
 msgstr "Föregående flik"
 
-#: verso/app.py:45 verso/window.py:127
+#: verso/app.py:46 verso/window.py:131
 msgid "Split View"
 msgstr "Delad vy"
 
-#: verso/app.py:46 verso/palette.py:104
+#: verso/app.py:47 verso/palette.py:105
 msgid "Switch to Other Pane"
 msgstr "Växla till den andra panelen"
 
-#: verso/app.py:47 verso/app.py:48 verso/app.py:49 verso/app.py:50
-#: verso/app.py:51 verso/app.py:52 verso/app.py:53 verso/app.py:54
+#: verso/app.py:48 verso/app.py:49 verso/app.py:50 verso/app.py:51
+#: verso/app.py:52 verso/app.py:53 verso/app.py:54 verso/app.py:55
 #: verso/preferences.py:112
 msgid "Editing"
 msgstr "Redigering"
 
-#: verso/app.py:47 verso/document/search.py:17
+#: verso/app.py:48 verso/document/search.py:17
 msgid "Find"
 msgstr "Sök"
 
-#: verso/app.py:48
+#: verso/app.py:49
 msgid "Find and Replace"
 msgstr "Sök och ersätt"
 
-#: verso/app.py:49
+#: verso/app.py:50
 msgid "Go to Line"
 msgstr "Gå till rad"
 
-#: verso/app.py:50
+#: verso/app.py:51
 msgid "Format JSON or Markdown Table"
 msgstr "Formatera JSON eller Markdown-tabell"
 
-#: verso/app.py:51
+#: verso/app.py:52
 msgid "Undo"
 msgstr "Ångra"
 
-#: verso/app.py:52
+#: verso/app.py:53
 msgid "Redo"
 msgstr "Gör om"
 
-#: verso/app.py:53 verso/document/clipboard.py:131
+#: verso/app.py:54 verso/document/clipboard.py:131
 msgid "Paste as Plain Text"
 msgstr "Klistra in som oformaterad text"
 
-#: verso/app.py:54
+#: verso/app.py:55
 msgid "Show Completion"
 msgstr "Visa förslag"
 
-#: verso/app.py:55 verso/app.py:56 verso/app.py:57 verso/app.py:58
-#: verso/app.py:59 verso/app.py:60 verso/app.py:61 verso/preferences.py:151
+#: verso/app.py:56 verso/app.py:57 verso/app.py:58 verso/app.py:59
+#: verso/app.py:60 verso/app.py:61 verso/app.py:62 verso/preferences.py:151
 msgid "Markdown"
 msgstr "Markdown"
 
-#: verso/app.py:55 verso/palette.py:94
+#: verso/app.py:56 verso/palette.py:95
 msgid "Bold"
 msgstr "Fetstil"
 
-#: verso/app.py:56 verso/palette.py:95
+#: verso/app.py:57 verso/palette.py:96
 msgid "Italic"
 msgstr "Kursiv"
 
-#: verso/app.py:57 verso/palette.py:96
+#: verso/app.py:58 verso/palette.py:97
 msgid "Code"
 msgstr "Kod"
 
-#: verso/app.py:58 verso/palette.py:97
+#: verso/app.py:59 verso/palette.py:98
 msgid "Insert Link"
 msgstr "Infoga länk"
 
-#: verso/app.py:59 verso/document/clipboard.py:132 verso/window.py:122
+#: verso/app.py:60 verso/document/clipboard.py:132 verso/window.py:126
 msgid "Copy as Rich Text"
 msgstr "Kopiera som formaterad text"
 
-#: verso/app.py:60
+#: verso/app.py:61
 msgid "Move Section Up or Down (in the Outline)"
 msgstr "Flytta avsnitt uppåt eller nedåt (i dispositionen)"
 
-#: verso/app.py:61
+#: verso/app.py:62
 msgid "Expand Snippet"
 msgstr "Expandera kodsnutt"
 
-#: verso/app.py:62 verso/app.py:63 verso/app.py:64
+#: verso/app.py:63 verso/app.py:64 verso/app.py:65
 msgid "General"
 msgstr "Allmänt"
 
-#: verso/app.py:62 verso/window.py:134 verso/preferences.py:26
+#: verso/app.py:63 verso/window.py:138 verso/preferences.py:26
 msgid "Preferences"
 msgstr "Inställningar"
 
-#: verso/app.py:63 verso/window.py:135
+#: verso/app.py:64 verso/window.py:139
 msgid "Keyboard Shortcuts"
 msgstr "Tangentbordsgenvägar"
 
-#: verso/app.py:64 verso/palette.py:106
+#: verso/app.py:65 verso/palette.py:107
 msgid "Quit"
 msgstr "Avsluta"
 
-#: verso/app.py:82
+#: verso/app.py:84
 msgid "Open a new window"
 msgstr "Öppna ett nytt fönster"
 
-#: verso/app.py:287
+#: verso/app.py:289
 #, python-brace-format
 msgid "Zoom: {percent}%"
 msgstr "Zoom: {percent}%"
 
-#: verso/app.py:298
+#: verso/app.py:300
 msgid "Text editor with live previews for Markdown, JSON and more"
 msgstr ""
 "Textredigerare med direkt förhandsgranskning för Markdown, JSON med mera"
 
 #. Translators: your names, one per line, shown in About Verso → Credits.
-#: verso/app.py:303
+#: verso/app.py:305
 msgid "translator-credits"
 msgstr "translator-credits"
 
@@ -623,36 +639,36 @@ msgstr "Kunde inte klistra in bilden: {error}"
 msgid "Could not copy the image: {error}"
 msgstr "Kunde inte kopiera bilden: {error}"
 
-#: verso/document/core.py:248
+#: verso/document/core.py:251
 #, python-brace-format
 msgid "New Document {number}"
 msgstr "Nytt dokument {number}"
 
-#: verso/document/core.py:248 verso/window.py:428
+#: verso/document/core.py:251 verso/window.py:433
 msgid "New Document"
 msgstr "Nytt dokument"
 
-#: verso/document/core.py:254
+#: verso/document/core.py:257
 msgid "Draft"
 msgstr "Utkast"
 
 #. A reload of the same file asked for meanwhile reports its own errors (this one may
 #. only come from the interruption).
-#: verso/document/core.py:343
+#: verso/document/core.py:346
 #, python-brace-format
 msgid "Could not open the file: {error}"
 msgstr "Kunde inte öppna filen: {error}"
 
-#: verso/document/core.py:374
+#: verso/document/core.py:379
 #, python-brace-format
 msgid "Only part of the file could be read, so it cannot be edited: {error}"
 msgstr "Endast en del av filen kunde läsas, så den kan inte redigeras: {error}"
 
-#: verso/document/core.py:375 verso/document/core.py:389
+#: verso/document/core.py:380 verso/document/core.py:394
 msgid "_Reload"
 msgstr "_Läs om"
 
-#: verso/document/core.py:384
+#: verso/document/core.py:389
 #, python-brace-format
 msgid ""
 "Some characters are not valid {encoding}, so the file cannot be edited. "
@@ -661,19 +677,19 @@ msgstr ""
 "Vissa tecken är inte giltig {encoding}, så filen kan inte redigeras. Öppna "
 "den igen med rätt teckenkodning."
 
-#: verso/document/core.py:386
+#: verso/document/core.py:391
 msgid "_Choose Encoding…"
 msgstr "_Välj teckenkodning…"
 
-#: verso/document/core.py:389
+#: verso/document/core.py:394
 msgid "The file has changed on disk."
 msgstr "Filen har ändrats på disken."
 
-#: verso/document/core.py:450
+#: verso/document/core.py:455
 msgid "Discard Changes and Reopen?"
 msgstr "Förkasta ändringar och öppna igen?"
 
-#: verso/document/core.py:451
+#: verso/document/core.py:456
 #, python-brace-format
 msgid ""
 "Reopening “{title}” with another encoding replaces your unsaved changes with "
@@ -682,54 +698,54 @@ msgstr ""
 "Om ”{title}” öppnas igen med en annan teckenkodning ersätts dina osparade "
 "ändringar med filen på disken."
 
-#: verso/document/core.py:453 verso/document/core.py:468
-#: verso/document/core.py:583 verso/window.py:339 verso/window.py:548
+#: verso/document/core.py:458 verso/document/core.py:473
+#: verso/document/core.py:588 verso/window.py:344 verso/window.py:573
 msgid "_Cancel"
 msgstr "_Avbryt"
 
-#: verso/document/core.py:454
+#: verso/document/core.py:459
 msgid "_Discard and Reopen"
 msgstr "_Förkasta och öppna igen"
 
-#: verso/document/core.py:465 verso/statusbar.py:128
+#: verso/document/core.py:470 verso/statusbar.py:128
 msgid "Encoding"
 msgstr "Teckenkodning"
 
-#: verso/document/core.py:466 verso/statusbar.py:527
+#: verso/document/core.py:471 verso/statusbar.py:527
 msgid "Reopen With Encoding"
 msgstr "Öppna igen med teckenkodning"
 
-#: verso/document/core.py:467
+#: verso/document/core.py:472
 #, python-brace-format
 msgid "Choose the encoding “{title}” was written in."
 msgstr "Välj den teckenkodning som ”{title}” skrevs med."
 
-#: verso/document/core.py:469
+#: verso/document/core.py:474
 msgid "_Reopen"
 msgstr "_Öppna igen"
 
-#: verso/document/core.py:506
+#: verso/document/core.py:511
 msgid "The file is still loading. Try saving again when it has loaded."
 msgstr "Filen läses fortfarande in. Försök spara igen när den har lästs in."
 
-#: verso/document/core.py:508
+#: verso/document/core.py:513
 msgid "Only part of the file could be read. Reload it before saving."
 msgstr "Endast en del av filen kunde läsas. Läs om den innan du sparar."
 
-#: verso/document/core.py:510
+#: verso/document/core.py:515
 msgid "Reopen the file with its encoding before saving."
 msgstr "Öppna filen igen med rätt teckenkodning innan du sparar."
 
-#: verso/document/core.py:538
+#: verso/document/core.py:543
 #, python-brace-format
 msgid "Could not save the file: {error}"
 msgstr "Kunde inte spara filen: {error}"
 
-#: verso/document/core.py:579
+#: verso/document/core.py:584
 msgid "File Changed on Disk"
 msgstr "Filen har ändrats på disken"
 
-#: verso/document/core.py:580
+#: verso/document/core.py:585
 #, python-brace-format
 msgid ""
 "“{title}” was changed by another program after Verso read it. Saving "
@@ -738,41 +754,41 @@ msgstr ""
 "”{title}” ändrades av ett annat program efter att Verso läste den. Om du "
 "sparar ersätts de ändringarna med dina."
 
-#: verso/document/core.py:584
+#: verso/document/core.py:589
 msgid "_Save Anyway"
 msgstr "_Spara ändå"
 
-#: verso/document/core.py:645
+#: verso/document/core.py:650
 msgid "The file was deleted or moved. Saving writes it again."
 msgstr "Filen har tagits bort eller flyttats. När du sparar skrivs den igen."
 
-#: verso/document/core.py:1009
+#: verso/document/core.py:1029
 #, python-brace-format
 msgid "Could not keep a backup of unsaved changes: {error}"
 msgstr "Kunde inte spara en säkerhetskopia av osparade ändringar: {error}"
 
 #. those that apply at the cursor
-#: verso/document/core.py:1119 verso/palette.py:158
+#: verso/document/core.py:1139 verso/palette.py:159
 msgid "Table"
 msgstr "Tabell"
 
-#: verso/document/core.py:1122 verso/preferences.py:204
+#: verso/document/core.py:1142 verso/preferences.py:204
 msgid "Typewriter Scrolling"
 msgstr "Skrivmaskinsrullning"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Whole Text"
 msgstr "Hela texten"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Current Sentence"
 msgstr "Aktuell mening"
 
-#: verso/document/core.py:1124 verso/preferences.py:206
+#: verso/document/core.py:1144 verso/preferences.py:206
 msgid "Current Paragraph"
 msgstr "Aktuellt stycke"
 
-#: verso/document/core.py:1128 verso/preferences.py:205
+#: verso/document/core.py:1148 verso/preferences.py:205
 msgid "Focus On"
 msgstr "Fokusera på"
 
@@ -1097,175 +1113,179 @@ msgstr "Ingen fil ”{name}” hittades"
 msgid "New Tab (Ctrl+T)"
 msgstr "Ny flik (Ctrl+T)"
 
-#: verso/window.py:75
+#: verso/window.py:79
 msgid "Search Recent Documents"
 msgstr "Sök i senaste dokument"
 
-#: verso/window.py:79
+#: verso/window.py:83
 msgid "No Recent Documents"
 msgstr "Inga senaste dokument"
 
-#: verso/window.py:85
+#: verso/window.py:89
 msgid "Browse Files…"
 msgstr "Bläddra bland filer…"
 
-#: verso/window.py:95
+#: verso/window.py:99
 msgid "Open a File (Ctrl+O)"
 msgstr "Öppna en fil (Ctrl+O)"
 
-#: verso/window.py:112
+#: verso/window.py:116
 msgid "Save As…"
 msgstr "Spara som…"
 
-#: verso/window.py:113
+#: verso/window.py:117
 msgid "Print…"
 msgstr "Skriv ut…"
 
-#: verso/window.py:114
+#: verso/window.py:118
 msgid "Export as PDF…"
 msgstr "Exportera som PDF…"
 
-#: verso/window.py:115
+#: verso/window.py:119
 msgid "Export as HTML…"
 msgstr "Exportera som HTML…"
 
-#: verso/window.py:118
+#: verso/window.py:122
 msgid "Find…"
 msgstr "Sök…"
 
-#: verso/window.py:119
+#: verso/window.py:123
 msgid "Find and Replace…"
 msgstr "Sök och ersätt…"
 
-#: verso/window.py:120
+#: verso/window.py:124
 msgid "Go to Line…"
 msgstr "Gå till rad…"
 
-#: verso/window.py:121
+#: verso/window.py:125
 msgid "Format"
 msgstr "Formatera"
 
-#: verso/window.py:123
+#: verso/window.py:127
 msgid "Insert or Update Table of Contents"
 msgstr "Infoga eller uppdatera innehållsförteckning"
 
-#: verso/window.py:128 verso/preferences.py:117
+#: verso/window.py:132 verso/preferences.py:117
 msgid "Check Spelling"
 msgstr "Kontrollera stavning"
 
-#: verso/window.py:129 verso/preferences.py:116
+#: verso/window.py:133 verso/preferences.py:116
 msgid "Wrap Lines"
 msgstr "Radbrytning"
 
-#: verso/window.py:136
+#: verso/window.py:140
 msgid "About Verso"
 msgstr "Om Verso"
 
 #. the command palette lists its items
-#: verso/window.py:139
+#: verso/window.py:143
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
-#: verso/window.py:144 verso/preferences.py:48 verso/palette.py:153
+#: verso/window.py:148 verso/preferences.py:48 verso/palette.py:154
 msgid "Edit"
 msgstr "Redigera"
 
-#: verso/window.py:144
+#: verso/window.py:148
 msgid "Edit and Preview Side by Side"
 msgstr "Redigera och förhandsgranska sida vid sida"
 
-#: verso/window.py:144 verso/preferences.py:48 verso/preferences.py:138
-#: verso/palette.py:153
+#: verso/window.py:148 verso/preferences.py:48 verso/preferences.py:138
+#: verso/palette.py:154
 msgid "Preview"
 msgstr "Förhandsgranska"
 
-#: verso/window.py:145
+#: verso/window.py:149
 #, python-brace-format
 msgid "{mode} (Ctrl+E to switch)"
 msgstr "{mode} (Ctrl+E för att växla)"
 
-#: verso/window.py:243
+#: verso/window.py:248
 msgid "Focus mode. Press F11 to leave it."
 msgstr "Fokusläge. Tryck på F11 för att lämna det."
 
-#: verso/window.py:333
+#: verso/window.py:338
 msgid "Open Binary File?"
 msgstr "Öppna binär fil?"
 
-#: verso/window.py:334
+#: verso/window.py:339
 #, python-brace-format
 msgid "“{name}” does not look like text. Editing and saving it can damage it."
 msgstr ""
 "”{name}” ser inte ut att vara text. Att redigera och spara den kan skada den."
 
-#: verso/window.py:336
+#: verso/window.py:341
 msgid "Open Large File?"
 msgstr "Öppna stor fil?"
 
-#: verso/window.py:337
+#: verso/window.py:342
 #, python-brace-format
 msgid "“{name}” is {size}. Verso may respond slowly while it is open."
 msgstr "”{name}” är {size}. Verso kan reagera långsamt medan den är öppen."
 
-#: verso/window.py:340
+#: verso/window.py:345
 msgid "_Open Anyway"
 msgstr "_Öppna ändå"
 
-#: verso/window.py:348
+#: verso/window.py:353
 msgid "Open File"
 msgstr "Öppna fil"
 
-#: verso/window.py:350
+#: verso/window.py:355
 msgid "Text Files"
 msgstr "Textfiler"
 
-#: verso/window.py:355
+#: verso/window.py:360
 msgid "All Files"
 msgstr "Alla filer"
 
-#: verso/window.py:377
+#: verso/window.py:382
 msgid "Export as PDF"
 msgstr "Exportera som PDF"
 
-#: verso/window.py:391 verso/window.py:412
+#: verso/window.py:396 verso/window.py:417
 #, python-brace-format
 msgid "Saved as {name}"
 msgstr "Sparad som {name}"
 
-#: verso/window.py:391
+#: verso/window.py:396
 msgid "Could not export the PDF"
 msgstr "Kunde inte exportera PDF-filen"
 
-#: verso/window.py:400
+#: verso/window.py:405
 msgid "Export as HTML"
 msgstr "Exportera som HTML"
 
-#: verso/window.py:412
+#: verso/window.py:417
 msgid "Could not export the HTML file"
 msgstr "Kunde inte exportera HTML-filen"
 
-#: verso/window.py:545
+#: verso/window.py:492
+msgid "No closed tab to reopen"
+msgstr "Ingen stängd flik att öppna igen"
+
+#: verso/window.py:570
 msgid "Save Changes?"
 msgstr "Spara ändringar?"
 
-#: verso/window.py:546
+#: verso/window.py:571
 #, python-brace-format
 msgid "Unsaved changes to “{title}” will be lost if you don’t save them."
 msgstr "Osparade ändringar i ”{title}” går förlorade om du inte sparar dem."
 
-#: verso/window.py:549
+#: verso/window.py:574
 msgid "_Discard"
 msgstr "_Förkasta"
 
-#: verso/window.py:550
+#: verso/window.py:575
 msgid "_Save"
 msgstr "_Spara"
 
-#: verso/window.py:711 verso/palette.py:103
+#: verso/window.py:757 verso/palette.py:104
 msgid "Move to Other Pane"
 msgstr "Flytta till den andra panelen"
 
-#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:153
+#: verso/preferences.py:48 verso/preferences.py:155 verso/palette.py:154
 msgid "Side by Side"
 msgstr "Sida vid sida"
 
@@ -1376,7 +1396,7 @@ msgstr ""
 "Föreslå ord och kodsnuttar medan du skriver; Ctrl+Blanksteg visar dem när "
 "som helst"
 
-#: verso/preferences.py:118 verso/palette.py:105
+#: verso/preferences.py:118 verso/palette.py:106
 msgid "Vim Keybindings"
 msgstr "Vim-tangentbindningar"
 
@@ -1656,19 +1676,19 @@ msgstr "Flytta avsnitt nedåt"
 msgid "Copy Link"
 msgstr "Kopiera länk"
 
-#: verso/palette.py:155
+#: verso/palette.py:156
 #, python-brace-format
 msgid "View: {mode}"
 msgstr "Vy: {mode}"
 
-#: verso/palette.py:176
+#: verso/palette.py:177
 msgid "Search Commands and Recent Files"
 msgstr "Sök efter kommandon och senaste filer"
 
-#: verso/palette.py:187
+#: verso/palette.py:188
 msgid "No Matching Commands"
 msgstr "Inga matchande kommandon"
 
-#: verso/palette.py:244
+#: verso/palette.py:245
 msgid "On"
 msgstr "På"

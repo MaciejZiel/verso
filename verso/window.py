@@ -56,6 +56,10 @@ class Window(Adw.ApplicationWindow):
         header.pack_end(self.mode_group)
 
         self.toasts = Adw.ToastOverlay(child=self._build_panes())
+        self._zoom_toast, self._zoom_part = None, 0.0
+        wheel = Gtk.EventControllerScroll(flags=Gtk.EventControllerScrollFlags.VERTICAL, propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        wheel.connect("scroll", self._on_zoom_scroll)
+        self.toasts.add_controller(wheel)
         self.toolbar = Adw.ToolbarView(content=self.toasts)
         self.toolbar.add_top_bar(header)
         self.toolbar.add_top_bar(self.tab_bar)
@@ -164,6 +168,7 @@ class Window(Adw.ApplicationWindow):
         add("save", lambda: self.save_document(self.current))
         add("save-as", lambda: self.save_document_as(self.current))
         add("close-tab", self._close_current_tab)
+        self.reopen_action = add("reopen-tab", self.reopen_tab)
         add("find", lambda: self.current and self.current.show_search(False))
         add("replace", lambda: self.current and self.current.show_search(True))
         add("toggle-view", lambda: self.current and self.current.cycle_mode())
@@ -452,6 +457,7 @@ class Window(Adw.ApplicationWindow):
 
         def finish(ok):
             if ok:
+                self._remember_closed(doc)
                 doc.discard_draft()  # closing the tab on purpose: its unsaved text is gone
                 doc.shutdown()
             self._quiet_select = True  # the neighbour tab it selects does not take the focus from the other pane
@@ -465,6 +471,23 @@ class Window(Adw.ApplicationWindow):
         else:
             self._confirm_save(doc, finish)
         return True
+
+    def _remember_closed(self, doc):
+        app = self.get_application()
+        if app is not None and doc.file is not None:
+            app.closed_tabs.append((doc.file, doc.place))
+            del app.closed_tabs[:-20]
+
+    def reopen_tab(self):
+        """Ctrl+Shift+T: the file of the tab closed last, at the place where the cursor was."""
+        closed = self.get_application().closed_tabs
+        while closed:
+            file, place = closed.pop()
+            if any(doc.file is not None and doc.file.equal(file) for doc in self.documents) or not file.query_exists(None):
+                continue  # open again already, or deleted
+            self.open_file(file, check=False).open_at = place  # opened before: no question about its size again
+            return
+        self.toast(_("No closed tab to reopen"))
 
     def _on_pages_changed(self, *_):
         if self.split_active:
@@ -612,6 +635,27 @@ class Window(Adw.ApplicationWindow):
 
     def toast(self, message):
         self.toasts.add_toast(Adw.Toast(title=message, timeout=3))
+
+    def toast_zoom(self, message):
+        """One toast that follows the zoom, not a queue of them while the wheel turns."""
+        if self._zoom_toast is None:
+            self._zoom_toast = Adw.Toast(timeout=2)
+            self._zoom_toast.connect("dismissed", lambda *_: setattr(self, "_zoom_toast", None))
+        self._zoom_toast.set_title(message)
+        self.toasts.add_toast(self._zoom_toast)  # shown already: starts its time again
+
+    def _on_zoom_scroll(self, controller, _dx, dy):
+        """Ctrl and the mouse wheel. A touchpad sends small parts of a step, so they are added up."""
+        if not controller.get_current_event_state() & Gdk.ModifierType.CONTROL_MASK:
+            self._zoom_part = 0.0
+            return False
+        if controller.get_unit() == Gdk.ScrollUnit.SURFACE:
+            dy /= 40  # pixels
+        self._zoom_part += dy
+        if abs(self._zoom_part) >= 1:
+            self.get_application().change_zoom(-1 if self._zoom_part > 0 else 1)
+            self._zoom_part = 0.0
+        return True
 
     # ---------- recent files ----------
 

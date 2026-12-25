@@ -90,6 +90,7 @@ def other_actions():
     return (
         ("win.open", _("Open")),
         ("win.close-tab", _("Close Tab")),
+        ("win.reopen-tab", _("Reopen Closed Tab")),
         ("win.toggle-view", _("Switch Between Edit and Preview")),
         ("win.bold", _("Bold")),
         ("win.italic", _("Italic")),

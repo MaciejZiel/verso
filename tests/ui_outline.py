@@ -221,6 +221,119 @@ def steps(win):
     yield 600
     check("the button opens it again", doc.split_view.get_show_sidebar() and button.get_active())
 
+    # opening and closing lays the text out once, at its final width and place
+    doc.set_mode("split")
+    yield 900
+    for name in ("closing", "opening"):
+        places = []
+
+        def note(_clock):
+            boxes = [box.compute_bounds(win)[1] for box in (doc.editor_box, doc.preview_box)]
+            places.append(tuple(round(edge) for box in boxes for edge in (box.get_x(), box.get_width())))
+
+        frames = win.get_frame_clock().connect("after-paint", note)
+        button.emit("clicked")
+        yield 900
+        win.get_frame_clock().disconnect(frames)
+        check(f"{name} the outline does not lay the text out again and again", len(places) > 2 and len(set(places)) == 1,
+              list(dict.fromkeys(places)))
+        check(f"{name} it leaves nothing behind", not doc.steady.held and doc.steady._old is None and not doc.steady._tick)
+    for pause in (60, 0):  # turned back half way, and before the first frame
+        button.emit("clicked")
+        if pause:
+            yield pause
+        button.emit("clicked")
+        yield 400
+        check(f"F9 twice within {pause} ms ends open", doc.split_view.get_show_sidebar() and not doc.steady.held
+              and doc.paned.get_width() == doc.steady.get_width())
+    for width in (1001, 1002, 1003):  # a quarter of these is not a whole number
+        win.set_default_size(width, 700)
+        yield 500
+        button.emit("clicked")
+        yield 450
+        button.emit("clicked")
+        yield 60
+        early = doc.paned.get_width()
+        yield 500
+        check(f"the width is right from the start in a window {width} wide", early == doc.paned.get_width() == doc.steady.get_width(),
+              (early, doc.paned.get_width()))
+    win.lookup_action("focus-mode").activate(None)
+    yield 600
+    check("focus mode gives the text the whole new width", not doc.steady.held and doc.paned.get_width() == doc.steady.get_width())
+    win.lookup_action("focus-mode").activate(None)
+    yield 900
+    check("and gives it back", not doc.steady.held and doc.paned.get_width() == doc.steady.get_width()
+          and doc.split_view.get_show_sidebar())
+
+    # a closed tab comes back at its place; zooming shows one toast
+    other = Path(FOLDER) / "other.md"
+    other.write_text(TEXT)
+    closing = win.open_file(Gio.File.new_for_path(str(other)))
+    while closing.loading:
+        yield 50
+    closing.buffer.place_cursor(closing.buffer.get_iter_at_line(40)[1])
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    count = len(win.documents)
+    win.lookup_action("reopen-tab").activate(None)
+    yield 600
+    again = win.current
+    check("Ctrl+Shift+T reopens the closed tab", len(win.documents) == count + 1 and again.file.get_path() == str(other))
+    check("with the cursor where it was", again.buffer.get_iter_at_mark(again.buffer.get_insert()).get_line() == 40)
+    # the preview comes back to the line that was being read, though the cursor stayed at the top
+    again.buffer.place_cursor(again.buffer.get_start_iter())
+    again.set_mode("preview")
+    yield 1500
+    again.go_to_heading(60)
+    yield 600
+    place = again.place
+    read = place[1]
+    settings.get().set_string("default-mode-markdown", "preview")
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    win.lookup_action("reopen-tab").activate(None)
+    check("closing a tab that still loads keeps its place", win.current.loading and win.current.place == place, (win.current.place, place))
+    yield 2500
+    again = win.current
+    seen = []
+    again.webview.evaluate_javascript("window.scrollY", -1, None, None, None,
+                                      lambda view, result: seen.append(view.evaluate_javascript_finish(result).to_double()))
+    yield 300
+    check("the reopened preview is at the line read before", again.mode == "preview" and read > 0 and seen and seen[0] > 100, (read, seen))
+    settings.get().reset("default-mode-markdown")
+    win.lookup_action("close-tab").activate(None)
+    yield 400
+    other.unlink()
+    win.lookup_action("reopen-tab").activate(None)
+    yield 300
+    check("a deleted file is not reopened", len(win.documents) == count and win.current is doc)
+    win.lookup_action("zoom-in").activate(None)
+    toast = win._zoom_toast
+    win.lookup_action("zoom-in").activate(None)
+    check("zooming on changes the same toast", toast is not None and win._zoom_toast is toast)
+    win.lookup_action("zoom-reset").activate(None)
+
+    class Wheel:
+        def __init__(self, state, unit=Gdk.ScrollUnit.WHEEL):
+            self.get_current_event_state = lambda: state
+            self.get_unit = lambda: unit
+
+    control = Gdk.ModifierType.CONTROL_MASK
+    before = app.zoom
+    passed_on = not win._on_zoom_scroll(Wheel(Gdk.ModifierType(0)), 0, -1)
+    check("the wheel alone scrolls", passed_on and app.zoom == before)
+    win._on_zoom_scroll(Wheel(control), 0, -1)
+    larger = app.zoom
+    win._on_zoom_scroll(Wheel(control), 0, 1)
+    check("Ctrl and the wheel zoom in and out", larger > before == app.zoom, (before, larger, app.zoom))
+    pad = Wheel(control, Gdk.ScrollUnit.SURFACE)
+    win._on_zoom_scroll(pad, 0, -15)
+    small = app.zoom
+    win._on_zoom_scroll(pad, 0, -30)
+    check("a touchpad zooms by steps, not at every touch", small == before < app.zoom, (small, app.zoom))
+    win.lookup_action("zoom-reset").activate(None)
+    yield 300
+
     # a narrow window
     win.set_default_size(520, 700)
     yield 900
@@ -312,6 +425,7 @@ app.connect("activate", start)
 GLib.timeout_add_seconds(150, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
 app.run([])
 check("no errors in callbacks", not errors, errors)
+sys.stdout.flush()
 for name, ok, detail in results:
     print("OK  " if ok else "FAIL", name, "" if ok else detail)
 if not finished:

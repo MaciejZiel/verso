@@ -1,6 +1,6 @@
 project(
   'verso',
-  version: '1.1.2',
+  version: '1.2.0',
   meson_version: '>= 1.0.0',
   license: 'MIT',
 )

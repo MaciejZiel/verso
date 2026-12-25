@@ -75,6 +75,15 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.2.0" date="2026-12-25">
+      <description>
+        <p>The outline opens and closes smoothly, without moving the text around.</p>
+        <ul>
+          <li>Ctrl+Shift+T reopens the tab you closed last, at the same place</li>
+          <li>Zoom with Ctrl and the mouse wheel</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.2" date="2026-12-25">
       <description>
         <p>Verso opens about twice as fast.</p>

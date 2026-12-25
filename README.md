@@ -17,6 +17,8 @@ Long documents get an outline (F9, or the button in the header bar) that follows
 searched, and moves whole sections with Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes
 a list of links into the file and later brings it up to date.
 
+Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel zooms the text and the preview.
+
 ## Install
 
 ```
