@@ -21,6 +21,11 @@ jobs:
           bundle: verso.flatpak
           manifest-path: io.github.maciejziel.Verso.yml
           cache-key: flatpak-builder-${{ github.sha }}
+      - name: The bundle contains every translation
+        run: |
+          flatpak install --user --noninteractive --no-deps --bundle verso.flatpak
+          files="$(flatpak info --user --show-location io.github.maciejziel.Verso)/files/share"
+          for language in $(cat po/LINGUAS); do test -s "$files/locale/$language/LC_MESSAGES/verso.mo" || { echo "no $language"; exit 1; }; done
 
   lint-manifests:
     runs-on: ubuntu-latest
@@ -84,3 +89,6 @@ jobs:
         run: |
           mkdir -p .dev/schemas && cp data/*.gschema.xml .dev/schemas && glib-compile-schemas .dev/schemas
           LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_smoke.py
+      - name: UI test of the outline
+        if: always()
+        run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_outline.py

@@ -3,6 +3,9 @@ runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
 command: verso
+# The single-file bundle on the releases page has no room for the separate .Locale extension:
+# without this it would install in English only.
+separate-locales: false
 finish-args:
   - --share=ipc
   - --socket=fallback-x11

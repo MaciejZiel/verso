@@ -313,3 +313,88 @@ def unique_name(name, taken):
         number += 1
         candidate = f"{stem}-{number}{dot}{suffix}" if suffix else f"{stem}-{number}"
     return candidate
+
+
+# ---------- sections ----------
+
+def _line_starts(text):
+    starts = [0]
+    for match in re.finditer("\n", text):
+        starts.append(match.end())
+    return starts
+
+
+def move_section(text, headings, top_level, index, step):
+    """The edit that swaps a section (a heading and all under it) with the one before (step -1) or
+    after it (1) under the same parent: (start, end, replacement, new offset of the heading), or None
+    when there is none. headings and top_level are from md.sections."""
+    if index not in top_level:
+        return None
+    movable = [(headings[i][0], headings[i][3]) for i in sorted(top_level)]
+    position = sorted(top_level).index(index)
+    level = movable[position][0]
+
+    def following(p):
+        """The next heading that is not under heading p."""
+        return next((q for q in range(p + 1, len(movable)) if movable[q][0] <= level), None)
+
+    if step < 0:
+        first = next((q for q in range(position - 1, -1, -1) if movable[q][0] <= level), None)
+        second = position
+    else:
+        first, second = position, following(position)
+    if first is None or second is None or movable[first][0] != level or movable[second][0] != level:
+        return None
+    after = following(second)
+    starts = _line_starts(text)
+    a, b = starts[movable[first][1]], starts[movable[second][1]]
+    end = starts[movable[after][1]] if after is not None else len(text)
+    upper, lower = text[a:b], text[b:end]
+    # The blank lines between sections stay where they are, also when the last one has none after it.
+    upper_text, lower_text = upper.rstrip("\n"), lower.rstrip("\n")
+    upper_gap, lower_gap = upper[len(upper_text):], lower[len(lower_text):]
+    if not upper_text.lstrip(" ").startswith("#"):
+        upper_gap = upper_gap.ljust(2, "\n")  # an underlined heading would join the paragraph above it
+    replacement = lower_text + upper_gap + upper_text + lower_gap
+    offset = a if step < 0 else a + len(lower_text) + len(upper_gap)
+    return a, end, replacement, offset
+
+
+def table_of_contents(text, headings, line, marks=None):
+    """The edit (start, end, replacement) that puts a list of links to the headings at this line
+    (from md.line_after_block), or renews the one between marks (md.toc_marks); None when there is nothing to list or change.
+    A single first-level heading is the title of the document and stays out."""
+    titles = [entry for entry in headings if entry[0] == 1]
+    if len(titles) == 1 and headings[0] is titles[0]:
+        headings = headings[1:]
+    if not headings:
+        return None
+    lines = ["<!-- toc -->", ""]
+    levels = []
+    for level, anchor, title, _line in headings:
+        while levels and levels[-1] >= level:
+            levels.pop()
+        label = re.sub(r"([\\\[\]`*_<>])", r"\\\1", " ".join(title.split()))
+        lines.append(f"{'  ' * len(levels)}- [{label}](#{anchor})")
+        levels.append(level)
+    block = "\n".join([*lines, "", "<!-- /toc -->"])
+    starts = _line_starts(text)
+    if marks is not None:
+        first, last = marks
+        start = starts[first]
+        end = starts[last + 1] - 1 if last + 1 < len(starts) else len(text)
+        return None if text[start:end] == block else (start, end, block)
+    if line < len(starts):
+        start = end = starts[line]
+        stop = starts[line + 1] - 1 if line + 1 < len(starts) else len(text)
+        if not text[start:stop].strip():
+            end = stop  # takes the place of the blank line
+    else:
+        start = end = len(text)
+    before = text[:start]
+    if before.strip():
+        block = "\n" * (2 - min(2, len(before) - len(before.rstrip("\n")))) + block
+    rest = text[end:]
+    if rest.strip():
+        block += "\n" * (2 - min(2, len(rest) - len(rest.lstrip("\n"))))
+    return start, end, block

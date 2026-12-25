@@ -13,6 +13,26 @@ Mermaid diagrams, and the preview scrolls with the editor. JSON, YAML, TOML, XML
 collapsible tree you can search and filter by path; CSV files open as a sortable table. Everything else is
 a plain text editor built on GtkSourceView, with tabs, find and replace, spell checking and a split view.
 
+Long documents get an outline (F9) that follows the text, can be searched, and moves whole sections with
+Alt+Up and Alt+Down. *Insert or Update Table of Contents* writes a list of links into the file and later
+brings it up to date.
+
+## Install
+
+Download `verso.flatpak` from the [latest release](https://github.com/MaciejZiel/verso/releases/latest), then:
+
+```
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user verso.flatpak
+flatpak run io.github.maciejziel.Verso
+```
+
+The second line also downloads the GNOME 51 runtime from Flathub if you do not have it. The file is built
+for x86_64. It does not update itself: install the file of a newer release over it. To remove Verso, run
+`flatpak uninstall --user io.github.maciejziel.Verso`.
+
+## Notes on how it works
+
 A few things I cared about while building it:
 
 - Unsaved text is written to a drafts folder a moment after you stop typing, so closing Verso, a crash or
@@ -34,9 +54,9 @@ A few things I cared about while building it:
 - Images from the web are not shown in the preview, on purpose (see above). Exported HTML files do show them.
 - In the Flatpak, Verso can read your home folder. Relative images and links that point outside it, and
   files opened from elsewhere through the file chooser, only work for that one file.
-- The interface is in English and Polish. Machine-translated drafts of 20 more languages sit in `po/`
-  but are not shipped until native speakers review them.
-- Verso is not on Flathub yet. The manifest and the submission notes are in `packaging/flathub/`.
+- Apart from English and Polish, the translations are machine-made and no native speaker has checked them.
+  Expect odd wording; corrections are welcome.
+- Verso is not on Flathub.
 
 ## Running from the source tree
 
@@ -64,17 +84,18 @@ Ctrl+? lists every keyboard shortcut; Ctrl+Shift+P opens a command palette with 
 python3 -m pytest tests -q                         # unit tests
 meson setup _build && meson test -C _build         # desktop file, MetaInfo, schema, install list
 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_smoke.py
+GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.sh python3 tests/ui_outline.py
 ```
 
-The last one drives a real window in an invisible GNOME Shell: it types, pastes, saves, prints to PDF and
-reads the preview's DOM. `tools/screenshots.sh` regenerates the screenshots the same way.
+The last two drive a real window in an invisible GNOME Shell: they type, paste, save, print to PDF and
+read the preview's DOM. `tools/screenshots.sh` regenerates the screenshots the same way.
 
 ## Translations
 
-`po/LINGUAS` lists the shipped languages: only Polish so far. The other files in `po/` (ar, cs, de,
-es, fi, fr, hi, hu, id, it, ja, ko, nl, pt_BR, ru, sv, tr, uk, zh_CN, zh_TW) are machine-translated
-drafts. They are not built or installed until a native speaker reviews them, and they lack the strings
-added after they were drafted.
+Verso speaks 21 languages besides English. Polish is the reference translation; the other 20 (ar, cs, de, es, fi,
+fr, hi, hu, id, it, ja, ko, nl, pt_BR, ru, sv, tr, uk, zh_CN, zh_TW) are machine translations that no
+native speaker has reviewed. If one reads badly in your language, fix the file in `po/` and open a pull
+request, or tell me in an issue.
 
 To update the template after changing strings: `meson compile -C _build verso-pot verso-update-po`.
 

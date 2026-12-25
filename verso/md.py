@@ -529,6 +529,7 @@ def _decorate(state):
     """Core rule: line numbers on blocks, heading ids + TOC, task list checkboxes."""
     tokens = state.tokens
     used, toc = {}, []
+    top_level = set()  # indexes in toc of headings outside lists and quotes
     in_footnote = 0  # footnote bodies are moved to the end, so their headings stay out of the TOC
     for i, token in enumerate(tokens):
         if token.type in ("footnote_open", "footnote_close"):
@@ -544,6 +545,8 @@ def _decorate(state):
             title = "".join(child.content for child in (tokens[i + 1].children or []) if child.type in ("text", "code_inline", "emoji"))
             anchor = _slug(title, used)
             token.attrSet("id", anchor)
+            if token.level == 0:
+                top_level.add(len(toc))
             toc.append((int(token.tag[1]), anchor, title, token.map[0] if token.map else 0))
         if token.type == "list_item_open" and i + 2 < len(tokens) and tokens[i + 2].type == "inline":
             inline = tokens[i + 2]
@@ -557,6 +560,7 @@ def _decorate(state):
                 inline.children.insert(0, box)
                 token.attrSet("class", "task-list-item")
     state.env["toc"] = toc
+    state.env["top_level"] = top_level
 
 
 _AUTO_DIR_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "blockquote", "table", "dl"}
@@ -652,6 +656,50 @@ def outline(text):
     env = {}
     _parser().parse(_split_front_matter(text)[1], env)
     return env.get("toc", [])
+
+
+def sections(text):
+    """(headings as from outline(), indexes of those that stand on their own, not in a list or a quote)."""
+    env = {}
+    _parser().parse(_split_front_matter(text)[1], env)
+    return env.get("toc", []), env.get("top_level", set())
+
+
+def line_after_block(text, line):
+    """The line at which something new can go in without splitting the block (paragraph, heading, list,
+    code…) or the front matter that this line is part of; the line itself between blocks."""
+    front, body = _split_front_matter(text)
+    if front is not None:
+        first = text[:_FRONT_MATTER.match(text).end()].count("\n")
+        if line < first:
+            return first
+    lines = body.split("\n")
+    for token in _parser().parse(body, {}):
+        if token.level or not token.map or not token.map[0] <= line < token.map[1]:
+            continue
+        end = min(token.map[1], len(lines))
+        while end > token.map[0] + 1 and not lines[end - 1].strip():
+            end -= 1
+        return end if line < end else line
+    return line
+
+
+_TOC_START = re.compile(r"\s*<!--\s*toc\s*-->\s*", re.I)
+_TOC_END = re.compile(r"\s*<!--\s*/toc\s*-->\s*", re.I)
+
+
+def toc_marks(text):
+    """(first line, last line) of the table of contents kept between <!-- toc --> and <!-- /toc -->, or None.
+    Only real comments count, not an example inside a code block."""
+    start = None
+    for token in _parser().parse(_split_front_matter(text)[1], {}):
+        if token.type != "html_block" or token.level or not token.map:
+            continue
+        if _TOC_START.fullmatch(token.content):
+            start = token.map[0]
+        elif start is not None and _TOC_END.fullmatch(token.content):
+            return start, token.map[0]
+    return None
 
 
 # ---------- copy as rich text ----------

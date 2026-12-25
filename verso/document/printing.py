@@ -50,6 +50,8 @@ class PrintingMixin:
                   # <meta http-equiv="refresh"> in raw HTML would send the reader of the file elsewhere
                   # (its CSP cannot stop that): dropped from a copy, in the DOM, not by a regex.
                   " content: (function (c) { if (!c) return ''; c = c.cloneNode(true);"
+                  " c.querySelectorAll('.missing-image').forEach((e) => e.remove());"
+                  " c.querySelectorAll('img.not-shown').forEach((e) => { e.classList.remove('not-shown'); if (!e.className) e.removeAttribute('class'); });"
                   " c.querySelectorAll('meta').forEach(function (m) { m.remove(); }); return c.outerHTML; })"
                   "(document.getElementById('content')),"
                   " toc: (document.getElementById('toc') || {}).outerHTML || '',"

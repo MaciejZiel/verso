@@ -171,6 +171,11 @@ class PreviewMixin:
             return  # the page is (re)loading; it asks for the current text once it is ready
         self._async_features, script, toc = result
         self._run_js(script)
+        if self._heading_after_render is not None:
+            self._run_js(f"window.verso.scrollToLine({self._heading_after_render})")
+            self._heading_after_render = None
+        if toc is None:
+            self._outline_stale = False  # the headings are unknown: the outline keeps the ones it has
         if toc is not None and self.outline_visible:
             # The render found the headings; an outline parse still waiting or running is older.
             if self._outline_timer:
@@ -187,7 +192,7 @@ class PreviewMixin:
         self._scroll_lock_until = GLib.get_monotonic_time() + 150_000
 
     def _on_editor_scroll(self, adjustment):
-        self._update_outline_current()
+        self._update_outline_current(scrolled=True)
         if not self._sync_active() or GLib.get_monotonic_time() < self._scroll_lock_until:
             return
         y = adjustment.get_value()
@@ -213,7 +218,8 @@ class PreviewMixin:
         # Only a finite number: json.loads takes NaN and Infinity, and int() of them raises below.
         if not isinstance(line, (int, float)) or isinstance(line, bool) or not math.isfinite(line):
             return
-        self._preview_line = float(line)
+        reading = message.get("reading", line)
+        self._preview_line = float(reading) if isinstance(reading, (int, float)) and math.isfinite(reading) else float(line)
         if self.mode == "preview":
             self._update_outline_current()
         if not self._sync_active():

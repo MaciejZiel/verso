@@ -22,7 +22,7 @@ def compile_dev_data():
     os.environ["GSETTINGS_SCHEMA_DIR"] = str(schemas)
 
     if shutil.which("msgfmt"):
-        # Only the languages in po/LINGUAS ship; the other .po files are unreviewed drafts.
+        # The languages in po/LINGUAS ship.
         languages = (ROOT / "po" / "LINGUAS").read_text().split()
         for po in (ROOT / "po" / f"{language}.po" for language in languages):
             target = DEV / "locale" / po.stem / "LC_MESSAGES" / "verso.mo"
