@@ -298,7 +298,7 @@ html.theme-reader .markdown h1, html.theme-reader .markdown h2 { border-bottom: 
 html.theme-reader #toc { display: none; }
 
 /* The font chosen in the preferences, instead of the one of the style. */
-html.own-font body { font-family: var(--own-font); font-size: var(--own-size); }
+html.own-font body { font-family: var(--own-font); font-size: var(--own-size); font-weight: var(--own-weight); font-style: var(--own-style); }
 
 /* ---------- Printing ---------- */
 @media print {

@@ -1237,8 +1237,8 @@ msgid "{mode} ({key} to switch)"
 msgstr "{mode} (geçiş için {key})"
 
 #: verso/window.py:261
-msgid "Focus mode. Press F11 to leave it."
-msgstr "Odak kipi. Çıkmak için F11’e basın."
+msgid "Focus mode. Press {key} to leave it."
+msgstr "Odak kipi. Çıkmak için {key}’e basın."
 
 #: verso/window.py:351
 msgid "Open Binary File?"

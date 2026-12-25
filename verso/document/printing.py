@@ -8,6 +8,7 @@ from gettext import gettext as _
 from gi.repository import Gio, GLib, Gtk, GtkSource, WebKit
 
 from .. import render, settings
+from .preview import preview_font
 
 
 class PrintingMixin:
@@ -71,7 +72,7 @@ class PrintingMixin:
             except (GLib.Error, ValueError):
                 on_done(False)
                 return
-            page = render.export_page(self.title.rsplit(".", 1)[0], data["classes"], data["content"], data["toc"], data["math"])
+            page = render.export_page(self.title.rsplit(".", 1)[0], data["classes"], data["content"], data["toc"], data["math"], preview_font())
             target.replace_contents_bytes_async(
                 GLib.Bytes.new(page.encode("utf-8")), None, False, Gio.FileCreateFlags.REPLACE_DESTINATION, None, written
             )

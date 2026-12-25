@@ -258,8 +258,10 @@ class Window(Adw.ApplicationWindow):
             doc.set_focus_mode(active)
         if active:
             self.fullscreen()
-            self.toast(_("Focus mode. Press F11 to leave it."))
+            key = shortcuts.allow_leaving_focus_mode(self.get_application())
+            self.toast(_("Focus mode. Press {key} to leave it.").format(key=key))
         else:
+            shortcuts.apply(self.get_application())
             self.unfullscreen()
         if self.current:
             self.current.focus_text()

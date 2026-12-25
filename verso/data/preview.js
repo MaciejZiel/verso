@@ -1116,10 +1116,7 @@
       html.classList.remove("theme-github", "theme-document", "theme-reader", "width-narrow", "width-normal", "width-wide", "width-full");
       html.classList.add("theme-" + (options.theme || "github"), "width-" + (options.width || "normal"));
       html.classList.toggle("own-font", !!options.font);
-      if (options.font) {
-        html.style.setProperty("--own-font", options.font[0]);
-        html.style.setProperty("--own-size", options.font[1] + "px");
-      }
+      for (const [name, value] of Object.entries(options.font || {})) html.style.setProperty(name, value);
       measured = null;
     },
     setAccent(colors) {

@@ -333,7 +333,9 @@ class ShortcutDialog(Adw.Dialog):
     def _say(self, text):
         self.status.set_description(text)
 
-    def _on_key(self, controller, keyval, _code, state):
+    def _on_key(self, controller, keyval, code, state):
+        found, _keys, keyvals = self.get_display().map_keycode(code)
+        keyval = shortcuts.latin_key(keyval, keyvals if found else [])
         event = controller.get_current_event()
         consumed = event.get_consumed_modifiers() if event is not None else Gdk.ModifierType(0)
         return self.press(keyval, state, consumed)

@@ -759,16 +759,17 @@ _EXPORT_CSP = ("default-src 'none'; img-src file: data: https: http:; media-src 
 _ANCHOR_TITLE = re.compile(r'(<a class="heading-anchor" href="[^"]*") title="[^"]*"')
 
 
-def export_page(title, classes, content, toc, math=False):
+def export_page(title, classes, content, toc, math=False, font=None):
     """A standalone HTML file of a rendered Markdown preview: our styles inline, math and diagrams as
-    the preview rendered them (KaTeX fonts embedded when there is math), no scripts."""
+    the preview rendered them (KaTeX fonts embedded when there is math), no scripts. font: CSS variables."""
     css = (DATA_DIR / "preview.css").read_text(encoding="utf-8")
     styles = f"{css}\n{_pygments_css()}" + (f"\n{_katex_css_inline()}" if math else "")
     kept = " ".join([*(c for c in classes.split() if c != "dark"), "exported"])  # light, with its own contents
+    variables = "; ".join(f"{name}: {value}" for name, value in (font or {}).items())
     # The "#" before headings stays a link to the section, but nothing copies it there: no "Copy Link" tooltip.
     content = _ANCHOR_TITLE.sub(r"\1", content)
     return (
-        f"<!doctype html>\n<html class=\"{html_lib.escape(kept)}\"><head><meta charset=\"utf-8\">"
+        f"<!doctype html>\n<html class=\"{html_lib.escape(kept)}\" style=\"{html_lib.escape(variables)}\"><head><meta charset=\"utf-8\">"
         # Raw HTML from the Markdown (<script>, onclick=…) stays in the content; this keeps it inert.
         # Math and diagrams are already rendered (HTML and SVG), so the page needs no scripts.
         f"<meta http-equiv=\"Content-Security-Policy\" content=\"{_EXPORT_CSP}\">"

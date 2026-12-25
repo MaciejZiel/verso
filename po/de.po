@@ -1259,8 +1259,8 @@ msgid "{mode} ({key} to switch)"
 msgstr "{mode} ({key} zum Wechseln)"
 
 #: verso/window.py:261
-msgid "Focus mode. Press F11 to leave it."
-msgstr "Fokusmodus. Drücken Sie F11, um ihn zu verlassen."
+msgid "Focus mode. Press {key} to leave it."
+msgstr "Fokusmodus. Drücken Sie {key}, um ihn zu verlassen."
 
 #: verso/window.py:351
 msgid "Open Binary File?"

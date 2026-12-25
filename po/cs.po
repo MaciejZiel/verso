@@ -1231,8 +1231,8 @@ msgid "{mode} ({key} to switch)"
 msgstr "{mode} (přepnete pomocí {key})"
 
 #: verso/window.py:261
-msgid "Focus mode. Press F11 to leave it."
-msgstr "Soustředěný režim. Opustíte jej klávesou F11."
+msgid "Focus mode. Press {key} to leave it."
+msgstr "Soustředěný režim. Opustíte jej klávesou {key}."
 
 #: verso/window.py:351
 msgid "Open Binary File?"

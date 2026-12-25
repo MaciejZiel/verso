@@ -83,6 +83,30 @@ def test_keys_of_the_editor_are_taken():
     assert shortcuts.taken_by("<Control>z", "win.bold") == ""
 
 
+@pytest.mark.parametrize("accel", ["<Control><Shift>Right", "<Alt>Left", "F10", "<Control><Shift>End"])
+def test_keys_that_move_or_select_are_taken(accel):
+    assert shortcuts.taken_by(accel, "win.next-tab") == ""
+
+
+def test_a_key_of_another_script_counts_as_its_latin_one():
+    on_the_key = [Gdk.KEY_c, Gdk.KEY_C, Gdk.KEY_Cyrillic_es, Gdk.KEY_Cyrillic_ES]
+    assert shortcuts.latin_key(Gdk.KEY_Cyrillic_es, on_the_key) == Gdk.KEY_c
+    assert shortcuts.latin_key(Gdk.KEY_Cyrillic_es, [Gdk.KEY_Cyrillic_es]) == Gdk.KEY_Cyrillic_es  # no Latin layout
+    for keyval in (Gdk.KEY_c, Gdk.KEY_lstroke, Gdk.KEY_F7, Gdk.KEY_Left):
+        assert shortcuts.latin_key(keyval, on_the_key) == keyval
+
+
+def test_focus_mode_can_always_be_left():
+    class App(dict):
+        set_accels_for_action = dict.__setitem__
+
+    app = App()
+    assert shortcuts.allow_leaving_focus_mode(app) == "F11" and app == {}
+    shortcuts.set_own({"win.focus-mode": [], "win.bold": ["F11"]})
+    assert shortcuts.allow_leaving_focus_mode(app) == "F11"
+    assert app == {"win.focus-mode": ["F11"], "win.bold": []}
+
+
 def test_unknown_actions_in_the_setting_are_ignored(prefs):
     prefs.value = GLib.Variant("a{sas}", {"win.gone": ["<Control>j"]})
     assert shortcuts.own() == {}

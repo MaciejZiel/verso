@@ -48,14 +48,19 @@ def _preview_accent(dark):
             "link": (own if own is not None else style.get_accent_color()).to_standalone_rgba(dark).to_string()}
 
 
-def _preview_font():
-    """(CSS font families, size in CSS pixels) chosen for the preview, or None for the font of its style."""
+def preview_font():
+    """The CSS variables of the font chosen for the preview, or None for the font of its style."""
     prefs = settings.get()
     if prefs.get_boolean("preview-use-style-font"):
         return None
     desc = Pango.FontDescription.from_string(prefs.get_string("preview-font"))
     family = (desc.get_family() or "Sans").split(",")[0].replace("\\", "").replace('"', "")
-    return f'"{family}", system-ui, sans-serif', round((desc.get_size() / Pango.SCALE or 11) * 4 / 3, 1)
+    return {
+        "--own-font": f'"{family}", system-ui, sans-serif',
+        "--own-size": f"{round((desc.get_size() / Pango.SCALE or 11) * 4 / 3, 1)}px",
+        "--own-weight": str(int(desc.get_weight())),
+        "--own-style": desc.get_style().value_nick,
+    }
 
 
 class PreviewMixin:
@@ -117,7 +122,7 @@ class PreviewMixin:
                 "width": prefs.get_string("preview-width"),
                 # The sidebar replaces the preview's own table of contents; focus mode shows neither.
                 "outline": self.outline_visible or self._focus_mode,
-                "font": _preview_font(),
+                "font": preview_font(),
             }
             self._run_js(f"window.verso.setOptions({json.dumps(options)})")
 

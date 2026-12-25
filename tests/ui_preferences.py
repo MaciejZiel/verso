@@ -92,10 +92,14 @@ def steps(win):
     prefs.reset("line-height")
     size_before = yield from page_value(doc, "getComputedStyle(document.body).fontSize")
     prefs.set_boolean("preview-use-style-font", False)
-    prefs.set_string("preview-font", "DejaVu Serif 18")
+    prefs.set_string("preview-font", "DejaVu Serif Bold Italic 18")
     yield 300
-    font = yield from page_value(doc, "getComputedStyle(document.body).fontFamily + '|' + getComputedStyle(document.body).fontSize")
-    check("the preview takes the chosen font", "DejaVu Serif" in font and font.endswith("|24px"), font)
+    font = yield from page_value(doc, "getComputedStyle(document.body).fontFamily + '|' + [getComputedStyle(document.body).fontWeight, getComputedStyle(document.body).fontStyle, getComputedStyle(document.body).fontSize]")
+    check("the preview takes the chosen font", "DejaVu Serif" in font and font.endswith("|700,italic,24px"), font)
+    from verso import render
+    from verso.document.preview import preview_font
+    page = render.export_page("t", "theme-github own-font", "<p>x</p>", "", font=preview_font())
+    check("an exported page carries the font", "DejaVu Serif" in page.split("<head>")[0] and "--own-size: 24.0px" in page.split("<head>")[0], page[:300])
     prefs.reset("preview-use-style-font")
     yield 300
     size_after = yield from page_value(doc, "getComputedStyle(document.body).fontSize")

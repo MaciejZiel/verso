@@ -56,8 +56,10 @@ SHORTCUTS = (
 TITLES = {action: title for _section, title, _accels, action in SHORTCUTS if action}
 DEFAULTS = {action: accels for _section, _title, accels, action in SHORTCUTS if action}
 # Keys the text editor handles itself: a command on one of them would never run, or break typing.
-EDITOR_KEYS = ("<Control>c", "<Control>v", "<Control>x", "<Control>a", "<Control>slash", "<Control><Shift>a", "<Shift>F10",
+EDITOR_KEYS = ("<Control>c", "<Control>v", "<Control>x", "<Control>a", "<Control>slash", "<Control><Shift>a", "<Shift>F10", "F10",
                "<Control>Left", "<Control>Right", "<Control>Up", "<Control>Down", "<Control>Home", "<Control>End",
+               "<Control><Shift>Left", "<Control><Shift>Right", "<Control><Shift>Up", "<Control><Shift>Down",
+               "<Control><Shift>Home", "<Control><Shift>End", "<Alt>Left", "<Alt>Right",
                "<Control>BackSpace", "<Control>Delete", "<Control>Return", "<Control>Insert", "<Shift>Insert", "<Shift>Delete")
 
 
@@ -92,6 +94,19 @@ def suspend(app):
         app.set_accels_for_action(action, [])
 
 
+def allow_leaving_focus_mode(app):
+    """Focus mode hides the menu, so it always has a key to leave it: F11 when its shortcut is turned off.
+
+    Returns the key as people read it; apply() ends the exception."""
+    if not accels_for("win.focus-mode"):
+        other = taken_by("F11", "win.focus-mode")
+        if other:
+            app.set_accels_for_action(other, without(other, "F11"))
+        app.set_accels_for_action("win.focus-mode", ["F11"])
+        return "F11"
+    return label("win.focus-mode")
+
+
 def shortcut_sections():
     """[(section, [(title, accelerator), …]), …] for the Keyboard Shortcuts window; without those turned off."""
     sections = {}
@@ -103,6 +118,16 @@ def shortcut_sections():
 
 
 # ---------- choosing a key ----------
+
+def latin_key(keyval, keyvals):
+    """The Latin letter or sign on the pressed key when the layout in use is another script (Cyrillic, Greek, …).
+
+    keyvals: everything the key types in the installed layouts. GTK matches Ctrl+C on the same key in every
+    layout, so a shortcut is compared and saved the Latin way too."""
+    if Gdk.keyval_to_unicode(keyval) <= 0x24F:
+        return keyval
+    return next((k for k in keyvals if 0x20 < Gdk.keyval_to_unicode(k) < 0x7F), keyval)
+
 
 def from_key(keyval, state, consumed=Gdk.ModifierType(0)):
     """The accelerator for a pressed key, or None for a key that cannot be a shortcut on its own."""
