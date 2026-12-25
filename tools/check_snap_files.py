@@ -1,8 +1,9 @@
 """Runs inside the installed snap (see check_snap.sh): what the confinement could break with files."""
 
-import base64
+import struct
 import sys
 import time
+import zlib
 from pathlib import Path
 
 sys.path.insert(1, "/snap/verso/current/usr/share/verso")
@@ -29,27 +30,29 @@ def steps(app):
     win = app.get_active_window()
     note = FOLDER / "note.md"
     note.write_text("# Note\n\n![vector](picture.svg)\n\n![pixels](picture.png)\n\nText.\n")
-    # 1 × 1 pixel
-    (FOLDER / "picture.png").write_bytes(base64.b64decode(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="))
+    row = b"\0" + b"\x20\x60\xc0" * 120
+    parts = (b"IHDR", struct.pack(">IIBBBBB", 120, 80, 8, 2, 0, 0, 0)), (b"IDAT", zlib.compress(row * 80)), (b"IEND", b"")
+    (FOLDER / "picture.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"".join(
+        struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data)) for kind, data in parts))
     (FOLDER / "picture.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="red"/></svg>')
     doc = win.open_file(Gio.File.new_for_path(str(note)))
     yield from wait(lambda: not doc.loading)
     doc.set_mode("split")
 
+    # Weston's invisible screen says 25.4 dots per inch, and WebKit sizes the SVG for it (31 = 120 × 25.4 / 96).
+    good = ("120x80,120x80", "31x21,120x80")
+
     def shown():
         doc.webview.evaluate_javascript(
-            "[...document.querySelectorAll('.markdown img')].map((i) => `${i.naturalWidth}x${i.naturalHeight} ${i.className}`).join()",
+            "[...document.querySelectorAll('.markdown img')].map((i) => `${i.naturalWidth}x${i.naturalHeight}${i.className}`).join()",
             -1, None, None, None,
             lambda view, result: answers.update(pictures=view.evaluate_javascript_finish(result).to_string()))
-        return answers.get("pictures") == "120x80 ,1x1 "
+        return answers.get("pictures") in good
 
     yield 2000
     yield from wait(shown, 10)
-    types = {f.name: Gio.File.new_for_path(str(f)).query_info("standard::content-type,standard::fast-content-type", 0, None)
-             .get_content_type() for f in FOLDER.iterdir()}
-    check("pictures next to the file are shown", answers.get("pictures") == "120x80 ,1x1 ", (answers, types))
+    check("pictures next to the file are shown", answers.get("pictures") in good, answers)
 
     doc.buffer.insert(doc.buffer.get_end_iter(), "Zażółć.\n")
     win.save_document(doc)

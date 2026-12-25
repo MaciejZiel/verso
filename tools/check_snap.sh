@@ -38,6 +38,8 @@ until grep -q READY snap-check/files.log || ! kill -0 "$check" 2>/dev/null; do s
 timeout 30 snap run verso "$HOME/verso-check/cities.csv" || true
 wait "$check" && passed=yes || passed=no
 grep -v '^$' snap-check/files.log
+VERSO_SCREENSHOT="$picture" VERSO_MODE=split VERSO_DELAY=8000 timeout 60 snap run verso "$HOME/verso-check/note.md" >/dev/null 2>&1
+cp "$picture" snap-check/pictures.png
 sudo journalctl -k --no-pager | grep 'apparmor="DENIED".*snap.verso' | tail -40 >snap-check/denied.log || true
 cat snap-check/denied.log
 [ "$passed" = yes ]
