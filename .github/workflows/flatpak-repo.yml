@@ -4,7 +4,7 @@ name: Flatpak repository
 # https://maciejziel.github.io/verso/. The same file that was tested and released, not a new build.
 on:
   release:
-    types: [published]
+    types: [released]  # not pre-releases
   workflow_dispatch:
     inputs:
       tag:

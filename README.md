@@ -27,8 +27,12 @@ or open [the same file](https://maciejziel.github.io/verso/) in GNOME Software. 
 runtime from Flathub if you do not have it, and `flatpak update` brings new versions. Verso is built for x86_64.
 
 Each [release](https://github.com/MaciejZiel/verso/releases/latest) has the same build as a single file,
-`verso.flatpak`, for `flatpak install --user verso.flatpak`; that one does not update itself. To remove Verso, run
-`flatpak uninstall --user io.github.maciejziel.Verso`.
+`verso.flatpak`, for `flatpak install --user verso.flatpak`; that one does not update itself. To move from it to
+the version that does, remove Verso first and then run the command above; your settings stay:
+
+```
+flatpak uninstall --user io.github.maciejziel.Verso
+```
 
 ## Notes on how it works
 
