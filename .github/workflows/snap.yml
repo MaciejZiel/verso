@@ -1,0 +1,38 @@
+name: Snap
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - id: build
+        uses: canonical/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79  # v1.3.0
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5
+        with:
+          name: verso-snap
+          path: ${{ steps.build.outputs.snap }}
+      - name: Install the snap
+        run: |
+          sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
+          for content in gnome-core26 mesa-2604 gtk-common-themes; do sudo snap install "$content" || true; done
+          sudo snap connect verso:gnome-core26 gnome-core26:gnome-core26
+          sudo snap connect verso:gpu-2604 mesa-2604:gpu-2604
+          sudo snap connect verso:home
+          snap connections verso
+      - name: Verso opens, with the preview and the spell checker
+        run: tools/check_snap.sh
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5
+        if: always()
+        with:
+          name: verso-snap-picture
+          path: snap-check/

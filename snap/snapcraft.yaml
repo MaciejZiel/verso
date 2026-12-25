@@ -1,0 +1,136 @@
+name: verso
+title: Verso
+base: core26
+adopt-info: verso
+summary: Text editor for GNOME with a live Markdown preview
+description: |
+  Verso is a text editor for GNOME that shows what your document will look like while you write.
+
+  - Live preview of Markdown, with math, diagrams, alerts and tables of contents
+  - JSON, CSV, YAML and TOML shown as trees and tables
+  - An outline of the document that can be searched and that moves whole sections
+  - Tabs, a split editor, a command palette, focus mode and spell checking
+  - Export to HTML and PDF
+
+  Your files stay on your computer: Verso works offline.
+
+  Verso can open the files in your home folder. To let it open files on USB sticks and other drives, run
+  `sudo snap connect verso:removable-media`.
+license: MIT
+website: https://maciejziel.github.io/verso/
+source-code: https://github.com/MaciejZiel/verso
+issues: https://github.com/MaciejZiel/verso/issues
+grade: stable
+confinement: strict
+compression: lzo  # opens faster than xz
+
+platforms:
+  amd64:
+
+apps:
+  verso:
+    command: bin/verso
+    extensions: [gnome]
+    desktop: usr/share/applications/io.github.maciejziel.Verso.desktop
+    common-id: io.github.maciejziel.Verso
+    plugs:
+      - home
+      - removable-media
+    slots:
+      - dbus-verso
+    environment:
+      PYTHONPATH: $SNAP/usr/lib/python3/dist-packages:$SNAP/gnome-platform/usr/lib/python3/dist-packages
+      GI_TYPELIB_PATH: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/girepository-1.0:$SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/girepository-1.0
+
+slots:
+  # The name a running Verso answers to, so that a second file opens in the same window.
+  dbus-verso:
+    interface: dbus
+    bus: session
+    name: io.github.maciejziel.Verso
+
+layout:
+  # Enchant looks for its spell checkers only here.
+  /usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/enchant-2:
+    bind: $SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/enchant-2
+
+parts:
+  verso:
+    source: .
+    plugin: meson
+    meson-parameters:
+      # The launcher and the desktop file contain full paths.
+      - --prefix=/snap/verso/current/usr
+    build-packages:
+      - desktop-file-utils
+      - gettext
+      - libglib2.0-dev-bin
+    override-build: |
+      craftctl default
+      craftctl set version="$(sed -n "s/^  version: '\(.*\)',/\1/p" "$CRAFT_PART_SRC/meson.build")"
+      share="$CRAFT_PART_INSTALL/snap/verso/current/usr/share"
+      glib-compile-schemas "$share/glib-2.0/schemas"
+      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.maciejziel.Verso.svg|; s|^Exec=[^ ]*/verso|Exec=verso|' \
+        "$share/applications/io.github.maciejziel.Verso.desktop"
+      # core26 has no Python; the GNOME platform snap does.
+      mkdir -p "$CRAFT_PART_INSTALL/bin"
+      printf '%s\n' '#!/bin/sh' 'exec "$SNAP/gnome-platform/usr/bin/python3" "$SNAP/usr/bin/verso" "$@"' >"$CRAFT_PART_INSTALL/bin/verso"
+      chmod +x "$CRAFT_PART_INSTALL/bin/verso"
+    organize:
+      snap/verso/current/usr: usr
+
+  python-deps:
+    plugin: nil
+    source: snap
+    build-packages:
+      - python3-pip
+    override-build: |
+      python3 -m pip install --no-deps --require-hashes --only-binary :all: --ignore-installed --break-system-packages \
+        --target "$CRAFT_PART_INSTALL/usr/lib/python3/dist-packages" -r requirements.txt
+
+  # From source, as in the Flatpak: Ubuntu's package comes without translations.
+  libspelling:
+    source: https://download.gnome.org/sources/libspelling/0.4/libspelling-0.4.10.tar.xz
+    source-checksum: sha256/56e3f01a3a18b575beea4c34349f99cdaba316e1f7c271b1231f7bcf5d9af73b
+    plugin: meson
+    meson-parameters:
+      - --prefix=/snap/verso/current/usr
+      - --libdir=lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
+      - --buildtype=release
+      # The SDK snap's copy of the C library headers repeats some declarations.
+      - -Dc_args=-Wno-error=redundant-decls
+      - -Ddocs=false
+      - -Dvapi=false
+      - -Dsysprof=false
+    build-packages:
+      - gettext
+      - libicu-dev
+    override-build: |
+      craftctl default
+      install -Dm644 "$CRAFT_PART_SRC/COPYING" "$CRAFT_PART_INSTALL/usr/share/doc/libspelling/COPYING"
+    organize:
+      snap/verso/current/usr/lib: usr/lib
+      snap/verso/current/usr/share/locale: usr/share/locale
+    stage:
+      - usr/lib/*/libspelling-1.so*
+      - usr/lib/*/girepository-1.0/Spelling-1.typelib
+      - usr/share/locale
+      - usr/share/doc/libspelling
+
+  dictionaries:
+    plugin: nil
+    stage-packages:
+      - hunspell-cs
+      - hunspell-de-de
+      - hunspell-es
+      - hunspell-fr
+      - hunspell-it
+      - hunspell-nl
+      - hunspell-pl
+      - hunspell-pt-br
+      - hunspell-ru
+      - hunspell-sv
+      - hunspell-uk
+    stage:
+      - usr/share/hunspell
+      - usr/share/doc/hunspell-*/copyright
