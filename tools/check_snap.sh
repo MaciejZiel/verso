@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the installed snap in an invisible Weston and checks what the confinement could break.
 set -euo pipefail
+sudo apt-get update -q >/dev/null
 sudo apt-get install -y -q weston >/dev/null
 sudo loginctl enable-linger "$USER"
 export XDG_RUNTIME_DIR="/run/user/$(id -u)" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
