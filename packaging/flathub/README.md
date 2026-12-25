@@ -1,5 +1,11 @@
 # Submitting Verso to Flathub
 
+**These files cannot be submitted as they are.** Flathub's
+[generative AI policy](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
+does not accept manifests made with the help of AI, and this one was. It also wants the submission, its
+description and the review replies written by a person, and AI-generated code in the application disclosed.
+A submission needs a manifest written by hand; what follows only helps to test one.
+
 `io.github.maciejziel.Verso.yml` here is the manifest for the Flathub
 repository: the one in the repository root, with Verso built from a release
 tag instead of the working tree. Regenerate it for each release:

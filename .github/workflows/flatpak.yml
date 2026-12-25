@@ -21,6 +21,11 @@ jobs:
           bundle: verso.flatpak
           manifest-path: io.github.maciejziel.Verso.yml
           cache-key: flatpak-builder-${{ github.sha }}
+      - name: The bundle contains every translation
+        run: |
+          flatpak install --user --noninteractive --no-deps --bundle verso.flatpak
+          files="$(flatpak info --user --show-location io.github.maciejziel.Verso)/files/share"
+          for language in $(cat po/LINGUAS); do test -s "$files/locale/$language/LC_MESSAGES/verso.mo" || { echo "no $language"; exit 1; }; done
 
   lint-manifests:
     runs-on: ubuntu-latest
