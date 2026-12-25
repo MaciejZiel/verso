@@ -14,7 +14,7 @@ mkdir -p snap-check ~/verso-check
 cp tools/screenshot-samples/* ~/verso-check/
 
 echo "== modules and dictionaries"
-snap run --shell verso -c 'exec "$SNAP/snap/command-chain/desktop-launch" /usr/bin/python3 -c "
+snap run --shell verso -c 'exec "$SNAP/snap/command-chain/desktop-launch" "$SNAP/gnome-platform/usr/bin/python3" -c "
 import sys; sys.path.insert(1, \"/snap/verso/current/usr/share/verso\")
 import verso.app, yaml, linkify_it, mdit_py_plugins
 from gi.repository import Spelling, WebKit
