@@ -12,7 +12,10 @@ for module in (gettext, locale):
     module.bindtextdomain("verso", "@localedir@")
     module.textdomain("verso")
 # Python's gettext() looks for the translation on the disk in every call: read it once instead.
-translation = gettext.translation("verso", "@localedir@", fallback=True)
+try:
+    translation = gettext.translation("verso", "@localedir@", fallback=True)
+except OSError:  # a damaged or unreadable translation: English
+    translation = gettext.NullTranslations()
 gettext.gettext, gettext.ngettext = translation.gettext, translation.ngettext
 
 from verso import app  # noqa: E402

@@ -375,7 +375,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             loader.load_async(GLib.PRIORITY_DEFAULT, cancellable, None, None, self._on_loaded, (previous, offset))
 
         start(read) if start is not None else read()
-        if self.kind is None:
+        if previous is None:
             self._expect_preview(file)
 
     def _expect_preview(self, file):
@@ -394,6 +394,12 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             self._ensure_preview()
         return GLib.SOURCE_REMOVE
 
+    def _nothing_loaded(self, previous):
+        if previous is None:
+            self.set_mode(self.mode)  # not the preview that _expect_preview made room for
+        else:
+            self.emit("state-changed")  # a failed reload leaves the view alone
+
     def _on_loaded(self, loader, result, data):
         previous, offset = data
         file = loader.get_location()
@@ -409,7 +415,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                     # The buffer holds part of a file: the next load must still know what to fall back to.
                     self._start_load(*pending, previous)
                 else:
-                    self.set_mode(self.mode)  # not the preview it was going to open with
+                    self._nothing_loaded(previous)
                 return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
                 lossy = True  # loaded, but some bytes did not fit the encoding and were replaced
@@ -421,7 +427,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                     self.source_file.set_location(previous)
                 if pending is None:
                     self.open_at, self._match = (0, 0), None  # an empty tab is used again for the next file
-                    self.set_mode(self.mode)
+                    self._nothing_loaded(previous)
                 if pending is None and previous is not None and previous.equal(file):
                     self._keep_incomplete(error)
                 elif pending is None or not pending[0].equal(file):

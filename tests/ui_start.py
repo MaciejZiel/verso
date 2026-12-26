@@ -5,6 +5,7 @@ Run: GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory tools/headless.s
 import os
 import sys
 import tempfile
+import time
 import traceback
 from pathlib import Path
 
@@ -30,6 +31,15 @@ session.save_session([{"uri": (FOLDER / name).as_uri(), "draft": None, "encoding
                       for name in NAMES], NAMES.index("shown.md"))
 (FOLDER / "gone.md").unlink()
 app = Application()
+restore = app._restore_session
+
+
+def slow_restore(win):
+    restore(win)
+    time.sleep(window.FIRST_FRAME_MS / 1000 + 0.2)  # a slow disk or dozens of tabs: the window still comes first
+
+
+app._restore_session = slow_restore
 app.set_application_id("io.github.maciejziel.VersoStartTest")
 sys.excepthook = lambda kind, value, tb: (errors.append(repr(value)), traceback.print_exception(kind, value, tb))
 
@@ -76,6 +86,17 @@ def steps(win):
     yield from until(lambda: not missing.loading)
     check("a file that cannot be read leaves an empty tab ready to type in",
           missing.file is None and missing.mode == "edit" and missing.editor_box.get_visible() and not missing.preview_box.get_visible())
+
+    # A reload that fails leaves the view alone.
+    win.select_document(shown)
+    shown.set_mode("split")
+    yield 300
+    shown.paned.set_position(400)
+    shown.load(Gio.File.new_for_path(str(FOLDER / "shown.md")))
+    (FOLDER / "shown.md").unlink()
+    yield from until(lambda: not shown.loading)
+    yield 300
+    check("a failed reload keeps the divider where it was", shown.mode == "split" and shown.paned.get_position() == 400, shown.paned.get_position())
 
     # Of several files opened at once only the last is shown.
     win.new_document()  # the empty tab may already have started its preview for the missing file

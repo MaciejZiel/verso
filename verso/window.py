@@ -102,13 +102,18 @@ class Window(Adw.ApplicationWindow):
 
         def drawn(*_args):
             clock.disconnect(painted)
-            GLib.source_remove(timeout)
+            GLib.source_remove(waiter)
             waiting, self._after_drawn = self._after_drawn, None
             for callback in waiting:  # one at a time, so that input and drawing get their turn
                 GLib.idle_add(lambda callback=callback: callback() and False, priority=GLib.PRIORITY_DEFAULT)
 
+        def wait():
+            nonlocal waiter
+            waiter = GLib.timeout_add(FIRST_FRAME_MS, drawn)  # a window nobody can see may never be painted
+            return GLib.SOURCE_REMOVE
+
         painted = clock.connect("after-paint", drawn)
-        timeout = GLib.timeout_add(FIRST_FRAME_MS, drawn)  # a window nobody can see may never be painted
+        waiter = GLib.idle_add(wait)  # counts from the end of the start, which may itself take long
 
     # ---------- header bar ----------
 

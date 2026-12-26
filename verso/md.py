@@ -15,14 +15,11 @@ import threading
 import time
 import unicodedata
 from html.parser import HTMLParser
-from importlib.util import find_spec
 from urllib.parse import quote
 
 # markdown-it and Pygments are imported where they are used: they take a tenth of a second,
 # and the window would wait for them.
 from .emoji import EMOJI
-
-LINKIFY = find_spec("linkify_it") is not None  # optional (not installed with markdown-it on Fedora): bare URLs stay text
 
 _FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\Z)", re.S)  # LF or CRLF
 _TASK = re.compile(r"^\[([ xX])\]\s")
@@ -576,12 +573,17 @@ def _build():
         from mdit_py_plugins.footnote import footnote_plugin
     except ImportError:  # optional: without it footnotes and definition lists stay plain text
         deflist_plugin = footnote_plugin = None
+    try:
+        import linkify_it  # noqa: F401 — markdown-it's linkify rule needs it
+        linkify = True
+    except ImportError:  # optional (not installed with markdown-it on Fedora): bare URLs stay text
+        linkify = False
 
-    md = MarkdownIt("commonmark", {"html": True, "linkify": LINKIFY, "typographer": False})
-    md.enable(["table", "strikethrough", *(["linkify"] if LINKIFY else [])])
+    md = MarkdownIt("commonmark", {"html": True, "linkify": linkify, "typographer": False})
+    md.enable(["table", "strikethrough", *(["linkify"] if linkify else [])])
     if footnote_plugin is not None and deflist_plugin is not None:
         md.use(footnote_plugin).use(deflist_plugin)
-    if LINKIFY:
+    if linkify:
         md.inline.ruler.at("linkify", _safe_linkify)
     md.inline.ruler.before("escape", "math_inline", _math_inline)
     md.inline.ruler.before("strikethrough", "emoji", _emoji)  # after linkify, which also starts at ":"
