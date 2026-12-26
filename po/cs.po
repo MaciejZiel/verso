@@ -191,6 +191,10 @@ msgstr "Ctrl+Shift+T znovu otevře naposledy zavřenou kartu na stejném místě
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Přibližování pomocí Ctrl a kolečka myši"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "Okno se otevírá rychleji, i s mnoha kartami."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso se otevírá asi dvakrát rychleji."

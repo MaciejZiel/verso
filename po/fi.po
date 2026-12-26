@@ -195,6 +195,10 @@ msgstr "Ctrl+Shift+T avaa viimeksi suljetun välilehden samasta kohdasta"
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Zoomaus Ctrl-näppäimellä ja hiiren rullalla"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "Ikkuna avautuu nopeammin, myös kun välilehtiä on paljon."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso avautuu noin kaksi kertaa nopeammin."

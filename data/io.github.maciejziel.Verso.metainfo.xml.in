@@ -76,6 +76,11 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.4.1" date="2026-12-26">
+      <description>
+        <p>The window opens sooner, also with many tabs.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-25">
       <description>
         <p>Earlier versions of your files, a folder for your notes and better printing.</p>

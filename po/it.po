@@ -202,6 +202,10 @@ msgstr "Ctrl+Maiusc+T riapre l’ultima scheda chiusa, nello stesso punto"
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Ingrandimento con Ctrl e la rotellina del mouse"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "La finestra si apre prima, anche con molte schede."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso si apre circa due volte più velocemente."

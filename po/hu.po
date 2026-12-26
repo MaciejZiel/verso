@@ -196,6 +196,10 @@ msgstr ""
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Nagyítás a Ctrl billentyűvel és az egérgörgővel"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "Az ablak hamarabb megnyílik, sok lappal is."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "A Verso nagyjából kétszer olyan gyorsan nyílik meg."

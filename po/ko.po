@@ -187,6 +187,10 @@ msgstr "Ctrl+Shift+T로 마지막에 닫은 탭을 같은 위치에서 다시 �
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Ctrl과 마우스 휠로 확대/축소"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "탭이 많아도 창이 더 빨리 열립니다."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso가 약 두 배 빠르게 열립니다."
