@@ -24,6 +24,8 @@ class SpellingMixin:
 
     def _create_spelling(self):
         self._spelling_idle = 0
+        if not self.get_mapped():
+            return GLib.SOURCE_REMOVE  # the tab is no longer shown; _on_map asks again
         # Each document has its own checker: the shared default one would switch every tab's language.
         checker = Spelling.Checker.new(Spelling.Provider.get_default(), self.spell_language)
         self.spelling = Spelling.TextBufferAdapter.new(self.buffer, checker)

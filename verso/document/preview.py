@@ -7,7 +7,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango, WebKit
 
-from .. import fonts, links, render, settings, worker
+from .. import fonts, links, md, render, settings, worker
 
 PREVIEW_DELAY_MS = 250
 
@@ -88,6 +88,8 @@ class PreviewMixin:
         self.preview_box.append(self.webview)
         self.webview.set_background_color(_preview_background(Adw.StyleManager.get_default().get_dark()))
         self._load_page()
+        if self.file is not None and render.kind_of(self.file.get_basename()) == "markdown":
+            GLib.idle_add(lambda: md.prepare() and False)  # while the web process starts
 
     def _load_page(self):
         self._preview_ready = False

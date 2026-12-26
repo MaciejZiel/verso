@@ -113,7 +113,8 @@ class Application(Adw.Application):
             return
         data = session.load_session()
         keep, restored = set(), []
-        for entry in data["documents"]:
+        shown = (data["selected"], data.get("other_selected"))
+        for index, entry in enumerate(data["documents"]):
             uri, draft_id = entry["uri"], entry["draft"]
             file = Gio.File.new_for_uri(uri) if uri else None
             text = session.read_draft(draft_id) if draft_id else None
@@ -122,7 +123,7 @@ class Application(Adw.Application):
                 doc = window.restore_draft(file, text, draft_id, entry["encoding"], entry["newline"], entry["etag"])
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
-                doc = window.open_file(file, check=False)
+                doc = window.open_file(file, check=False, background=index not in shown)
             if doc is not None and entry.get("goal"):
                 doc.set_word_goal(entry["goal"])
             if doc is not None and entry.get("spell"):
