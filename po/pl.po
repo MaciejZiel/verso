@@ -193,6 +193,10 @@ msgstr "Ctrl+Shift+T przywraca ostatnio zamkniętą kartę w tym samym miejscu"
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Powiększanie klawiszem Ctrl i kółkiem myszy"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "Okno otwiera się szybciej, także z wieloma kartami."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso otwiera się około dwa razy szybciej."

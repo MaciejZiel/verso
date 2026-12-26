@@ -106,3 +106,6 @@ jobs:
       - name: Keyboard test
         if: always()
         run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_keys.py
+      - name: UI test of the start with a saved session
+        if: always()
+        run: LANG=pl_PL.UTF-8 GSETTINGS_SCHEMA_DIR=.dev/schemas GSETTINGS_BACKEND=memory VERSO_HEADLESS_COMPOSITOR=mutter tools/headless.sh python3 tests/ui_start.py

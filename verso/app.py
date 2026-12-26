@@ -14,7 +14,7 @@ from . import fonts, history, session, settings, shortcuts  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.4.0"  # the installed launcher sets the version from meson.build
+VERSION = "1.4.1"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 ACCENTS = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "slate")
 ACCENT_CSS = (  # the swatches of the preferences
@@ -113,7 +113,8 @@ class Application(Adw.Application):
             return
         data = session.load_session()
         keep, restored = set(), []
-        for entry in data["documents"]:
+        shown = (data["selected"], data.get("other_selected"))
+        for index, entry in enumerate(data["documents"]):
             uri, draft_id = entry["uri"], entry["draft"]
             file = Gio.File.new_for_uri(uri) if uri else None
             text = session.read_draft(draft_id) if draft_id else None
@@ -122,7 +123,7 @@ class Application(Adw.Application):
                 doc = window.restore_draft(file, text, draft_id, entry["encoding"], entry["newline"], entry["etag"])
                 keep.add(draft_id)
             elif file is not None and file.query_exists(None):
-                doc = window.open_file(file, check=False)
+                doc = window.open_file(file, check=False, background=index not in shown)
             if doc is not None and entry.get("goal"):
                 doc.set_word_goal(entry["goal"])
             if doc is not None and entry.get("spell"):

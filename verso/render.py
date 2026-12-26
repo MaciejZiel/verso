@@ -10,7 +10,6 @@ from functools import cache
 from pathlib import Path
 
 from gi.repository import GLib
-from pygments.formatters import HtmlFormatter
 
 from . import md
 
@@ -734,6 +733,8 @@ def _preview_payload(kind, text, name, base_dir=None):
 
 @cache
 def _pygments_css():
+    from pygments.formatters import HtmlFormatter
+
     light = HtmlFormatter(style="default").get_style_defs("html:not(.dark) .highlight")
     dark = HtmlFormatter(style="github-dark").get_style_defs("html.dark .highlight")
     return light + "\n" + dark

@@ -1,3 +1,4 @@
+import sys
 import threading
 
 import pytest
@@ -305,7 +306,7 @@ def test_markdown_renders_without_linkify(monkeypatch):
     # everything else renders (it used to raise on every document)
     from verso import md
 
-    monkeypatch.setattr(md, "LINKIFY", False)
+    monkeypatch.setitem(sys.modules, "linkify_it", None)  # found on the disk or not, it cannot be imported
     monkeypatch.setattr(md, "_LOCAL", threading.local())  # a fresh parser, built without linkify
     html, toc, _ = render_markdown("# T\n\n~~stare~~ https://example.org [a](https://b.org)\n")
     assert "<s>stare</s>" in html

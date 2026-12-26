@@ -11,6 +11,7 @@ from .document import Document
 from .steady import Steady, content_width
 
 TEXT_FILTER_SUFFIXES = ("*.md", "*.markdown", "*.json", "*.txt", "*.yaml", "*.yml", "*.py", "*.csv", "*.toml", "*.html", "*.css", "*.js")
+FIRST_FRAME_MS = 1500
 
 
 class Window(Adw.ApplicationWindow):
@@ -26,6 +27,8 @@ class Window(Adw.ApplicationWindow):
             height_request=294,
         )
         self.set_icon_name(app.get_application_id())
+        self._after_drawn = []  # what waits for the first frame; None once it has been drawn
+        self._first_map = self.connect_after("map", self._on_first_map)
 
         self.tab_view = Adw.TabView()
         self._keep_text_keys(self.tab_view)
@@ -83,6 +86,34 @@ class Window(Adw.ApplicationWindow):
         self.connect("close-request", self._on_close_request)
         self._closing = False
         self._quitting = False  # closed by Ctrl+Q after the session was saved for every window
+
+    # ---------- the first frame ----------
+
+    def when_drawn(self, callback):
+        """Calls callback() once the window is on the screen: for work that would only delay it."""
+        if self._after_drawn is None:
+            callback()
+        else:
+            self._after_drawn.append(callback)
+
+    def _on_first_map(self, *_):
+        self.disconnect(self._first_map)
+        clock = self.get_frame_clock()
+
+        def drawn(*_args):
+            clock.disconnect(painted)
+            GLib.source_remove(waiter)
+            waiting, self._after_drawn = self._after_drawn, None
+            for callback in waiting:  # one at a time, so that input and drawing get their turn
+                GLib.idle_add(lambda callback=callback: callback() and False, priority=GLib.PRIORITY_DEFAULT)
+
+        def wait():
+            nonlocal waiter
+            waiter = GLib.timeout_add(FIRST_FRAME_MS, drawn)  # a window nobody can see may never be painted
+            return GLib.SOURCE_REMOVE
+
+        painted = clock.connect("after-paint", drawn)
+        waiter = GLib.idle_add(wait)  # counts from the end of the start, which may itself take long
 
     # ---------- header bar ----------
 
@@ -351,9 +382,10 @@ class Window(Adw.ApplicationWindow):
     def documents(self):
         return [view.get_nth_page(i).get_child() for view in (self.tab_view, self.split_view) for i in range(view.get_n_pages())]
 
-    def _add_document(self, doc):
+    def _add_document(self, doc, select=True):
         page = self.active_view.append(doc)  # _on_page_attached connects it to this window
-        self.active_view.set_selected_page(page)
+        if select:
+            self.active_view.set_selected_page(page)
         self._on_doc_state(doc)
         return doc
 
@@ -385,9 +417,10 @@ class Window(Adw.ApplicationWindow):
         doc.view.grab_focus()
         return doc
 
-    def open_file(self, file, check=True):
+    def open_file(self, file, check=True, background=False):
         """Opens file in a tab (or selects its tab); None when it first asks whether to open binary data
-        or a very big file (check=False: no question, e.g. when restoring the session)."""
+        or a very big file (check=False: no question, e.g. when restoring the session).
+        background: a tab that is not shown now; its file is read once the window is on the screen."""
         for doc in self.documents:
             if doc.file is not None and doc.file.equal(file):
                 self.select_document(doc)
@@ -398,8 +431,8 @@ class Window(Adw.ApplicationWindow):
         if current is not None and current.is_blank:
             doc = current  # an empty, untouched draft is replaced, as in Text Editor
         else:
-            doc = self._add_document(Document())
-        doc.load(file)
+            doc = self._add_document(Document(), select=not background)
+        doc.load(file, start=self.when_drawn if background else None)
         Gtk.RecentManager.get_default().add_item(file.get_uri())
         return doc
 

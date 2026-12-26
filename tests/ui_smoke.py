@@ -388,6 +388,11 @@ def steps(win):
     if remote_hits:
         print("requests:", remote_hits)
     remote.shutdown()
+    win.tab_view.set_selected_page(win.tab_view.get_page(csv_doc))
+    for _wait in range(40):
+        if csv_doc.spelling is not None:
+            break
+        yield 50
     check("no spell check in data files", csv_doc.spelling is not None and not csv_doc.spelling.get_enabled() and not csv_doc.statusbar.words.get_visible())
     for doc in opened.values():
         win.tab_view.close_page(win.tab_view.get_page(doc))

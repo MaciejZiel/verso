@@ -198,6 +198,10 @@ msgstr "Ctrl+Shift+T reabre a última aba fechada, no mesmo lugar"
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Zoom com Ctrl e a roda do mouse"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "A janela abre mais rápido, mesmo com muitas abas."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "O Verso abre cerca de duas vezes mais rápido."

@@ -202,6 +202,10 @@ msgstr ""
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Zoomen mit Strg und dem Mausrad"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "Das Fenster öffnet sich schneller, auch mit vielen Tabs."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso öffnet sich etwa doppelt so schnell."

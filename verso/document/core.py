@@ -128,7 +128,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         # The WebView (and its web process, tens of MB) is made only once the preview is shown:
         # tabs in the background and plain text files never start one.
         self.webview = None
-        self.preview_box = Gtk.Box(hexpand=True, vexpand=True, visible=False)
+        self.preview_box = Gtk.Box(hexpand=True, vexpand=True, visible=False, css_classes=["view"])  # the color of the page to come
         self._pending = set()  # keys of prints waiting for the preview
         self.connect("map", self._on_map)
 
@@ -241,6 +241,16 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self._build_writing()
 
     def _on_map(self, *_):
+        # The preview's web process and the dictionaries take longer to start than the whole window.
+        self._when_drawn(self._on_shown)
+
+    def _when_drawn(self, callback):
+        window = self.get_root()
+        window.when_drawn(callback) if hasattr(window, "when_drawn") else callback()
+
+    def _on_shown(self):
+        if not self.get_mapped():
+            return  # another tab was chosen meanwhile
         if self.mode != "edit" and self.webview is None:
             self._ensure_preview()
             self._focus_main()  # set_mode could not focus the preview while it did not exist
@@ -321,8 +331,9 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
     def is_blank(self):
         return self.file is None and not self.modified and self.buffer.get_char_count() == 0
 
-    def load(self, file, encoding=None):
-        """Reads the file through GtkSource.FileLoader: detects encoding, line endings and compression."""
+    def load(self, file, encoding=None, start=None):
+        """Reads the file through GtkSource.FileLoader: detects encoding, line endings and compression.
+        start(read): calls read() when the time has come; until then the tab counts as loading."""
         if self._closed:
             return
         if self._loading:
@@ -333,7 +344,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
             return
         if self.kind is not None:
             self.open_at = self.place  # a reload: closing the tab before its end must not lose the place
-        self._start_load(file, encoding, self.file)
+        self._start_load(file, encoding, self.file, start)
 
     @property
     def place(self):
@@ -343,7 +354,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         cursor = self.buffer.get_iter_at_mark(self.buffer.get_insert())
         return cursor.get_offset(), int(self._preview_line) if self.mode == "preview" else cursor.get_line()
 
-    def _start_load(self, file, encoding, previous):
+    def _start_load(self, file, encoding, previous, start=None):
         self.file = file
         self._loading = True
         self._loads += 1
@@ -358,8 +369,36 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         loader = GtkSource.FileLoader.new(self.buffer, self.source_file)
         loader.set_candidate_encodings([encoding] if encoding else candidate_encodings())
         offset = self.buffer.get_property("cursor-position")
-        self._load_cancellable = Gio.Cancellable()
-        loader.load_async(GLib.PRIORITY_DEFAULT, self._load_cancellable, None, None, self._on_loaded, (previous, offset))
+        self._load_cancellable = cancellable = Gio.Cancellable()
+
+        def read():  # cancelled before it began: ends in _on_loaded all the same
+            loader.load_async(GLib.PRIORITY_DEFAULT, cancellable, None, None, self._on_loaded, (previous, offset))
+
+        start(read) if start is not None else read()
+        if previous is None:
+            self._expect_preview(file)
+
+    def _expect_preview(self, file):
+        """The name already tells that the file opens as a preview: shows the empty page, not an empty editor,
+        and starts the web process while the file is being read. _on_loaded sets the mode itself."""
+        kind = render.kind_of(file.get_basename() or "")
+        mode = settings.get().get_string(settings.default_mode_key(kind)) if kind else "edit"
+        self.editor_box.set_visible(mode != "preview")
+        self.preview_box.set_visible(mode != "edit")
+        if mode != "edit":
+            # Not at once: of several files opened together only the last one is shown.
+            self._when_drawn(lambda: GLib.idle_add(self._start_expected_preview, priority=GLib.PRIORITY_DEFAULT))
+
+    def _start_expected_preview(self):
+        if self._loading and self.webview is None and self.get_mapped():
+            self._ensure_preview()
+        return GLib.SOURCE_REMOVE
+
+    def _nothing_loaded(self, previous):
+        if previous is None:
+            self.set_mode(self.mode)  # not the preview that _expect_preview made room for
+        else:
+            self.emit("state-changed")  # a failed reload leaves the view alone
 
     def _on_loaded(self, loader, result, data):
         previous, offset = data
@@ -376,7 +415,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                     # The buffer holds part of a file: the next load must still know what to fall back to.
                     self._start_load(*pending, previous)
                 else:
-                    self.emit("state-changed")
+                    self._nothing_loaded(previous)
                 return
             if error.matches(GtkSource.FileLoaderError.quark(), GtkSource.FileLoaderError.CONVERSION_FALLBACK):
                 lossy = True  # loaded, but some bytes did not fit the encoding and were replaced
@@ -388,7 +427,7 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
                     self.source_file.set_location(previous)
                 if pending is None:
                     self.open_at, self._match = (0, 0), None  # an empty tab is used again for the next file
-                    self.emit("state-changed")
+                    self._nothing_loaded(previous)
                 if pending is None and previous is not None and previous.equal(file):
                     self._keep_incomplete(error)
                 elif pending is None or not pending[0].equal(file):
@@ -824,8 +863,8 @@ class Document(EditingMixin, TablesMixin, ClipboardMixin, SearchMixin, PreviewMi
         self.editor_box.set_visible(mode in ("edit", "split"))
         self._update_statusbar_visibility()
         self.preview_box.set_visible(mode in ("split", "preview"))
-        if mode != "edit" and self.get_mapped():
-            self._ensure_preview()
+        if mode != "edit" and self.webview is None and self.get_mapped():
+            self._when_drawn(self._on_shown)
         if mode == "split":
             GLib.idle_add(self._center_paned)
             self._schedule_preview(immediate=True)

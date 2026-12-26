@@ -204,6 +204,10 @@ msgstr "Ctrl+Maj+T rouvre le dernier onglet fermé, au même endroit"
 msgid "Zoom with Ctrl and the mouse wheel"
 msgstr "Zoom avec Ctrl et la molette de la souris"
 
+#: data/io.github.maciejziel.Verso.metainfo.xml.in
+msgid "The window opens sooner, also with many tabs."
+msgstr "La fenêtre s’ouvre plus vite, même avec de nombreux onglets."
+
 #: data/io.github.maciejziel.Verso.metainfo.xml.in:112
 msgid "Verso opens about twice as fast."
 msgstr "Verso s’ouvre environ deux fois plus vite."

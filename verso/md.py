@@ -6,7 +6,7 @@ GitHub alerts (> [!NOTE], also Obsidian's "> [!tip]- Title"), :emoji: shortcodes
 and, when mdit-py-plugins is installed, footnotes and definition lists.
 Every block element carries data-line (its first source line) for synchronized scrolling."""
 
-from functools import lru_cache
+from functools import cache, lru_cache
 from gettext import gettext as _
 import html
 import os
@@ -17,32 +17,13 @@ import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import quote
 
-from markdown_it import MarkdownIt
-from markdown_it.common.utils import normalizeReference
-from markdown_it.token import Token
-from pygments import highlight
-from pygments.formatters import HtmlFormatter
-from pygments.lexers import get_lexer_by_name
-from pygments.util import ClassNotFound
-
+# markdown-it and Pygments are imported where they are used: they take a tenth of a second,
+# and the window would wait for them.
 from .emoji import EMOJI
-
-try:
-    from mdit_py_plugins.deflist import deflist_plugin
-    from mdit_py_plugins.footnote import footnote_plugin
-except ImportError:  # optional: without it footnotes and definition lists stay plain text
-    deflist_plugin = footnote_plugin = None
-
-try:
-    import linkify_it  # noqa: F401 — markdown-it's linkify rule imports it on the first render
-    LINKIFY = True
-except ImportError:  # optional (not installed with markdown-it on Fedora): bare URLs stay text
-    LINKIFY = False
 
 _FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\Z)", re.S)  # LF or CRLF
 _TASK = re.compile(r"^\[([ xX])\]\s")
 _FOOTNOTE_ID = re.compile(r"fn(ref)?\d+(:\d+)?")  # ids the footnote plugin gives its links and notes
-_FORMATTER = HtmlFormatter(nowrap=True)
 # Ids of the preview page itself (preview.js, preview.css, the HTML export): a heading "## TOC" must not
 # take id="toc", or the page would find the heading instead of its contents panel.
 _PAGE_IDS = {"root", "layout", "content", "toc", "json-bar", "json-search", "json-count", "json-raw", "json-tree"}
@@ -381,6 +362,8 @@ def _link_follows(state, match):
     label = _REF_LABEL.match(state.src, end, state.posMax)
     if not label:
         return False
+    from markdown_it.common.utils import normalizeReference
+
     key = normalizeReference(label.group(1) or match.group(0)[1:-1])
     return key in state.env.get("references", {})
 
@@ -491,10 +474,26 @@ def _line_attr(token):
     return f' data-line="{token.map[0]}"' if token.map else ""
 
 
+@cache
+def _formatter():
+    from pygments.formatters import HtmlFormatter
+
+    return HtmlFormatter(nowrap=True)
+
+
+def _highlight(code, lexer):
+    from pygments import highlight
+
+    return highlight(code, lexer, _formatter())
+
+
 @lru_cache(maxsize=64)
 def _lexer(lang):
     """The Pygments lexer for a fence's language, or None; looking one up takes ~1 ms, a long
     document has hundreds of fences, and lexers keep no state between highlight() calls."""
+    from pygments.lexers import get_lexer_by_name
+    from pygments.util import ClassNotFound
+
     try:
         return get_lexer_by_name(lang)
     except ClassNotFound:
@@ -509,7 +508,7 @@ def _render_fence(self, tokens, idx, options, env):
     if lang.lower() == "mermaid":
         return f'<div class="mermaid-diagram"{_line_attr(token)}><pre class="mermaid">{html.escape(code)}</pre></div>\n'
     lexer = _lexer(lang) if lang else None
-    body = highlight(code, lexer, _FORMATTER) if lexer else html.escape(code)
+    body = _highlight(code, lexer) if lexer else html.escape(code)
     label = f' data-lang="{html.escape(lang)}"' if lang else ""
     return f'<div class="highlight"{_line_attr(token)}{label}><pre><code>{body}</code></pre></div>\n'
 
@@ -555,7 +554,7 @@ def _decorate(state):
                 checked = " checked" if match.group(1).lower() == "x" else ""
                 first = inline.children[0]
                 first.content = first.content[match.end():]
-                box = Token("html_inline", "", 0)
+                box = type(token)("html_inline", "", 0)
                 box.content = f'<input type="checkbox" disabled{checked}> '
                 inline.children.insert(0, box)
                 token.attrSet("class", "task-list-item")
@@ -567,11 +566,24 @@ _AUTO_DIR_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "blockquo
 
 
 def _build():
-    md = MarkdownIt("commonmark", {"html": True, "linkify": LINKIFY, "typographer": False})
-    md.enable(["table", "strikethrough", *(["linkify"] if LINKIFY else [])])
+    from markdown_it import MarkdownIt
+
+    try:
+        from mdit_py_plugins.deflist import deflist_plugin
+        from mdit_py_plugins.footnote import footnote_plugin
+    except ImportError:  # optional: without it footnotes and definition lists stay plain text
+        deflist_plugin = footnote_plugin = None
+    try:
+        import linkify_it  # noqa: F401 — markdown-it's linkify rule needs it
+        linkify = True
+    except ImportError:  # optional (not installed with markdown-it on Fedora): bare URLs stay text
+        linkify = False
+
+    md = MarkdownIt("commonmark", {"html": True, "linkify": linkify, "typographer": False})
+    md.enable(["table", "strikethrough", *(["linkify"] if linkify else [])])
     if footnote_plugin is not None and deflist_plugin is not None:
         md.use(footnote_plugin).use(deflist_plugin)
-    if LINKIFY:
+    if linkify:
         md.inline.ruler.at("linkify", _safe_linkify)
     md.inline.ruler.before("escape", "math_inline", _math_inline)
     md.inline.ruler.before("strikethrough", "emoji", _emoji)  # after linkify, which also starts at ":"
@@ -614,6 +626,11 @@ def _front_matter_html(text):
         )
         return f'<table class="front-matter" data-line="0">{rows}</table>\n'
     return f'<pre class="front-matter" data-line="0">{html.escape(text)}</pre>\n'
+
+
+def prepare():
+    """Loads the parser ahead of the first render, while there is something else to wait for."""
+    _parser()
 
 
 def _parser():
