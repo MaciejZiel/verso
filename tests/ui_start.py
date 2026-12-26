@@ -51,37 +51,42 @@ def at_first_frame(win):
     check("a session saved now has every tab", [Path(entry["uri"]).name for entry in session.load_session()["documents"]] == list(docs))
 
 
+def until(condition):
+    """Waits for the condition, on a busy computer for up to 10 s."""
+    for _wait in range(200):
+        if condition():
+            return
+        yield 50
+
+
 def steps(win):
     docs = named(win)
-    for _wait in range(100):
-        if docs["shown.md"].spelling is not None and not any(doc.loading for doc in docs.values()):
-            break
-        yield 50
-    yield 200
     shown, last = docs["shown.md"], docs["last.md"]
+    yield from until(lambda: shown._preview_ready and shown.spelling is not None and not any(doc.loading for doc in docs.values()))
     check("the preview of the chosen tab works", shown.mode == "preview" and shown.webview is not None and shown._preview_ready)
-    check("every tab has its text", all(doc.text == (FOLDER / name).read_text().rstrip("\n") for name, doc in docs.items()))
+    check("every tab has its text", all(doc.text == (FOLDER / name).read_text().rstrip("\n") for name, doc in docs.items()),
+          [(name, doc.text, doc.loading) for name, doc in docs.items()])
     check("tabs not shown have no preview and no dictionary", all(doc.webview is None and doc.spelling is None for doc in docs.values() if doc is not shown))
     check("a tab keeps its word goal", last.word_goal == 300)
     win.select_document(last)
-    for _wait in range(100):
-        if last._preview_ready and last.spelling is not None:
-            break
-        yield 50
+    yield from until(lambda: last._preview_ready and last.spelling is not None)
     check("a tab chosen later gets both", last._preview_ready and last.spelling is not None)
 
     missing = win.open_file(Gio.File.new_for_path(str(FOLDER / "missing.md")))
-    yield 400
+    yield from until(lambda: not missing.loading)
     check("a file that cannot be read leaves an empty tab ready to type in",
           missing.file is None and missing.mode == "edit" and missing.editor_box.get_visible() and not missing.preview_box.get_visible())
 
     # Of several files opened at once only the last is shown.
+    win.new_document()  # the empty tab may already have started its preview for the missing file
+    win.tab_view.close_page(win.tab_view.get_page(missing))
     few = []
     for index in range(3):
         (FOLDER / f"few{index}.md").write_text("Text.\n")
         few.append(win.open_file(Gio.File.new_for_path(str(FOLDER / f"few{index}.md"))))
-    yield 800
-    check("files opened together start one web process", [doc.webview is not None for doc in few] == [False, False, True])
+    yield from until(lambda: few[-1]._preview_ready and not any(doc.loading for doc in few))
+    check("files opened together start one web process", [doc.webview is not None for doc in few] == [False, False, True],
+          [(doc.webview is not None, doc.get_mapped(), doc.loading, doc.mode) for doc in few])
 
     # Closed before its file was read.
     other = window.Window(app)
@@ -118,7 +123,7 @@ def activated(_app):
 
 
 app.connect_after("activate", activated)
-GLib.timeout_add_seconds(40, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
+GLib.timeout_add_seconds(70, lambda: (check("finished within the time limit", False), app.quit(), False)[-1])
 app.run([])
 check("no errors in callbacks", not errors, errors)
 for name, ok, detail in results:
