@@ -35,7 +35,7 @@
   const root = document.getElementById("root");
   let lastMarkdown = null;
   let current = null;
-  let jsonState = { open: new Set(["$"]), raw: false, query: "", selected: null };
+  let jsonState = { open: new Set(["$"]), raw: false, query: "", selected: null, shown: new Map() };
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -568,6 +568,7 @@
         rest.addEventListener("click", () => {
           rest.remove();
           more(Math.min(visible.length, done + CHILDREN_PAGE));
+          jsonState.shown.set(path, done); // an edit rebuilds the tree: it shows as many again
         });
         kids.append(rest);
       }
@@ -579,7 +580,14 @@
       // With a path filter, only the matches, the nodes leading to them and everything inside them.
       visible = entries.map((_entry, i) => i).filter((i) => !treeFilter || infos[i].inside || treeFilter.ancestors.has(path + "/" + i));
       // While searching, every child is there, so that each match can be shown and counted.
-      more(query ? visible.length : Math.min(visible.length, CHILDREN_PAGE));
+      let until = query ? visible.length : Math.max(CHILDREN_PAGE, jsonState.shown.get(path) || 0);
+      const selected = jsonState.selected;
+      if (selected && selected.startsWith(path + "/")) {
+        // The selected node stays in the tree even when it sits on a later page.
+        const at = visible.indexOf(parseInt(selected.slice(path.length + 1), 10));
+        if (at >= until) until = (Math.floor(at / CHILDREN_PAGE) + 1) * CHILDREN_PAGE;
+      }
+      more(Math.min(visible.length, until));
     }
     function setOpen(state) {
       if (state) build();
@@ -726,6 +734,7 @@
     // keep opening until something with more than one child shows up.
     if (current !== payload.kind) {
       jsonState.selected = null;
+      jsonState.shown = new Map();
       jsonState.open = new Set(["$"]);
       childrenOf(payload.tree).forEach((_entry, i) => jsonState.open.add("$/" + i));
       let node = payload.tree;

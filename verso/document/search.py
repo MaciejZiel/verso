@@ -7,7 +7,7 @@ from gettext import ngettext
 
 from gi.repository import Gdk, GLib, GObject, Gtk, WebKit
 
-from .. import focus, render
+from .. import render
 
 PREVIEW_FIND_MAX = 1000  # matches WebKit counts in the preview; more show as "1000+"
 

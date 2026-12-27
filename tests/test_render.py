@@ -425,7 +425,8 @@ def test_preview_payload_never_raises(monkeypatch):
     monkeypatch.setattr(render, "render_markdown", broken)
     monkeypatch.setattr(render, "table_payload", broken)
     payload = preview_payload("markdown", "# x")
-    assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] == []
+    # toc None: the headings are unknown, so the outline sidebar keeps the last ones instead of emptying
+    assert payload["kind"] == "markdown" and "KeyError" in payload["html"] and payload["toc"] is None
     assert "KeyError" in preview_payload("csv", "a,b")["error"]
 
 
@@ -491,3 +492,4 @@ def test_yaml_fast_loader_keeps_data_and_messages():
     # libyaml words errors differently ("did not find expected ..."); the message stays the Python loader's
     assert parse_yaml("a: [1, 2\n") == (None, "Line 2, column 1: expected ',' or ']', but got '<stream end>'")
     assert parse_yaml('key: "\\q"\n')[1] == "Line 1, column 8: found unknown escape character 'q'"
+

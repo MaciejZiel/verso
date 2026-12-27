@@ -349,3 +349,25 @@ def test_combined_keeps_data_lines_and_dir():
     assert re.findall(r'<(\w+)[^>]*data-line="(\d+)"', html) == [("h1", "0"), ("div", "2"), ("p", "3"), ("p", "5")]
     assert html.count('dir="auto"') == 4  # h1, the alert and its title, the paragraph
     assert md.outline(text)[0][2] == "T 😄"
+
+
+def test_wiki_caches_are_safe_across_threads(monkeypatch):
+    # The worker renders big documents while the main thread renders small ones; both use the caches.
+    import threading
+
+    monkeypatch.setattr(md, "_WIKI_BASES", 2)
+    other = {}
+
+    class Cache(dict):
+        # The first look at an entry while the full cache picks one to drop lets another thread add a folder.
+        def __getitem__(self, key):
+            if not other:
+                other["thread"] = threading.Thread(target=md._cached, args=(self, "/c", dict), daemon=True)
+                other["thread"].start()
+                other["thread"].join(0.3)
+            return super().__getitem__(key)
+
+    cache = Cache({"/a": (0.0, {}), "/b": (1.0, {})})
+    md._cached(cache, "/new", dict)
+    other["thread"].join(2)
+    assert not other["thread"].is_alive() and len(cache) <= 2 and "/new" in cache

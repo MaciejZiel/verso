@@ -281,6 +281,7 @@ WIKI_INDEX_TTL = 3.0  # seconds: the preview re-renders on every keystroke, new 
 _WIKI_BASES = 16  # folder trees kept in the cache
 _wiki_index = {}  # base → (time, {lowercase path or path ending: path})
 _wiki_answers = {}  # base → (time, {page: answer})
+_wiki_lock = threading.Lock()
 
 
 def _scan_notes(base):
@@ -313,15 +314,17 @@ def _scan_notes(base):
 
 
 def _cached(cache, base, make):
-    """cache[base] made again by make() after a few seconds; at most _WIKI_BASES folders kept."""
-    now = time.monotonic()
-    entry = cache.get(base)
-    if entry and now - entry[0] < WIKI_INDEX_TTL:
-        return entry[1]
-    if base not in cache and len(cache) >= _WIKI_BASES:
-        cache.pop(min(cache, key=lambda b: cache[b][0]))
-    cache[base] = (now, make())
-    return cache[base][1]
+    """cache[base] made again by make() after a few seconds; at most _WIKI_BASES folders kept.
+    Locked: the worker thread and the main thread render at the same time."""
+    with _wiki_lock:
+        now = time.monotonic()
+        entry = cache.get(base)
+        if entry and now - entry[0] < WIKI_INDEX_TTL:
+            return entry[1]
+        if base not in cache and len(cache) >= _WIKI_BASES:
+            cache.pop(min(cache, key=lambda b: cache[b][0]))
+        cache[base] = (now, make())
+        return cache[base][1]
 
 
 def _note_index(base):

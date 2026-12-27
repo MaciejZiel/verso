@@ -186,6 +186,15 @@ def steps(win):
     yield 300
     check("reopening in the right encoding makes it editable", conflict.view.get_editable() and not conflict.banner.get_revealed()
           and conflict.buffer.get_property("text") == "Zażółć gęślą jaźń")
+    # a read-only file deleted on disk is not turned into an editable draft (saving it would write the damage)
+    Path(f"{S}/e2e/kodowanie2.txt").write_bytes(b"Za\xbf\xf3\xb3\xe6\n")
+    conflict.load(Gio.File.new_for_path(f"{S}/e2e/kodowanie2.txt"), GtkSource.Encoding.get_utf8())
+    yield from wait_loaded(conflict)
+    yield 300
+    Path(f"{S}/e2e/kodowanie2.txt").unlink()
+    yield 1500
+    check("a deleted read-only file stays read-only and out of the drafts", not conflict.modified
+          and not conflict.view.get_editable() and conflict.banner.get_revealed())
     win.tab_view.close_page(win.tab_view.get_page(conflict))
     yield 200
     # binary data asks before opening; Open Anyway opens it
@@ -1143,6 +1152,11 @@ def steps(win):
     yield 300
     check("big JSON array: first page of items, the rest behind … N", paged.get("first") == "1000|…1500"
           and paged.get("second") == "2000|…500")
+    many.buffer.insert(many.buffer.get_end_iter(), "\n")
+    yield 1500
+    js_value(many.webview, page_js, paged, "edited")
+    yield 300
+    check("big JSON array: an edit keeps the pages the user opened", paged.get("edited") == "2000|…500")
     many.buffer.set_modified(False)
     new_win.tab_view.close_page(new_win.tab_view.get_page(many))
     yield 200

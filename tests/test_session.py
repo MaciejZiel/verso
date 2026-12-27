@@ -126,3 +126,17 @@ def test_selection_indexes_follow_dropped_entries(store):
     data = store.load_session()
     assert [e["uri"] for e in data["documents"]] == ["file:///x", "file:///y"]
     assert data["selected"] == 1 and data["other_selected"] == 0
+
+
+def test_failed_draft_write_reports_the_error_later(store, monkeypatch):
+    def fail(_path, _text):
+        raise OSError(28, "No space left on device")
+
+    queued, messages = [], []
+    monkeypatch.setattr(store, "_atomic_write", fail)
+    monkeypatch.setattr(store.GLib, "idle_add", queued.append)
+    store.write_draft_async(store.new_draft_id(), "text", on_error=messages.append)
+    store.wait_for_writes()
+    for callback in queued:  # the main loop runs them after the except block is long gone
+        callback()
+    assert messages == ["No space left on device"]
