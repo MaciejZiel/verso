@@ -121,4 +121,4 @@ To update the template after changing strings: `meson compile -C _build verso-po
 
 ## License
 
-MIT
+MIT. Made by [Maciej Zieliński](https://maciejzielinski.dev).
