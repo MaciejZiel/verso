@@ -57,8 +57,12 @@ jobs:
         with:
           name: pictures-${{ strategy.job-index }}
           path: deb-check/
-      - name: Removing it leaves nothing behind
+      - name: Removing it leaves nothing behind, installing it again sets up the updates again
         run: |
+          apt-get remove -yq verso
+          test ! -e /etc/apt/sources.list.d/verso.sources
+          apt-get install -yq --no-install-recommends ./verso.deb
+          test -f /etc/apt/sources.list.d/verso.sources
           apt-get purge -yq verso
-          test ! -e /etc/apt/sources.list.d/verso.sources && test ! -e /usr/share/verso
+          test ! -e /etc/apt/sources.list.d/verso.sources && test ! -e /usr/share/verso && test ! -e /var/lib/verso
           apt-get update -q --error-on=any

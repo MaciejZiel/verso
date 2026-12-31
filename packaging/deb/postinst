@@ -3,9 +3,13 @@ set -e
 if [ "$1" = configure ]; then
     # Compiled for the Python of this system; without it every start is about a second slower.
     py3compile -p verso /usr/share/verso || true
-    # Only at the first installation: a source someone removed or turned off stays that way.
-    if [ -z "$2" ] && [ ! -e /etc/apt/sources.list.d/verso.sources ]; then
-        cp /usr/share/verso/verso.sources /etc/apt/sources.list.d/verso.sources
-        chmod 644 /etc/apt/sources.list.d/verso.sources
+    # At an installation, not at an update: a source someone removed or turned off stays that way.
+    # dpkg remembers a removed package and gives its old version here, hence the mark left by postrm.
+    if [ -z "$2" ] || [ -e /var/lib/verso/removed ]; then
+        rm -rf /var/lib/verso
+        if [ ! -e /etc/apt/sources.list.d/verso.sources ]; then
+            cp /usr/share/verso/verso.sources /etc/apt/sources.list.d/verso.sources
+            chmod 644 /etc/apt/sources.list.d/verso.sources
+        fi
     fi
 fi
