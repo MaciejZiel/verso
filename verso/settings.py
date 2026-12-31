@@ -1,6 +1,8 @@
 """Shared Gio.Settings instance for the application schema."""
 
-from gi.repository import Adw, Gio
+from gi.repository import Gio
+
+from . import compat
 
 APP_ID = "io.github.maciejziel.Verso"
 MODES = ("edit", "split", "preview")  # also the <choices> of the default-mode-* keys
@@ -23,9 +25,9 @@ def get():
 
 
 def own_accent():
-    """The Adw.AccentColor chosen in the preferences, or None to follow the system."""
+    """The accent color chosen in the preferences, or None to follow the system."""
     name = get().get_string("accent-color")
-    return None if name == "system" else getattr(Adw.AccentColor, name.upper())
+    return None if name == "system" else compat.accent(name)
 
 
 def default_mode_key(kind):

@@ -1,0 +1,5 @@
+# New versions of Verso. Added by the verso package and removed with it.
+Types: deb
+URIs: https://maciejziel.github.io/verso/apt/
+Suites: ./
+Signed-By: /usr/share/keyrings/verso.gpg

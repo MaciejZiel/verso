@@ -4,7 +4,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, Gio, GObject, Gtk, GtkSource, Pango
 
-from . import history, settings, shortcuts
+from . import compat, defaultapp, history, settings, shortcuts
 from .settings import MODES
 
 
@@ -132,12 +132,15 @@ class PreferencesDialog(Adw.PreferencesDialog):
         versions.add(self._switch("file-history", _("Keep Earlier Versions"),
                                   _("A copy each time you save a file, stored only on this computer")))
         page.add(versions)
-        delete = Adw.ButtonRow(title=_("Delete All Earlier Versions…"))
+        delete = compat.ButtonRow(title=_("Delete All Earlier Versions…"))
         delete.add_css_class("destructive-action")
         delete.connect("activated", lambda *_: self._confirm_clear_history())
         clearing = Adw.PreferencesGroup()
         clearing.add(delete)
         page.add(clearing)
+        opening = defaultapp.preferences_group(lambda text: self.add_toast(Adw.Toast(title=text)))
+        if opening is not None:
+            page.add(opening)
         return page
 
     def _confirm_clear_history(self):
@@ -259,7 +262,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         row = Adw.PreferencesRow(title=_("Accent Color"), activatable=False)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
         box.append(Gtk.Label(label=_("Accent Color"), xalign=0))
-        swatches = Adw.WrapBox(child_spacing=8, line_spacing=8)
+        swatches = compat.WrapBox(child_spacing=8, line_spacing=8)
         current, first = self.prefs.get_string("accent-color"), None
         for name, title in names.items():
             swatch = Gtk.CheckButton(css_classes=["verso-accent", f"verso-accent-{name}"], tooltip_text=title, active=name == current)
@@ -287,13 +290,13 @@ class PreferencesDialog(Adw.PreferencesDialog):
             row.reset = Gtk.Button(icon_name="edit-undo-symbolic", tooltip_text=_("Use the Default Shortcut"),
                                    valign=Gtk.Align.CENTER, css_classes=["flat"])
             row.reset.connect("clicked", lambda _b, action=action: self._reset_shortcut(action))
-            row.keys = Adw.ShortcutLabel(disabled_text=_("Off"), valign=Gtk.Align.CENTER)
+            row.keys = compat.ShortcutLabel(disabled_text=_("Off"), valign=Gtk.Align.CENTER)
             row.add_suffix(row.reset)
             row.add_suffix(row.keys)
             row.connect("activated", lambda _r, action=action: ShortcutDialog(action).present(self))
             self.shortcut_rows[action] = row
             groups[section].add(row)
-        self.reset_all = Adw.ButtonRow(title=_("Reset All Shortcuts"))
+        self.reset_all = compat.ButtonRow(title=_("Reset All Shortcuts"))
         self.reset_all.connect("activated", lambda _r: shortcuts.set_own(dict.fromkeys(shortcuts.DEFAULTS)))
         group = Adw.PreferencesGroup()
         group.add(self.reset_all)
@@ -342,7 +345,7 @@ class ShortcutDialog(Adw.Dialog):
         self.action, self.accel = action, None
         self.app = Gio.Application.get_default()
         self.status = Adw.StatusPage(title=_(shortcuts.TITLES[action]), css_classes=["compact"])
-        self.keys = Adw.ShortcutLabel(halign=Gtk.Align.CENTER, visible=False)
+        self.keys = compat.ShortcutLabel(halign=Gtk.Align.CENTER, visible=False)
         self.take = Gtk.Button(label=_("Use It Here"), halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"], visible=False)
         self.take.connect("clicked", lambda _b: self._set())
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)

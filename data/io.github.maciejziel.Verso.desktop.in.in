@@ -11,7 +11,7 @@ Terminal=false
 StartupNotify=true
 DBusActivatable=false
 Categories=GNOME;GTK;Utility;TextEditor;
-MimeType=text/plain;text/markdown;text/x-markdown;application/json;text/csv;text/tab-separated-values;application/x-yaml;application/toml;application/xml;text/xml;text/html;image/svg+xml;text/x-python;
+MimeType=text/plain;text/markdown;text/x-markdown;application/json;text/csv;text/tab-separated-values;application/yaml;application/x-yaml;application/toml;application/xml;text/xml;text/html;image/svg+xml;text/x-python;
 Actions=new-window;
 
 [Desktop Action new-window]

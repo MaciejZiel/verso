@@ -19,7 +19,8 @@ header { display: flex; align-items: center; gap: 20px; }
 header img { width: 96px; height: 96px; }
 h1 { margin: 0; font-size: 34px; line-height: 1.2; }
 h2 { margin: 40px 0 8px; font-size: 22px; }
-p { margin: 8px 0; max-width: 65ch; }
+p, ol { margin: 8px 0; max-width: 65ch; }
+ol { padding-left: 1.4em; }
 header p { color: var(--muted); }
 .shot { display: block; width: 100%; height: auto; margin: 32px 0; border-radius: 14px; }
 .button { display: inline-block; margin: 8px 0; padding: 10px 22px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
@@ -33,13 +34,18 @@ pre { padding: 14px 16px; border-radius: 9px; background: var(--code); overflow-
 <img src="io.github.maciejziel.Verso.svg" alt="">
 <div><h1>Verso</h1><p>A text editor for GNOME that shows what your files look like while you write them.</p></div>
 </header>
+<h2>Ubuntu, Linux Mint, Debian</h2>
+<p><a class="button" href="verso.deb">Download Verso</a></p>
+<ol>
+<li>Open the downloaded file and choose Install.</li>
+<li>Start Verso from your applications.</li>
+</ol>
+<p>Works on Ubuntu 24.04, Linux Mint 22, Debian 13 and newer. The file is about 1&nbsp;MB; your system adds the libraries it does not have yet. New versions arrive with your system updates, because the package adds the Verso repository to your software sources.</p>
 <img class="shot" src="markdown-split.png" width="980" height="720" alt="Verso with Markdown source on the left and the rendered page on the right">
-<h2>Install</h2>
-<p>You need Flatpak and a 64-bit Intel or AMD computer.</p>
-<p><a class="button" href="verso.flatpakref">Install Verso</a></p>
-<p>The button opens in GNOME Software or KDE Discover. In a terminal:</p>
+<h2>Fedora and other systems</h2>
+<p><a href="verso.flatpakref">Install with Flatpak</a>, in GNOME Software or KDE Discover, or in a terminal:</p>
 <pre>flatpak install --user https://maciejziel.github.io/verso/verso.flatpakref</pre>
-<p>New versions arrive with your other Flatpak updates.</p>
+<p>Flatpak brings its own copy of the GNOME libraries (org.gnome.Platform and its translations, .Locale). The first application that needs them downloads several hundred megabytes, the next ones share them. For a 64-bit Intel or AMD computer.</p>
 <p><a href="https://github.com/MaciejZiel/verso">Source code, features and bug reports on GitHub</a>. Made by <a href="https://maciejzielinski.dev/">Maciej Zieliński</a>.</p>
 </body>
 </html>

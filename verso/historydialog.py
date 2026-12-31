@@ -6,7 +6,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk, GtkSource, Pango
 
-from . import history, worker
+from . import compat, history, worker
 
 MARKS = {"+": "+ ", "-": "− ", " ": "   ", "…": "⋯"}
 
@@ -58,9 +58,9 @@ class HistoryDialog(Adw.Dialog):
 
         self.restore = Gtk.Button(label=_("_Restore"), use_underline=True, css_classes=["suggested-action"], sensitive=False)
         self.restore.connect("clicked", lambda *_: self._restore())
-        self.modes = Adw.ToggleGroup(valign=Gtk.Align.CENTER, css_classes=["round"])
-        self.modes.add(Adw.Toggle(name="changes", label=_("Changes")))
-        self.modes.add(Adw.Toggle(name="text", label=_("This Version")))
+        self.modes = compat.ToggleGroup(valign=Gtk.Align.CENTER, css_classes=["round"])
+        self.modes.add(compat.Toggle(name="changes", label=_("Changes")))
+        self.modes.add(compat.Toggle(name="text", label=_("This Version")))
         self.modes.connect("notify::active-name", lambda *_: self._request())
         header = Adw.HeaderBar(title_widget=self.modes)
         header.pack_end(self.restore)

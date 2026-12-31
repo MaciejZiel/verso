@@ -19,6 +19,10 @@
       <summary>Restore session</summary>
       <description>Reopen the documents from the last session when Verso starts without files.</description>
     </key>
+    <key name="asked-default-app" type="b">
+      <default>false</default>
+      <summary>Asked which files to open with Verso</summary>
+    </key>
     <!-- Editor -->
     <key name="zoom" type="d">
       <default>1.0</default>
