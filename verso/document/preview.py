@@ -7,7 +7,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango, WebKit
 
-from .. import fonts, links, md, render, settings, worker
+from .. import compat, fonts, links, md, render, settings, worker
 
 PREVIEW_DELAY_MS = 250
 
@@ -42,10 +42,9 @@ def _preview_background(dark):
 def _preview_accent(dark):
     """The accent colour (the chosen one or the system's) for the page: as a fill (check boxes, the current heading) and in the
     shade that stays readable as text on the page's background (links)."""
-    style = Adw.StyleManager.get_default()
     own = settings.own_accent()
-    return {"accent": (own.to_rgba() if own is not None else style.get_accent_color_rgba()).to_string(),
-            "link": (own if own is not None else style.get_accent_color()).to_standalone_rgba(dark).to_string()}
+    fill, accent = compat.system_accent() if own is None else (own.to_rgba(), own)
+    return {"accent": fill.to_string(), "link": accent.to_standalone_rgba(dark).to_string()}
 
 
 def preview_font():

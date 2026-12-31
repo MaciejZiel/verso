@@ -33,14 +33,22 @@ Ctrl+Shift+T brings back the tab you closed last, and Ctrl with the mouse wheel 
 
 ## Install
 
+**Ubuntu 24.04+, Linux Mint 22+, Debian 13+:** download [verso.deb](https://maciejziel.github.io/verso/verso.deb), open it
+and choose Install. The package is about 1 MB and uses the libraries of your system. It adds the Verso repository to your
+software sources, so new versions arrive with the system updates; removing Verso removes the repository too.
+
+**Fedora and other systems**, with Flatpak on x86_64:
+
 ```
 flatpak install --user https://maciejziel.github.io/verso/verso.flatpakref
 ```
 
-or open [the same file](https://maciejziel.github.io/verso/) in GNOME Software. This also downloads the GNOME 51
-runtime from Flathub if you do not have it, and `flatpak update` brings new versions. Verso is built for x86_64.
+or open [the same file](https://maciejziel.github.io/verso/) in GNOME Software. This also downloads the GNOME 51 runtime from
+Flathub if you do not have it, and `flatpak update` brings new versions.
 
-Each [release](https://github.com/MaciejZiel/verso/releases/latest) has the same build as a single file,
+At the first start Verso asks which files it should open from now on. The choice is in the preferences too, under Behavior.
+
+Each [release](https://github.com/MaciejZiel/verso/releases/latest) has the Flatpak as a single file too,
 `verso.flatpak`, for `flatpak install --user verso.flatpak`; that one does not update itself. To move from it to
 the version that does, remove Verso first and then run the command above; your settings stay:
 

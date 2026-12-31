@@ -15,7 +15,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk
 
-from verso import settings, shortcuts
+from verso import defaultapp, settings, shortcuts
 from verso.app import Application
 from verso.preferences import PreferencesDialog, ShortcutDialog
 
@@ -23,6 +23,10 @@ PICTURES = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 FOLDER = tempfile.mkdtemp(prefix="verso-preferences-")
 CONTROL, SHIFT, NONE = Gdk.ModifierType.CONTROL_MASK, Gdk.ModifierType.SHIFT_MASK, Gdk.ModifierType(0)
 results, finished = [], []
+# The choice of files goes to a file of this test, never to the real mimeapps.list.
+MIMEAPPS = Path(FOLDER) / "mimeapps.list"
+defaultapp.config_path = lambda: str(MIMEAPPS)
+defaultapp.available = lambda: True
 
 
 def check(name, ok, detail=""):
@@ -214,9 +218,47 @@ def steps(win):
     yield 500
     for key in ("color-scheme", "accent-color", "preview-font"):
         prefs.reset(key)
+
+    win.set_default_size(900, 700)
+    question = defaultapp.ask_once(win)
+    yield 600
+    check("the first start asks which files to open", question is not None and win.get_visible_dialog() is question)
+    check("it asks once, also when another file is opened meanwhile", defaultapp.ask_once(win) is None)
+    picture(win, "question")
+    question.emit("response", "set")
+    question.force_close()
+    yield 400
+    check("the suggested kinds open in Verso now", [kind[0] for kind in defaultapp.KINDS if defaultapp.is_default(kind[0])]
+          == ["markdown", "json", "config", "text"], MIMEAPPS.read_text() if MIMEAPPS.exists() else "no file")
+    check("the answer is remembered", prefs.get_boolean("asked-default-app"))
+    dialog = PreferencesDialog()
+    dialog.present(win)
+    row = find_row(dialog, "JSON")
+    dialog.set_visible_page(row.get_ancestor(Adw.PreferencesPage))
+    yield 600
+    check("the preferences show the choice", row.get_active())
+    row.grab_focus()
+    yield 400
+    picture(win, "open-with")
+    row.set_active(False)
+    check("and turn it off", not defaultapp.is_default("json") and defaultapp.is_default("markdown"))
+    dialog.close()
+    yield 400
     doc.buffer.set_modified(False)
     finished.append(True)
     app.quit()
+
+
+def find_row(widget, title):
+    if isinstance(widget, Adw.SwitchRow) and widget.get_title() == title:
+        return widget
+    child = widget.get_first_child()
+    while child is not None:
+        found = find_row(child, title)
+        if found is not None:
+            return found
+        child = child.get_next_sibling()
+    return None
 
 
 def find_open(win):

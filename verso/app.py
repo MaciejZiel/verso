@@ -10,11 +10,11 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango  # noqa: E402
 
-from . import fonts, history, session, settings, shortcuts  # noqa: E402
+from . import compat, defaultapp, fonts, history, session, settings, shortcuts  # noqa: E402
 from .window import Window  # noqa: E402
 
 APP_ID = settings.APP_ID
-VERSION = "1.4.1"  # the installed launcher sets the version from meson.build
+VERSION = "1.5.0"  # the installed launcher sets the version from meson.build
 ZOOM_STEPS = (0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
 ACCENTS = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "slate")
 ACCENT_CSS = (  # the swatches of the preferences
@@ -22,7 +22,7 @@ ACCENT_CSS = (  # the swatches of the preferences
     ".verso-accent > radio { min-width: 22px; min-height: 22px; margin: 0; border: none; box-shadow: none; -gtk-icon-size: 16px; color: white; }\n"
     ".verso-accent:checked { box-shadow: inset 0 0 0 2px alpha(currentColor, 0.45); }\n"
     ".verso-accent-system > radio { background: linear-gradient(135deg, #3584e4 50%, #d56199 50%); }\n"
-    + "".join(f".verso-accent-{name} > radio {{ background: {getattr(Adw.AccentColor, name.upper()).to_rgba().to_string()}; }}\n" for name in ACCENTS)
+    + "".join(f".verso-accent-{name} > radio {{ background: {compat.accent(name).to_rgba().to_string()}; }}\n" for name in ACCENTS)
 )
 THEME_CSS = """
 .verso-theme { padding: 0; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: inset 0 0 0 1px alpha(currentColor, 0.2); }
@@ -94,6 +94,7 @@ class Application(Adw.Application):
         if not window.documents:
             window.new_document()
         window.present()
+        self._ask_default_app(window)
         self._maybe_screenshot(window)
 
     def do_open(self, files, _n_files, _hint):
@@ -105,7 +106,12 @@ class Application(Adw.Application):
         for file in files:
             window.open_file(file)
         window.present()
+        self._ask_default_app(window)
         self._maybe_screenshot(window)
+
+    def _ask_default_app(self, window):
+        if not (os.environ.get("VERSO_SCREENSHOT") or os.environ.get("VERSO_HEADLESS_INNER")):  # not in pictures and tests
+            window.when_drawn(lambda: defaultapp.ask_once(window) and False)
 
     def _restore_session(self, window):
         if not settings.get().get_boolean("restore-session"):
@@ -217,8 +223,9 @@ class Application(Adw.Application):
         if accent is not None:
             fill = accent.to_rgba().to_string()
             text = accent.to_standalone_rgba(Adw.StyleManager.get_default().get_dark()).to_string()  # readable on the background
-            css = (f":root {{ --accent-bg-color: {fill}; --accent-color: {text}; }}\n"
-                   f"@define-color accent_bg_color {fill};\n@define-color accent_color {text};")
+            css = f"@define-color accent_bg_color {fill};\n@define-color accent_color {text};"
+            if compat.GTK_VARIABLES:
+                css = f":root {{ --accent-bg-color: {fill}; --accent-color: {text}; }}\n{css}"
         self._accent_css.load_from_string(css)
 
     def _preferences(self):
@@ -240,7 +247,7 @@ class Application(Adw.Application):
 
     def _apply_css(self):
         family, size = self._monospace_font()
-        self._css.load_from_string(
+        self._css.load_from_string(compat.css(
             f'.verso-source {{ font-family: "{family}", monospace; font-size: {size * self.zoom:.1f}pt; line-height: {settings.get().get_double("line-height"):.2f}; }}\n'
             f"{ACCENT_CSS}{THEME_CSS}"
             ".verso-search { padding: 6px 8px; border-bottom: 1px solid alpha(currentColor, 0.12); }\n"
@@ -259,7 +266,7 @@ class Application(Adw.Application):
             ".verso-outline row label { color: alpha(currentColor, 0.7); transition: color 150ms ease-out; }\n"
             ".verso-outline row.in-path label { color: currentColor; }\n"
             ".verso-outline row:selected label { font-weight: 600; }"
-        )
+        ))
 
     def change_zoom(self, direction):
         if direction == 0:
@@ -296,13 +303,8 @@ class Application(Adw.Application):
         dialog.present(self.get_active_window())
 
     def _shortcuts(self):
-        dialog = Adw.ShortcutsDialog()
-        for section_title, items in shortcuts.shortcut_sections():
-            section = Adw.ShortcutsSection(title=_(section_title))
-            for title, accel in items:
-                section.add(Adw.ShortcutsItem(title=_(title), accelerator=accel))
-            dialog.add(section)
-        dialog.present(self.get_active_window())
+        sections = [(_(title), [(_(name), accel) for name, accel in items]) for title, items in shortcuts.shortcut_sections()]
+        compat.shortcuts_dialog(sections, self.get_active_window())
 
     # ---------- screenshots for tests ----------
 

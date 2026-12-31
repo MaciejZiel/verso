@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# The key goes away with the package, so the source has to go too, or every apt update would fail.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -f /etc/apt/sources.list.d/verso.sources
+fi

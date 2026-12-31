@@ -6,7 +6,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import filecheck, render, settings, shortcuts
+from . import compat, filecheck, render, settings, shortcuts
 from .document import Document
 from .steady import Steady, content_width
 
@@ -211,9 +211,9 @@ class Window(Adw.ApplicationWindow):
         return box
 
     def _build_mode_group(self):
-        group = Adw.ToggleGroup(css_classes=["flat", "round"], valign=Gtk.Align.CENTER)
+        group = compat.ToggleGroup(css_classes=["flat", "round"], valign=Gtk.Align.CENTER)
         for name, icon in (("edit", "document-edit-symbolic"), ("split", "view-dual-symbolic"), ("preview", "view-reveal-symbolic")):
-            group.add(Adw.Toggle(name=name, icon_name=icon, tooltip=self._mode_tooltip(name)))
+            group.add(compat.Toggle(name=name, icon_name=icon, tooltip=self._mode_tooltip(name)))
         group.connect("notify::active-name", self._on_mode_toggled)
         return group
 

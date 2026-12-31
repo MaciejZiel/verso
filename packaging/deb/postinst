@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Compiled for the Python of this system; without it every start is about a second slower.
+    py3compile -p verso /usr/share/verso || true
+    # Only at the first installation: a source someone removed or turned off stays that way.
+    if [ -z "$2" ] && [ ! -e /etc/apt/sources.list.d/verso.sources ]; then
+        cp /usr/share/verso/verso.sources /etc/apt/sources.list.d/verso.sources
+        chmod 644 /etc/apt/sources.list.d/verso.sources
+    fi
+fi

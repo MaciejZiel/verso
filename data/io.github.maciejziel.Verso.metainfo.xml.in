@@ -76,6 +76,14 @@
     <binary>verso</binary>
   </provides>
   <releases>
+    <release version="1.5.0" date="2026-12-31">
+      <description>
+        <p>One package to download for Ubuntu, Linux Mint and Debian.</p>
+        <ul>
+          <li>Choose which files open in Verso, at the first start or in the preferences</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.1" date="2026-12-26">
       <description>
         <p>The window opens sooner, also with many tabs.</p>

@@ -1,0 +1,64 @@
+name: Debian package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - run: >-
+          apt-get update -q && apt-get install -yq --no-install-recommends
+          meson gettext libglib2.0-dev-bin libglib2.0-bin desktop-file-utils gtk-update-icon-cache python3 dpkg-dev
+      - run: tools/build_deb.sh verso.deb
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5
+        with:
+          name: verso-deb
+          path: verso.deb
+
+  install:
+    # What someone gets who downloads the file: a system without anything Verso needs.
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ["ubuntu:24.04", "ubuntu:26.04", "debian:13"]
+    container:
+      image: ${{ matrix.system }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53  # v6.0.0
+        with:
+          name: verso-deb
+      - name: Install the package and nothing else
+        run: apt-get update -q && apt-get install -yq --no-install-recommends ./verso.deb
+      - name: The files are compiled and updates are set up
+        run: |
+          test "$(find /usr/share/verso -name '*.py' | wc -l)" -eq "$(find /usr/share/verso -name '*.pyc' | wc -l)"
+          test -f /etc/apt/sources.list.d/verso.sources
+      - name: The first start asks which files to open, and shows a preview
+        run: |
+          apt-get install -yq --no-install-recommends xvfb xauth dbus libgl1-mesa-dri fonts-dejavu-core
+          tools/check_deb.sh
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5
+        if: always()
+        with:
+          name: pictures-${{ strategy.job-index }}
+          path: deb-check/
+      - name: Removing it leaves nothing behind
+        run: |
+          apt-get purge -yq verso
+          test ! -e /etc/apt/sources.list.d/verso.sources && test ! -e /usr/share/verso
+          apt-get update -q --error-on=any
