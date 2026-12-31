@@ -28,8 +28,8 @@ def _rgba(text):
     return color
 
 
-class PlainAccent:
-    """One accent color, with the two methods of Adw.AccentColor."""
+class Accent:
+    """An accent color. Adw.AccentColor has the same two methods, but Debian 13 cannot call them from Python."""
 
     def __init__(self, fill, on_light, on_dark):
         self._fill, self._on_light, self._on_dark = fill, on_light, on_dark
@@ -38,23 +38,21 @@ class PlainAccent:
         return _rgba(self._fill)
 
     def to_standalone_rgba(self, dark):
+        """The shade that stays readable as text on a light or dark background."""
         return _rgba(self._on_dark if dark else self._on_light)
 
 
 def accent(name):
     """The accent color with this name ("blue", "teal"…)."""
-    if hasattr(Adw, "AccentColor"):
-        return getattr(Adw.AccentColor, name.upper())
-    return PlainAccent(*_ACCENTS[name])
+    return Accent(*_ACCENTS.get(name, _ACCENTS["blue"]))
 
 
 def system_accent():
-    """(fill, the color with to_standalone_rgba()) of the system; blue before the system had a choice."""
+    """(fill, Accent) of the system; blue before the system had a choice (libadwaita 1.6)."""
     style = Adw.StyleManager.get_default()
     if hasattr(style, "get_accent_color"):
-        return style.get_accent_color_rgba(), style.get_accent_color()
-    blue = accent("blue")
-    return blue.to_rgba(), blue
+        return style.get_accent_color_rgba(), accent(style.get_accent_color().value_nick)
+    return accent("blue").to_rgba(), accent("blue")
 
 
 def css(text):
